@@ -1,0 +1,521 @@
+{
+  "tool": "check_submittal",
+  "version": "1.0",
+  "result": {
+    "tag": "User project",
+    "spec": "transformer-spec",
+    "submittal": "transformer-offer",
+    "summary": {
+      "complies": 2,
+      "deviates": 1,
+      "missing": 0,
+      "unclear": 4
+    },
+    "overall": "reject",
+    "coverage": {
+      "parsed_product_clauses": 7,
+      "dispositions": 7,
+      "not_checkable": [
+        "R01"
+      ],
+      "scope": "product section"
+    },
+    "rows": [
+      {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "requirement": "This section covers the products to be supplied.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R02",
+        "locator": "2.1",
+        "requirement": "Transformer must have a continuous rating of at least 500 kVA at 40 C ambient temperature.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R03",
+        "locator": "2.2",
+        "requirement": "The primary voltage must be 13.8 kV.",
+        "verdict": "complies",
+        "confidence": 0.95
+      },
+      {
+        "req_id": "R04",
+        "locator": "2.3",
+        "requirement": "The secondary voltage must be 480Y/277 V.",
+        "verdict": "complies",
+        "confidence": 0.95
+      },
+      {
+        "req_id": "R05",
+        "locator": "2.4",
+        "requirement": "Insulation system must have a rating of at least 220 C.",
+        "verdict": "deviates",
+        "confidence": 0.95
+      },
+      {
+        "req_id": "R06",
+        "locator": "2.5",
+        "requirement": "Outdoor enclosure must be NEMA 3R.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R07",
+        "locator": "2.6 (Acceptable manufacturer)",
+        "requirement": "Acceptable manufacturer is Sample Electrics or equal, with engineer approval.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      }
+    ],
+    "unread_scanned_pages": [],
+    "provider_switches": []
+  },
+  "findings": [
+    {
+      "id": "F-R01",
+      "claim": "This section covers the products to be supplied.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "PART 2",
+          "quote": "PART 2 - PRODUCTS",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R02",
+      "claim": "Transformer must have a continuous rating of at least 500 kVA at 40 C ambient temperature.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "2.1",
+          "quote": "Continuous rating shall be at least 500 kVA at 40 C ambient.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "transformer-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Continuous rating: 600 kVA at 30 C ambient.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "transformer-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Continuous rating: 600 kVA at 30 C ambient.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the quote does not establish the required operating condition at 40C ambient; ask for a rating at the specified condition; the quote does not establish the required operating condition at 40C ambient; ask for a rating at the specified condition",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1",
+        "conditions": [
+          {
+            "cid": "R02a",
+            "attribute": "continuous_rating",
+            "condition": ">= 500 kVA",
+            "verdict": "unclear",
+            "why": "the quote does not establish the required operating condition at 40C ambient; ask for a rating at the specified condition",
+            "offered": {
+              "values": [
+                "600"
+              ],
+              "unit": "kVA",
+              "selected": null,
+              "quote": "Continuous rating: 600 kVA at 30 C ambient.",
+              "page": 1,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R02b",
+            "attribute": "ambient_temperature",
+            "condition": "<= 40 C",
+            "verdict": "unclear",
+            "why": "the quote does not establish the required operating condition at 40C ambient; ask for a rating at the specified condition",
+            "offered": {
+              "values": [
+                "30"
+              ],
+              "unit": "C",
+              "selected": null,
+              "quote": "Continuous rating: 600 kVA at 30 C ambient.",
+              "page": 1,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R03",
+      "claim": "The primary voltage must be 13.8 kV.",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "2.2",
+          "quote": "Primary voltage shall be 13.8 kV.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "transformer-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Primary voltage: 13.8 kV.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 13.8 kV meets == 13.8 kV",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.2",
+        "conditions": [
+          {
+            "cid": "R03a",
+            "attribute": "primary_voltage",
+            "condition": "== 13.8 kV",
+            "verdict": "complies",
+            "why": "offered 13.8 kV meets == 13.8 kV",
+            "offered": {
+              "values": [
+                "13.8"
+              ],
+              "unit": "kV",
+              "selected": null,
+              "quote": "Primary voltage: 13.8 kV.",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "F-R04",
+      "claim": "The secondary voltage must be 480Y/277 V.",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "2.3",
+          "quote": "Secondary voltage shall be 480Y/277 V.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "transformer-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Secondary voltage: 480Y/277 V.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 480Y/277 Secondary voltage: 480Y/277 V. meets all of: 480Y/277",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.3",
+        "conditions": [
+          {
+            "cid": "R04a",
+            "attribute": "secondary_voltage",
+            "condition": "all of: 480Y/277",
+            "verdict": "complies",
+            "why": "offered 480Y/277 Secondary voltage: 480Y/277 V. meets all of: 480Y/277",
+            "offered": {
+              "values": [
+                "480Y/277"
+              ],
+              "unit": "V",
+              "selected": null,
+              "quote": "Secondary voltage: 480Y/277 V.",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "F-R05",
+      "claim": "Insulation system must have a rating of at least 220 C.",
+      "status": "deviates",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "2.4",
+          "quote": "Insulation system shall be rated at least 220 C.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "transformer-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Insulation system: 180 C.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 180 C does not meet >= 220 C",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.4",
+        "conditions": [
+          {
+            "cid": "R05a",
+            "attribute": "insulation_rating",
+            "condition": ">= 220 C",
+            "verdict": "deviates",
+            "why": "offered 180 C does not meet >= 220 C",
+            "offered": {
+              "values": [
+                "180"
+              ],
+              "unit": "C",
+              "selected": null,
+              "quote": "Insulation system: 180 C.",
+              "page": 1,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "F-R06",
+      "claim": "Outdoor enclosure must be NEMA 3R.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "2.5",
+          "quote": "Outdoor enclosure shall be NEMA 3R.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "transformer-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered NEMA 3R Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor. meets all of: NEMA, 3R; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.5",
+        "conditions": [
+          {
+            "cid": "R06a",
+            "attribute": "enclosure_type",
+            "condition": "all of: NEMA, 3R",
+            "verdict": "unclear",
+            "why": "offered NEMA 3R Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor. meets all of: NEMA, 3R; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+            "offered": {
+              "values": [
+                "NEMA 3R"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor.",
+              "page": 1,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier: identify the exact option supplied for this project"
+      }
+    },
+    {
+      "id": "F-R07",
+      "claim": "Acceptable manufacturer is Sample Electrics or equal, with engineer approval.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "transformer-spec",
+          "page": 1,
+          "locator": "2.6 (Acceptable manufacturer)",
+          "quote": "Acceptable manufacturer: Sample Electrics or equal. Engineer shall approve any equal.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions manufacturer on page(s) [1]",
+      "data": {
+        "req_id": "R07",
+        "locator": "2.6 (Acceptable manufacturer)",
+        "conditions": [
+          {
+            "cid": "R07a",
+            "attribute": "manufacturer",
+            "condition": "all of: Sample, Electrics",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions manufacturer on page(s) [1]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Manufacturer: Example Power.",
+              "page": 1,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-R01",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R02",
+      "reason": "the quote does not establish the required operating condition at 40C ambient; ask for a rating at the specified condition; the quote does not establish the required operating condition at 40C ambient; ask for a rating at the specified condition"
+    },
+    {
+      "finding_id": "F-R06",
+      "reason": "offered NEMA 3R Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor. meets all of: NEMA, 3R; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+    },
+    {
+      "finding_id": "F-R07",
+      "reason": "no value found, but the submittal mentions manufacturer on page(s) [1]"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "qwen3:8b",
+        "provider": "ollama",
+        "tokens_in": 5096,
+        "tokens_out": 1542,
+        "cost_usd": 0.0,
+        "calls": 7
+      }
+    ],
+    "latency_ms": 437334,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 894,
+        "tokens_out": 209,
+        "ms": 87784,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "retry omitted spec clauses R01, R03, R04",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 710,
+        "tokens_out": 310,
+        "ms": 75898,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "retry omitted spec clauses R05, R06, R07",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 725,
+        "tokens_out": 369,
+        "ms": 89177,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "read submittal: R02a, R02b, R03a",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 767,
+        "tokens_out": 226,
+        "ms": 67745,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "read submittal: R04a, R05a, R06a",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 737,
+        "tokens_out": 250,
+        "ms": 65351,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "read submittal: R07a",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 618,
+        "tokens_out": 87,
+        "ms": 25408,
+        "ok": true
+      },
+      {
+        "step": 7,
+        "purpose": "second look for not stated: R07a",
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "tokens_in": 645,
+        "tokens_out": 91,
+        "ms": 25667,
+        "ok": true
+      }
+    ]
+  }
+}

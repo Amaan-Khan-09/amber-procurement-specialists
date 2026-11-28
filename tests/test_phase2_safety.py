@@ -181,3 +181,19 @@ def test_unselected_family_catalog_cannot_approve_an_available_option():
     selected = Document("offer", "offer.pdf", pages=[Page(1, words + " Our quotation: selected model X with copper windings.")])
     decision2, _, _ = _decide_condition(condition, offer, selected)
     assert "product family and optional features" not in decision2.why
+
+
+def test_unmarked_choice_list_cannot_be_approved_as_selected():
+    words = "Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor. Selection for this order is not marked."
+    doc = Document("offer", "offer.pdf", pages=[Page(1, words)])
+    condition = {"cid": "R31a", "kind": "text", "attribute": "enclosure_type",
+                 "terms": ["NEMA", "3R"], "match": "all"}
+    offer = {"stated": True, "values": ["NEMA 3R"],
+             "quote": "Enclosure choices: NEMA 1 indoor; NEMA 3R outdoor.", "page": 1,
+             "selected": None, "meets": "unknown"}
+
+    decision, citation, confidence = _decide_condition(condition, offer, doc)
+
+    assert citation and decision.verdict == Verdict.unclear
+    assert confidence <= 0.5
+    assert "listed as a choice" in decision.why

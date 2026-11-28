@@ -1,4 +1,4 @@
-# Phase 2 run log, 28 November 2026
+# Phase 2 run log, 29 November 2026
 
 All paths below are relative to the repository root. Expected labels were committed in
 `70eb0ed` before the first Amber call. The 26 labels are provisional source readings
@@ -17,6 +17,7 @@ must be reviewed.
 | Live | `AMBER_FALLBACK='' python scripts/phase2_review.py data/eval_real/calpoly_261219_complete.pdf data/eval_real/eaton_padmount_catalog.pdf --provider groq --out eval/phase2_real/actual_transformer_live.json` | 95/95 dispositions; 44 not checkable; 19 complies, 1 deviates, 75 unclear; 3 calls failed at daily limit | Groq `openai/gpt-oss-120b`; 40 completed calls; $0.019435; 435.3 s |
 | Replayed, after family-catalog guard | `python scripts/replay_catalog_guard.py eval/phase2_real/actual_transformer_live.json data/eval_real/eaton_padmount_catalog.pdf eval/phase2_real/replayed_guard.json` | The same saved readings: 20 definitive findings moved to review. This is a safety calculation, **not a live rerun**. | No new model call or cost |
 | Live retry, failed at model limit | Same `phase2_review.py` command with `--out eval/phase2_real/actual_transformer_guarded.json` | 95/95 visible unresolved dispositions. 1 successful call, then HTTP 429; cannot measure the guard live from this run. | Groq `openai/gpt-oss-120b`; 1 call; $0.000365; 4.1 s |
+| Live post-guard rerun | Same command with `--out eval/phase2_real/actual_transformer_guarded_live.json` | 95/95 dispositions; all 95 routed to review; 55 not checkable; no failed calls | Groq `openai/gpt-oss-120b`; 47 calls; $0.021389 estimated; 513.7 s |
 | No-key/network failure | Same command with `--out eval/phase2_real/actual_transformer.json` in the restricted sandbox | DNS failure; all 95 clauses unresolved. No claims made. | 0 calls; 171.6 s |
 
 `python scripts/score_phase2_real.py eval/phase2_real/actual_transformer_live.json`
@@ -26,7 +27,11 @@ missed. The other 19/26 reached review, including 9 clauses provisionally
 labeled as potentially decidable from the catalog. The replay reduces the 7
 unsupported approvals and 7 missed reviews to 0/26, while autonomous correct
 decisions fall to 0/26. It is a **safety tradeoff**, not an accuracy victory.
-The published claims must wait for a live rerun and independent label review.
+The live post-guard rerun confirms 0/26 unsupported approvals and 0/26 missed
+mandatory reviews on the frozen provisional subset, with 0/26 autonomous
+decisions and 9/26 unnecessary handoffs. This closes the live safety rerun;
+published accuracy claims still require independent label review and a fresh
+project-specific offer.
 
 ## Known-failure reruns through normal entry points
 
@@ -88,13 +93,36 @@ option was present on this machine; a judge without it needs a model for
 new document analysis. The clean install initially failed because sandbox DNS
 blocked PyPI; the same README command succeeded with network access.
 
+On committed candidate `6e288a8`, another no-key browser run at
+`127.0.0.1:8013` reopened a saved G12 submittal, displayed the two cited
+pages side by side, recorded an agreement with a review disposition, then
+reloaded and reopened the case. Saved results showed 1/16 reviewed. This
+checks saved-result persistence on the candidate, not a fresh live upload on
+that exact commit. The earlier clean-archive browser run supplies the upload
+evidence.
+
+The browser then uploaded the fictional one-page transformer spec and offer on
+`6e288a8`, automatically selected the own-project path, and completed with
+local Ollama `qwen3:8b`: 7/7 dispositions, 3 complies, 1 deviates, 3 unclear,
+7 calls, $0, 464.5 s. It exposed one false approval: a NEMA 3R item was merely
+one of two unmarked enclosure choices. A general choice-list guard and
+regression test were added. A post-fix normal-entry rerun produced 7/7
+dispositions, 2 complies, 1 deviates, 4 unclear, 7 calls, $0, 437.3 s. All six
+substantive provisional labels matched; the seventh disposition is the product
+section heading and is explicitly not checkable. These fictional labels are
+not independently reviewed and are workflow evidence, not public-document
+accuracy evidence.
+
 ## Submission gates still open
 
-1. Re-run the guard live after the Groq daily limit resets, with the same model.
-2. Freeze a **new**, complete public spec and project-specific supplier offer,
+1. Freeze a **new**, complete public spec and project-specific supplier offer,
    obtain independent human labels, and perform one final live run. The Cal
    Poly/Eaton pair is now a development regression case.
-3. Repeat the browser upload on the final committed tree. The candidate suite
-   passed 218/218 tests in 598.76 s on 28 November.
-4. A real project-specific bid, delivery evidence and linked recommendation
+2. Repeat the browser **upload** on the final committed tree. Upload and local
+   analysis worked on `6e288a8`; the choice-list fix was rerun through the
+   normal command entry point. Source viewing and saved-result persistence also
+   worked on `6e288a8`. The final-tree app loaded in the in-app browser, but the
+   browser controller timed out before its upload controls could be exercised.
+   The candidate suite passed 219/219 tests in 524.50 s on 29 November.
+3. A real project-specific bid, delivery evidence and linked recommendation
    have not been validated outside the fictional Project Alpha case.

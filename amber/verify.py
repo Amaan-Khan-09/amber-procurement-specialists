@@ -149,7 +149,8 @@ def _best_level(quote: str, pg) -> str | None:
 
 
 _TICK_BOXES = chr(0x2751) + chr(0x2752) + chr(0x2610) + chr(0x25A1) + chr(0x274F)  # empty boxes datasheets print
-_CHOICES = re.compile(r"available\s+(?:voltages|options)|options\s+and\s+accessories|optional\s+equipment", re.I)
+_CHOICES = re.compile(r"available\s+(?:voltages|options)|options\s+and\s+accessories|optional\s+equipment"
+                      r"|\bchoices?\s*(?::|include\b)", re.I)
 
 
 # Section headings that govern the rows beneath them. A row under "Options (not included in total)", "Alternates" or

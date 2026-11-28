@@ -297,6 +297,10 @@ swapping), at most three conditions and ~3,500 characters of excerpts per call, 
 the integrated GPU. The remaining false approval is the radiator-footnote case listed under known limits; it is the
 same one the cloud models miss. A workstation GPU would be several times faster; we have not tested one.
 
+For the small own-project transformer walkthrough (seven parsed dispositions), the same local `qwen3:8b` completed in
+437 seconds with seven calls and $0 cost. Local speed depends heavily on the machine; the web page therefore does not
+promise the cloud tier's 2-4 minute timing for Ollama.
+
 Spend on the paid API is capped by a persistent ledger (`AMBER_GEMINI_BUDGET_USD`, default $1.50) and a Groq outage
 never silently switches to a paid provider (`AMBER_FALLBACK=gemini` opts in).
 

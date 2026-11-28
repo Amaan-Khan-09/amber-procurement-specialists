@@ -1,6 +1,6 @@
 # Results
 
-## Phase 2 candidate, 28 November 2026
+## Phase 2 candidate, 29 November 2026
 
 The reproducible run log is [`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md).
 Known-failure live reruns: the missing-price bid is unpriced and blocks award;
@@ -15,10 +15,22 @@ showed 95 dispositions. Forty-four had no checkable condition. On the 26
 provisionally labeled clauses, 7 unsupported autonomous approvals and 7 missed
 reviews were found. A deterministic replay of the new family-catalog guard
 reduced those to 0/26, while correct autonomous decisions were 0/26: safety
-improved at a clear usefulness cost. The live post-fix retry was rate-limited,
-so the replay is not final validation. These labels have not been independently
+improved at a clear usefulness cost. The same-model live post-fix rerun then
+showed 95/95 dispositions and routed all 95 to review. On the frozen 26-label
+subset it had zero unsupported approvals and zero missed mandatory reviews,
+but also zero autonomous decisions and nine unnecessary handoffs. Fifty-five
+of 95 clauses were not checkable. These labels have not been independently
 reviewed, and the pair uses a family catalog without a selected project offer.
 This case has become a regression case. The final fresh set is still pending.
+
+The no-key browser path uploaded a fictional unfamiliar transformer pair and
+completed on local `qwen3:8b` at $0 in 464.5 seconds. That run found an
+unmarked enclosure choice being falsely approved. After a general choice-list
+guard, the normal-entry rerun took 437.3 seconds and produced 7/7 dispositions:
+two complies, one deviation, and four review handoffs. All six substantive
+provisional labels matched; the extra product-section heading was visibly not
+checkable. This is reproducible workflow evidence on fictional documents, not
+an independently reviewed public-document accuracy result.
 
 
 Every number comes from `python scripts/eval_handoffs.py`. All versions read the same saved model output; earlier versions' answers are the ones their own code produced (`eval/handoff_set/frozen/`), re-scored against today's keys.
