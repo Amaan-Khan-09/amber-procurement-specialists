@@ -1,0 +1,420 @@
+{
+  "tool": "check_submittal",
+  "version": "1.0",
+  "result": {
+    "tag": "User project",
+    "spec": "ups-spec",
+    "submittal": "ups-offer",
+    "summary": {
+      "complies": 3,
+      "deviates": 0,
+      "missing": 0,
+      "unclear": 3
+    },
+    "overall": "review",
+    "coverage": {
+      "parsed_product_clauses": 6,
+      "dispositions": 6,
+      "not_checkable": [
+        "R01"
+      ],
+      "scope": "product section"
+    },
+    "rows": [
+      {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "requirement": "PART 2 - PRODUCTS",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R02",
+        "locator": "2.1",
+        "requirement": "UPS output rating shall be at least 100 kW",
+        "verdict": "complies",
+        "confidence": 0.95
+      },
+      {
+        "req_id": "R03",
+        "locator": "2.2",
+        "requirement": "Efficiency shall be at least 95% at 100% load in normal double conversion mode",
+        "verdict": "complies",
+        "confidence": 0.95
+      },
+      {
+        "req_id": "R04",
+        "locator": "2.3",
+        "requirement": "Overload capacity shall be at least 125% for 10 minutes",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R05",
+        "locator": "2.4",
+        "requirement": "Battery runtime shall be at least 15 minutes at full load",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R06",
+        "locator": "2.5",
+        "requirement": "Input voltage shall be 480 V, three phase",
+        "verdict": "complies",
+        "confidence": 0.95
+      }
+    ],
+    "unread_scanned_pages": [],
+    "provider_switches": []
+  },
+  "findings": [
+    {
+      "id": "F-R01",
+      "claim": "PART 2 - PRODUCTS",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "ups-spec",
+          "page": 1,
+          "locator": "PART 2",
+          "quote": "PART 2 - PRODUCTS",
+          "match": "clause",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked: the model omitted this spec clause; engineer must review it",
+      "data": {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R02",
+      "claim": "UPS output rating shall be at least 100 kW",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "ups-spec",
+          "page": 1,
+          "locator": "2.1",
+          "quote": "UPS output rating shall be at least 100 kW",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "ups-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Output rating: 120 kW.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 120 kW meets >= 100 kW",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1",
+        "conditions": [
+          {
+            "cid": "R02a",
+            "attribute": "output_rating_kW",
+            "condition": ">= 100 kW",
+            "verdict": "complies",
+            "why": "offered 120 kW meets >= 100 kW",
+            "offered": {
+              "values": [
+                120
+              ],
+              "unit": "kW",
+              "selected": true,
+              "quote": "Output rating: 120 kW.",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "F-R03",
+      "claim": "Efficiency shall be at least 95% at 100% load in normal double conversion mode",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "ups-spec",
+          "page": 1,
+          "locator": "2.2",
+          "quote": "Efficiency shall be at least 95% at 100% load in normal double conversion mode",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "ups-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Efficiency: 95.5% at 100% load in normal double conversion mode.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 95.5 % meets >= 95 %",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.2",
+        "conditions": [
+          {
+            "cid": "R03a",
+            "attribute": "efficiency_percent",
+            "condition": ">= 95 %",
+            "verdict": "complies",
+            "why": "offered 95.5 % meets >= 95 %",
+            "offered": {
+              "values": [
+                95.5
+              ],
+              "unit": "%",
+              "selected": true,
+              "quote": "Efficiency: 95.5% at 100% load in normal double conversion mode.",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "F-R04",
+      "claim": "Overload capacity shall be at least 125% for 10 minutes",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "ups-spec",
+          "page": 1,
+          "locator": "2.3",
+          "quote": "Overload capacity shall be at least 125% for 10 minutes",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "ups-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Overload: <125% for <=10 minutes.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "ups-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Overload: <125% for <=10 minutes.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the quoted value is an upper bound, not proof of the required minimum; ask for a rating at the specified condition; the quoted value is an upper bound, not proof of the required minimum; ask for a rating at the specified condition",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.3",
+        "conditions": [
+          {
+            "cid": "R04a",
+            "attribute": "overload_capacity_percent",
+            "condition": ">= 125 %",
+            "verdict": "unclear",
+            "why": "the quoted value is an upper bound, not proof of the required minimum; ask for a rating at the specified condition",
+            "offered": {
+              "values": [
+                125
+              ],
+              "unit": "%",
+              "selected": true,
+              "quote": "Overload: <125% for <=10 minutes.",
+              "page": 1,
+              "meets": "no"
+            }
+          },
+          {
+            "cid": "R04b",
+            "attribute": "overload_duration_min",
+            "condition": ">= 10 min",
+            "verdict": "unclear",
+            "why": "the quoted value is an upper bound, not proof of the required minimum; ask for a rating at the specified condition",
+            "offered": {
+              "values": [
+                10
+              ],
+              "unit": "min",
+              "selected": true,
+              "quote": "Overload: <125% for <=10 minutes.",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R05",
+      "claim": "Battery runtime shall be at least 15 minutes at full load",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "ups-spec",
+          "page": 1,
+          "locator": "2.4",
+          "quote": "Battery runtime shall be at least 15 minutes at full load",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions battery, runtime on page(s) [1]",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.4",
+        "conditions": [
+          {
+            "cid": "R05a",
+            "attribute": "battery_runtime_min",
+            "condition": ">= 15 min",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions battery, runtime on page(s) [1]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R06",
+      "claim": "Input voltage shall be 480 V, three phase",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "ups-spec",
+          "page": 1,
+          "locator": "2.5",
+          "quote": "Input voltage shall be 480 V, three phase",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "ups-offer",
+          "page": 1,
+          "locator": "",
+          "quote": "Input: 480 V three phase.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 480 V three phase Input: 480 V three phase. meets all of: 480 V, three phase",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.5",
+        "conditions": [
+          {
+            "cid": "R06a",
+            "attribute": "input_voltage",
+            "condition": "all of: 480 V, three phase",
+            "verdict": "complies",
+            "why": "offered 480 V three phase Input: 480 V three phase. meets all of: 480 V, three phase",
+            "offered": {
+              "values": [
+                "480 V three phase"
+              ],
+              "unit": "V",
+              "selected": true,
+              "quote": "Input: 480 V three phase.",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-R01",
+      "reason": "not checked: the model omitted this spec clause; engineer must review it"
+    },
+    {
+      "finding_id": "F-R04",
+      "reason": "the quoted value is an upper bound, not proof of the required minimum; ask for a rating at the specified condition; the quoted value is an upper bound, not proof of the required minimum; ask for a rating at the specified condition"
+    },
+    {
+      "finding_id": "F-R05",
+      "reason": "no value found, but the submittal mentions battery, runtime on page(s) [1]"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "tokens_in": 2525,
+        "tokens_out": 1319,
+        "cost_usd": 0.00117,
+        "calls": 3
+      }
+    ],
+    "latency_ms": 4814,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 914,
+        "tokens_out": 620,
+        "ms": 2259,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "read submittal: R02a, R03a, R04a, R04b, R05a, R06a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 936,
+        "tokens_out": 610,
+        "ms": 1570,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "second look for not stated: R05a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 675,
+        "tokens_out": 89,
+        "ms": 483,
+        "ok": true
+      }
+    ]
+  }
+}

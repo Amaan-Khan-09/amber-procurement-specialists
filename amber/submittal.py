@@ -159,11 +159,33 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
                              purpose="structure spec requirements " + ", ".join(p["req_id"] for p in part))
         except LLMError as e:  # keep going: these requirements are reported as not checked, never as missing
             for p in part:
+                cite = None
+                for n in (12, 8, 5, 3):
+                    cite = verify(spec_doc, " ".join(p["clause"].split()[:n]), p["page"], p["locator"])
+                    if cite:
+                        cite.match = "clause"
+                        break
                 out.append({"req_id": p["req_id"], "locator": p["locator"], "requirement": p.get("focus") or p["clause"][:120],
-                            "conditions": [], "error": f"model unavailable: {str(e)[:100]}"})
+                            "conditions": [], "spec_citation": cite.model_dump() if cite else None,
+                            "error": f"model unavailable: {str(e)[:100]}"})
             continue
         returned = {r.get("req_id"): r for r in _items(reply.get("requirements", reply), "req_id")
                     if r.get("req_id") in src}
+        omitted = [p for p in part if p["req_id"] not in returned]
+        for j in range(0, len(omitted), 3):
+            retry = omitted[j:j + 3]
+            try:
+                second = llm.json(
+                    REQ_SYSTEM,
+                    "Return one entry for EVERY req_id below. For each substantive product clause, "
+                    "extract its checkable conditions. A heading alone may have conditions: []. "
+                    "Do not silently omit an option or a short clause.\n\n" +
+                    json.dumps(retry, ensure_ascii=False), max_tokens=2200,
+                    purpose="retry omitted spec clauses " + ", ".join(p["req_id"] for p in retry))
+                returned.update({r.get("req_id"): r for r in _items(second.get("requirements", second), "req_id")
+                                 if r.get("req_id") in {p["req_id"] for p in retry}})
+            except LLMError:
+                pass  # the visible not-checked disposition below remains the safe outcome
         for p in part:
             r = returned.get(p["req_id"])
             if r is None:
@@ -172,10 +194,14 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
             s = src[p["req_id"]]
             cite = verify(spec_doc, r.get("quote", ""), s.get("page"), s.get("locator", r.get("locator", "")))
             if cite is None and s.get("clause"):
-                # fall back to citing the clause opening, which is certainly on the page
-                cite = verify(spec_doc, " ".join(s["clause"].split()[:12]), s.get("page"), s.get("locator", ""))
-                if cite:
-                    cite.match = "clause"
+                # A parsed clause can run across a page break. Cite its opening words on the
+                # starting page, shortening until the quoted text is genuinely present there.
+                for n in (12, 8, 5, 3):
+                    cite = verify(spec_doc, " ".join(s["clause"].split()[:n]),
+                                  s.get("page"), s.get("locator", ""))
+                    if cite:
+                        cite.match = "clause"
+                        break
             r["locator"] = s.get("locator", r.get("locator"))
             r["spec_citation"] = cite.model_dump() if cite else None
             conds = [c for c in r.get("conditions", []) if isinstance(c, dict)]
@@ -228,6 +254,20 @@ def _config_pages(doc: docs.Document, max_pages: int = 2) -> list[int]:
     """Pages that list the supplied configuration (bill of material etc.): short, high-value, easy to miss."""
     found = [p.number for p in doc.pages if p.text and len(p.text) < 6000 and _CONFIG_RX.search(p.text[:600])]
     return found[:max_pages]
+
+
+def _unselected_family_catalog(doc: docs.Document) -> bool:
+    """A family brochure describes choices, not the configuration ordered for a project.
+
+    This guard is intentionally about document form, not a named manufacturer or
+    equipment type. A bill of materials or stated offered model overrides it.
+    """
+    if getattr(doc, "commitment", False) or _config_pages(doc):
+        return False
+    words = "\n".join(p.text for p in doc.pages).lower()
+    return ("standard features" in words and "optional features" in words
+            and re.search(r"\b(?:series|product family|catalog(?:ue)?|brochure)\b", words) is not None
+            and re.search(r"\b(?:offered model|supplied model|selected model|purchase order|our quotation)\b", words) is None)
 
 
 def _context(doc: docs.Document, conds: list[dict], k: int = PASSAGES_PER_COND, limit: int = MAX_CONTEXT_CHARS) -> str:
@@ -564,6 +604,21 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if cite is None:
         return (checks.Decision(Verdict.unclear, f"reported quote not found in the submittal ({o.get('quote', '')[:60]!r}); "
                                                  "value discarded", False), None, 0.4)
+    # A catalogue may mention a feature while its product description says the
+    # opposite. Neither statement can establish the supplied configuration.
+    wanted = " ".join(str(x) for x in (c.get("terms") or [])) + " " + str(c.get("requirement") or "")
+    if re.search(r"\b(?:PMG|permanent[ -]magnet)\b", wanted, re.I) and \
+            re.search(r"\b(?:PMG|permanent[ -]magnet)\b", cite.quote, re.I):
+        for page in sub_doc.pages:
+            conflict = re.search(r"(?:excitation\s+system|exciter\s+type)[^\n]{0,100}?self[ -]excit\w*",
+                                 page.text, re.I)
+            if conflict:
+                opposed = verify(sub_doc, conflict.group(0), page.number)
+                if opposed:
+                    return (checks.Decision(Verdict.unclear,
+                                            f"conflicting excitation descriptions: {cite.quote!r} on page {cite.page} "
+                                            f"and {opposed.quote!r} on page {opposed.page}; engineer must establish "
+                                            "the supplied configuration", False), opposed, 0.5)
     if c.get("kind", "numeric") == "numeric":
         unsupported = checks.values_in_quote([v for v in (o.get("values") or []) if v not in (None, "")], cite.quote)
         if unsupported:  # the quote is real but does not contain what was claimed: no source, no claim
@@ -660,6 +715,10 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         conf = min(conf, OCR_CAP)
         d = checks.Decision(d.verdict, d.why + f"; read from scanned page {cite.page} by OCR, confirm against the scan",
                             d.exact)
+    if d.verdict in (Verdict.complies, Verdict.deviates) and _unselected_family_catalog(sub_doc):
+        d = checks.Decision(Verdict.unclear, d.why + "; this document describes a product family and optional features "
+                            "without a selected model; obtain the project's configured offer", False)
+        conf = min(conf, 0.5)
     return d, cite, conf
 
 
@@ -730,7 +789,9 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
                    "verdict": d.verdict.value, "why": d.why,
                    "offered": {k: (offers.get(c["cid"]) or {}).get(k) for k in ("values", "unit", "selected", "quote", "page", "meets")}}
                   for c, (d, _, _) in zip(r["conditions"], parts)]
-        if not parts:
+        if "product family and optional features" in why:
+            action = "Supplier: provide the selected model, option schedule, and project submittal before approval"
+        elif not parts:
             action = "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
         elif "selected option is not marked" in why or "listed as a choice" in why:
             action = "Supplier: identify the exact option supplied for this project"

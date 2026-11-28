@@ -1,31 +1,31 @@
-# Demo video script (5 minutes maximum)
+# Five-minute judge demo script (candidate, not recorded)
 
-The main demo needs **no live supplier reply and no model call**: it reads saved results. Real: datasheets, spec,
-federal records. Fictional (say so): bidder companies, bids, packets, replies.
+**Use the working local web app, not the static Pages copy.** The judge-first
+path is a new project upload; the Project Alpha case then shows how separate
+specialists affect one purchase. Results and claims below come from
+[`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md). Bids, supplier
+replies and Project Alpha vendors are fictional. Do not present the public
+Cal Poly/Eaton run as a completed purchase or as independent validation.
 
-## Before you record
+## Prepare
 
-1. `.venv\Scripts\activate`, `python -m amber.web`, open http://127.0.0.1:8000 and click **Case file**.
-2. Warm up the terminal once: `python -m amber.registries "Southern Power Systems Services Inc"`.
-3. Browser zoom 110 %, one colour mode, notifications off.
+1. From the README clean-start commands, run `.venv\Scripts\python.exe -m amber.web`.
+2. Put a working free Groq key in `.env`; never show it on screen. Check the
+   remaining daily allowance before recording.
+3. Have `examples/judge_own_data/transformer_spec.pdf` and
+   `transformer_offer.pdf` ready. These are fictional first-use examples.
+4. Open the saved Project Alpha case page for the end-to-end segment.
 
-## Script
+| Time | Screen | Narration |
+|---|---|---|
+| 0:00–0:30 | Check a submittal, upload both transformer PDFs, select **Review my project** | “A judge can bring a specification and supplier PDF without our equipment tag or checklist. These small PDFs make the first run quick.” |
+| 0:30–1:20 | Result summary and coverage | “Every parsed clause has a disposition. The agent can decide some with evidence; it marks the rest for review. Here it reports 7 of 7 clauses, with 3 complies, 1 deviates and 3 unclear on our measured browser run.” |
+| 1:20–2:05 | Ambient-rating finding, **Compare side by side** | “The spec asks for 500 kVA at 40 °C. The offer says 600 kVA at 30 °C. A bigger number at the wrong condition is not enough. Both pages are highlighted; the next action is a rating at 40 °C.” |
+| 2:05–2:35 | Add reviewer note, agree with handoff, reopen Saved results | “The reviewer’s action is saved with the finding. The reopened case shows the note and the outstanding queue.” |
+| 2:35–3:35 | Project Alpha case: bid, submittal and delivery chain | “For this fictional purchase, bid scope and price, product fit and arrival risk feed one award view. The apparent low price is not a safe award if the base is missing. A supplier reply can update the evidence, and the case resumes.” |
+| 3:35–4:15 | Missing-price result and switchgear/UPS known-failure evidence | “A missing bid base stays unpriced and blocks award. The UPS peak-efficiency and overload quotes now go to review. The switchgear maker restriction is visible with a source, rather than disappearing from the checklist.” |
+| 4:15–5:00 | Results and limits slide | “The full public transformer section exposed unsafe approvals from a family catalog without a selected model. The guard is tested and replayed, but the live rerun hit Groq’s daily limit. We are holding the submission until that rerun and independent labels are complete.” |
 
-| Step | Time | On screen | Say |
-|---|---|---|---|
-| | 0:00 | **Front screen** of the case page: the three quotes and 122 - 9 = 113 | "This datasheet says the radiator is good for 122 degrees, which is what the spec asks. But a footnote says an enclosed silencer takes 9 degrees off, and this supplier's bid puts the silencers inside. 113 degrees: below the spec. Our specialists read the documents together, show the exact words, and ask an engineer to confirm." (The bid is a fictional test document.) |
-| 1 | 0:20 | **Public records** and the scorecard | "These are real companies from federal award records, with their legal identifiers. This one has supplied 2000 kilowatt sets. It is flagged, not passed: the federal exclusion list needs a key we don't have, so it says not verified. Nothing is assumed clean." |
-| 2 | 1:00 | **Before and after**: G6 R01 | "This used to go to an engineer: the ratings table has several rows. The agent now takes the row for our 480 volt project, quotes it, and decides." |
-| 2 | 1:35 | Same section: G6 R11 | "This one still goes to an engineer, and should. Full rating at 122 degrees depends on how a derating clause is read, and the model's reading and the code's check disagree. Both are shown." |
-| 3 | 2:10 | **One decision**: evidence record, then B3 R09 | "Documents are read together. A reply that says 'in place of' supersedes the bid, with the exact words. And a footnote about an enclosed silencer, plus a bid that puts silencers inside, drops a radiator rating below the spec: laid out for an engineer." (The reply and bids are fictional.) |
-| 4 | 2:55 | **Steps & resume**, **Decision** | "It is one case file that resumes after an interruption. The award stays with a person." |
-| 5 | 3:25 | **Measured** | "On 256 cases we built against, open items fell from 144 to 127 against our previous version, engineer hand-offs from 77 to 68, and correct decisions rose from 111 to 128, with no new wrong decision." |
-| 5 | 4:00 | Fresh sheets table | "Then two sheets nobody had opened. Open items fell from 30 to 27. They also showed what is still wrong: two items that needed an engineer were not sent to one, and one error turned out to be our own label." |
-| 5 | 4:30 | Same page | "And a fresh cross-document test caught the agent accepting a bid's figure over a failing datasheet. We fixed it and kept both results on the record. Half the items still wait for a person or a supplier. That is where we are." |
-
-## Do not say
-
-* "No supplier is excluded": the check was not performed.
-* "The question resolved it": no question has been answered and verified in the measured sets.
-* "22 of 22" without "on cases we worked on".
-* "No wrong decisions on unseen documents": there was one as labelled, two missed escalations, and one cross-document error.
+**Before recording a submission video:** replace the final row with a live,
+independently reviewed fresh-set result and only the score it supports. If the
+hold gates remain open, do not record a readiness claim.

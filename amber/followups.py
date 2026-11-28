@@ -34,15 +34,17 @@ def _cite_line(c: dict) -> str:
     return f'{c["doc_id"]} p.{c["page"]}{loc}{scan}: "{c["quote"][:160]}"'
 
 
-def _submittal_items(findings: list[dict], default_doc: str | None = None, spec_prefix: str = "26-") -> dict[str, list[dict]]:
+def _submittal_items(findings: list[dict], default_doc: str | None = None, spec_prefix: str = "26-",
+                     spec_id: str | None = None) -> dict[str, list[dict]]:
     """Group submittal gaps by the submittal document they concern ('missing' items cite no submittal page, so they
     go to the submittal the check was run on)."""
     out: dict[str, list[dict]] = defaultdict(list)
     for f in findings:
         if f.get("status") not in ASK_SUBMITTAL or "req_id" not in (f.get("data") or {}):
             continue
-        spec = [c for c in f.get("citations", []) if c["doc_id"].startswith(spec_prefix)]
-        sub = [c for c in f.get("citations", []) if not c["doc_id"].startswith(spec_prefix)
+        is_spec = lambda c: c["doc_id"] == spec_id if spec_id else c["doc_id"].startswith(spec_prefix)
+        spec = [c for c in f.get("citations", []) if is_spec(c)]
+        sub = [c for c in f.get("citations", []) if not is_spec(c)
                and not c["doc_id"].startswith("equipment-schedule")]
         doc = sub[0]["doc_id"] if sub else (default_doc or "the submittal")
         out[doc].append({"f": f, "spec": spec, "sub": sub})
@@ -50,7 +52,7 @@ def _submittal_items(findings: list[dict], default_doc: str | None = None, spec_
 
 
 def _submittal_draft(doc: str, items: list[dict], project: str, tag: str | None) -> dict:
-    lines = [f"Subject: {project}{' ' + tag if tag else ''} - submittal review comments ({len(items)} items)", "",
+    lines = [f"Subject: {project}{' ' + tag if tag and tag != project else ''} - submittal review comments ({len(items)} items)", "",
              "Hello,", "", f"We have reviewed your submittal ({doc}) against the project specification. "
              "Please respond to each item below.", ""]
     cites: list[dict] = []
@@ -136,7 +138,7 @@ def draft_follow_ups(result: dict, project: str = "Project Alpha") -> ToolResult
     R = result.get("result") or {}
     drafts: list[dict] = []
     if tool == "check_submittal":
-        for doc, items in _submittal_items(findings, R.get("submittal")).items():
+        for doc, items in _submittal_items(findings, R.get("submittal"), spec_id=R.get("spec")).items():
             drafts.append(_submittal_draft(doc, items, project, R.get("tag")))
     elif tool == "level_bids":
         drafts += _bid_drafts(R, findings, project)
@@ -148,7 +150,8 @@ def draft_follow_ups(result: dict, project: str = "Project Alpha") -> ToolResult
         drafts += _bid_drafts(parts.get("level_bids") or {}, lb_f, project)
         for b in (parts.get("submittals") or {}):
             sub_f = [f for f in findings if f["id"].startswith(f"submittal:{b}/")]
-            for doc, items in _submittal_items(sub_f, (parts["submittals"][b] or {}).get("submittal")).items():
+            for doc, items in _submittal_items(sub_f, (parts["submittals"][b] or {}).get("submittal"),
+                                               spec_id=(parts["submittals"][b] or {}).get("spec")).items():
                 drafts.append(_submittal_draft(doc, items, project, (parts["submittals"][b] or {}).get("tag")))
         drafts += _delivery_drafts([f for f in findings if f["id"].startswith("delivery/")], project)
     else:

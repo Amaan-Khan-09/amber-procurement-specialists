@@ -1,6 +1,9 @@
 """Regressions for the exact unsafe decisions observed in the Phase 1 judge drive."""
 from amber.bids import award, level, read_bid
+from amber.checks import decide
 from amber.docs import Document, Page
+from amber.followups import draft_follow_ups
+from amber.llm import LLMError
 from amber.schema import Verdict
 from amber.submittal import _decide_condition, _structure_requirements, decide_all
 
@@ -81,3 +84,100 @@ def test_model_omitted_manufacturer_clause_stays_visible_for_review():
     finding = next(f for f in findings if f.data["req_id"] == omitted["req_id"])
     assert finding.status == Verdict.unclear and finding.confidence == 0
     assert finding.data["next_action"].startswith("Engineer:")
+
+
+def test_short_retry_recovers_clause_omitted_from_first_requirement_batch():
+    class Reader:
+        def json(self, *_args, **kwargs):
+            if "retry omitted" in kwargs.get("purpose", ""):
+                return {"requirements": [{"req_id": "R02", "requirement": "Manufacturer needs review",
+                                           "quote": "Manufacturer shall be Acme or equal",
+                                           "conditions": [{"kind": "text", "attribute": "manufacturer",
+                                                           "terms": ["Acme"], "match": "any"}]}]}
+            return {"requirements": [{"req_id": "R01", "requirement": "rated 1200 A",
+                                       "quote": "Rated current 1200 A", "conditions": []}]}
+
+    doc = Document("switchgear", "switchgear.pdf", pages=[Page(1,
+        "2.1 Rated current 1200 A\n2.2 Manufacturer shall be Acme or equal")])
+    reqs = _structure_requirements(Reader(), doc, {}, "")
+    assert len(reqs) == 2
+    assert reqs[1]["conditions"][0]["attribute"] == "manufacturer"
+    assert reqs[1]["spec_citation"]["quote"] == "Manufacturer shall be Acme or equal"
+
+
+def test_clause_citation_uses_page_local_opening_across_page_break():
+    class Reader:
+        def json(self, *_args, **_kwargs): return {"requirements": []}
+    doc = Document("spec", "spec.pdf", pages=[
+        Page(1, "PART 2 - PRODUCTS\n2.1 MANUFACTURERS\nA. Approved makers:\n1. Square D; Schneider Electric."),
+        Page(2, "Project footer between clauses\n2. Cutler-Hammer, Inc.; Eaton Corporation.")])
+    reqs = _structure_requirements(Reader(), doc, {}, "")
+    maker = next(r for r in reqs if "Square D" in r["requirement"])
+    cite = maker["spec_citation"]
+    assert cite and cite["page"] == 1 and "Square D" in cite["quote"]
+
+
+def test_conflicting_excitation_descriptions_require_engineer():
+    doc = Document("gen", "gen.pdf", pages=[Page(1, "Standard features: PMG AVR for alternator."),
+                                                Page(2, "Excitation System Brushless, self-exciting")])
+    condition = {"cid": "R04a", "kind": "text", "attribute": "excitation",
+                 "terms": ["PMG", "permanent magnet generator"], "match": "any"}
+    offer = {"stated": True, "values": ["PMG"], "quote": "PMG AVR for alternator", "page": 1,
+             "meets": "yes"}
+    decision, citation, confidence = _decide_condition(condition, offer, doc)
+    assert decision.verdict == Verdict.unclear and confidence < 0.7
+    assert citation and citation.page == 2 and "self-exciting" in citation.quote
+    assert "PMG AVR" in decision.why and "page 1" in decision.why
+
+
+def test_no_key_keeps_parsed_clauses_and_their_source_page():
+    class Unavailable:
+        def json(self, *_args, **_kwargs):
+            raise LLMError("no configured model")
+
+    spec = Document("spec", "spec.pdf", pages=[Page(1, "2.1 The enclosure shall be weatherproof.")])
+    requirements = _structure_requirements(Unavailable(), spec, {}, "")
+    assert len(requirements) == 1
+    assert requirements[0]["error"].startswith("model unavailable")
+    assert requirements[0]["spec_citation"]["page"] == 1
+    findings, _ = decide_all(requirements, {}, Document("offer", "offer.pdf", pages=[]))
+    assert findings[0].status == Verdict.unclear
+    assert findings[0].citations[0].page == 1
+
+
+def test_numeric_requirement_without_target_is_unresolved_instead_of_crashing():
+    req = {"kind": "numeric", "attribute": "rated voltage", "op": ">=", "value": None, "unit": "V"}
+    offer = {"values": [480], "unit": "V"}
+    decision = decide(req, offer)
+    assert decision.verdict == Verdict.unclear
+    assert "no comparison target" in decision.why
+
+
+def test_own_project_followup_uses_supplier_document_not_spec_as_recipient():
+    result = {"tool": "check_submittal", "result": {"tag": "User project", "spec": "custom-spec",
+                                                  "submittal": "custom-offer"},
+              "findings": [{"id": "F-R01", "status": "unclear", "claim": "A rating is required",
+                            "data": {"req_id": "R01", "locator": "2.1"},
+                            "citations": [{"doc_id": "custom-spec", "page": 1, "quote": "A rating is required"},
+                                          {"doc_id": "custom-offer", "page": 2, "quote": "Rating at 30 C"}]}]}
+    draft = draft_follow_ups(result, project="User project").findings[0].data
+    assert draft["to"] == "Supplier of custom-offer"
+    assert draft["subject"].startswith("User project -")
+    assert "custom-spec p.1" in draft["body"]
+    assert "custom-offer p.2" in draft["body"]
+
+
+def test_unselected_family_catalog_cannot_approve_an_available_option():
+    words = ("Power Series catalog. Standard features: pentahead bolt. "
+             "Optional features: copper windings. Copper windings available.")
+    doc = Document("catalog", "catalog.pdf", pages=[Page(1, words)])
+    condition = {"cid": "R30a", "kind": "text", "attribute": "windings", "terms": ["copper"], "match": "all"}
+    offer = {"stated": True, "values": ["copper windings"], "quote": "Copper windings available", "page": 1,
+             "meets": "yes"}
+    decision, citation, confidence = _decide_condition(condition, offer, doc)
+    assert citation and decision.verdict == Verdict.unclear and confidence < 0.7
+    assert "selected model" in decision.why
+
+    selected = Document("offer", "offer.pdf", pages=[Page(1, words + " Our quotation: selected model X with copper windings.")])
+    decision2, _, _ = _decide_condition(condition, offer, selected)
+    assert "product family and optional features" not in decision2.why

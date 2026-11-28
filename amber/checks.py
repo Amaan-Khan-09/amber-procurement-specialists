@@ -119,12 +119,16 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     values plus that quote (a single offered value), since datasheets often state a feature in the
     sentence around the value.
     """
+    kind = req.get("kind", "numeric")
+    if kind == "numeric":
+        fields = ("min", "max") if req.get("op") == "between" else ("value",)
+        if any(req.get(field) in (None, "") for field in fields):
+            return Decision(Verdict.unclear, "numeric requirement has no comparison target; engineer must read the specification", False)
     if not offer or not offer.get("values"):
         return Decision(Verdict.missing, "not stated in the submittal", True)
     values = [v for v in offer["values"] if v not in (None, "")]
     if not values:
         return Decision(Verdict.missing, "not stated in the submittal", True)
-    kind = req.get("kind", "numeric")
     if kind != "numeric":
         terms, how = terms_of(req)
         if how == "all" or len(values) == 1:

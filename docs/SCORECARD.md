@@ -1,5 +1,25 @@
 # Judge's scorecard
 
+## Current submission gate, 28 November 2026
+
+**Hold.** The prior internal judge review was **66/100**; its component point
+allocations were not preserved, so a criterion-by-criterion numerical baseline
+cannot be reconstructed honestly. The **87/100 target is not awarded**. The
+current tree has not yet passed a live post-guard whole-document rerun, an
+independently reviewed fresh set, or the final-tree browser gate. The full
+suite passed 218/218 tests on the working tree.
+The detailed evidence is in [`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md).
+
+| Criterion | What the current evidence supports | What blocks more points |
+|---|---|---|
+| Accuracy, 40 | Known UPS numeric errors repaired; 95/95 public-section clauses visible. Earlier full run had 7/26 provisional unsupported approvals. | Catalog guard only replayed after daily model limit; 44/95 clauses not checkable; independent final labels missing. |
+| Customer value, 30 | Live custom upload, cited page comparison, saved review action; Alpha case links bid, submittal and delivery. | The complete linked purchase remains a fictional demo, with no unfamiliar project-specific bid and delivery run. |
+| Trustworthiness, 20 | Missing base price stays null and unranked; switchgear maker restriction cited to review; source conflict reaches engineer. | 7 unsupported approvals appeared on a real family catalog before the guard; live post-fix evidence pending. |
+| Build quality, 10 | Clean archive installed, MCP returned a cited delivery result, browser uploaded a pair and persisted review; candidate suite passed 218/218 tests. | Browser check used commit `70eb0ed` before the latest fixes. |
+
+The earlier headline tables below are historical development and AI-assisted
+answer-key results. They are not independent final validation of this candidate.
+
 Every official criterion (Track 03 Vertical Agents) mapped to a demo step, a test and a file. Demo steps refer to
 `docs/DEMO_SCRIPT.md`; the page is `docs/demo/case.html`; full tables are in `docs/RESULTS.md`. **Measured** numbers
 come from scripts here; bidder companies, bids, packets and replies are **mock data**; datasheets and federal records

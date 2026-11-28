@@ -1,6 +1,7 @@
 # third-party documents: downloaded by tools/data_prep/fetch_data.py, never committed
 data/specs/*.pdf
 data/submittals/
+data/eval_real/
 data/leadtime_sources/*.pdf
 
 # our own generated spec PDFs are committed; their text twins too

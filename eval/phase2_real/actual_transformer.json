@@ -1,0 +1,2756 @@
+{
+  "tool": "check_submittal",
+  "version": "1.0",
+  "result": {
+    "tag": "User project",
+    "spec": "calpoly-261219-complete",
+    "submittal": "eaton-padmount-catalog",
+    "summary": {
+      "complies": 0,
+      "deviates": 0,
+      "missing": 0,
+      "unclear": 95
+    },
+    "overall": "review",
+    "coverage": {
+      "parsed_product_clauses": 95,
+      "dispositions": 95,
+      "not_checkable": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39",
+        "R40",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R67",
+        "R68",
+        "R69",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R74",
+        "R75",
+        "R76",
+        "R77",
+        "R78",
+        "R79",
+        "R80",
+        "R81",
+        "R82",
+        "R83",
+        "R84",
+        "R85",
+        "R86",
+        "R87",
+        "R88",
+        "R89",
+        "R90",
+        "R91",
+        "R92",
+        "R93",
+        "R94",
+        "R95"
+      ],
+      "scope": "product section"
+    },
+    "rows": [
+      {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "requirement": "PART 2 - PRODUCTS",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R02",
+        "locator": "2.1",
+        "requirement": "2.1 MANUFACTURERS",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R03",
+        "locator": "2.1.A (Acceptable Manufacturers)",
+        "requirement": "A. Acceptable Manufacturers: ABB, Cooper, General Electric, RTE, Square D or equal",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R04",
+        "locator": "2.1.B (Rating of transformer(s) shall be as shown on drawings)",
+        "requirement": "B. Rating of transformer(s) shall be as shown on drawings:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R05",
+        "locator": "2.1.B.1",
+        "requirement": "1. kVA as shown on plans",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R06",
+        "locator": "2.1.B.2",
+        "requirement": "2. Primary Voltage as shown on plans",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R07",
+        "locator": "2.1.B.3",
+        "requirement": "3. BIL 95 kV",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R08",
+        "locator": "2.1.B.4",
+        "requirement": "4. Secondary Voltage As required by the project.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R09",
+        "locator": "2.1.B.5",
+        "requirement": "5. Impedance As required by the project.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R10",
+        "locator": "2.1.B.6",
+        "requirement": "6. Transformers shall be dual rated 55/65 degree C",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R11",
+        "locator": "2.2",
+        "requirement": "2.2 CONSTRUCTION",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R12",
+        "locator": "2.2.A (Transformer(s) shall)",
+        "requirement": "A. Transformer(s) shall:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R13",
+        "locator": "2.2.A.1",
+        "requirement": "1. Be compartmental type, self-cooled, tamper-resistant and weatherproof.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R14",
+        "locator": "2.2.A.2",
+        "requirement": "2. Include sealed tank construction to withstand pressure of 15 psi.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R15",
+        "locator": "2.2.A.3",
+        "requirement": "3. Include welded cover.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R16",
+        "locator": "2.2.A.4",
+        "requirement": "4. Tank, enclosure, termination compartment and all related parts and fasteners to be stainless steel.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R17",
+        "locator": "2.2.B",
+        "requirement": "B. Transformer tank and high and low voltage compartments shall be assembled as integral unit.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R18",
+        "locator": "2.2.C",
+        "requirement": "C. High and low voltage compartments shall be located side by side, separated by a stainless steel barrier.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R19",
+        "locator": "2.2.D",
+        "requirement": "D. Cooling panels will be provided on back of tank.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R20",
+        "locator": "2.2.E",
+        "requirement": "E. High voltage compartment shall not be accessible until low voltage door has been opened.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R21",
+        "locator": "2.2.F",
+        "requirement": "F. Low voltage door shall have 3-point latching mechanism with vault type handle having provisions for single padlock.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R22",
+        "locator": "2.2.G",
+        "requirement": "G. Provide lifting eyes and jacking pads.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R23",
+        "locator": "2.2.H",
+        "requirement": "H. Include tank grounding provisions in each compartment.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R24",
+        "locator": "2.2.I",
+        "requirement": "I. Penta bolt hardware for door closure is required in addition to padlocking provisions",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R25",
+        "locator": "2.3",
+        "requirement": "2.3 FINISH",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R26",
+        "locator": "2.3.A",
+        "requirement": "A. In accordance with ANSI C57.12.28 – Standard for Pad-mounted Enclosure Integrity.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R27",
+        "locator": "2.4",
+        "requirement": "2.4 INSULATING FLUID",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R28",
+        "locator": "2.4.A",
+        "requirement": "A. Coolant and insulating fluid shall be less flammable, dielectric, with fire point of not less than 300°C Liquid shall",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R29",
+        "locator": "2.5",
+        "requirement": "2.5 CORE AND COIL CONSTRUCTION",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R30",
+        "locator": "2.5.A",
+        "requirement": "A. Coils shall be wound with copper windings.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R31",
+        "locator": "2.5.B",
+        "requirement": "B. Core shall be high grade, grain oriented silicon steel laminations.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R32",
+        "locator": "2.5.C",
+        "requirement": "C. Core and coil assemblies shall be stacked core type, 3-legged construction.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R33",
+        "locator": "2.5.D",
+        "requirement": "D. Internal leads shall be insulated.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R34",
+        "locator": "2.5.E (Manual Tap Changer)",
+        "requirement": "E. Manual Tap Changer:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R35",
+        "locator": "2.5.E.1",
+        "requirement": "1. Provide tap changer, externally operated.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R36",
+        "locator": "2.5.E.2",
+        "requirement": "2. Tap changer handle shall have provisions for padlocking.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R37",
+        "locator": "2.5.E.3",
+        "requirement": "3. Tap changer shall be 5-position with four 2-1/2% full capacity taps, 2 above and 2 below rated voltage and 1 at nomin",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R38",
+        "locator": "2.6",
+        "requirement": "2.6 HIGH VOLTAGE COMPARTMENT",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R39",
+        "locator": "2.6.A (Terminations)",
+        "requirement": "A. Terminations:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R40",
+        "locator": "2.6.A.1",
+        "requirement": "1. Terminations shall be dead front construction.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R41",
+        "locator": "2.6.A.2",
+        "requirement": "2. Transformer to be loop feed with (3) 2 position switches. Provide bushing well inserts and insulated caps for unused ",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R42",
+        "locator": "2.6.A.3",
+        "requirement": "3. Bushing wells shall be externally clamped and externally removable.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R43",
+        "locator": "2.6.A.4",
+        "requirement": "4. Provide 1 set of load break bushings and 1 load break feed-thru insert for each phase.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R44",
+        "locator": "2.6.A.5",
+        "requirement": "5. Mount lightning arrestors to one side and phase conductor elbows to other side.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R45",
+        "locator": "2.6.A.6",
+        "requirement": "6. Provide surge arrestors as shown on the plans and specifications.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R46",
+        "locator": "2.6.B (High Voltage Switch)",
+        "requirement": "B. High Voltage Switch:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R47",
+        "locator": "2.6.B.1",
+        "requirement": "1. Provide load break, gang operated, oil immersed switch, with eye for hot stick operation.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R48",
+        "locator": "2.6.B.2",
+        "requirement": "2. Switch shall be 2-position OFF-ON.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R49",
+        "locator": "2.6.B.3",
+        "requirement": "3. Switch shall be stacked deck, spring loaded cam, rotary operated.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R50",
+        "locator": "2.6.C (High Voltage Fusing)",
+        "requirement": "C. High Voltage Fusing:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R51",
+        "locator": "2.6.C.1",
+        "requirement": "1. Fuses shall have continuous current ratings sized per manufacturer's recommendations for indicated kVA, impedance, an",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R52",
+        "locator": "2.6.C.2",
+        "requirement": "2. Current limiting fuses shall be sized for sufficient duty for installation on the campus system.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R53",
+        "locator": "2.6.D",
+        "requirement": "D. Provide pentahead enclosure security.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R54",
+        "locator": "2.7",
+        "requirement": "2.7 LOW VOLTAGE TERMINATIONS AND EQUIPMENT",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R55",
+        "locator": "2.7.A",
+        "requirement": "A. Bushings shall be molded epoxy.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R56",
+        "locator": "2.7.B",
+        "requirement": "B. Externally clamped, blade type spade terminals with 6 hole NEMA spacing.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R57",
+        "locator": "2.7.C",
+        "requirement": "C. Low voltage neutral bushing shall be fully insulated.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R58",
+        "locator": "2.7.C.1",
+        "requirement": "1. Connect to adjacent ground pad on tank with detachable strap.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R59",
+        "locator": "2.7.D (Accessories)",
+        "requirement": "D. Accessories:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R60",
+        "locator": "2.7.D.1 (Each transformer shall be equipped with the following)",
+        "requirement": "1. Each transformer shall be equipped with the following:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R61",
+        "locator": "2.7.D.1.a",
+        "requirement": "a. Dial type thermometer for indicating top liquid temperature.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R62",
+        "locator": "2.7.D.1.b",
+        "requirement": "b. Globe valve to serve as drain valve, bottom filler plug connection, and liquid sampling valve.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R63",
+        "locator": "2.7.D.1.c",
+        "requirement": "c. Globe valve for top filter plug connection and vacuum pump connection.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R64",
+        "locator": "2.7.D.1.d",
+        "requirement": "d. Pressure vacuum gauge.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R65",
+        "locator": "2.7.D.1.e",
+        "requirement": "e. Magnetic liquid-level indicator.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R66",
+        "locator": "2.7.D.1.f",
+        "requirement": "f. Spare fuse pocket with 1 complete set of fuses.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R67",
+        "locator": "2.7.D.2",
+        "requirement": "2. Pressure relief device.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R68",
+        "locator": "2.7.D.3",
+        "requirement": "3. Stainless steel nameplate mounted in low-voltage compartment with the following information:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R69",
+        "locator": "2.7.D.3.a",
+        "requirement": "a. Serial number and style number.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R70",
+        "locator": "2.7.D.3.b",
+        "requirement": "b. Graphic representation of high-voltage and low-voltage connections.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R71",
+        "locator": "2.7.D.3.c",
+        "requirement": "c. kVA ratings at all cooling class ratings and temperature rises.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R72",
+        "locator": "2.7.D.3.d",
+        "requirement": "d. Transformer impedance at 55°C base kVA rating.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R73",
+        "locator": "2.7.D.3.e",
+        "requirement": "e. Tap changer positions, voltages and full load currents at each tap setting.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R74",
+        "locator": "2.7.D.3.f",
+        "requirement": "f. Low voltage rating and full load current.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R75",
+        "locator": "2.7.D.3.g",
+        "requirement": "g. Gallons of liquid in tank and radiators.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R76",
+        "locator": "2.7.D.3.h",
+        "requirement": "h. Maximum allowable pressure on tank.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R77",
+        "locator": "2.7.D.3.i",
+        "requirement": "i. Transformer weight with and without oil.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R78",
+        "locator": "2.7.D.3.j",
+        "requirement": "j. Listing as non-PCB transformer.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R79",
+        "locator": "2.7.E (Labeling)",
+        "requirement": "E. Labeling:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R80",
+        "locator": "2.7.E.1",
+        "requirement": "1. Provide warning label on outside high voltage compartment door and danger label on inside low voltage compartment doo",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R81",
+        "locator": "2.8",
+        "requirement": "2.8 HARDWARE",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R82",
+        "locator": "2.8.A",
+        "requirement": "A. Provide hardware, including bolts, fasteners, caps, plugs, etc. of corrosion resistant materials or plated with corro",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R83",
+        "locator": "2.9",
+        "requirement": "2.9 TESTING",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R84",
+        "locator": "2.9.A",
+        "requirement": "A. Report of transformer tests shall be submitted for each transformer:",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R85",
+        "locator": "2.9.B",
+        "requirement": "B. Complete all tests for liquid filled transformers noted in spec section 26 08 12.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R86",
+        "locator": "2.9.B.1",
+        "requirement": "1. Standard ANSI tests.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R87",
+        "locator": "2.9.B.2",
+        "requirement": "2. Resistance measurements of windings on rated voltage tap of each transformer and at tap extremes of 1 transformer onl",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R88",
+        "locator": "2.9.B.3",
+        "requirement": "3. Ratio tests on rated voltage connections and on tap connections.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R89",
+        "locator": "2.9.B.4",
+        "requirement": "4. Phase-relation and polarity tests on rated voltage connections.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R90",
+        "locator": "2.9.B.5",
+        "requirement": "5. No load losses and excitation current at rated voltage on rated voltage connections.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R91",
+        "locator": "2.9.B.6",
+        "requirement": "6. Impedance and load losses at rated current on rated voltage connections of each transformer and on extremes of 1 unit",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R92",
+        "locator": "2.9.B.7",
+        "requirement": "7. Applied and induced potential tests.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R93",
+        "locator": "2.9.B.8",
+        "requirement": "8. Regulation and efficiency at rated load and voltage.",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R94",
+        "locator": "2.9.B.9",
+        "requirement": "9. Insulation resistance tests (high voltage to ground, low voltage to ground, high voltage to low voltage).",
+        "verdict": "unclear",
+        "confidence": 0.0
+      },
+      {
+        "req_id": "R95",
+        "locator": "2.9.C",
+        "requirement": "C. Temperature test or tests shall be made on 1 unit only of transformers covered by these specifications of given ratin",
+        "verdict": "unclear",
+        "confidence": 0.0
+      }
+    ],
+    "unread_scanned_pages": [],
+    "provider_switches": []
+  },
+  "findings": [
+    {
+      "id": "F-R01",
+      "claim": "PART 2 - PRODUCTS",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R02",
+      "claim": "2.1 MANUFACTURERS",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R03",
+      "claim": "A. Acceptable Manufacturers: ABB, Cooper, General Electric, RTE, Square D or equal",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.1.A (Acceptable Manufacturers)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R04",
+      "claim": "B. Rating of transformer(s) shall be as shown on drawings:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.1.B (Rating of transformer(s) shall be as shown on drawings)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R05",
+      "claim": "1. kVA as shown on plans",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.1.B.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R06",
+      "claim": "2. Primary Voltage as shown on plans",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.1.B.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R07",
+      "claim": "3. BIL 95 kV",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R07",
+        "locator": "2.1.B.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R08",
+      "claim": "4. Secondary Voltage As required by the project.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R08",
+        "locator": "2.1.B.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R09",
+      "claim": "5. Impedance As required by the project.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R09",
+        "locator": "2.1.B.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R10",
+      "claim": "6. Transformers shall be dual rated 55/65 degree C",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R10",
+        "locator": "2.1.B.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R11",
+      "claim": "2.2 CONSTRUCTION",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R11",
+        "locator": "2.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R12",
+      "claim": "A. Transformer(s) shall:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R12",
+        "locator": "2.2.A (Transformer(s) shall)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R13",
+      "claim": "1. Be compartmental type, self-cooled, tamper-resistant and weatherproof.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R13",
+        "locator": "2.2.A.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R14",
+      "claim": "2. Include sealed tank construction to withstand pressure of 15 psi.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R14",
+        "locator": "2.2.A.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R15",
+      "claim": "3. Include welded cover.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R15",
+        "locator": "2.2.A.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R16",
+      "claim": "4. Tank, enclosure, termination compartment and all related parts and fasteners to be stainless steel.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R16",
+        "locator": "2.2.A.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R17",
+      "claim": "B. Transformer tank and high and low voltage compartments shall be assembled as integral unit.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R17",
+        "locator": "2.2.B",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R18",
+      "claim": "C. High and low voltage compartments shall be located side by side, separated by a stainless steel barrier.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R18",
+        "locator": "2.2.C",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R19",
+      "claim": "D. Cooling panels will be provided on back of tank.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R19",
+        "locator": "2.2.D",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R20",
+      "claim": "E. High voltage compartment shall not be accessible until low voltage door has been opened.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R20",
+        "locator": "2.2.E",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R21",
+      "claim": "F. Low voltage door shall have 3-point latching mechanism with vault type handle having provisions for single padlock.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R21",
+        "locator": "2.2.F",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R22",
+      "claim": "G. Provide lifting eyes and jacking pads.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R22",
+        "locator": "2.2.G",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R23",
+      "claim": "H. Include tank grounding provisions in each compartment.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R23",
+        "locator": "2.2.H",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R24",
+      "claim": "I. Penta bolt hardware for door closure is required in addition to padlocking provisions",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R24",
+        "locator": "2.2.I",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R25",
+      "claim": "2.3 FINISH",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R25",
+        "locator": "2.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R26",
+      "claim": "A. In accordance with ANSI C57.12.28 – Standard for Pad-mounted Enclosure Integrity.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R26",
+        "locator": "2.3.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R27",
+      "claim": "2.4 INSULATING FLUID",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R27",
+        "locator": "2.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R28",
+      "claim": "A. Coolant and insulating fluid shall be less flammable, dielectric, with fire point of not less than 300°C Liquid shall",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R28",
+        "locator": "2.4.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R29",
+      "claim": "2.5 CORE AND COIL CONSTRUCTION",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R29",
+        "locator": "2.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R30",
+      "claim": "A. Coils shall be wound with copper windings.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R30",
+        "locator": "2.5.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R31",
+      "claim": "B. Core shall be high grade, grain oriented silicon steel laminations.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R31",
+        "locator": "2.5.B",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R32",
+      "claim": "C. Core and coil assemblies shall be stacked core type, 3-legged construction.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R32",
+        "locator": "2.5.C",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R33",
+      "claim": "D. Internal leads shall be insulated.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R33",
+        "locator": "2.5.D",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R34",
+      "claim": "E. Manual Tap Changer:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R34",
+        "locator": "2.5.E (Manual Tap Changer)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R35",
+      "claim": "1. Provide tap changer, externally operated.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R35",
+        "locator": "2.5.E.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R36",
+      "claim": "2. Tap changer handle shall have provisions for padlocking.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R36",
+        "locator": "2.5.E.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R37",
+      "claim": "3. Tap changer shall be 5-position with four 2-1/2% full capacity taps, 2 above and 2 below rated voltage and 1 at nomin",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R37",
+        "locator": "2.5.E.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R38",
+      "claim": "2.6 HIGH VOLTAGE COMPARTMENT",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R38",
+        "locator": "2.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R39",
+      "claim": "A. Terminations:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R39",
+        "locator": "2.6.A (Terminations)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R40",
+      "claim": "1. Terminations shall be dead front construction.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R40",
+        "locator": "2.6.A.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R41",
+      "claim": "2. Transformer to be loop feed with (3) 2 position switches. Provide bushing well inserts and insulated caps for unused ",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R41",
+        "locator": "2.6.A.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R42",
+      "claim": "3. Bushing wells shall be externally clamped and externally removable.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R42",
+        "locator": "2.6.A.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R43",
+      "claim": "4. Provide 1 set of load break bushings and 1 load break feed-thru insert for each phase.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R43",
+        "locator": "2.6.A.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R44",
+      "claim": "5. Mount lightning arrestors to one side and phase conductor elbows to other side.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R44",
+        "locator": "2.6.A.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R45",
+      "claim": "6. Provide surge arrestors as shown on the plans and specifications.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R45",
+        "locator": "2.6.A.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R46",
+      "claim": "B. High Voltage Switch:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R46",
+        "locator": "2.6.B (High Voltage Switch)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R47",
+      "claim": "1. Provide load break, gang operated, oil immersed switch, with eye for hot stick operation.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R47",
+        "locator": "2.6.B.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R48",
+      "claim": "2. Switch shall be 2-position OFF-ON.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R48",
+        "locator": "2.6.B.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R49",
+      "claim": "3. Switch shall be stacked deck, spring loaded cam, rotary operated.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R49",
+        "locator": "2.6.B.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R50",
+      "claim": "C. High Voltage Fusing:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R50",
+        "locator": "2.6.C (High Voltage Fusing)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R51",
+      "claim": "1. Fuses shall have continuous current ratings sized per manufacturer's recommendations for indicated kVA, impedance, an",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R51",
+        "locator": "2.6.C.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R52",
+      "claim": "2. Current limiting fuses shall be sized for sufficient duty for installation on the campus system.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R52",
+        "locator": "2.6.C.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R53",
+      "claim": "D. Provide pentahead enclosure security.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R53",
+        "locator": "2.6.D",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R54",
+      "claim": "2.7 LOW VOLTAGE TERMINATIONS AND EQUIPMENT",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R54",
+        "locator": "2.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R55",
+      "claim": "A. Bushings shall be molded epoxy.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R55",
+        "locator": "2.7.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R56",
+      "claim": "B. Externally clamped, blade type spade terminals with 6 hole NEMA spacing.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R56",
+        "locator": "2.7.B",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R57",
+      "claim": "C. Low voltage neutral bushing shall be fully insulated.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R57",
+        "locator": "2.7.C",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R58",
+      "claim": "1. Connect to adjacent ground pad on tank with detachable strap.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R58",
+        "locator": "2.7.C.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R59",
+      "claim": "D. Accessories:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R59",
+        "locator": "2.7.D (Accessories)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R60",
+      "claim": "1. Each transformer shall be equipped with the following:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R60",
+        "locator": "2.7.D.1 (Each transformer shall be equipped with the following)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R61",
+      "claim": "a. Dial type thermometer for indicating top liquid temperature.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R61",
+        "locator": "2.7.D.1.a",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R62",
+      "claim": "b. Globe valve to serve as drain valve, bottom filler plug connection, and liquid sampling valve.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R62",
+        "locator": "2.7.D.1.b",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R63",
+      "claim": "c. Globe valve for top filter plug connection and vacuum pump connection.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R63",
+        "locator": "2.7.D.1.c",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R64",
+      "claim": "d. Pressure vacuum gauge.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R64",
+        "locator": "2.7.D.1.d",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R65",
+      "claim": "e. Magnetic liquid-level indicator.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R65",
+        "locator": "2.7.D.1.e",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R66",
+      "claim": "f. Spare fuse pocket with 1 complete set of fuses.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R66",
+        "locator": "2.7.D.1.f",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R67",
+      "claim": "2. Pressure relief device.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R67",
+        "locator": "2.7.D.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R68",
+      "claim": "3. Stainless steel nameplate mounted in low-voltage compartment with the following information:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R68",
+        "locator": "2.7.D.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R69",
+      "claim": "a. Serial number and style number.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R69",
+        "locator": "2.7.D.3.a",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R70",
+      "claim": "b. Graphic representation of high-voltage and low-voltage connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R70",
+        "locator": "2.7.D.3.b",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R71",
+      "claim": "c. kVA ratings at all cooling class ratings and temperature rises.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R71",
+        "locator": "2.7.D.3.c",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R72",
+      "claim": "d. Transformer impedance at 55°C base kVA rating.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R72",
+        "locator": "2.7.D.3.d",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R73",
+      "claim": "e. Tap changer positions, voltages and full load currents at each tap setting.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R73",
+        "locator": "2.7.D.3.e",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R74",
+      "claim": "f. Low voltage rating and full load current.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R74",
+        "locator": "2.7.D.3.f",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R75",
+      "claim": "g. Gallons of liquid in tank and radiators.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R75",
+        "locator": "2.7.D.3.g",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R76",
+      "claim": "h. Maximum allowable pressure on tank.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R76",
+        "locator": "2.7.D.3.h",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R77",
+      "claim": "i. Transformer weight with and without oil.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R77",
+        "locator": "2.7.D.3.i",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R78",
+      "claim": "j. Listing as non-PCB transformer.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R78",
+        "locator": "2.7.D.3.j",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R79",
+      "claim": "E. Labeling:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R79",
+        "locator": "2.7.E (Labeling)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R80",
+      "claim": "1. Provide warning label on outside high voltage compartment door and danger label on inside low voltage compartment doo",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R80",
+        "locator": "2.7.E.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R81",
+      "claim": "2.8 HARDWARE",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R81",
+        "locator": "2.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R82",
+      "claim": "A. Provide hardware, including bolts, fasteners, caps, plugs, etc. of corrosion resistant materials or plated with corro",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R82",
+        "locator": "2.8.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R83",
+      "claim": "2.9 TESTING",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R83",
+        "locator": "2.9",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R84",
+      "claim": "A. Report of transformer tests shall be submitted for each transformer:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R84",
+        "locator": "2.9.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R85",
+      "claim": "B. Complete all tests for liquid filled transformers noted in spec section 26 08 12.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R85",
+        "locator": "2.9.B",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R86",
+      "claim": "1. Standard ANSI tests.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R86",
+        "locator": "2.9.B.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R87",
+      "claim": "2. Resistance measurements of windings on rated voltage tap of each transformer and at tap extremes of 1 transformer onl",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R87",
+        "locator": "2.9.B.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R88",
+      "claim": "3. Ratio tests on rated voltage connections and on tap connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R88",
+        "locator": "2.9.B.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R89",
+      "claim": "4. Phase-relation and polarity tests on rated voltage connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R89",
+        "locator": "2.9.B.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R90",
+      "claim": "5. No load losses and excitation current at rated voltage on rated voltage connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R90",
+        "locator": "2.9.B.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R91",
+      "claim": "6. Impedance and load losses at rated current on rated voltage connections of each transformer and on extremes of 1 unit",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R91",
+        "locator": "2.9.B.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R92",
+      "claim": "7. Applied and induced potential tests.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R92",
+        "locator": "2.9.B.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R93",
+      "claim": "8. Regulation and efficiency at rated load and voltage.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R93",
+        "locator": "2.9.B.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R94",
+      "claim": "9. Insulation resistance tests (high voltage to ground, low voltage to ground, high voltage to low voltage).",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R94",
+        "locator": "2.9.B.9",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R95",
+      "claim": "C. Temperature test or tests shall be made on 1 unit only of transformers covered by these specifications of given ratin",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source",
+      "data": {
+        "req_id": "R95",
+        "locator": "2.9.C",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-R01",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R02",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R03",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R04",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R05",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R06",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R07",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R08",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R09",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R10",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R11",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R12",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R13",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R14",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R15",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R16",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R17",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R18",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R19",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R20",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R21",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R22",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R23",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R24",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R25",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R26",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R27",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R28",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R29",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R30",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R31",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R32",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R33",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R34",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R35",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R36",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R37",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R38",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R39",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R40",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R41",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R42",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R43",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R44",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R45",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R46",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R47",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R48",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R49",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R50",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R51",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R52",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R53",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R54",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R55",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R56",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R57",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R58",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R59",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R60",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R61",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R62",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R63",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R64",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R65",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R66",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R67",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R68",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R69",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R70",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R71",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R72",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R73",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R74",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R75",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R76",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R77",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R78",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R79",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R80",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R81",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R82",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R83",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R84",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R85",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R86",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R87",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R88",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R89",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R90",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R91",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R92",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R93",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R94",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    },
+    {
+      "finding_id": "F-R95",
+      "reason": "model unavailable: groq network error: [Errno 11001] getaddrinfo failed; spec quote not verified | no verified source"
+    }
+  ],
+  "run": {
+    "models": [],
+    "latency_ms": 171583,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12077,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 2,
+        "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12129,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 3,
+        "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12224,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 4,
+        "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12086,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 5,
+        "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12118,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 6,
+        "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12250,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 7,
+        "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12333,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 8,
+        "purpose": "structure spec requirements R50, R51, R52, R53, R54, R55, R56",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12569,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 9,
+        "purpose": "structure spec requirements R57, R58, R59, R60, R61, R62, R63",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12179,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 10,
+        "purpose": "structure spec requirements R64, R65, R66, R67, R68, R69, R70",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12045,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 11,
+        "purpose": "structure spec requirements R71, R72, R73, R74, R75, R76, R77",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12052,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 12,
+        "purpose": "structure spec requirements R78, R79, R80, R81, R82, R83, R84",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12043,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 13,
+        "purpose": "structure spec requirements R85, R86, R87, R88, R89, R90, R91",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12129,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 14,
+        "purpose": "structure spec requirements R92, R93, R94, R95",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12029,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      }
+    ]
+  }
+}

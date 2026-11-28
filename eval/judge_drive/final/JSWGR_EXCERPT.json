@@ -1,0 +1,1678 @@
+{
+  "tool": "check_submittal",
+  "version": "1.0",
+  "result": {
+    "tag": "SWGR-A",
+    "spec": "judge-umb-product-excerpt",
+    "submittal": "judge-switchgear-abb",
+    "summary": {
+      "complies": 3,
+      "deviates": 0,
+      "missing": 0,
+      "unclear": 23
+    },
+    "overall": "review",
+    "coverage": {
+      "parsed_product_clauses": 26,
+      "dispositions": 26,
+      "not_checkable": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R10",
+        "R18",
+        "R19",
+        "R20",
+        "R21"
+      ],
+      "scope": "product section"
+    },
+    "rows": [
+      {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "requirement": "Products section heading",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R02",
+        "locator": "2.1",
+        "requirement": "Manufacturers heading",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R03",
+        "locator": "2.1.A (Manufacturers)",
+        "requirement": "Specify that products must be provided by one of the listed manufacturers",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R04",
+        "locator": "2.1.A.1",
+        "requirement": "Square D; Schneider Electric. LOW-VOLTAGE SWITCHGEAR 262300-4 University of Maryland, Baltimore Bressler Research Building – Seventh Floor Renovation. Project No: 10-357 95% Construction Document Submission Phase March 11, 2011",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R05",
+        "locator": "2.1.A.2",
+        "requirement": "Cutler-Hammer, Inc.; Eaton Corporation.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R06",
+        "locator": "2.2",
+        "requirement": "RATINGS",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R07",
+        "locator": "2.2.A (Nominal System Voltage)",
+        "requirement": "Provide LV power circuit breaker switchgear with nominal system voltage 480/277 V, 4‑wire, 60 Hz.",
+        "verdict": "complies",
+        "confidence": 0.65
+      },
+      {
+        "req_id": "R08",
+        "locator": "2.2.B (Main-Bus Continuous)",
+        "requirement": "Main‑Bus continuous rating must meet or exceed the scheduled bus ampere rating.",
+        "verdict": "unclear",
+        "confidence": 0.4
+      },
+      {
+        "req_id": "R09",
+        "locator": "2.2.C (Short-Time and Short-Circuit Current)",
+        "requirement": "Short‑circuit rating must match the highest‑rated breaker in the assembly.",
+        "verdict": "unclear",
+        "confidence": 0.4
+      },
+      {
+        "req_id": "R10",
+        "locator": "2.3",
+        "requirement": "FABRICATION",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R11",
+        "locator": "2.3.A",
+        "requirement": "Equipment must be factory assembled, tested and comply with IEEE C37.20.1.",
+        "verdict": "complies",
+        "confidence": 0.65
+      },
+      {
+        "req_id": "R12",
+        "locator": "2.3.B (Indoor Enclosure Material)",
+        "requirement": "Indoor enclosure material shall be steel.",
+        "verdict": "complies",
+        "confidence": 0.65
+      },
+      {
+        "req_id": "R13",
+        "locator": "2.3.C (Outdoor Enclosure Material)",
+        "requirement": "Outdoor enclosure material shall be galvanized steel.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R14",
+        "locator": "2.3.D (Outdoor Enclosure Fabrication Requirements)",
+        "requirement": "Outdoor enclosure must be weatherproof, have an integral structural‑steel base frame with factory‑applied asphaltic undercoating.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R15",
+        "locator": "2.3.D.1",
+        "requirement": "Structural design must resist wind loads of at least 125 mph",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R16",
+        "locator": "2.3.D.2",
+        "requirement": "Space heater must operate at ≤ 50 % of its rated voltage to prevent condensation",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R17",
+        "locator": "2.3.D.3",
+        "requirement": "Louvers must include insect and rodent screen and filter to exclude insects, rodents and dust while allowing airflow",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R18",
+        "locator": "2.3.D.4",
+        "requirement": "Hinged front door with padlocking provisions.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R19",
+        "locator": "2.3.D.5",
+        "requirement": "Interior light with switch.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R20",
+        "locator": "2.3.D.6",
+        "requirement": "Weatherproof duplex receptacle.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R21",
+        "locator": "2.3.D.7",
+        "requirement": "Common internal aisle of sufficient width to permit protective-device withdrawal, disassembly, and servicing in aisle.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R22",
+        "locator": "2.3.D.8",
+        "requirement": "Aisle access doors must have outside padlocking provisions and interior panic latches.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R23",
+        "locator": "2.3.D.9",
+        "requirement": "Aisle space heaters must operate at one-half or less of rated voltage and be thermostatically controlled.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R24",
+        "locator": "2.3.D.10",
+        "requirement": "Vapor proof fluorescent aisle lights must have low‑temperature ballasts and be controlled by a wall switch at each entrance.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R25",
+        "locator": "2.3.D.11",
+        "requirement": "A minimum of two GFCI duplex receptacles must be located in the aisle.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R26",
+        "locator": "2.3.D.12",
+        "requirement": "Aisle ventilation louvers must have insect and rodent screen and filter, arranged to permit air circulation while excluding insects, rodents, and exterior dust.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      }
+    ],
+    "unread_scanned_pages": [],
+    "provider_switches": []
+  },
+  "findings": [
+    {
+      "id": "F-R01",
+      "claim": "Products section heading",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 1,
+          "locator": "PART 2",
+          "quote": "PART 2 - PRODUCTS",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R02",
+      "claim": "Manufacturers heading",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 1,
+          "locator": "2.1",
+          "quote": "2.1 MANUFACTURERS",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R03",
+      "claim": "Specify that products must be provided by one of the listed manufacturers",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 1,
+          "locator": "2.1.A (Manufacturers)",
+          "quote": "A. Manufacturers: Subject to compliance with requirements, provide products by one (1) of the following:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.1.A (Manufacturers)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R04",
+      "claim": "Square D; Schneider Electric. LOW-VOLTAGE SWITCHGEAR 262300-4 University of Maryland, Baltimore Bressler Research Building – Seventh Floor Renovation. Project No: 10-357 95% Construction Document Submission Phase March 11, 2011",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 1,
+          "locator": "2.1.A.1",
+          "quote": "1. Square D; Schneider Electric. LOW-VOLTAGE SWITCHGEAR 262300-4",
+          "match": "clause",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.1.A.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R05",
+      "claim": "Cutler-Hammer, Inc.; Eaton Corporation.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.1.A.2",
+          "quote": "Cutler-Hammer, Inc.; Eaton Corporation.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.1.A.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R06",
+      "claim": "RATINGS",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.2",
+          "quote": "RATINGS",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R07",
+      "claim": "Provide LV power circuit breaker switchgear with nominal system voltage 480/277 V, 4‑wire, 60 Hz.",
+      "status": "complies",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.2.A (Nominal System Voltage)",
+          "quote": "A. Nominal System Voltage: 480/277 V, 4 wire, 60 Hz.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 5,
+          "locator": "",
+          "quote": "Voltage 480 V/600 V",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 5,
+          "locator": "",
+          "quote": "System rating 3PH-3W/4W–60 Hz",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Voltage 480 V/600 V'; offered 60 Hz meets == 60 Hz",
+      "data": {
+        "req_id": "R07",
+        "locator": "2.2.A (Nominal System Voltage)",
+        "conditions": [
+          {
+            "cid": "R07a",
+            "attribute": "nominal_system_voltage",
+            "condition": "all of: 480/277, 3 phase, 4 wire",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Voltage 480 V/600 V'",
+            "offered": {
+              "values": [
+                "480/600 V"
+              ],
+              "unit": "V",
+              "selected": null,
+              "quote": "Voltage  480 V/600 V",
+              "page": 5,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R07b",
+            "attribute": "frequency_hz",
+            "condition": "== 60 Hz",
+            "verdict": "complies",
+            "why": "offered 60 Hz meets == 60 Hz",
+            "offered": {
+              "values": [
+                "60"
+              ],
+              "unit": "Hz",
+              "selected": null,
+              "quote": "System rating  3PH-3W/4W–60 Hz",
+              "page": 5,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R08",
+      "claim": "Main‑Bus continuous rating must meet or exceed the scheduled bus ampere rating.",
+      "status": "unclear",
+      "confidence": 0.4,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.2.B (Main-Bus Continuous)",
+          "quote": "Main-Bus Continuous: [4000] [3200] [2000] [1600] <Insert other>",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "equipment-schedule",
+          "page": 1,
+          "locator": "SWGR-A / bus_amps",
+          "quote": "bus_amps = 4000",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 5,
+          "locator": "",
+          "quote": "Main bus 2000 A/4000 A",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "reported value(s) ['8000'] do not appear in the quote 'Main bus 2000 A/4000 A'; discarded; the same quote and value ('3P3W and 3P4W – 600/347 Vac, 480/277 Vac') are also the evidence for R09: probably a different attribute",
+      "data": {
+        "req_id": "R08",
+        "locator": "2.2.B (Main-Bus Continuous)",
+        "conditions": [
+          {
+            "cid": "R08a",
+            "attribute": "bus_amps",
+            "condition": ">= 4000 A",
+            "verdict": "unclear",
+            "why": "reported value(s) ['8000'] do not appear in the quote 'Main bus 2000 A/4000 A'; discarded",
+            "offered": {
+              "values": [
+                "2000",
+                "4000",
+                "8000"
+              ],
+              "unit": "A",
+              "selected": null,
+              "quote": "Main bus  2000 A/4000 A",
+              "page": 5,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R08b",
+            "attribute": "electrical_system",
+            "condition": "all of: 480Y/277, 3 phase, 4 wire",
+            "verdict": "unclear",
+            "why": "the same quote and value ('3P3W and 3P4W – 600/347 Vac, 480/277 Vac') are also the evidence for R09: probably a different attribute",
+            "offered": {
+              "values": [
+                "480/277"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "3P3W and 3P4W – 600/347 Vac, 480/277 Vac",
+              "page": 9,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R09",
+      "claim": "Short‑circuit rating must match the highest‑rated breaker in the assembly.",
+      "status": "unclear",
+      "confidence": 0.4,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.2.C (Short-Time and Short-Circuit Current)",
+          "quote": "Match rating of highest-rated circuit breaker in switchgear assembly.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "equipment-schedule",
+          "page": 1,
+          "locator": "SWGR-A / short_circuit_ka",
+          "quote": "short_circuit_ka = 65",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 5,
+          "locator": "",
+          "quote": "ANSI short circuit rating 65 kA/85 kA/100 kA",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "options 65 kA, 85 kA, 100 kA offered, only some meet == 65 kA; the selected option is not marked; the same quote and value ('3P3W and 3P4W – 600/347 Vac, 480/277 Vac') are also the evidence for R08: probably a different attribute",
+      "data": {
+        "req_id": "R09",
+        "locator": "2.2.C (Short-Time and Short-Circuit Current)",
+        "conditions": [
+          {
+            "cid": "R09a",
+            "attribute": "short_circuit_ka",
+            "condition": "== 65 kA",
+            "verdict": "unclear",
+            "why": "options 65 kA, 85 kA, 100 kA offered, only some meet == 65 kA; the selected option is not marked",
+            "offered": {
+              "values": [
+                "65",
+                "85",
+                "100"
+              ],
+              "unit": "kA",
+              "selected": null,
+              "quote": "ANSI short circuit rating  65 kA/85 kA/100 kA",
+              "page": 5,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R09b",
+            "attribute": "electrical_system",
+            "condition": "all of: 480Y/277, 3 phase, 4 wire",
+            "verdict": "unclear",
+            "why": "the same quote and value ('3P3W and 3P4W – 600/347 Vac, 480/277 Vac') are also the evidence for R08: probably a different attribute",
+            "offered": {
+              "values": [
+                "480/277"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "3P3W and 3P4W – 600/347 Vac, 480/277 Vac",
+              "page": 9,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: identify the exact option supplied for this project"
+      }
+    },
+    {
+      "id": "F-R10",
+      "claim": "FABRICATION",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3",
+          "quote": "2.3 FABRICATION",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R10",
+        "locator": "2.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R11",
+      "claim": "Equipment must be factory assembled, tested and comply with IEEE C37.20.1.",
+      "status": "complies",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.A",
+          "quote": "Factory assembled and tested and complying with IEEE C37.20.1.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 13,
+          "locator": "",
+          "quote": "designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 13,
+          "locator": "",
+          "quote": "MNS-SG was designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7'; model judgement on verified quote: 'MNS-SG was designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7'",
+      "data": {
+        "req_id": "R11",
+        "locator": "2.3.A",
+        "conditions": [
+          {
+            "cid": "R11a",
+            "attribute": "compliance",
+            "condition": "all of: IEEE, C37.20.1",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7'",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7",
+              "page": 13,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R11b",
+            "attribute": "electrical_system",
+            "condition": "all of: 480Y/277, 3 phase, 4 wire",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'MNS-SG was designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7'",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "MNS-SG was designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7",
+              "page": 13,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R12",
+      "claim": "Indoor enclosure material shall be steel.",
+      "status": "complies",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.B (Indoor Enclosure Material)",
+          "quote": "Indoor Enclosure Material: Steel.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 13,
+          "locator": "",
+          "quote": "Heavy-duty enclosure (12 AWG external) steel",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "judge-switchgear-abb",
+          "page": 13,
+          "locator": "",
+          "quote": "Heavy-duty enclosure (12 AWG external) steel",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered Heavy-duty enclosure (12 AWG external) steel Heavy-duty enclosure (12 AWG external) steel meets all of: steel; model judgement on verified quote: 'Heavy-duty enclosure (12 AWG external) steel'",
+      "data": {
+        "req_id": "R12",
+        "locator": "2.3.B (Indoor Enclosure Material)",
+        "conditions": [
+          {
+            "cid": "R12a",
+            "attribute": "indoor_enclosure_material",
+            "condition": "all of: steel",
+            "verdict": "complies",
+            "why": "offered Heavy-duty enclosure (12 AWG external) steel Heavy-duty enclosure (12 AWG external) steel meets all of: steel",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Heavy-duty enclosure (12 AWG external) steel",
+              "page": 13,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R12b",
+            "attribute": "electrical_system",
+            "condition": "all of: 480Y/277, 3 phase, 4 wire",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Heavy-duty enclosure (12 AWG external) steel'",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "Heavy-duty enclosure (12 AWG external) steel",
+              "page": 13,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R13",
+      "claim": "Outdoor enclosure material shall be galvanized steel.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.C (Outdoor Enclosure Material)",
+          "quote": "Outdoor Enclosure Material: Galvanized steel.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions enclosure, outdoor, material on page(s) [6, 9, 12, 13, 15]; no value found, but the submittal mentions electrical, phase on page(s) [5, 7, 13, 16]",
+      "data": {
+        "req_id": "R13",
+        "locator": "2.3.C (Outdoor Enclosure Material)",
+        "conditions": [
+          {
+            "cid": "R13a",
+            "attribute": "outdoor_enclosure_material",
+            "condition": "all of: galvanized, steel",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions enclosure, outdoor, material on page(s) [6, 9, 12, 13, 15]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R13b",
+            "attribute": "electrical_system",
+            "condition": "all of: 480Y/277, 3 phase, 4 wire",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions electrical, phase on page(s) [5, 7, 13, 16]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R14",
+      "claim": "Outdoor enclosure must be weatherproof, have an integral structural‑steel base frame with factory‑applied asphaltic undercoating.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D (Outdoor Enclosure Fabrication Requirements)",
+          "quote": "Outdoor Enclosure Fabrication Requirements: Weatherproof; integral structural-steel base frame with factory-applied asphaltic undercoating;",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions features, enclosure, structural on page(s) [6, 7, 9, 13, 14, 15]; no value found, but the submittal mentions electrical, phase on page(s) [5, 7, 13, 16]",
+      "data": {
+        "req_id": "R14",
+        "locator": "2.3.D (Outdoor Enclosure Fabrication Requirements)",
+        "conditions": [
+          {
+            "cid": "R14a",
+            "attribute": "outdoor_enclosure_features",
+            "condition": "all of: weatherproof, structural-steel, asphaltic",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions features, enclosure, structural on page(s) [6, 7, 9, 13, 14, 15]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R14b",
+            "attribute": "electrical_system",
+            "condition": "all of: 480Y/277, 3 phase, 4 wire",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions electrical, phase on page(s) [5, 7, 13, 16]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R15",
+      "claim": "Structural design must resist wind loads of at least 125 mph",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.1",
+          "quote": "Structural design and anchorage adequate to resist loads imposed by [125-mph] wind.",
+          "match": "table",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions wind on page(s) [9, 11, 12, 13, 14, 15]",
+      "data": {
+        "req_id": "R15",
+        "locator": "2.3.D.1",
+        "conditions": [
+          {
+            "cid": "R15a",
+            "attribute": "wind_speed",
+            "condition": ">= 125 mph",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions wind on page(s) [9, 11, 12, 13, 14, 15]",
+            "offered": {
+              "values": [],
+              "unit": "mph",
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R16",
+      "claim": "Space heater must operate at ≤ 50 % of its rated voltage to prevent condensation",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.2",
+          "quote": "Space heater operating at one-half or less of rated voltage, sized to prevent condensation.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions operating on page(s) [11, 12]",
+      "data": {
+        "req_id": "R16",
+        "locator": "2.3.D.2",
+        "conditions": [
+          {
+            "cid": "R16a",
+            "attribute": "operating_voltage_ratio",
+            "condition": "<= 0.5",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions operating on page(s) [11, 12]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R17",
+      "claim": "Louvers must include insect and rodent screen and filter to exclude insects, rodents and dust while allowing airflow",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.3",
+          "quote": "Louvers equipped with insect and rodent screen and filter; arranged to permit air circulation while excluding insects, rodents, and exterior dust.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions features, filter on page(s) [7, 8, 9, 13, 14, 15]",
+      "data": {
+        "req_id": "R17",
+        "locator": "2.3.D.3",
+        "conditions": [
+          {
+            "cid": "R17a",
+            "attribute": "louver_features",
+            "condition": "all of: insect, rodent, screen, filter",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions features, filter on page(s) [7, 8, 9, 13, 14, 15]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R18",
+      "claim": "Hinged front door with padlocking provisions.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.4",
+          "quote": "Hinged front door with padlocking provisions.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R18",
+        "locator": "2.3.D.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R19",
+      "claim": "Interior light with switch.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.5",
+          "quote": "Interior light with switch.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R19",
+        "locator": "2.3.D.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R20",
+      "claim": "Weatherproof duplex receptacle.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.6",
+          "quote": "Weatherproof duplex receptacle.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R20",
+        "locator": "2.3.D.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R21",
+      "claim": "Common internal aisle of sufficient width to permit protective-device withdrawal, disassembly, and servicing in aisle.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.7",
+          "quote": "Common internal aisle of sufficient width to permit protective-device withdrawal, disassembly, and servicing in aisle.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R21",
+        "locator": "2.3.D.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R22",
+      "claim": "Aisle access doors must have outside padlocking provisions and interior panic latches.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.8",
+          "quote": "Aisle access doors with outside padlocking provisions and interior panic latches",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions door, padlocking on page(s) [6, 9, 13, 14, 15]",
+      "data": {
+        "req_id": "R22",
+        "locator": "2.3.D.8",
+        "conditions": [
+          {
+            "cid": "R22a",
+            "attribute": "door_type",
+            "condition": "all of: padlocking, panic",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions door, padlocking on page(s) [6, 9, 13, 14, 15]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R23",
+      "claim": "Aisle space heaters must operate at one-half or less of rated voltage and be thermostatically controlled.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.9",
+          "quote": "Aisle space heaters operating at one-half or less of rated voltage, thermostatically controlled",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "not stated in the submittal; no value found, but the submittal mentions control on page(s) [4, 5, 6, 8, 10]",
+      "data": {
+        "req_id": "R23",
+        "locator": "2.3.D.9",
+        "conditions": [
+          {
+            "cid": "R23a",
+            "attribute": "voltage_ratio",
+            "condition": "<= 0.5",
+            "verdict": "missing",
+            "why": "not stated in the submittal",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R23b",
+            "attribute": "control_type",
+            "condition": "one of: thermostatic",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions control on page(s) [4, 5, 6, 8, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R24",
+      "claim": "Vapor proof fluorescent aisle lights must have low‑temperature ballasts and be controlled by a wall switch at each entrance.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.10",
+          "quote": "Vapor proof fluorescent aisle lights with low-temperature ballasts, controlled by wall switch at each entrance",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions light on page(s) [5, 8]; no value found, but the submittal mentions temperature, ballast on page(s) [6, 8, 11]; no value found, but the submittal mentions switch, control on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R24",
+        "locator": "2.3.D.10",
+        "conditions": [
+          {
+            "cid": "R24a",
+            "attribute": "light_type",
+            "condition": "all of: vapor, proof, fluorescent",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions light on page(s) [5, 8]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R24b",
+            "attribute": "ballast_temperature",
+            "condition": "one of: low‑temperature",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions temperature, ballast on page(s) [6, 8, 11]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R24c",
+            "attribute": "control_location",
+            "condition": "all of: wall, switch",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions switch, control on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R25",
+      "claim": "A minimum of two GFCI duplex receptacles must be located in the aisle.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.11",
+          "quote": "GFCI duplex receptacles, a minimum of two (2), located in aisle",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions receptacle on page(s) [5]; not stated in the submittal",
+      "data": {
+        "req_id": "R25",
+        "locator": "2.3.D.11",
+        "conditions": [
+          {
+            "cid": "R25a",
+            "attribute": "receptacle_type",
+            "condition": "all of: GFCI, duplex",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions receptacle on page(s) [5]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R25b",
+            "attribute": "quantity",
+            "condition": ">= 2",
+            "verdict": "missing",
+            "why": "not stated in the submittal",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R26",
+      "claim": "Aisle ventilation louvers must have insect and rodent screen and filter, arranged to permit air circulation while excluding insects, rodents, and exterior dust.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "judge-umb-product-excerpt",
+          "page": 2,
+          "locator": "2.3.D.12",
+          "quote": "Aisle ventilation louvers equipped with insect and rodent screen and filter and arranged to permit air circulation while excluding insects, rodents, and exterior dust",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "not stated in the submittal; no value found, but the submittal mentions filter on page(s) [8]; no value found, but the submittal mentions function on page(s) [7, 11]",
+      "data": {
+        "req_id": "R26",
+        "locator": "2.3.D.12",
+        "conditions": [
+          {
+            "cid": "R26a",
+            "attribute": "screen_type",
+            "condition": "all of: insect, rodent",
+            "verdict": "missing",
+            "why": "not stated in the submittal",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R26b",
+            "attribute": "filter",
+            "condition": "one of: filter",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions filter on page(s) [8]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R26c",
+            "attribute": "function",
+            "condition": "all of: air, circulation, exclude",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions function on page(s) [7, 11]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-R01",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R02",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R03",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R04",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R05",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R06",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R07",
+      "reason": "model judgement on verified quote: 'Voltage 480 V/600 V'; offered 60 Hz meets == 60 Hz"
+    },
+    {
+      "finding_id": "F-R08",
+      "reason": "reported value(s) ['8000'] do not appear in the quote 'Main bus 2000 A/4000 A'; discarded; the same quote and value ('3P3W and 3P4W – 600/347 Vac, 480/277 Vac') are also the evidence for R09: probably a different attribute"
+    },
+    {
+      "finding_id": "F-R09",
+      "reason": "options 65 kA, 85 kA, 100 kA offered, only some meet == 65 kA; the selected option is not marked; the same quote and value ('3P3W and 3P4W – 600/347 Vac, 480/277 Vac') are also the evidence for R08: probably a different attribute"
+    },
+    {
+      "finding_id": "F-R10",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R11",
+      "reason": "model judgement on verified quote: 'designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7'; model judgement on verified quote: 'MNS-SG was designed, built and tested to meet all applicable requirements for UL1558, ANSI C37.20.1 and ANSI C37.20.7'"
+    },
+    {
+      "finding_id": "F-R12",
+      "reason": "offered Heavy-duty enclosure (12 AWG external) steel Heavy-duty enclosure (12 AWG external) steel meets all of: steel; model judgement on verified quote: 'Heavy-duty enclosure (12 AWG external) steel'"
+    },
+    {
+      "finding_id": "F-R13",
+      "reason": "no value found, but the submittal mentions enclosure, outdoor, material on page(s) [6, 9, 12, 13, 15]; no value found, but the submittal mentions electrical, phase on page(s) [5, 7, 13, 16]"
+    },
+    {
+      "finding_id": "F-R14",
+      "reason": "no value found, but the submittal mentions features, enclosure, structural on page(s) [6, 7, 9, 13, 14, 15]; no value found, but the submittal mentions electrical, phase on page(s) [5, 7, 13, 16]"
+    },
+    {
+      "finding_id": "F-R15",
+      "reason": "no value found, but the submittal mentions wind on page(s) [9, 11, 12, 13, 14, 15]"
+    },
+    {
+      "finding_id": "F-R16",
+      "reason": "no value found, but the submittal mentions operating on page(s) [11, 12]"
+    },
+    {
+      "finding_id": "F-R17",
+      "reason": "no value found, but the submittal mentions features, filter on page(s) [7, 8, 9, 13, 14, 15]"
+    },
+    {
+      "finding_id": "F-R18",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R19",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R20",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R21",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R22",
+      "reason": "no value found, but the submittal mentions door, padlocking on page(s) [6, 9, 13, 14, 15]"
+    },
+    {
+      "finding_id": "F-R23",
+      "reason": "not stated in the submittal; no value found, but the submittal mentions control on page(s) [4, 5, 6, 8, 10]"
+    },
+    {
+      "finding_id": "F-R24",
+      "reason": "no value found, but the submittal mentions light on page(s) [5, 8]; no value found, but the submittal mentions temperature, ballast on page(s) [6, 8, 11]; no value found, but the submittal mentions switch, control on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R25",
+      "reason": "no value found, but the submittal mentions receptacle on page(s) [5]; not stated in the submittal"
+    },
+    {
+      "finding_id": "F-R26",
+      "reason": "not stated in the submittal; no value found, but the submittal mentions filter on page(s) [8]; no value found, but the submittal mentions function on page(s) [7, 11]"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "tokens_in": 36589,
+        "tokens_out": 8078,
+        "cost_usd": 0.010335,
+        "calls": 18
+      }
+    ],
+    "latency_ms": 270449,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1093,
+        "tokens_out": 461,
+        "ms": 1396,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "retry omitted spec clauses R01, R02, R03",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 779,
+        "tokens_out": 279,
+        "ms": 1063,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "retry omitted spec clauses R04, R05, R06",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 824,
+        "tokens_out": 253,
+        "ms": 1022,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1118,
+        "tokens_out": 1382,
+        "ms": 3636,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "retry omitted spec clauses R10",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 694,
+        "tokens_out": 187,
+        "ms": 811,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1092,
+        "tokens_out": 58,
+        "ms": 895,
+        "ok": true
+      },
+      {
+        "step": 7,
+        "purpose": "retry omitted spec clauses R15, R16, R17",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 825,
+        "tokens_out": 645,
+        "ms": 9197,
+        "ok": true
+      },
+      {
+        "step": 8,
+        "purpose": "retry omitted spec clauses R18, R19, R20",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 778,
+        "tokens_out": 369,
+        "ms": 9727,
+        "ok": true
+      },
+      {
+        "step": 9,
+        "purpose": "retry omitted spec clauses R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 712,
+        "tokens_out": 100,
+        "ms": 530,
+        "ok": true
+      },
+      {
+        "step": 10,
+        "purpose": "structure spec requirements R22, R23, R24, R25, R26",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1035,
+        "tokens_out": 738,
+        "ms": 13380,
+        "ok": true
+      },
+      {
+        "step": 11,
+        "purpose": "read submittal: R07a, R07b, R08a, R08b, R09a, R09b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3376,
+        "tokens_out": 791,
+        "ms": 29095,
+        "ok": true
+      },
+      {
+        "step": 12,
+        "purpose": "read submittal: R11a, R11b, R12a, R12b, R13a, R13b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 2816,
+        "tokens_out": 457,
+        "ms": 20920,
+        "ok": true
+      },
+      {
+        "step": 13,
+        "purpose": "read submittal: R14a, R14b, R15a, R16a, R17a, R22a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3272,
+        "tokens_out": 494,
+        "ms": 25828,
+        "ok": true
+      },
+      {
+        "step": 14,
+        "purpose": "read submittal: R23a, R23b, R24a, R24b, R24c, R25a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3234,
+        "tokens_out": 270,
+        "ms": 30492,
+        "ok": true
+      },
+      {
+        "step": 15,
+        "purpose": "read submittal: R25b, R26a, R26b, R26c",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 2563,
+        "tokens_out": 283,
+        "ms": 20408,
+        "ok": true
+      },
+      {
+        "step": 16,
+        "purpose": "second look for not stated: R11b, R12b, R13a, R13b, R14a, R14b, R15a, R16a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 4297,
+        "tokens_out": 650,
+        "ms": 35325,
+        "ok": true
+      },
+      {
+        "step": 17,
+        "purpose": "second look for not stated: R17a, R22a, R23a, R23b, R24a, R24b, R24c, R25a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 4189,
+        "tokens_out": 424,
+        "ms": 35654,
+        "ok": true
+      },
+      {
+        "step": 18,
+        "purpose": "second look for not stated: R25b, R26a, R26b, R26c",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3892,
+        "tokens_out": 237,
+        "ms": 26572,
+        "ok": true
+      }
+    ]
+  }
+}

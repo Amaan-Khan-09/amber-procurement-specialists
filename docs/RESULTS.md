@@ -1,5 +1,26 @@
 # Results
 
+## Phase 2 candidate, 28 November 2026
+
+The reproducible run log is [`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md).
+Known-failure live reruns: the missing-price bid is unpriced and blocks award;
+the two UPS comparator errors are now human review; and all 26 parsed
+switchgear excerpt clauses have dispositions, including the cited manufacturer
+restriction. The switchgear run still left 11 clauses without checkable
+conditions. The custom-project browser upload produced 7/7 dispositions and
+persisted a review action after reopening.
+
+The first **complete public transformer-section** run found 95 clauses and
+showed 95 dispositions. Forty-four had no checkable condition. On the 26
+provisionally labeled clauses, 7 unsupported autonomous approvals and 7 missed
+reviews were found. A deterministic replay of the new family-catalog guard
+reduced those to 0/26, while correct autonomous decisions were 0/26: safety
+improved at a clear usefulness cost. The live post-fix retry was rate-limited,
+so the replay is not final validation. These labels have not been independently
+reviewed, and the pair uses a family catalog without a selected project offer.
+This case has become a regression case. The final fresh set is still pending.
+
+
 Every number comes from `python scripts/eval_handoffs.py`. All versions read the same saved model output; earlier versions' answers are the ones their own code produced (`eval/handoff_set/frozen/`), re-scored against today's keys.
 
 * **v1**: commit 48b321c: anything under 0.70 to one queue

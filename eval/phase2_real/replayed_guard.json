@@ -1,0 +1,5057 @@
+{
+  "tool": "check_submittal",
+  "version": "1.0",
+  "result": {
+    "tag": "User project",
+    "spec": "calpoly-261219-complete",
+    "submittal": "eaton-padmount-catalog",
+    "summary": {
+      "complies": 0,
+      "deviates": 0,
+      "missing": 0,
+      "unclear": 95
+    },
+    "overall": "review",
+    "coverage": {
+      "parsed_product_clauses": 95,
+      "dispositions": 95,
+      "not_checkable": [
+        "R01",
+        "R02",
+        "R04",
+        "R18",
+        "R19",
+        "R20",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R39",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R59",
+        "R60",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R67",
+        "R68",
+        "R69",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R74",
+        "R75",
+        "R76",
+        "R77",
+        "R79",
+        "R81",
+        "R83",
+        "R84",
+        "R92",
+        "R93",
+        "R94",
+        "R95"
+      ],
+      "scope": "product section"
+    },
+    "rows": [
+      {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "requirement": "Products section heading",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R02",
+        "locator": "2.1",
+        "requirement": "Manufacturers heading",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R03",
+        "locator": "2.1.A (Acceptable Manufacturers)",
+        "requirement": "Manufacturer must be one of the acceptable listed manufacturers",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R04",
+        "locator": "2.1.B (Rating of transformer(s) shall be as shown on drawings)",
+        "requirement": "Transformer rating shall follow the drawings",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R05",
+        "locator": "2.1.B.1",
+        "requirement": "kVA as shown on plans",
+        "verdict": "unclear",
+        "confidence": 0.4
+      },
+      {
+        "req_id": "R06",
+        "locator": "2.1.B.2",
+        "requirement": "Primary Voltage as shown on plans",
+        "verdict": "unclear",
+        "confidence": 0.65
+      },
+      {
+        "req_id": "R07",
+        "locator": "2.1.B.3",
+        "requirement": "Transformer BIL rating shall be 95 kV",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R08",
+        "locator": "2.1.B.4",
+        "requirement": "Secondary voltage shall meet the project specification",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R09",
+        "locator": "2.1.B.5",
+        "requirement": "Impedance shall meet the project specification",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R10",
+        "locator": "2.1.B.6",
+        "requirement": "Transformers shall be dual rated between 55\u202f\u00b0C and 65\u202f\u00b0C",
+        "verdict": "unclear",
+        "confidence": 0.95
+      },
+      {
+        "req_id": "R11",
+        "locator": "2.2",
+        "requirement": "Construction shall comply with the project requirements",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R12",
+        "locator": "2.2.A (Transformer(s) shall)",
+        "requirement": "Transformer(s) shall meet the listed requirements",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R13",
+        "locator": "2.2.A.1",
+        "requirement": "Transformers shall be compartmental type, self\u2011cooled, tamper\u2011resistant and weatherproof",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R14",
+        "locator": "2.2.A.2",
+        "requirement": "Sealed tank construction shall withstand a pressure of at least 15\u202fpsi",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R15",
+        "locator": "2.2.A.3",
+        "requirement": "Include welded cover",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R16",
+        "locator": "2.2.A.4",
+        "requirement": "Tank, enclosure, termination compartment and all related parts and fasteners to be stainless steel",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R17",
+        "locator": "2.2.B",
+        "requirement": "Transformer tank and high and low voltage compartments shall be assembled as integral unit",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R18",
+        "locator": "2.2.C",
+        "requirement": "High and low voltage compartments shall be located side by side, separated by a stainless steel barrier.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R19",
+        "locator": "2.2.D",
+        "requirement": "Cooling panels will be provided on back of tank.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R20",
+        "locator": "2.2.E",
+        "requirement": "High voltage compartment shall not be accessible until low voltage door has been opened.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R21",
+        "locator": "2.2.F",
+        "requirement": "Low voltage door shall have 3\u2011point latching mechanism with vault type handle having provisions for single padlock.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R22",
+        "locator": "2.2.G",
+        "requirement": "Provide lifting eyes and jacking pads.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R23",
+        "locator": "2.2.H",
+        "requirement": "Include tank grounding provisions in each compartment.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R24",
+        "locator": "2.2.I",
+        "requirement": "Penta bolt hardware for door closure is required in addition to padlocking provisions",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R25",
+        "locator": "2.3",
+        "requirement": "FINISH",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R26",
+        "locator": "2.3.A",
+        "requirement": "In accordance with ANSI C57.12.28 \u2013 Standard for Pad-mounted Enclosure Integrity.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R27",
+        "locator": "2.4",
+        "requirement": "INSULATING FLUID",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R28",
+        "locator": "2.4.A",
+        "requirement": "Coolant and insulating fluid shall be less flammable, dielectric, with fire point of not less than 300\u00b0C Liquid shall be biodegradable and nontoxic, Envirotemp FR3.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R29",
+        "locator": "2.5",
+        "requirement": "Core and coil construction must follow the specified stacked core type, 3\u2011legged design.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R30",
+        "locator": "2.5.A",
+        "requirement": "Coils shall be wound using copper windings.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R31",
+        "locator": "2.5.B",
+        "requirement": "Core material must be high\u2011grade, grain\u2011oriented silicon steel laminations.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R32",
+        "locator": "2.5.C",
+        "requirement": "Core and coil assemblies shall be of stacked core type, 3\u2011legged construction.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R33",
+        "locator": "2.5.D",
+        "requirement": "All internal leads must be insulated.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R34",
+        "locator": "2.5.E (Manual Tap Changer)",
+        "requirement": "The equipment shall include a manual tap changer as described.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R35",
+        "locator": "2.5.E.1",
+        "requirement": "Provide an externally operated tap changer.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R36",
+        "locator": "2.5.E.2",
+        "requirement": "Tap changer handle shall have provisions for padlocking",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R37",
+        "locator": "2.5.E.3",
+        "requirement": "Tap changer shall be 5\u2011position with four 2\u20111/2% full capacity taps, 2 above and 2 below rated voltage and 1 at nominal",
+        "verdict": "unclear",
+        "confidence": 0.6
+      },
+      {
+        "req_id": "R38",
+        "locator": "2.6",
+        "requirement": "HIGH VOLTAGE COMPARTMENT",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R39",
+        "locator": "2.6.A (Terminations)",
+        "requirement": "Terminations as described in the specification",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R40",
+        "locator": "2.6.A.1",
+        "requirement": "Terminations shall be dead front construction",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R41",
+        "locator": "2.6.A.2",
+        "requirement": "Transformer to be loop feed with (3) 2\u2011position switches, provide bushing well inserts and insulated caps for unused loop feed",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R42",
+        "locator": "2.6.A.3",
+        "requirement": "Bushing wells shall be externally clamped and externally removable",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R43",
+        "locator": "2.6.A.4",
+        "requirement": "Provide one set of load break bushings and one load break feed\u2011thru insert for each phase.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R44",
+        "locator": "2.6.A.5",
+        "requirement": "Mount lightning arrestors to one side and phase conductor elbows to the other side.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R45",
+        "locator": "2.6.A.6",
+        "requirement": "Provide surge arrestors as shown on the plans and specifications.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R46",
+        "locator": "2.6.B (High Voltage Switch)",
+        "requirement": "High voltage switch shall meet the specifications outlined in this section.",
+        "verdict": "unclear",
+        "confidence": 0.65
+      },
+      {
+        "req_id": "R47",
+        "locator": "2.6.B.1",
+        "requirement": "Provide a load break, gang\u2011operated, oil\u2011immersed switch with an eye for hot\u2011stick operation.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R48",
+        "locator": "2.6.B.2",
+        "requirement": "The switch shall be a two\u2011position OFF\u2011ON device.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R49",
+        "locator": "2.6.B.3",
+        "requirement": "The switch shall be a stacked\u2011deck, spring\u2011loaded cam, rotary\u2011operated unit.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R50",
+        "locator": "2.6.C (High Voltage Fusing)",
+        "requirement": "High Voltage Fusing heading",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R51",
+        "locator": "2.6.C.1",
+        "requirement": "Fuses shall have continuous current ratings sized per manufacturer's recommendations for indicated kVA, impedance, and primary voltage.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R52",
+        "locator": "2.6.C.2",
+        "requirement": "Current limiting fuses shall be sized for sufficient duty for installation on the campus system.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R53",
+        "locator": "2.6.D",
+        "requirement": "Provide pentahead enclosure security.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R54",
+        "locator": "2.7",
+        "requirement": "LOW VOLTAGE TERMINATIONS AND EQUIPMENT",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R55",
+        "locator": "2.7.A",
+        "requirement": "Bushings shall be molded epoxy.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R56",
+        "locator": "2.7.B",
+        "requirement": "Externally clamped blade type spade terminals with 6\u2011hole NEMA spacing must be provided.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R57",
+        "locator": "2.7.C",
+        "requirement": "Low voltage neutral bushing must be fully insulated",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R58",
+        "locator": "2.7.C.1",
+        "requirement": "Connect to adjacent ground pad on tank using a detachable strap",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R59",
+        "locator": "2.7.D (Accessories)",
+        "requirement": "Accessories heading (no specific condition)",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R60",
+        "locator": "2.7.D.1 (Each transformer shall be equipped with the following)",
+        "requirement": "Each transformer shall be equipped with the following items.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R61",
+        "locator": "2.7.D.1.a",
+        "requirement": "Provide a dial type thermometer for indicating top liquid temperature.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R62",
+        "locator": "2.7.D.1.b",
+        "requirement": "Provide a globe valve that serves as drain valve, bottom filler plug connection, and liquid sampling valve.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R63",
+        "locator": "2.7.D.1.c",
+        "requirement": "Globe valve for top filter plug connection and vacuum pump connection.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R64",
+        "locator": "2.7.D.1.d",
+        "requirement": "Provide a pressure vacuum gauge as specified.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R65",
+        "locator": "2.7.D.1.e",
+        "requirement": "Provide a magnetic liquid-level indicator as specified.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R66",
+        "locator": "2.7.D.1.f",
+        "requirement": "Include a spare fuse pocket with one complete set of fuses.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R67",
+        "locator": "2.7.D.2",
+        "requirement": "Install a pressure relief device as specified.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R68",
+        "locator": "2.7.D.3",
+        "requirement": "Mount a stainless steel nameplate in the low\u2011voltage compartment containing the required information.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R69",
+        "locator": "2.7.D.3.a",
+        "requirement": "Nameplate must show serial number and style number.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R70",
+        "locator": "2.7.D.3.b",
+        "requirement": "Nameplate must include a graphic representation of high\u2011voltage and low\u2011voltage connections.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R71",
+        "locator": "2.7.D.3.c",
+        "requirement": "Transformer kVA ratings for all cooling class ratings and temperature rises",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R72",
+        "locator": "2.7.D.3.d",
+        "requirement": "Transformer impedance at 55\u00b0C base kVA rating",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R73",
+        "locator": "2.7.D.3.e",
+        "requirement": "Tap changer positions, voltages and full load currents at each tap setting",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R74",
+        "locator": "2.7.D.3.f",
+        "requirement": "Low voltage rating and full load current",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R75",
+        "locator": "2.7.D.3.g",
+        "requirement": "Gallons of liquid in tank and radiators",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R76",
+        "locator": "2.7.D.3.h",
+        "requirement": "Maximum allowable pressure on tank",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R77",
+        "locator": "2.7.D.3.i",
+        "requirement": "Transformer weight with and without oil",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R78",
+        "locator": "2.7.D.3.j",
+        "requirement": "Listing as non-PCB transformer.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R79",
+        "locator": "2.7.E (Labeling)",
+        "requirement": "Labeling:",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R80",
+        "locator": "2.7.E.1",
+        "requirement": "Provide warning label on outside high voltage compartment door and danger label on inside low voltage compartment door.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R81",
+        "locator": "2.8",
+        "requirement": "2.8 HARDWARE",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R82",
+        "locator": "2.8.A",
+        "requirement": "Provide hardware, including bolts, fasteners, caps, plugs, etc. of corrosion resistant materials or plated with corrosion resistant materials.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R83",
+        "locator": "2.9",
+        "requirement": "2.9 TESTING",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R84",
+        "locator": "2.9.A",
+        "requirement": "Report of transformer tests shall be submitted for each transformer",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R85",
+        "locator": "2.9.B",
+        "requirement": "Complete all tests for liquid filled transformers noted in spec section 26 08 12.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R86",
+        "locator": "2.9.B.1",
+        "requirement": "Perform the standard ANSI tests on the transformer.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R87",
+        "locator": "2.9.B.2",
+        "requirement": "Measure resistance of windings on rated voltage tap and at tap extremes for one transformer of the ordered rating.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R88",
+        "locator": "2.9.B.3",
+        "requirement": "Conduct ratio tests on rated voltage connections and on tap connections.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R89",
+        "locator": "2.9.B.4",
+        "requirement": "Perform phase\u2011relation and polarity tests on rated voltage connections.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R90",
+        "locator": "2.9.B.5",
+        "requirement": "Record no\u2011load losses and excitation current at rated voltage on rated voltage connections.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R91",
+        "locator": "2.9.B.6",
+        "requirement": "Measure impedance and load losses at rated current on rated voltage connections of each transformer and on extremes of one unit of the ordered rating.",
+        "verdict": "unclear",
+        "confidence": 0.5
+      },
+      {
+        "req_id": "R92",
+        "locator": "2.9.B.7",
+        "requirement": "Applied and induced potential tests must be performed as specified.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R93",
+        "locator": "2.9.B.8",
+        "requirement": "Regulation and efficiency at rated load and voltage must meet the specified criteria.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R94",
+        "locator": "2.9.B.9",
+        "requirement": "Insulation resistance tests (high voltage to ground, low voltage to ground, high voltage to low voltage) must be conducted.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      },
+      {
+        "req_id": "R95",
+        "locator": "2.9.C",
+        "requirement": "Temperature test shall be made on one unit only of transformers of the given rating after installation.",
+        "verdict": "unclear",
+        "confidence": 0.3
+      }
+    ],
+    "unread_scanned_pages": [],
+    "provider_switches": [],
+    "replay_note": "deterministic catalog guard applied to saved model readings from actual_transformer_live.json"
+  },
+  "findings": [
+    {
+      "id": "F-R01",
+      "claim": "Products section heading",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 1,
+          "locator": "PART 2",
+          "quote": "PART 2 - PRODUCTS",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R02",
+      "claim": "Manufacturers heading",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1",
+          "quote": "2.1 MANUFACTURERS",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R03",
+      "claim": "Manufacturer must be one of the acceptable listed manufacturers",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.A (Acceptable Manufacturers)",
+          "quote": "A. Acceptable Manufacturers: ABB, Cooper, General Electric, RTE, Square D or equal",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 1,
+          "locator": "",
+          "quote": "Cooper Power\u2122 series",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered Cooper Cooper Power\u2122 series meets one of: ABB, Cooper, General Electric, RTE, Square D; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.1.A (Acceptable Manufacturers)",
+        "conditions": [
+          {
+            "cid": "R03a",
+            "attribute": "manufacturer",
+            "condition": "one of: ABB, Cooper, General Electric, RTE, Square D",
+            "verdict": "complies",
+            "why": "offered Cooper Cooper Power\u2122 series meets one of: ABB, Cooper, General Electric, RTE, Square D",
+            "offered": {
+              "values": [
+                "Cooper"
+              ],
+              "unit": null,
+              "selected": true,
+              "quote": "Cooper Power\u2122 series",
+              "page": 1,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R04",
+      "claim": "Transformer rating shall follow the drawings",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B (Rating of transformer(s) shall be as shown on drawings)",
+          "quote": "Rating of transformer(s) shall be as shown on drawings:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.1.B (Rating of transformer(s) shall be as shown on drawings)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R05",
+      "claim": "kVA as shown on plans",
+      "status": "unclear",
+      "confidence": 0.4,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B.1",
+          "quote": "1. kVA as shown on plans",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 3,
+          "locator": "",
+          "quote": "45, 75, 112.5, 150, 225, 300, 500, 750, 1000, 1500, 2000, 2500, 3000, 3750, 5000, 7500, 10,000",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "numeric requirement has no comparison target; engineer must read the specification; scheduled requirement has no verified schedule value",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.1.B.1",
+        "conditions": [
+          {
+            "cid": "R05a",
+            "attribute": "kva",
+            "condition": "== None kVA",
+            "verdict": "unclear",
+            "why": "numeric requirement has no comparison target; engineer must read the specification",
+            "offered": {
+              "values": [
+                "45",
+                "75",
+                "112.5",
+                "150",
+                "225",
+                "300",
+                "500",
+                "750",
+                "1000",
+                "1500",
+                "2000",
+                "2500",
+                "3000",
+                "3750",
+                "5000",
+                "7500",
+                "10000"
+              ],
+              "unit": "kVA",
+              "selected": null,
+              "quote": "45, 75, 112.5, 150, 225, 300, 500, 750, 1000, 1500, 2000, 2500, 3000, 3750, 5000, 7500, 10,000",
+              "page": 3,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Reviewer: provide the equipment schedule value and rerun this requirement"
+      }
+    },
+    {
+      "id": "F-R06",
+      "claim": "Primary Voltage as shown on plans",
+      "status": "unclear",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B.2",
+          "quote": "2. Primary Voltage as shown on plans",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 2,
+          "locator": "",
+          "quote": "Primary voltage 2400\u201346,000 V",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered 2400\u201346,000 V Primary voltage 2400\u201346,000 V does not meet all of: as shown on plans; the expected words are missing from the quote but nothing contradicts the requirement",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.1.B.2",
+        "conditions": [
+          {
+            "cid": "R06a",
+            "attribute": "primary_voltage",
+            "condition": "all of: as shown on plans",
+            "verdict": "unclear",
+            "why": "offered 2400\u201346,000 V Primary voltage 2400\u201346,000 V does not meet all of: as shown on plans; the expected words are missing from the quote but nothing contradicts the requirement",
+            "offered": {
+              "values": [
+                "2400\u201346,000 V"
+              ],
+              "unit": "V",
+              "selected": null,
+              "quote": "Primary voltage 2400\u201346,000 V",
+              "page": 2,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R07",
+      "claim": "Transformer BIL rating shall be 95 kV",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B.3",
+          "quote": "3. BIL 95 kV",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 3,
+          "locator": "",
+          "quote": "15 Twice rated voltage 95 34",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered 95 kV meets == 95 kV; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R07",
+        "locator": "2.1.B.3",
+        "conditions": [
+          {
+            "cid": "R07a",
+            "attribute": "bil_rating",
+            "condition": "== 95 kV",
+            "verdict": "complies",
+            "why": "offered 95 kV meets == 95 kV",
+            "offered": {
+              "values": [
+                "95"
+              ],
+              "unit": "kV",
+              "selected": null,
+              "quote": "15  Twice rated voltage  95  34",
+              "page": 3,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R08",
+      "claim": "Secondary voltage shall meet the project specification",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B.4",
+          "quote": "Secondary Voltage As required by the project",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 2,
+          "locator": "",
+          "quote": "Secondary voltage 208Y/120 V to 14,400 V",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered 208Y/120 V to 14,400 V Secondary voltage 208Y/120 V to 14,400 V meets all of: secondary, voltage; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R08",
+        "locator": "2.1.B.4",
+        "conditions": [
+          {
+            "cid": "R08a",
+            "attribute": "secondary_voltage",
+            "condition": "all of: secondary, voltage",
+            "verdict": "complies",
+            "why": "offered 208Y/120 V to 14,400 V Secondary voltage 208Y/120 V to 14,400 V meets all of: secondary, voltage",
+            "offered": {
+              "values": [
+                "208Y/120 V to 14,400 V"
+              ],
+              "unit": "V",
+              "selected": null,
+              "quote": "Secondary voltage  208Y/120 V to 14,400 V",
+              "page": 2,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R09",
+      "claim": "Impedance shall meet the project specification",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B.5",
+          "quote": "Impedance As required by the project",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 3,
+          "locator": "",
+          "quote": "Impedance voltage ... 2.70\u20135.75",
+          "match": "segments",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered 2.70\u20135.75; 5.75 Impedance voltage ... 2.70\u20135.75 meets all of: impedance; the quote was shortened, confirm on the page; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R09",
+        "locator": "2.1.B.5",
+        "conditions": [
+          {
+            "cid": "R09a",
+            "attribute": "impedance",
+            "condition": "all of: impedance",
+            "verdict": "complies",
+            "why": "offered 2.70\u20135.75; 5.75 Impedance voltage ... 2.70\u20135.75 meets all of: impedance; the quote was shortened, confirm on the page",
+            "offered": {
+              "values": [
+                "2.70\u20135.75",
+                "3.10\u20135.75",
+                "4.35\u20135.75",
+                "5.75",
+                "6.00",
+                "6.50"
+              ],
+              "unit": "%",
+              "selected": null,
+              "quote": "Impedance voltage ... 2.70\u20135.75",
+              "page": 3,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R10",
+      "claim": "Transformers shall be dual rated between 55\u202f\u00b0C and 65\u202f\u00b0C",
+      "status": "unclear",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.1.B.6",
+          "quote": "Transformers shall be dual rated 55/65 degree C",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 3,
+          "locator": "",
+          "quote": "Unit rating (temperature rise winding) 65 \u00baC 55 \u00b0C, 55/65 \u00baC, 75 \u00b0C",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "options 65\u00b0C \u00b0C, 55\u00b0C \u00b0C, 65 \u00b0C, 75\u00b0C \u00b0C offered, only some meet 55\u201365 \u00b0C; the selected option is not marked",
+      "data": {
+        "req_id": "R10",
+        "locator": "2.1.B.6",
+        "conditions": [
+          {
+            "cid": "R10a",
+            "attribute": "temperature_rating",
+            "condition": "55\u201365 \u00b0C",
+            "verdict": "unclear",
+            "why": "options 65\u00b0C \u00b0C, 55\u00b0C \u00b0C, 65 \u00b0C, 75\u00b0C \u00b0C offered, only some meet 55\u201365 \u00b0C; the selected option is not marked",
+            "offered": {
+              "values": [
+                "65\u00b0C",
+                "55\u00b0C",
+                "55/65\u00b0C",
+                "75\u00b0C"
+              ],
+              "unit": "\u00b0C",
+              "selected": null,
+              "quote": "Unit rating (temperature rise winding)  65 \u00baC  55 \u00b0C, 55/65 \u00baC, 75 \u00b0C",
+              "page": 3,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier: identify the exact option supplied for this project"
+      }
+    },
+    {
+      "id": "F-R11",
+      "claim": "Construction shall comply with the project requirements",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2",
+          "quote": "2.2 CONSTRUCTION",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 5,
+          "locator": "",
+          "quote": "compartmental type transformer",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'compartmental type transformer'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R11",
+        "locator": "2.2",
+        "conditions": [
+          {
+            "cid": "R11a",
+            "attribute": "construction",
+            "condition": "all of: construction",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'compartmental type transformer'",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "compartmental type transformer",
+              "page": 5,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R12",
+      "claim": "Transformer(s) shall meet the listed requirements",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.A (Transformer(s) shall)",
+          "quote": "A. Transformer(s) shall:",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 8,
+          "locator": "",
+          "quote": "Transformer requirements for both indoor and outdoor locations.",
+          "match": "normalized",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered Transformer requirements for both indoor and outdoor locations. Transformer requirements for both indoor and outdoor locations. meets all of: transformer; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R12",
+        "locator": "2.2.A (Transformer(s) shall)",
+        "conditions": [
+          {
+            "cid": "R12a",
+            "attribute": "transformer_requirements",
+            "condition": "all of: transformer",
+            "verdict": "complies",
+            "why": "offered Transformer requirements for both indoor and outdoor locations. Transformer requirements for both indoor and outdoor locations. meets all of: transformer",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Transformer requirements for both indoor and outdoor locations.",
+              "page": 8,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R13",
+      "claim": "Transformers shall be compartmental type, self\u2011cooled, tamper\u2011resistant and weatherproof",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.A.1",
+          "quote": "Be compartmental type, self-cooled, tamper-resistant and weatherproof",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions compartmental, design, features on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R13",
+        "locator": "2.2.A.1",
+        "conditions": [
+          {
+            "cid": "R13a",
+            "attribute": "design_features",
+            "condition": "all of: compartmental, self-cooled, tamper-resistant, weatherproof",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions compartmental, design, features on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R14",
+      "claim": "Sealed tank construction shall withstand a pressure of at least 15\u202fpsi",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.A.2",
+          "quote": "Include sealed tank construction to withstand pressure of 15 psi",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 10,
+          "locator": "",
+          "quote": "Pressurizing the tank to 7 psig ensures a complete seal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Pressurizing the tank to 7 psig ensures a complete seal'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R14",
+        "locator": "2.2.A.2",
+        "conditions": [
+          {
+            "cid": "R14a",
+            "attribute": "pressure_rating",
+            "condition": ">= 15 psi",
+            "verdict": "deviates",
+            "why": "model judgement on verified quote: 'Pressurizing the tank to 7 psig ensures a complete seal'",
+            "offered": {
+              "values": [],
+              "unit": "psig",
+              "selected": null,
+              "quote": "Pressurizing the tank to 7 psig ensures a complete seal",
+              "page": 10,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R15",
+      "claim": "Include welded cover",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.A.3",
+          "quote": "3. Include welded cover.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 5,
+          "locator": "",
+          "quote": "Welded cover with hand hole (>2500 kVA)",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered Welded cover with hand hole (>2500 kVA) Welded cover with hand hole (>2500 kVA) meets all of: welded; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R15",
+        "locator": "2.2.A.3",
+        "conditions": [
+          {
+            "cid": "R15a",
+            "attribute": "cover_type",
+            "condition": "all of: welded",
+            "verdict": "complies",
+            "why": "offered Welded cover with hand hole (>2500 kVA) Welded cover with hand hole (>2500 kVA) meets all of: welded",
+            "offered": {
+              "values": [
+                "Welded cover with hand hole (>2500 kVA)"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "Welded cover with hand hole (>2500 kVA)",
+              "page": "5",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R16",
+      "claim": "Tank, enclosure, termination compartment and all related parts and fasteners to be stainless steel",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.A.4",
+          "quote": "4. Tank, enclosure, termination compartment and all related parts and fasteners to be stainless steel.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 6,
+          "locator": "",
+          "quote": "Stainless steel tank base and cabinet",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered Stainless steel tank base and cabinet Stainless steel tank base and cabinet meets all of: stainless, steel; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R16",
+        "locator": "2.2.A.4",
+        "conditions": [
+          {
+            "cid": "R16a",
+            "attribute": "material",
+            "condition": "all of: stainless, steel",
+            "verdict": "complies",
+            "why": "offered Stainless steel tank base and cabinet Stainless steel tank base and cabinet meets all of: stainless, steel",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Stainless steel tank base and cabinet",
+              "page": 6,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R17",
+      "claim": "Transformer tank and high and low voltage compartments shall be assembled as integral unit",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.B",
+          "quote": "B. Transformer tank and high and low voltage compartments shall be assembled as integral unit.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions unit, integral, assembly on page(s) [3, 5, 6, 7, 8, 9]",
+      "data": {
+        "req_id": "R17",
+        "locator": "2.2.B",
+        "conditions": [
+          {
+            "cid": "R17a",
+            "attribute": "assembly",
+            "condition": "all of: integral, unit",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions unit, integral, assembly on page(s) [3, 5, 6, 7, 8, 9]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R18",
+      "claim": "High and low voltage compartments shall be located side by side, separated by a stainless steel barrier.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.C",
+          "quote": "High and low voltage compartments shall be located side by side, separated by a stainless steel barrier",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R18",
+        "locator": "2.2.C",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R19",
+      "claim": "Cooling panels will be provided on back of tank.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.D",
+          "quote": "Cooling panels will be provided on back of tank",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R19",
+        "locator": "2.2.D",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R20",
+      "claim": "High voltage compartment shall not be accessible until low voltage door has been opened.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.E",
+          "quote": "High voltage compartment shall not be accessible until low voltage door has been opened",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R20",
+        "locator": "2.2.E",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R21",
+      "claim": "Low voltage door shall have 3\u2011point latching mechanism with vault type handle having provisions for single padlock.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.F",
+          "quote": "Low voltage door shall have 3-point latching mechanism with vault type handle having provisions for single padlock.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 5,
+          "locator": "",
+          "quote": "Three-point latching door for security",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Three-point latching door for security'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R21",
+        "locator": "2.2.F",
+        "conditions": [
+          {
+            "cid": "R21a",
+            "attribute": "door_mechanism",
+            "condition": "all of: 3-point, vault, single padlock",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Three-point latching door for security'",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Three-point latching door for security",
+              "page": 5,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R22",
+      "claim": "Provide lifting eyes and jacking pads.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.G",
+          "quote": "Provide lifting eyes and jacking pads",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R22",
+        "locator": "2.2.G",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R23",
+      "claim": "Include tank grounding provisions in each compartment.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.H",
+          "quote": "Include tank grounding provisions in each compartment",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R23",
+        "locator": "2.2.H",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R24",
+      "claim": "Penta bolt hardware for door closure is required in addition to padlocking provisions",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.2.I",
+          "quote": "Penta bolt hardware for door closure is required in addition to padlocking provisions",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R24",
+        "locator": "2.2.I",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R25",
+      "claim": "FINISH",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.3",
+          "quote": "FINISH",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R25",
+        "locator": "2.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R26",
+      "claim": "In accordance with ANSI C57.12.28 \u2013 Standard for Pad-mounted Enclosure Integrity.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.3.A",
+          "quote": "In accordance with ANSI C57.12.28 \u2013 Standard for Pad-mounted Enclosure Integrity",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R26",
+        "locator": "2.3.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R27",
+      "claim": "INSULATING FLUID",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.4",
+          "quote": "INSULATING FLUID",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R27",
+        "locator": "2.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R28",
+      "claim": "Coolant and insulating fluid shall be less flammable, dielectric, with fire point of not less than 300\u00b0C Liquid shall be biodegradable and nontoxic, Envirotemp FR3.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.4.A",
+          "quote": "Coolant and insulating fluid shall be less flammable, dielectric, with fire point of not less than 300\u00b0C",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 7,
+          "locator": "",
+          "quote": "With a fire point of 360 \u00b0C, Envirotemp\u2122 FR3\u2122 fluid",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 7,
+          "locator": "",
+          "quote": "Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC",
+          "match": "segments",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 7,
+          "locator": "",
+          "quote": "Envirotemp\u2122 FR3\u2122 fluid ... dielectric",
+          "match": "segments",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 8,
+          "locator": "",
+          "quote": "non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 8,
+          "locator": "",
+          "quote": "non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 8,
+          "locator": "",
+          "quote": "Envirotemp\u2122 FR3\u2122 dielectric fluid",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered 360 \u00b0C meets >= 300 \u00b0C; offered Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC meets all of: less, flammable; the quote was shortened, confirm on the page; offered Envirotemp\u2122 FR3\u2122 fluid ... dielectric Envirotemp\u2122 FR3\u2122 fluid ... dielectric meets all of: dielectric; the quote was shortened, confirm on the page; offered non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: biodegradable; offered non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: nontoxic; offered Envirotemp\u2122 FR3\u2122 dielectric fluid Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: Envirotemp, FR3; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R28",
+        "locator": "2.4.A",
+        "conditions": [
+          {
+            "cid": "R28a",
+            "attribute": "fire_point",
+            "condition": ">= 300 \u00b0C",
+            "verdict": "complies",
+            "why": "offered 360 \u00b0C meets >= 300 \u00b0C",
+            "offered": {
+              "values": [
+                360
+              ],
+              "unit": "\u00b0C",
+              "selected": null,
+              "quote": "With a fire point of 360 \u00b0C, Envirotemp\u2122 FR3\u2122 fluid",
+              "page": 7,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R28b",
+            "attribute": "flammability",
+            "condition": "all of: less, flammable",
+            "verdict": "complies",
+            "why": "offered Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC meets all of: less, flammable; the quote was shortened, confirm on the page",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC",
+              "page": 7,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R28c",
+            "attribute": "dielectric",
+            "condition": "all of: dielectric",
+            "verdict": "complies",
+            "why": "offered Envirotemp\u2122 FR3\u2122 fluid ... dielectric Envirotemp\u2122 FR3\u2122 fluid ... dielectric meets all of: dielectric; the quote was shortened, confirm on the page",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Envirotemp\u2122 FR3\u2122 fluid ... dielectric",
+              "page": 7,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R28d",
+            "attribute": "biodegradable",
+            "condition": "all of: biodegradable",
+            "verdict": "complies",
+            "why": "offered non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: biodegradable",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid",
+              "page": 8,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R28e",
+            "attribute": "toxicity",
+            "condition": "all of: nontoxic",
+            "verdict": "complies",
+            "why": "offered non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: nontoxic",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid",
+              "page": 8,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R28f",
+            "attribute": "fluid_type",
+            "condition": "all of: Envirotemp, FR3",
+            "verdict": "complies",
+            "why": "offered Envirotemp\u2122 FR3\u2122 dielectric fluid Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: Envirotemp, FR3",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "Envirotemp\u2122 FR3\u2122 dielectric fluid",
+              "page": 8,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R29",
+      "claim": "Core and coil construction must follow the specified stacked core type, 3\u2011legged design.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.5",
+          "quote": "Core and coil assemblies shall be stacked core type, 3-legged construction.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 7,
+          "locator": "",
+          "quote": "The three-legged, step-lap mitered core construction",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'The three-legged, step-lap mitered core construction'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R29",
+        "locator": "2.5",
+        "conditions": [
+          {
+            "cid": "R29a",
+            "attribute": "construction_type",
+            "condition": "all of: stacked, core, 3\u2011legged",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'The three-legged, step-lap mitered core construction'",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "The three-legged, step-lap mitered core construction",
+              "page": 7,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R30",
+      "claim": "Coils shall be wound using copper windings.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.5.A",
+          "quote": "Coils shall be wound with copper windings.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 4,
+          "locator": "",
+          "quote": "copper windings",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered copper windings copper windings meets all of: copper; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R30",
+        "locator": "2.5.A",
+        "conditions": [
+          {
+            "cid": "R30a",
+            "attribute": "winding_material",
+            "condition": "all of: copper",
+            "verdict": "complies",
+            "why": "offered copper windings copper windings meets all of: copper",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "copper windings",
+              "page": 4,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R31",
+      "claim": "Core material must be high\u2011grade, grain\u2011oriented silicon steel laminations.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.5.B",
+          "quote": "Core shall be high grade, grain oriented silicon steel laminations.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 7,
+          "locator": "",
+          "quote": "grain-oriented silicon steel",
+          "match": "table",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'grain-oriented silicon steel'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R31",
+        "locator": "2.5.B",
+        "conditions": [
+          {
+            "cid": "R31a",
+            "attribute": "core_material",
+            "condition": "all of: high\u2011grade, grain\u2011oriented, silicon, steel",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'grain-oriented silicon steel'",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": "grain-oriented silicon steel",
+              "page": 7,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R32",
+      "claim": "Core and coil assemblies shall be of stacked core type, 3\u2011legged construction.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.5.C",
+          "quote": "Core and coil assemblies shall be stacked core type, 3-legged construction.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions core, legged, assembly on page(s) [1, 7, 9]",
+      "data": {
+        "req_id": "R32",
+        "locator": "2.5.C",
+        "conditions": [
+          {
+            "cid": "R32a",
+            "attribute": "assembly_type",
+            "condition": "all of: stacked, core, 3\u2011legged",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions core, legged, assembly on page(s) [1, 7, 9]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R33",
+      "claim": "All internal leads must be insulated.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 2,
+          "locator": "2.5.D",
+          "quote": "Internal leads shall be insulated.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions insulation, lead, insulated on page(s) [3, 5, 7, 8, 9, 10]",
+      "data": {
+        "req_id": "R33",
+        "locator": "2.5.D",
+        "conditions": [
+          {
+            "cid": "R33a",
+            "attribute": "lead_insulation",
+            "condition": "all of: insulated",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions insulation, lead, insulated on page(s) [3, 5, 7, 8, 9, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R34",
+      "claim": "The equipment shall include a manual tap changer as described.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.5.E (Manual Tap Changer)",
+          "quote": "Manual Tap Changer:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions changer on page(s) [1, 2, 6]",
+      "data": {
+        "req_id": "R34",
+        "locator": "2.5.E (Manual Tap Changer)",
+        "conditions": [
+          {
+            "cid": "R34a",
+            "attribute": "tap_changer_type",
+            "condition": "all of: manual",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions changer on page(s) [1, 2, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R35",
+      "claim": "Provide an externally operated tap changer.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.5.E.1",
+          "quote": "Provide tap changer, externally operated.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions changer, operation on page(s) [1, 2, 6, 8]",
+      "data": {
+        "req_id": "R35",
+        "locator": "2.5.E.1",
+        "conditions": [
+          {
+            "cid": "R35a",
+            "attribute": "tap_changer_operation",
+            "condition": "all of: externally, operated",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions changer, operation on page(s) [1, 2, 6, 8]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R36",
+      "claim": "Tap changer handle shall have provisions for padlocking",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.5.E.2",
+          "quote": "Tap changer handle shall have provisions for padlocking",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions changer on page(s) [1, 2, 6]",
+      "data": {
+        "req_id": "R36",
+        "locator": "2.5.E.2",
+        "conditions": [
+          {
+            "cid": "R36a",
+            "attribute": "tap_changer_handle",
+            "condition": "all of: padlocking",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions changer on page(s) [1, 2, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R37",
+      "claim": "Tap changer shall be 5\u2011position with four 2\u20111/2% full capacity taps, 2 above and 2 below rated voltage and 1 at nominal",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.5.E.3",
+          "quote": "Tap changer shall be 5-position with four 2-1/2% full capacity taps, 2 above and 2 below rated voltage and 1 at nominal",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 2,
+          "locator": "",
+          "quote": "5-position tap changer",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "only partly stated: offered 5 meets == 5; not stated in the submittal",
+      "data": {
+        "req_id": "R37",
+        "locator": "2.5.E.3",
+        "conditions": [
+          {
+            "cid": "R37a",
+            "attribute": "tap_changer_positions",
+            "condition": "== 5",
+            "verdict": "complies",
+            "why": "offered 5 meets == 5",
+            "offered": {
+              "values": [
+                5
+              ],
+              "unit": null,
+              "selected": true,
+              "quote": "5-position tap changer",
+              "page": 2,
+              "meets": "yes"
+            }
+          },
+          {
+            "cid": "R37b",
+            "attribute": "tap_increment_percent",
+            "condition": "== 2.5 %",
+            "verdict": "missing",
+            "why": "not stated in the submittal",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R38",
+      "claim": "HIGH VOLTAGE COMPARTMENT",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6",
+          "quote": "HIGH VOLTAGE COMPARTMENT",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions compartment, high on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R38",
+        "locator": "2.6",
+        "conditions": [
+          {
+            "cid": "R38a",
+            "attribute": "high_voltage_compartment",
+            "condition": "all of: high, voltage, compartment",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions compartment, high on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R39",
+      "claim": "Terminations as described in the specification",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A (Terminations)",
+          "quote": "A. Terminations:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R39",
+        "locator": "2.6.A (Terminations)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R40",
+      "claim": "Terminations shall be dead front construction",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A.1",
+          "quote": "Terminations shall be dead front construction",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 4,
+          "locator": "",
+          "quote": "Dead-front\u2014loop or radial feed",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered Dead-front\u2014loop or radial feed Dead-front\u2014loop or radial feed meets all of: dead front; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R40",
+        "locator": "2.6.A.1",
+        "conditions": [
+          {
+            "cid": "R40a",
+            "attribute": "termination_construction",
+            "condition": "all of: dead front",
+            "verdict": "complies",
+            "why": "offered Dead-front\u2014loop or radial feed Dead-front\u2014loop or radial feed meets all of: dead front",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "Dead-front\u2014loop or radial feed",
+              "page": 4,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R41",
+      "claim": "Transformer to be loop feed with (3) 2\u2011position switches, provide bushing well inserts and insulated caps for unused loop feed",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A.2",
+          "quote": "Transformer to be loop feed with (3) 2 position switches. Provide bushing well inserts and insulated caps for unused loop feed",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 6,
+          "locator": "",
+          "quote": "200 A (15, 25 kV) bushing inserts",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions switch, loop, feed on page(s) [1, 2, 4, 6, 8]; no value found, but the submittal mentions switch, position, loop on page(s) [1, 2, 4, 6, 8, 10]; the evidence shows inserts but does not mention insulated caps; nothing contradicts it, a person decides",
+      "data": {
+        "req_id": "R41",
+        "locator": "2.6.A.2",
+        "conditions": [
+          {
+            "cid": "R41a",
+            "attribute": "loop_feed_switch_count",
+            "condition": "== 3",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions switch, loop, feed on page(s) [1, 2, 4, 6, 8]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "no"
+            }
+          },
+          {
+            "cid": "R41b",
+            "attribute": "loop_feed_switch_type",
+            "condition": "all of: 2 position",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions switch, position, loop on page(s) [1, 2, 4, 6, 8, 10]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "no"
+            }
+          },
+          {
+            "cid": "R41c",
+            "attribute": "bushing_well_features",
+            "condition": "all of: inserts, insulated caps",
+            "verdict": "unclear",
+            "why": "the evidence shows inserts but does not mention insulated caps; nothing contradicts it, a person decides",
+            "offered": {
+              "values": [
+                "bushing inserts"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "200 A (15, 25 kV) bushing inserts",
+              "page": 6,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R42",
+      "claim": "Bushing wells shall be externally clamped and externally removable",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A.3",
+          "quote": "Bushing wells shall be externally clamped and externally removable",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions bushing, removable, well on page(s) [1, 2, 5, 6, 7, 10]",
+      "data": {
+        "req_id": "R42",
+        "locator": "2.6.A.3",
+        "conditions": [
+          {
+            "cid": "R42a",
+            "attribute": "bushing_well_mounting",
+            "condition": "all of: externally clamped, externally removable",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions bushing, removable, well on page(s) [1, 2, 5, 6, 7, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R43",
+      "claim": "Provide one set of load break bushings and one load break feed\u2011thru insert for each phase.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A.4",
+          "quote": "Provide 1 set of load break bushings and 1 load break feed-thru insert",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions bushings, break, feed on page(s) [1, 2, 4, 5, 6, 7]",
+      "data": {
+        "req_id": "R43",
+        "locator": "2.6.A.4",
+        "conditions": [
+          {
+            "cid": "R43a",
+            "attribute": "load_break_components",
+            "condition": "all of: load break, bushings, feed\u2011thru, insert",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions bushings, break, feed on page(s) [1, 2, 4, 5, 6, 7]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R44",
+      "claim": "Mount lightning arrestors to one side and phase conductor elbows to the other side.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A.5",
+          "quote": "Mount lightning arrestors to one side and phase conductor elbows to other side",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions phase, mounting, conductor on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R44",
+        "locator": "2.6.A.5",
+        "conditions": [
+          {
+            "cid": "R44a",
+            "attribute": "mounting_items",
+            "condition": "all of: lightning arrestors, phase conductor elbows",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions phase, mounting, conductor on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R45",
+      "claim": "Provide surge arrestors as shown on the plans and specifications.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.A.6",
+          "quote": "Provide surge arrestors as shown on the plans and specifications",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 6,
+          "locator": "",
+          "quote": "Distribution-, intermediate-, or station-class surge arresters",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Distribution-, intermediate-, or station-class surge arresters'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R45",
+        "locator": "2.6.A.6",
+        "conditions": [
+          {
+            "cid": "R45a",
+            "attribute": "surge_arrestors",
+            "condition": "all of: surge arrestors",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Distribution-, intermediate-, or station-class surge arresters'",
+            "offered": {
+              "values": [
+                "surge arresters"
+              ],
+              "unit": null,
+              "selected": null,
+              "quote": "Distribution-, intermediate-, or station-class surge arresters",
+              "page": 6,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R46",
+      "claim": "High voltage switch shall meet the specifications outlined in this section.",
+      "status": "unclear",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.B (High Voltage Switch)",
+          "quote": "B. High Voltage Switch:",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 6,
+          "locator": "",
+          "quote": "One, two, or three On/Off loadbreak switches",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered On/Off loadbreak switches One, two, or three On/Off loadbreak switches does not meet all of: high voltage switch; the expected words are missing from the quote but nothing contradicts the requirement",
+      "data": {
+        "req_id": "R46",
+        "locator": "2.6.B (High Voltage Switch)",
+        "conditions": [
+          {
+            "cid": "R46a",
+            "attribute": "high_voltage_switch",
+            "condition": "all of: high voltage switch",
+            "verdict": "unclear",
+            "why": "offered On/Off loadbreak switches One, two, or three On/Off loadbreak switches does not meet all of: high voltage switch; the expected words are missing from the quote but nothing contradicts the requirement",
+            "offered": {
+              "values": [
+                "On/Off loadbreak switches",
+                "Four-position loadbreak V-blade switch",
+                "T-blade switch"
+              ],
+              "unit": null,
+              "selected": null,
+              "quote": "One, two, or three On/Off loadbreak switches",
+              "page": 6,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R47",
+      "claim": "Provide a load break, gang\u2011operated, oil\u2011immersed switch with an eye for hot\u2011stick operation.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.B.1",
+          "quote": "Provide load break, gang operated, oil immersed switch, with eye for hot stick operation",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions switch, break, gang on page(s) [1, 2, 5, 6, 7, 8]",
+      "data": {
+        "req_id": "R47",
+        "locator": "2.6.B.1",
+        "conditions": [
+          {
+            "cid": "R47a",
+            "attribute": "switch_type",
+            "condition": "all of: load break, gang operated, oil immersed, hot\u2011stick",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions switch, break, gang on page(s) [1, 2, 5, 6, 7, 8]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R48",
+      "claim": "The switch shall be a two\u2011position OFF\u2011ON device.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.B.2",
+          "quote": "Switch shall be 2-position OFF-ON",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions switch, position on page(s) [1, 2, 6, 8, 10]",
+      "data": {
+        "req_id": "R48",
+        "locator": "2.6.B.2",
+        "conditions": [
+          {
+            "cid": "R48a",
+            "attribute": "switch_position",
+            "condition": "all of: 2\u2011position, OFF\u2011ON",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions switch, position on page(s) [1, 2, 6, 8, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R49",
+      "claim": "The switch shall be a stacked\u2011deck, spring\u2011loaded cam, rotary\u2011operated unit.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.B.3",
+          "quote": "Switch shall be stacked deck, spring loaded cam, rotary operated",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions switch, stacked on page(s) [1, 2, 6, 7, 8]",
+      "data": {
+        "req_id": "R49",
+        "locator": "2.6.B.3",
+        "conditions": [
+          {
+            "cid": "R49a",
+            "attribute": "switch_mechanism",
+            "condition": "all of: stacked deck, spring loaded cam, rotary operated",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions switch, stacked on page(s) [1, 2, 6, 7, 8]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R50",
+      "claim": "High Voltage Fusing heading",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.C (High Voltage Fusing)",
+          "quote": "C. High Voltage Fusing:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R50",
+        "locator": "2.6.C (High Voltage Fusing)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R51",
+      "claim": "Fuses shall have continuous current ratings sized per manufacturer's recommendations for indicated kVA, impedance, and primary voltage.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.C.1",
+          "quote": "Fuses shall have continuous current ratings sized per manufacturer's recommendations for indicated kVA, impedance, and primary voltage.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R51",
+        "locator": "2.6.C.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R52",
+      "claim": "Current limiting fuses shall be sized for sufficient duty for installation on the campus system.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.C.2",
+          "quote": "Current limiting fuses shall be sized for sufficient duty for installation on the campus system.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R52",
+        "locator": "2.6.C.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R53",
+      "claim": "Provide pentahead enclosure security.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.6.D",
+          "quote": "Provide pentahead enclosure security.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R53",
+        "locator": "2.6.D",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R54",
+      "claim": "LOW VOLTAGE TERMINATIONS AND EQUIPMENT",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7",
+          "quote": "LOW VOLTAGE TERMINATIONS AND EQUIPMENT",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R54",
+        "locator": "2.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R55",
+      "claim": "Bushings shall be molded epoxy.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.A",
+          "quote": "Bushings shall be molded epoxy.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R55",
+        "locator": "2.7.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R56",
+      "claim": "Externally clamped blade type spade terminals with 6\u2011hole NEMA spacing must be provided.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.B",
+          "quote": "Externally clamped, blade type spade terminals with 6 hole NEMA spacing.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 6,
+          "locator": "",
+          "quote": "Low-voltage 6-, 8-holes spade",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Low-voltage 6-, 8-holes spade'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R56",
+        "locator": "2.7.B",
+        "conditions": [
+          {
+            "cid": "R56a",
+            "attribute": "terminal_type",
+            "condition": "all of: externally clamped, blade type, spade terminals, 6 hole, NEMA spacing",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Low-voltage 6-, 8-holes spade'",
+            "offered": {
+              "values": [
+                "Low-voltage 6\u2011hole spade"
+              ],
+              "unit": "hole",
+              "selected": null,
+              "quote": "Low-voltage 6-, 8-holes spade",
+              "page": 6,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R57",
+      "claim": "Low voltage neutral bushing must be fully insulated",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.C",
+          "quote": "Low voltage neutral bushing shall be fully insulated",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 5,
+          "locator": "",
+          "quote": "Delta\u2013Wye: Low-voltage neutral will be a fully insulated X0 bushing with removable ground strap",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered fully insulated X0 bushing Delta\u2013Wye: Low-voltage neutral will be a fully insulated X0 bushing with removable ground strap meets all of: insulated; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R57",
+        "locator": "2.7.C",
+        "conditions": [
+          {
+            "cid": "R57a",
+            "attribute": "neutral_bushing_insulation",
+            "condition": "all of: insulated",
+            "verdict": "complies",
+            "why": "offered fully insulated X0 bushing Delta\u2013Wye: Low-voltage neutral will be a fully insulated X0 bushing with removable ground strap meets all of: insulated",
+            "offered": {
+              "values": [
+                "fully insulated X0 bushing"
+              ],
+              "unit": null,
+              "selected": null,
+              "quote": "Delta\u2013Wye: Low-voltage neutral will be a fully insulated X0 bushing with removable ground strap",
+              "page": 5,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R58",
+      "claim": "Connect to adjacent ground pad on tank using a detachable strap",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.C.1",
+          "quote": "Connect to adjacent ground pad on tank with detachable strap",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 6,
+          "locator": "",
+          "quote": "Ground connectors",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Ground connectors'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R58",
+        "locator": "2.7.C.1",
+        "conditions": [
+          {
+            "cid": "R58a",
+            "attribute": "ground_connection_method",
+            "condition": "all of: detachable, strap",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Ground connectors'",
+            "offered": {
+              "values": [
+                "Ground connectors"
+              ],
+              "unit": null,
+              "selected": null,
+              "quote": "Ground connectors",
+              "page": 6,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R59",
+      "claim": "Accessories heading (no specific condition)",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D (Accessories)",
+          "quote": "D. Accessories:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R59",
+        "locator": "2.7.D (Accessories)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R60",
+      "claim": "Each transformer shall be equipped with the following items.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1 (Each transformer shall be equipped with the following)",
+          "quote": "Each transformer shall be equipped with the following:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R60",
+        "locator": "2.7.D.1 (Each transformer shall be equipped with the following)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R61",
+      "claim": "Provide a dial type thermometer for indicating top liquid temperature.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1.a",
+          "quote": "Dial type thermometer for indicating top liquid temperature.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions dial, thermometer on page(s) [6]",
+      "data": {
+        "req_id": "R61",
+        "locator": "2.7.D.1.a",
+        "conditions": [
+          {
+            "cid": "R61a",
+            "attribute": "thermometer_type",
+            "condition": "all of: dial, type, thermometer",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions dial, thermometer on page(s) [6]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R62",
+      "claim": "Provide a globe valve that serves as drain valve, bottom filler plug connection, and liquid sampling valve.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1.b",
+          "quote": "Globe valve to serve as drain valve, bottom filler plug connection, and liquid sampling valve.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions valve, globe on page(s) [5, 6]",
+      "data": {
+        "req_id": "R62",
+        "locator": "2.7.D.1.b",
+        "conditions": [
+          {
+            "cid": "R62a",
+            "attribute": "valve_type",
+            "condition": "all of: globe, valve",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions valve, globe on page(s) [5, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R63",
+      "claim": "Globe valve for top filter plug connection and vacuum pump connection.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1.c",
+          "quote": "Globe valve for top filter plug connection and vacuum pump connection.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R63",
+        "locator": "2.7.D.1.c",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R64",
+      "claim": "Provide a pressure vacuum gauge as specified.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1.d",
+          "quote": "d. Pressure vacuum gauge.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R64",
+        "locator": "2.7.D.1.d",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R65",
+      "claim": "Provide a magnetic liquid-level indicator as specified.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1.e",
+          "quote": "e. Magnetic liquid-level indicator.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R65",
+        "locator": "2.7.D.1.e",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R66",
+      "claim": "Include a spare fuse pocket with one complete set of fuses.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.1.f",
+          "quote": "f. Spare fuse pocket with 1 complete set of fuses.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R66",
+        "locator": "2.7.D.1.f",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R67",
+      "claim": "Install a pressure relief device as specified.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.2",
+          "quote": "2. Pressure relief device.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R67",
+        "locator": "2.7.D.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R68",
+      "claim": "Mount a stainless steel nameplate in the low\u2011voltage compartment containing the required information.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.3",
+          "quote": "3. Stainless steel nameplate mounted in low-voltage compartment with the following information:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R68",
+        "locator": "2.7.D.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R69",
+      "claim": "Nameplate must show serial number and style number.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.3.a",
+          "quote": "a. Serial number and style number.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R69",
+        "locator": "2.7.D.3.a",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R70",
+      "claim": "Nameplate must include a graphic representation of high\u2011voltage and low\u2011voltage connections.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 3,
+          "locator": "2.7.D.3.b",
+          "quote": "b. Graphic representation of high-voltage and low-voltage connections.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R70",
+        "locator": "2.7.D.3.b",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R71",
+      "claim": "Transformer kVA ratings for all cooling class ratings and temperature rises",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.c",
+          "quote": "kVA ratings at all cooling class ratings and temperature rises",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R71",
+        "locator": "2.7.D.3.c",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R72",
+      "claim": "Transformer impedance at 55\u00b0C base kVA rating",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.d",
+          "quote": "Transformer impedance at 55\u00b0C base kVA rating",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R72",
+        "locator": "2.7.D.3.d",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R73",
+      "claim": "Tap changer positions, voltages and full load currents at each tap setting",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.e",
+          "quote": "Tap changer positions, voltages and full load currents at each tap setting",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R73",
+        "locator": "2.7.D.3.e",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R74",
+      "claim": "Low voltage rating and full load current",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.f",
+          "quote": "Low voltage rating and full load current",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R74",
+        "locator": "2.7.D.3.f",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R75",
+      "claim": "Gallons of liquid in tank and radiators",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.g",
+          "quote": "Gallons of liquid in tank and radiators",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R75",
+        "locator": "2.7.D.3.g",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R76",
+      "claim": "Maximum allowable pressure on tank",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.h",
+          "quote": "Maximum allowable pressure on tank",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R76",
+        "locator": "2.7.D.3.h",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R77",
+      "claim": "Transformer weight with and without oil",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.i",
+          "quote": "Transformer weight with and without oil",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R77",
+        "locator": "2.7.D.3.i",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R78",
+      "claim": "Listing as non-PCB transformer.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.D.3.j",
+          "quote": "j. Listing as non-PCB transformer.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions transformer, listing on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R78",
+        "locator": "2.7.D.3.j",
+        "conditions": [
+          {
+            "cid": "R78a",
+            "attribute": "listing",
+            "condition": "all of: non-PCB, transformer",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions transformer, listing on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R79",
+      "claim": "Labeling:",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.E (Labeling)",
+          "quote": "E. Labeling:",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R79",
+        "locator": "2.7.E (Labeling)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R80",
+      "claim": "Provide warning label on outside high voltage compartment door and danger label on inside low voltage compartment door.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.7.E.1",
+          "quote": "1. Provide warning label on outside high voltage compartment door and danger label on inside low voltage compartment door.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions high, labels, warning on page(s) [1, 2, 5, 6, 7, 8]",
+      "data": {
+        "req_id": "R80",
+        "locator": "2.7.E.1",
+        "conditions": [
+          {
+            "cid": "R80a",
+            "attribute": "labels",
+            "condition": "all of: warning, danger, high voltage, low voltage",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions high, labels, warning on page(s) [1, 2, 5, 6, 7, 8]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R81",
+      "claim": "2.8 HARDWARE",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.8",
+          "quote": "2.8 HARDWARE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R81",
+        "locator": "2.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R82",
+      "claim": "Provide hardware, including bolts, fasteners, caps, plugs, etc. of corrosion resistant materials or plated with corrosion resistant materials.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.8.A",
+          "quote": "Provide hardware, including bolts, fasteners, caps, plugs, etc. of corrosion resistant materials or plated with corrosion resistant materials.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "eaton-padmount-catalog",
+          "page": 5,
+          "locator": "",
+          "quote": "Stainless steel cabinet hinges and mounting studs",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'Stainless steel cabinet hinges and mounting studs'; product family and optional features have no selected model for this project",
+      "data": {
+        "req_id": "R82",
+        "locator": "2.8.A",
+        "conditions": [
+          {
+            "cid": "R82a",
+            "attribute": "material",
+            "condition": "one of: corrosion resistant, plated",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'Stainless steel cabinet hinges and mounting studs'",
+            "offered": {
+              "values": [
+                "Stainless steel"
+              ],
+              "unit": null,
+              "selected": null,
+              "quote": "Stainless steel cabinet hinges and mounting studs",
+              "page": 5,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Supplier: provide the selected model, option schedule, and project submittal before approval"
+      }
+    },
+    {
+      "id": "F-R83",
+      "claim": "2.9 TESTING",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9",
+          "quote": "2.9 TESTING",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R83",
+        "locator": "2.9",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R84",
+      "claim": "Report of transformer tests shall be submitted for each transformer",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.A",
+          "quote": "Report of transformer tests shall be submitted for each transformer",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R84",
+        "locator": "2.9.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R85",
+      "claim": "Complete all tests for liquid filled transformers noted in spec section 26 08 12.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B",
+          "quote": "Complete all tests for liquid filled transformers noted in spec section 26 08 12.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions transformer, test, liquid on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R85",
+        "locator": "2.9.B",
+        "conditions": [
+          {
+            "cid": "R85a",
+            "attribute": "test_scope",
+            "condition": "all of: liquid, filled, transformer",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions transformer, test, liquid on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R86",
+      "claim": "Perform the standard ANSI tests on the transformer.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.1",
+          "quote": "1. Standard ANSI tests.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions test, ansi on page(s) [1, 3, 6, 7, 8, 9]",
+      "data": {
+        "req_id": "R86",
+        "locator": "2.9.B.1",
+        "conditions": [
+          {
+            "cid": "R86a",
+            "attribute": "test_type",
+            "condition": "all of: ansi",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions test, ansi on page(s) [1, 3, 6, 7, 8, 9]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R87",
+      "claim": "Measure resistance of windings on rated voltage tap and at tap extremes for one transformer of the ordered rating.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.2",
+          "quote": "2. Resistance measurements of windings on rated voltage tap of each transformer and at tap extremes of 1 transformer only of given rating on order.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions windings, measurement, resistance on page(s) [4, 7, 9, 10]",
+      "data": {
+        "req_id": "R87",
+        "locator": "2.9.B.2",
+        "conditions": [
+          {
+            "cid": "R87a",
+            "attribute": "measurement",
+            "condition": "all of: resistance, windings",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions windings, measurement, resistance on page(s) [4, 7, 9, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R88",
+      "claim": "Conduct ratio tests on rated voltage connections and on tap connections.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.3",
+          "quote": "3. Ratio tests on rated voltage connections and on tap connections.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions test, ratio on page(s) [1, 3, 6, 7, 8, 10]",
+      "data": {
+        "req_id": "R88",
+        "locator": "2.9.B.3",
+        "conditions": [
+          {
+            "cid": "R88a",
+            "attribute": "test_type",
+            "condition": "all of: ratio",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions test, ratio on page(s) [1, 3, 6, 7, 8, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R89",
+      "claim": "Perform phase\u2011relation and polarity tests on rated voltage connections.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.4",
+          "quote": "4. Phase-relation and polarity tests on rated voltage connections.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions phase, test, relation on page(s) [1, 2, 3, 4, 5, 6]",
+      "data": {
+        "req_id": "R89",
+        "locator": "2.9.B.4",
+        "conditions": [
+          {
+            "cid": "R89a",
+            "attribute": "test_type",
+            "condition": "all of: phase\u2011relation, polarity",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions phase, test, relation on page(s) [1, 2, 3, 4, 5, 6]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R90",
+      "claim": "Record no\u2011load losses and excitation current at rated voltage on rated voltage connections.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.5",
+          "quote": "5. No load losses and excitation current at rated voltage on rated voltage connections.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions measurement, losses, excitation on page(s) [9, 10]",
+      "data": {
+        "req_id": "R90",
+        "locator": "2.9.B.5",
+        "conditions": [
+          {
+            "cid": "R90a",
+            "attribute": "measurement",
+            "condition": "all of: no\u2011load, losses, excitation",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions measurement, losses, excitation on page(s) [9, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R91",
+      "claim": "Measure impedance and load losses at rated current on rated voltage connections of each transformer and on extremes of one unit of the ordered rating.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.6",
+          "quote": "6. Impedance and load losses at rated current on rated voltage connections of each transformer and on extremes of 1 unit only of given rating on order.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions impedance, measurement, losses on page(s) [3, 6, 7, 9, 10]",
+      "data": {
+        "req_id": "R91",
+        "locator": "2.9.B.6",
+        "conditions": [
+          {
+            "cid": "R91a",
+            "attribute": "measurement",
+            "condition": "all of: impedance, load, losses",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions impedance, measurement, losses on page(s) [3, 6, 7, 9, 10]",
+            "offered": {
+              "values": [],
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "F-R92",
+      "claim": "Applied and induced potential tests must be performed as specified.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.7",
+          "quote": "Applied and induced potential tests.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R92",
+        "locator": "2.9.B.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R93",
+      "claim": "Regulation and efficiency at rated load and voltage must meet the specified criteria.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.8",
+          "quote": "Regulation and efficiency at rated load and voltage.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R93",
+        "locator": "2.9.B.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R94",
+      "claim": "Insulation resistance tests (high voltage to ground, low voltage to ground, high voltage to low voltage) must be conducted.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.B.9",
+          "quote": "Insulation resistance tests (high voltage to ground, low voltage to ground, high voltage to low voltage).",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R94",
+        "locator": "2.9.B.9",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "F-R95",
+      "claim": "Temperature test shall be made on one unit only of transformers of the given rating after installation.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "calpoly-261219-complete",
+          "page": 4,
+          "locator": "2.9.C",
+          "quote": "Temperature test or tests shall be made on 1 unit only of transformers covered by these specifications of given rating, provided that test data is not available from records of temperature tests on duplicate or essentially duplicate transformer.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R95",
+        "locator": "2.9.C",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-R01",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R02",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R04",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R05",
+      "reason": "numeric requirement has no comparison target; engineer must read the specification; scheduled requirement has no verified schedule value"
+    },
+    {
+      "finding_id": "F-R06",
+      "reason": "offered 2400\u201346,000 V Primary voltage 2400\u201346,000 V does not meet all of: as shown on plans; the expected words are missing from the quote but nothing contradicts the requirement"
+    },
+    {
+      "finding_id": "F-R09",
+      "reason": "offered 2.70\u20135.75; 5.75 Impedance voltage ... 2.70\u20135.75 meets all of: impedance; the quote was shortened, confirm on the page"
+    },
+    {
+      "finding_id": "F-R10",
+      "reason": "options 65\u00b0C \u00b0C, 55\u00b0C \u00b0C, 65 \u00b0C, 75\u00b0C \u00b0C offered, only some meet 55\u201365 \u00b0C; the selected option is not marked"
+    },
+    {
+      "finding_id": "F-R11",
+      "reason": "model judgement on verified quote: 'compartmental type transformer'"
+    },
+    {
+      "finding_id": "F-R13",
+      "reason": "no value found, but the submittal mentions compartmental, design, features on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R14",
+      "reason": "model judgement on verified quote: 'Pressurizing the tank to 7 psig ensures a complete seal'"
+    },
+    {
+      "finding_id": "F-R17",
+      "reason": "no value found, but the submittal mentions unit, integral, assembly on page(s) [3, 5, 6, 7, 8, 9]"
+    },
+    {
+      "finding_id": "F-R18",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R19",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R20",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R21",
+      "reason": "model judgement on verified quote: 'Three-point latching door for security'"
+    },
+    {
+      "finding_id": "F-R22",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R23",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R24",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R25",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R26",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R27",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R28",
+      "reason": "offered 360 \u00b0C meets >= 300 \u00b0C; offered Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC Envirotemp\u2122 FR3\u2122 fluid ... \u201cLess-Flammable\u201d per NEC meets all of: less, flammable; the quote was shortened, confirm on the page; offered Envirotemp\u2122 FR3\u2122 fluid ... dielectric Envirotemp\u2122 FR3\u2122 fluid ... dielectric meets all of: dielectric; the quote was shortened, confirm on the page; offered non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: biodegradable; offered non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid non-toxic, biodegradable Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: nontoxic; offered Envirotemp\u2122 FR3\u2122 dielectric fluid Envirotemp\u2122 FR3\u2122 dielectric fluid meets all of: Envirotemp, FR3"
+    },
+    {
+      "finding_id": "F-R29",
+      "reason": "model judgement on verified quote: 'The three-legged, step-lap mitered core construction'"
+    },
+    {
+      "finding_id": "F-R31",
+      "reason": "model judgement on verified quote: 'grain-oriented silicon steel'"
+    },
+    {
+      "finding_id": "F-R32",
+      "reason": "no value found, but the submittal mentions core, legged, assembly on page(s) [1, 7, 9]"
+    },
+    {
+      "finding_id": "F-R33",
+      "reason": "no value found, but the submittal mentions insulation, lead, insulated on page(s) [3, 5, 7, 8, 9, 10]"
+    },
+    {
+      "finding_id": "F-R34",
+      "reason": "no value found, but the submittal mentions changer on page(s) [1, 2, 6]"
+    },
+    {
+      "finding_id": "F-R35",
+      "reason": "no value found, but the submittal mentions changer, operation on page(s) [1, 2, 6, 8]"
+    },
+    {
+      "finding_id": "F-R36",
+      "reason": "no value found, but the submittal mentions changer on page(s) [1, 2, 6]"
+    },
+    {
+      "finding_id": "F-R37",
+      "reason": "only partly stated: offered 5 meets == 5; not stated in the submittal"
+    },
+    {
+      "finding_id": "F-R38",
+      "reason": "no value found, but the submittal mentions compartment, high on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R39",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R41",
+      "reason": "no value found, but the submittal mentions switch, loop, feed on page(s) [1, 2, 4, 6, 8]; no value found, but the submittal mentions switch, position, loop on page(s) [1, 2, 4, 6, 8, 10]; the evidence shows inserts but does not mention insulated caps; nothing contradicts it, a person decides"
+    },
+    {
+      "finding_id": "F-R42",
+      "reason": "no value found, but the submittal mentions bushing, removable, well on page(s) [1, 2, 5, 6, 7, 10]"
+    },
+    {
+      "finding_id": "F-R43",
+      "reason": "no value found, but the submittal mentions bushings, break, feed on page(s) [1, 2, 4, 5, 6, 7]"
+    },
+    {
+      "finding_id": "F-R44",
+      "reason": "no value found, but the submittal mentions phase, mounting, conductor on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R45",
+      "reason": "model judgement on verified quote: 'Distribution-, intermediate-, or station-class surge arresters'"
+    },
+    {
+      "finding_id": "F-R46",
+      "reason": "offered On/Off loadbreak switches One, two, or three On/Off loadbreak switches does not meet all of: high voltage switch; the expected words are missing from the quote but nothing contradicts the requirement"
+    },
+    {
+      "finding_id": "F-R47",
+      "reason": "no value found, but the submittal mentions switch, break, gang on page(s) [1, 2, 5, 6, 7, 8]"
+    },
+    {
+      "finding_id": "F-R48",
+      "reason": "no value found, but the submittal mentions switch, position on page(s) [1, 2, 6, 8, 10]"
+    },
+    {
+      "finding_id": "F-R49",
+      "reason": "no value found, but the submittal mentions switch, stacked on page(s) [1, 2, 6, 7, 8]"
+    },
+    {
+      "finding_id": "F-R50",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R51",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R52",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R53",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R54",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R55",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R56",
+      "reason": "model judgement on verified quote: 'Low-voltage 6-, 8-holes spade'"
+    },
+    {
+      "finding_id": "F-R58",
+      "reason": "model judgement on verified quote: 'Ground connectors'"
+    },
+    {
+      "finding_id": "F-R59",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R60",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R61",
+      "reason": "no value found, but the submittal mentions dial, thermometer on page(s) [6]"
+    },
+    {
+      "finding_id": "F-R62",
+      "reason": "no value found, but the submittal mentions valve, globe on page(s) [5, 6]"
+    },
+    {
+      "finding_id": "F-R63",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R64",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R65",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R66",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R67",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R68",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R69",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R70",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R71",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R72",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R73",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R74",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R75",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R76",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R77",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R78",
+      "reason": "no value found, but the submittal mentions transformer, listing on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R79",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R80",
+      "reason": "no value found, but the submittal mentions high, labels, warning on page(s) [1, 2, 5, 6, 7, 8]"
+    },
+    {
+      "finding_id": "F-R81",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R82",
+      "reason": "model judgement on verified quote: 'Stainless steel cabinet hinges and mounting studs'"
+    },
+    {
+      "finding_id": "F-R83",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R84",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R85",
+      "reason": "no value found, but the submittal mentions transformer, test, liquid on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R86",
+      "reason": "no value found, but the submittal mentions test, ansi on page(s) [1, 3, 6, 7, 8, 9]"
+    },
+    {
+      "finding_id": "F-R87",
+      "reason": "no value found, but the submittal mentions windings, measurement, resistance on page(s) [4, 7, 9, 10]"
+    },
+    {
+      "finding_id": "F-R88",
+      "reason": "no value found, but the submittal mentions test, ratio on page(s) [1, 3, 6, 7, 8, 10]"
+    },
+    {
+      "finding_id": "F-R89",
+      "reason": "no value found, but the submittal mentions phase, test, relation on page(s) [1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "finding_id": "F-R90",
+      "reason": "no value found, but the submittal mentions measurement, losses, excitation on page(s) [9, 10]"
+    },
+    {
+      "finding_id": "F-R91",
+      "reason": "no value found, but the submittal mentions impedance, measurement, losses on page(s) [3, 6, 7, 9, 10]"
+    },
+    {
+      "finding_id": "F-R92",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R93",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R94",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "F-R95",
+      "reason": "requirement could not be turned into a checkable condition"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "tokens_in": 59577,
+        "tokens_out": 17498,
+        "cost_usd": 0.019435,
+        "calls": 40
+      }
+    ],
+    "latency_ms": 435300,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 949,
+        "tokens_out": 340,
+        "ms": 1591,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "retry omitted spec clauses R01, R02, R04",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 781,
+        "tokens_out": 297,
+        "ms": 1184,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "retry omitted spec clauses R05, R06",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 738,
+        "tokens_out": 320,
+        "ms": 981,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 950,
+        "tokens_out": 878,
+        "ms": 2254,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 980,
+        "tokens_out": 64,
+        "ms": 632,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "retry omitted spec clauses R15, R16, R17",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 793,
+        "tokens_out": 465,
+        "ms": 1232,
+        "ok": true
+      },
+      {
+        "step": 7,
+        "purpose": "retry omitted spec clauses R18, R19, R20",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 796,
+        "tokens_out": 196,
+        "ms": 984,
+        "ok": true
+      },
+      {
+        "step": 8,
+        "purpose": "retry omitted spec clauses R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 712,
+        "tokens_out": 205,
+        "ms": 918,
+        "ok": true
+      },
+      {
+        "step": 9,
+        "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 968,
+        "tokens_out": 542,
+        "ms": 1573,
+        "ok": true
+      },
+      {
+        "step": 10,
+        "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 942,
+        "tokens_out": 613,
+        "ms": 10043,
+        "ok": true
+      },
+      {
+        "step": 11,
+        "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 988,
+        "tokens_out": 925,
+        "ms": 7655,
+        "ok": true
+      },
+      {
+        "step": 12,
+        "purpose": "retry omitted spec clauses R39",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 696,
+        "tokens_out": 133,
+        "ms": 8940,
+        "ok": true
+      },
+      {
+        "step": 13,
+        "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 983,
+        "tokens_out": 834,
+        "ms": 6397,
+        "ok": true
+      },
+      {
+        "step": 14,
+        "purpose": "structure spec requirements R50, R51, R52, R53, R54, R55, R56",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 968,
+        "tokens_out": 65,
+        "ms": 8847,
+        "ok": true
+      },
+      {
+        "step": 15,
+        "purpose": "retry omitted spec clauses R50, R51, R52",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 805,
+        "tokens_out": 414,
+        "ms": 1376,
+        "ok": true
+      },
+      {
+        "step": 16,
+        "purpose": "retry omitted spec clauses R53, R54, R55",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 775,
+        "tokens_out": 225,
+        "ms": 7222,
+        "ok": true
+      },
+      {
+        "step": 17,
+        "purpose": "retry omitted spec clauses R56",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 709,
+        "tokens_out": 281,
+        "ms": 849,
+        "ok": true
+      },
+      {
+        "step": 18,
+        "purpose": "structure spec requirements R57, R58, R59, R60, R61, R62, R63",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 968,
+        "tokens_out": 32,
+        "ms": 8089,
+        "ok": true
+      },
+      {
+        "step": 19,
+        "purpose": "retry omitted spec clauses R57, R58, R59",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 779,
+        "tokens_out": 338,
+        "ms": 1273,
+        "ok": true
+      },
+      {
+        "step": 20,
+        "purpose": "retry omitted spec clauses R60, R61, R62",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 805,
+        "tokens_out": 351,
+        "ms": 4258,
+        "ok": true
+      },
+      {
+        "step": 21,
+        "purpose": "retry omitted spec clauses R63",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 705,
+        "tokens_out": 152,
+        "ms": 4026,
+        "ok": true
+      },
+      {
+        "step": 22,
+        "purpose": "structure spec requirements R64, R65, R66, R67, R68, R69, R70",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 950,
+        "tokens_out": 408,
+        "ms": 4520,
+        "ok": true
+      },
+      {
+        "step": 23,
+        "purpose": "structure spec requirements R71, R72, R73, R74, R75, R76, R77",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 963,
+        "tokens_out": 510,
+        "ms": 7872,
+        "ok": true
+      },
+      {
+        "step": 24,
+        "purpose": "structure spec requirements R78, R79, R80, R81, R82, R83, R84",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 951,
+        "tokens_out": 66,
+        "ms": 9770,
+        "ok": true
+      },
+      {
+        "step": 25,
+        "purpose": "retry omitted spec clauses R78, R79, R80",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 789,
+        "tokens_out": 375,
+        "ms": 6157,
+        "ok": true
+      },
+      {
+        "step": 26,
+        "purpose": "retry omitted spec clauses R81, R82, R83",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 783,
+        "tokens_out": 284,
+        "ms": 3944,
+        "ok": true
+      },
+      {
+        "step": 27,
+        "purpose": "retry omitted spec clauses R84",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 701,
+        "tokens_out": 98,
+        "ms": 5311,
+        "ok": true
+      },
+      {
+        "step": 28,
+        "purpose": "structure spec requirements R85, R86, R87, R88, R89, R90, R91",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 999,
+        "tokens_out": 683,
+        "ms": 4863,
+        "ok": true
+      },
+      {
+        "step": 29,
+        "purpose": "structure spec requirements R92, R93, R94, R95",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 883,
+        "tokens_out": 343,
+        "ms": 6430,
+        "ok": true
+      },
+      {
+        "step": 30,
+        "purpose": "read submittal: R03a, R05a, R06a, R07a, R08a, R09a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3454,
+        "tokens_out": 1048,
+        "ms": 27140,
+        "ok": true
+      },
+      {
+        "step": 31,
+        "purpose": "read submittal: R10a, R11a, R12a, R13a, R14a, R15a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3170,
+        "tokens_out": 734,
+        "ms": 29165,
+        "ok": true
+      },
+      {
+        "step": 32,
+        "purpose": "read submittal: R16a, R17a, R21a, R28a, R28b, R28c",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3251,
+        "tokens_out": 627,
+        "ms": 29569,
+        "ok": true
+      },
+      {
+        "step": 33,
+        "purpose": "read submittal: R28d, R28e, R28f, R29a, R30a, R31a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 2780,
+        "tokens_out": 628,
+        "ms": 26010,
+        "ok": true
+      },
+      {
+        "step": 34,
+        "purpose": "read submittal: R32a, R33a, R34a, R35a, R36a, R37a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3092,
+        "tokens_out": 531,
+        "ms": 29824,
+        "ok": true
+      },
+      {
+        "step": 35,
+        "purpose": "read submittal: R37b, R38a, R40a, R41a, R41b, R41c",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3890,
+        "tokens_out": 620,
+        "ms": 31187,
+        "ok": true
+      },
+      {
+        "step": 36,
+        "purpose": "read submittal: R42a, R43a, R44a, R45a, R46a, R47a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 2848,
+        "tokens_out": 903,
+        "ms": 26014,
+        "ok": true
+      },
+      {
+        "step": 37,
+        "purpose": "read submittal: R48a, R49a, R56a, R57a, R58a, R61a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 2996,
+        "tokens_out": 363,
+        "ms": 24574,
+        "ok": true
+      },
+      {
+        "step": 38,
+        "purpose": "read submittal: R62a, R78a, R80a, R82a, R85a, R86a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 3033,
+        "tokens_out": 652,
+        "ms": 26098,
+        "ok": true
+      },
+      {
+        "step": 39,
+        "purpose": "read submittal: R87a, R88a, R89a, R90a, R91a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 2215,
+        "tokens_out": 234,
+        "ms": 20247,
+        "ok": true
+      },
+      {
+        "step": 40,
+        "purpose": "second look for not stated: R13a, R15a, R17a, R32a, R33a, R34a, R35a, R36a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 4039,
+        "tokens_out": 721,
+        "ms": 33355,
+        "ok": true
+      },
+      {
+        "step": 41,
+        "purpose": "second look for not stated: R37b, R38a, R41a, R41b, R42a, R43a, R44a, R47a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 91,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+      },
+      {
+        "step": 42,
+        "purpose": "second look for not stated: R48a, R49a, R61a, R62a, R78a, R80a, R85a, R86a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 85,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+      },
+      {
+        "step": 43,
+        "purpose": "second look for not stated: R87a, R88a, R89a, R90a, R91a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 84,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+      }
+    ]
+  }
+}

@@ -282,7 +282,8 @@ def _worker(job: dict, tool: str, kw: dict, llm: LLM | None, key: str, meta: dic
         res = _call(tool, kw, llm)
         out = res.model_dump(mode="json")
         if tool not in ("run_package_review", "find_products") and out.get("findings"):
-            out["result"]["follow_ups"] = [f.data for f in draft_follow_ups(out).findings]
+            project = kw.get("tag", "Project Alpha") if kw.get("schedule_path", "present") is None else "Project Alpha"
+            out["result"]["follow_ups"] = [f.data for f in draft_follow_ups(out, project=project).findings]
         meta.update(finished=_now(), seconds=round(time.time() - job["t0"]), cost_usd=res.run.cost_usd,
                     needs_human=len(res.needs_human), findings=len(res.findings))
         _save(key, meta, out)

@@ -1,5 +1,16 @@
 # Amber procurement specialists
 
+**Candidate status, 28 Nov 2026: hold for submission.** The Phase 1 missing-price,
+UPS comparator and switchgear-coverage failures have live reruns, and a clean
+archive completed the web upload, cited-page review and saved decision path.
+The first complete public transformer-section run exposed unsupported approvals
+from an unselected product-family catalog. A deterministic guard now sends
+such catalogs for a selected model and option schedule; the only whole-document
+post-fix result is a **replay** because Groq hit its daily token limit. The
+provisional labels have not had independent human review. See
+[`eval/phase2_real/RUNLOG.md`](eval/phase2_real/RUNLOG.md) for commands, costs,
+failures and the remaining gates. The 87/100 internal target is not earned.
+
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
 Procurement specialists for a construction or data-center project (all eight on the challenge's list), exposed as **MCP tools** so Amber (or any
@@ -154,11 +165,14 @@ From a fresh checkout with Python 3.11 or later (PowerShell):
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
-.venv\Scripts\python.exe -m pytest -q
 .venv\Scripts\python.exe -m amber.web
 ```
 
-Open http://127.0.0.1:8000. Without a key, use **Saved results** and **Delivery risk** to inspect findings,
+To verify the code after exploring the app, run
+`.venv\Scripts\python.exe -m pytest -q` (218 passed on the 28 Nov candidate;
+the complete suite took about 10 minutes on the project machine).
+
+Open http://127.0.0.1:8000. Without a working model, use **Saved results** and **Delivery risk** to inspect findings,
 source words, review actions and the case-file demo. A live submittal or bid reading needs a configured model.
 For a live first-upload example, copy `.env.example` to `.env`, add a free `GROQ_API_KEY` there, restart the page,
 then open **Check a submittal**. Upload both PDFs from `examples/judge_own_data/` (start with
@@ -166,6 +180,9 @@ then open **Check a submittal**. Upload both PDFs from `examples/judge_own_data/
 complete pair is committed so the first ten minutes do not depend on third-party downloads. Open a finding's
 **Compare side by side**, then record a decision in the review queue. A result takes model calls and may take
 several minutes on the free tier.
+An unselected family catalog is a screening input: provide the selected model
+and option schedule before using its claims to approve a purchase. A missing
+project drawing, price or supplier selection remains a review item.
 
 For MCP without a key, run `.venv\Scripts\python.exe scripts\demo_mcp_client.py`. For a live custom pair,
 call `check_submittal` with paths under `data/` and `schedule_path: null`; no Project Alpha tag or checklist is
