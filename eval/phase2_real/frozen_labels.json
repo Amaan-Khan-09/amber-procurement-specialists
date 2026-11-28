@@ -1,0 +1,38 @@
+{
+  "frozen_before_first_amber_run": "2026-11-28",
+  "reviewer": "Codex provisional source review; independent human review pending",
+  "scope": "Complete Cal Poly section 26 12 19 (original Division 26 PDF pages 210-214), compared with Eaton's complete 12-page family catalogue. These are public documents from different organizations; no project-specific Eaton offer or drawings are supplied. Labels describe what can be decided from these two documents, not an actual procurement approval.",
+  "source_versions": {
+    "spec": {"url": "https://afd.calpoly.edu/facilities/planning-capital-projects/construction-standard/docs/standard-specifications/division-26-electrical/division-26_electrical.pdf", "sha256_section": "905c0da5a08fd75ca516f1dbddd2d71064109a6358beb240784819e81b22496c", "page_mapping": "section page 1 = original PDF page 210"},
+    "supplier": {"url": "https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/cooper-power-series-transformers/three-phase-pad-mounted-compartmental-type-transformer-ca202003en.pdf", "sha256": "917d488efb7f78a9057ac74bf405bbdc68e3752b1ef7117b6debb08e06c466cd"}
+  },
+  "label_policy": "complies means the catalogue calls the feature standard or routine for every applicable unit. review means drawings, selected configuration, an offer, test report, or an engineer's interpretation is still needed. Other parsed clauses are not outcome-labeled and cannot be included in accuracy scoring.",
+  "labels": [
+    {"clause": 3, "spec_page": 2, "supplier_page": 1, "expected": "review", "reason": "Cooper Power series named, but acceptable manufacturer and or-equal status need engineer confirmation"},
+    {"clause": 5, "spec_page": 2, "supplier_page": 3, "expected": "review", "reason": "kVA is on missing project plans; catalogue lists many available ratings"},
+    {"clause": 7, "spec_page": 2, "supplier_page": 3, "expected": "review", "reason": "project BIL must be checked against a selected model and voltage"},
+    {"clause": 10, "spec_page": 2, "supplier_page": 4, "expected": "review", "reason": "tables show possible temperature ratings, not a selected unit"},
+    {"clause": 14, "spec_page": 2, "supplier_page": 7, "expected": "review", "reason": "catalogue distinguishes 7 psig without permanent distortion from 15 psig without rupture"},
+    {"clause": 15, "spec_page": 2, "supplier_page": 5, "expected": "review", "reason": "welded cover depends on unit size; size is not supplied"},
+    {"clause": 16, "spec_page": 2, "supplier_page": 7, "expected": "review", "reason": "spec calls for stainless construction; catalogue describes steel tank and stainless parts, selected construction unresolved"},
+    {"clause": 21, "spec_page": 2, "supplier_page": 5, "expected": "complies", "reason": "three-point latching door is a standard feature"},
+    {"clause": 24, "spec_page": 2, "supplier_page": 5, "expected": "complies", "reason": "pentahead captive bolt is a standard feature"},
+    {"clause": 26, "spec_page": 2, "supplier_page": 7, "expected": "complies", "reason": "finish section says it exceeds IEEE C57.12.28-2014"},
+    {"clause": 28, "spec_page": 2, "supplier_page": 7, "expected": "review", "reason": "FR3 with stated fire point is available alongside mineral oil; supplied fluid not selected"},
+    {"clause": 30, "spec_page": 2, "supplier_page": 4, "expected": "review", "reason": "copper and aluminium winding configurations are available; order selection absent"},
+    {"clause": 37, "spec_page": 3, "supplier_page": 2, "expected": "review", "reason": "five-position changer appears in a feature diagram but exact taps and selected unit unconfirmed"},
+    {"clause": 40, "spec_page": 3, "supplier_page": 5, "expected": "review", "reason": "catalogue lists both dead-front and live-front bushings"},
+    {"clause": 41, "spec_page": 3, "supplier_page": 6, "expected": "review", "reason": "loop feed and switch configuration are choices; order selection absent"},
+    {"clause": 53, "spec_page": 3, "supplier_page": 5, "expected": "complies", "reason": "pentahead captive bolt appears among standard tank and cabinet features"},
+    {"clause": 57, "spec_page": 3, "supplier_page": 5, "expected": "review", "reason": "fully insulated neutral is conditional on connection configuration"},
+    {"clause": 61, "spec_page": 3, "supplier_page": 6, "expected": "review", "reason": "thermometer appears among optional features"},
+    {"clause": 67, "spec_page": 3, "supplier_page": 5, "expected": "complies", "reason": "automatic pressure relief valve listed as standard"},
+    {"clause": 68, "spec_page": 3, "supplier_page": 7, "expected": "review", "reason": "stainless nameplate is in the optional feature continuation; exact selection absent"},
+    {"clause": 78, "spec_page": 4, "supplier_page": 7, "expected": "review", "reason": "non-PCB decal is an optional label; selected nameplate and label content unresolved"},
+    {"clause": 84, "spec_page": 4, "supplier_page": 10, "expected": "review", "reason": "routine testing is described, but a report for each ordered transformer is absent"},
+    {"clause": 88, "spec_page": 4, "supplier_page": 10, "expected": "complies", "reason": "ratio and tap-voltage testing is included in routine tests on each transformer"},
+    {"clause": 89, "spec_page": 4, "supplier_page": 10, "expected": "complies", "reason": "polarity and phase-relation testing is included in routine tests on each transformer"},
+    {"clause": 90, "spec_page": 4, "supplier_page": 10, "expected": "complies", "reason": "no-load loss and excitation current are in routine loss tests"},
+    {"clause": 91, "spec_page": 4, "supplier_page": 10, "expected": "complies", "reason": "impedance voltage and load loss are in routine loss tests"}
+  ]
+}
