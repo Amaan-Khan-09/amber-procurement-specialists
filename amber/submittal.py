@@ -44,6 +44,7 @@ Rules:
 - Where the clause says "as scheduled"/"scheduled on the drawings", take the value from the schedule row and set source "schedule".
 - A qualifier or test condition of another attribute ("at 30% voltage dip", "at 0.8 power factor", "at standby rating", "at full load") is NOT its own condition: keep it inside that attribute's name (e.g. "motor_starting_kva_at_30pct_dip").
 - Keep one electrical system together: voltage, phases and wires are ONE text condition (terms like ["277/480","3 phase","4 wire"], match "all"); frequency may be its own numeric condition. Starting-system voltage and electric/motor type are one text condition.
+- Preserve explicitly named materials, insulating/cooling fluids, winding metals and manufacturers as text terms. Do not replace a named product or material with only its generic properties.
 Reply with JSON: {"requirements": [{"req_id","locator","requirement":"plain words","quote","conditions":[...]}]}"""
 
 EXTRACT_SYSTEM = """You read excerpts of a supplier's product submittal and report what it states for each condition.
@@ -93,11 +94,22 @@ def _schedule_citation(cond: dict, row: dict, schedule_id: str) -> Citation | No
 
 
 REQ_CACHE = Path(os.getenv("AMBER_REQ_CACHE", Path(__file__).resolve().parents[1] / "data" / "requirements"))
+REQ_SCHEMA_VERSION = 2
 
 
 def _req_cache_file(spec_doc: docs.Document, row: dict, checklist) -> Path:
     """Structured requirements depend only on the spec, the equipment row and the checklist, so they are
     computed once and reused for every submittal checked against that spec."""
+    key = json.dumps([REQ_SCHEMA_VERSION, spec_doc.sha256, row, checklist], sort_keys=True, ensure_ascii=False)
+    return REQ_CACHE / (hashlib.sha256(key.encode()).hexdigest()[:16] + ".json")
+
+
+def _legacy_req_cache_file(spec_doc: docs.Document, row: dict, checklist) -> Path:
+    """The bundled case is deliberately model-free and replays its frozen v1 requirements.
+
+    Schema bumps must make live/custom reviews rebuild their requirements, but must not
+    make the no-key Project Alpha demo depend on a model call.
+    """
     key = json.dumps([spec_doc.sha256, row, checklist], sort_keys=True, ensure_ascii=False)
     return REQ_CACHE / (hashlib.sha256(key.encode()).hexdigest()[:16] + ".json")
 
@@ -107,6 +119,10 @@ def structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedul
     cf = _req_cache_file(spec_doc, row, checklist)
     if cf.exists():
         return json.loads(cf.read_text(encoding="utf-8"))["requirements"]
+    if not callable(getattr(llm, "json", None)):
+        legacy = _legacy_req_cache_file(spec_doc, row, checklist)
+        if legacy.exists():
+            return json.loads(legacy.read_text(encoding="utf-8"))["requirements"]
     out = _structure_requirements(llm, spec_doc, row, schedule_id, checklist)
     if out and all(r.get("conditions") for r in out):  # cache only a complete, error-free structuring
         REQ_CACHE.mkdir(parents=True, exist_ok=True)
@@ -248,12 +264,84 @@ def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
 
 CONFIG_CHARS = 3000
 _CONFIG_RX = re.compile(r"bill of materials?|\bbom\b|scope of supply|equipment list|feature code", re.I)
+_CONFIG_SIGNALS = (
+    re.compile(r"\b(?:purchase order|p\.?o\.?\s*(?:number|no\.?|#))\b", re.I),
+    re.compile(r"\b(?:approved submittal|customer approval|for approval)\b", re.I),
+    re.compile(r"\b(?:drawing number|dwg\.?\s*no\.?)\b", re.I),
+    re.compile(r"\b(?:standard features|included features)\b", re.I),
+)
 
 
 def _config_pages(doc: docs.Document, max_pages: int = 2) -> list[int]:
-    """Pages that list the supplied configuration (bill of material etc.): short, high-value, easy to miss."""
-    found = [p.number for p in doc.pages if p.text and len(p.text) < 6000 and _CONFIG_RX.search(p.text[:600])]
+    """Pages that identify the supplied configuration, not merely a product family.
+
+    Project drawings commonly carry a purchase order, approval block and
+    drawing number. Requiring two independent signals avoids treating an
+    ordinary brochure's standard-features page as the selected configuration.
+    """
+    found = []
+    for p in doc.pages:
+        if not p.text or len(p.text) >= 20000:
+            continue
+        signals = sum(bool(rx.search(p.text)) for rx in _CONFIG_SIGNALS)
+        if _CONFIG_RX.search(p.text) or signals >= 2:
+            found.append(p.number)
     return found[:max_pages]
+
+
+_CONFIG_CONFLICTS = (
+    (("stainless steel",), ("mild steel", "carbon steel")),
+    (("fr3", "envirotemp", "natural ester"), ("mineral oil", "silicone oil")),
+    (("copper winding", "copper windings"), ("aluminum winding", "aluminium winding")),
+)
+
+
+def _selected_configuration_fallback(c: dict, doc: docs.Document):
+    """Use only decisive facts from a clearly selected project configuration.
+
+    General keyword presence never becomes compliance here. An explicit
+    conflicting material/fluid can support a deviation; an unmapped dimension
+    on a dimensioned project drawing goes to an engineer.
+    """
+    pages = _config_pages(doc)
+    if not pages:
+        return None
+    wanted = " ".join(str(x) for x in (c.get("terms") or [])) + " " + \
+        str(c.get("requirement") or "") + " " + str(c.get("_spec_quote") or "")
+    wanted = re.sub(r"\s+", " ", re.sub(r"[-‐‑–—]+", " ", wanted.lower()))
+    if c.get("kind", "numeric") != "numeric":
+        for required, alternatives in _CONFIG_CONFLICTS:
+            if not any(term in wanted for term in required):
+                continue
+            for number in pages:
+                page = doc.page(number)
+                for line in page.text.splitlines():
+                    normalized = re.sub(r"\s+", " ", re.sub(r"[-‐‑–—]+", " ", line.lower()))
+                    alt = next((term for term in alternatives if term in normalized), None)
+                    if not alt:
+                        continue
+                    cite = verify(doc, line.strip(), number)
+                    if cite:
+                        return (checks.Decision(
+                            Verdict.deviates,
+                            f"selected project configuration states {alt}, which conflicts with the specified material or fluid",
+                            True,
+                        ), cite, 0.95)
+    dimension_words = str(c.get("attribute") or "").replace("_", " ") + " " + str(c.get("requirement") or "")
+    if re.search(r"\b(?:dimension|height|depth|width|length|clearance)\b", dimension_words, re.I):
+        for number in pages:
+            page = doc.page(number)
+            line = next((line.strip() for line in page.text.splitlines()
+                         if re.search(r"dimensions?\s+(?:are\s+)?in\s+(?:inches|millimeters|mm)\b", line, re.I)), None)
+            if line and len(re.findall(r"\d+(?:\.\d+)?", page.text)) >= 4:
+                cite = verify(doc, line, number)
+                if cite:
+                    return (checks.Decision(
+                        Verdict.unclear,
+                        "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+                        False,
+                    ), cite, 0.5)
+    return None
 
 
 def _unselected_family_catalog(doc: docs.Document) -> bool:
@@ -424,9 +512,19 @@ def _pick_dual_unit(o: dict, c: dict, cite: Citation, doc: docs.Document) -> dic
 
 def _grounded(values: list, quote: str) -> bool:
     """Every word and number of each reported value occurs in the verified quote (any order, so
-    'Electronic governor' is grounded in '...digital electronic isochronous governor')."""
+    'Electronic governor' is grounded in '...digital electronic isochronous governor'). Drawing
+    codes may insert spaces and the label ``No.`` without changing the identifier."""
     qt = set(re.findall(r"[a-z0-9]+", checks._squash_keep_words(quote)))
-    return bool(values) and all(set(re.findall(r"[a-z0-9]+", checks._squash_keep_words(str(v)))) <= qt for v in values)
+    compact = lambda s: re.sub(r"\bno\.?\b|[^a-z0-9]", "", str(s).lower())
+
+    def present(value) -> bool:
+        words = set(re.findall(r"[a-z0-9]+", checks._squash_keep_words(str(value))))
+        if words <= qt:
+            return True
+        code = compact(value)
+        return bool(re.search(r"\d", code)) and len(code) >= 5 and code in compact(quote)
+
+    return bool(values) and all(present(v) for v in values)
 
 
 _GENERIC = {"the", "and", "for", "with", "load", "full", "rated", "rating", "voltage", "type", "value", "set", "sets",
@@ -591,6 +689,9 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if o and o.get("not_checked"):
         return checks.Decision(Verdict.unclear, f"not checked ({o['not_checked']})", False), None, 0.0
     if not o or not o.get("stated"):
+        selected = _selected_configuration_fallback(c, sub_doc)
+        if selected:
+            return selected
         # "Not stated" is a claim about the whole document, made after reading a few passages: verify it. If the
         # condition's distinctive words appear anywhere, it is mentioned (partly, as an option...) -> a person reads it.
         seen = _mentioned(sub_doc, c)
@@ -638,6 +739,16 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if caveat:
         return checks.Decision(Verdict.unclear, caveat + "; ask for a rating at the specified condition", False), cite, 0.5
     d = checks.decide(c, o, evidence=cite.quote)
+    attr_words = str(c.get("attribute") or "").lower().replace("_", " ")
+    dimension = next((w for w in ("height", "depth", "width", "length", "clearance") if w in attr_words), None)
+    if dimension and cite.page in _config_pages(sub_doc) and d.verdict in (Verdict.complies, Verdict.deviates):
+        identity = [dimension] + [w for w in ("primary", "secondary") if w in attr_words]
+        if any(re.search(rf"\b{re.escape(w)}\b", cite.quote, re.I) is None for w in identity):
+            return (checks.Decision(
+                Verdict.unclear,
+                f"the drawing value is not labelled as the required {' '.join(identity)} dimension; engineer must map the callout",
+                False,
+            ), cite, 0.5)
     if o.get("negated") and d.verdict == Verdict.complies:
         # the required words are there, but so is a negation or a limit ('Included 300-500 kW', 'Not included
         # 600-1200 kW', 'by others'): finding the words is not the same as the requirement being met
@@ -769,8 +880,15 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
         parts = [_decide_condition({**c, "_spec_quote": spec_cite.quote if spec_cite else ""},
                                    offers.get(c["cid"]), sub_doc) for c in r["conditions"]]
         if not parts:
-            verdict, why, conf = Verdict.unclear, r.get("error") or "requirement could not be turned into a checkable condition", \
-                0.0 if r.get("error") else 0.3
+            fallback = _selected_configuration_fallback(
+                {"kind": "text", "requirement": r.get("requirement", ""),
+                 "_spec_quote": spec_cite.quote if spec_cite else ""}, sub_doc)
+            if fallback:
+                parts = [fallback]
+                verdict, why, conf = _combine(parts)
+            else:
+                verdict, why, conf = Verdict.unclear, r.get("error") or "requirement could not be turned into a checkable condition", \
+                    0.0 if r.get("error") else 0.3
         else:
             verdict, why, conf = _combine(parts)
         if verdict == Verdict.deviates and spec_cite and "or equal" in spec_cite.quote.lower() and any(

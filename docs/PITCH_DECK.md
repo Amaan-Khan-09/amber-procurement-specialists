@@ -10,7 +10,9 @@ an independent-validation claim.
 
 Kaya AI Grand Challenge · Track 03 Vertical Agents · Students
 
-Team: **[2–4 member names and affiliations required]**
+Team: **Amaan-Khan-09 · K. Nithish**
+
+Affiliations: **[add both colleges/affiliations before export]**
 
 Visual: product screen showing a finding, both cited pages and the next action.
 
@@ -80,16 +82,18 @@ two regression tests.
 |---|---:|
 | Critical unsupported approvals, provisional regression labels | 0 |
 | Missing-base bids in priced ranking | 0 |
-| Correct autonomous decisions among 7 provisionally answerable labels | 1/7 |
-| Unnecessary handoffs | 5/7 |
-| Complete-package cost / latency | $0.042799 / 499.276 s |
+| Correct autonomous decisions, last valid provisional baseline | 1/7 |
+| Unnecessary handoffs, last valid provisional baseline | 5/7 |
+| Corrected live attempt | rate-limited; not scored |
+| Complete-package diagnostic v3 cost / latency | $0.010056 / 511.848 s |
 
-Independent review is pending. Three provisional engineer-review routes are
-not certified. Visual: safety gates in green, usefulness gates in amber/red.
+Independent review is pending. The three prior dimension routes now reach an
+engineer in the regression package, but are not independently certified.
+Visual: safety gates in green, usefulness gates in amber/red.
 
 ## Slide 9 — Submission decision and links
 
-**Current internal score: 78/100. Target: 87/100. Recommendation: HOLD.**
+**Current internal score: 79/100. Target: 87/100. Recommendation: HOLD.**
 
 Release gates:
 
@@ -97,7 +101,7 @@ Release gates:
 2. a fresh package passes zero unsupported approvals, zero missed mandatory
    escalations and zero missing-base bids ranked;
 3. useful autonomous decisions meet the predeclared target;
-4. 2–4 person roster, video and final links are confirmed.
+4. both team affiliations, video and final links are confirmed.
 
 Repository: https://github.com/Amaan-Khan-09/amber-procurement-specialists
 

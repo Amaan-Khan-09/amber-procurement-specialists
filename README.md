@@ -10,9 +10,14 @@ unranked, and no award was made. Because the fixes were informed by that
 package, it is regression evidence rather than a fresh held-out score. The
 provisional labels have not had independent human review. See
 [`eval/final_heldout/RUNLOG.md`](eval/final_heldout/RUNLOG.md) for commands,
-costs, failures and the remaining gates. The 87/100 internal target is not earned.
+costs, failures and the remaining gates. A separate unsigned blind-review
+intake is ready in [`eval/final_fresh/`](eval/final_fresh/). The 87/100 internal
+target is not earned; the evidence-backed score is 79/100.
 
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
+
+Team: **Amaan-Khan-09** and **K. Nithish**. College/affiliation details still
+need to be added to the Devpost roster and final deck before submission.
 
 Procurement specialists for a construction or data-center project (all eight on the challenge's list), exposed as **MCP tools** so Amber (or any
 MCP client) can call them. They work on the critical-power package (generators, UPS, switchgear, transformers)
@@ -171,7 +176,7 @@ py -3.11 -m venv .venv
 
 To verify the code after exploring the app, run
 `.venv\Scripts\python.exe -m pytest -q`. The 29 November candidate passed
-**221/221 tests in 658.28 seconds (10:58)**; the command and result are also in
+**229/229 tests in 255.52 seconds (4:15)**; the command and result are also in
 `eval/final_heldout/RUNLOG.md`.
 
 Open http://127.0.0.1:8000. Without a working model, use **Saved results** and **Delivery risk** to inspect findings,

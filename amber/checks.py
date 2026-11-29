@@ -108,7 +108,16 @@ def _text_ok(req: dict, offered: str) -> bool:
     if not terms:
         return False
     o = _squash(offered)
-    hits = [_squash(t) in o for t in terms]
+    def code_match(term: str) -> bool:
+        # Drawing codes often insert or omit spaces and "No.". Only compact
+        # terms containing a digit; ordinary prose still needs word matching.
+        if not re.search(r"\d", term):
+            return False
+        compact = lambda s: re.sub(r"\bno\.?\b|[^a-z0-9]", "", s.lower())
+        needle = compact(term)
+        return len(needle) >= 5 and needle in compact(offered)
+
+    hits = [_squash(t) in o or code_match(t) for t in terms]
     return any(hits) if how == "any" else all(hits)
 
 

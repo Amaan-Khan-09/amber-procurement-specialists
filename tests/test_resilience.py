@@ -18,7 +18,7 @@ def test_falls_back_to_next_provider_and_records_it(monkeypatch):
     monkeypatch.setattr(llm, "_groq", down)
     monkeypatch.setattr(llm, "_gemini", lambda *a, **k: '{"ok": true}')
     assert llm.json("s", "u") == {"ok": True}
-    assert llm.provider == "gemini" and llm.switched and "groq->gemini" in llm.switched[0]
+    assert llm.provider == "gemini" and any("groq->gemini" in s for s in llm.switched)
 
 
 def test_no_fallback_left_raises(monkeypatch):
@@ -54,6 +54,24 @@ def test_groq_outage_does_not_silently_use_paid_gemini(monkeypatch):
     except LLMError:
         pass
     assert not called
+
+
+def test_groq_daily_limit_tries_smaller_free_model_with_same_key(monkeypatch):
+    monkeypatch.setenv("AMBER_FALLBACK", "")
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    llm = LLM(provider="groq")
+    seen = []
+
+    def answer(*_args, **_kwargs):
+        seen.append(llm.model)
+        if llm.model == "openai/gpt-oss-120b":
+            raise LLMError("groq HTTP 429: tokens per day")
+        return '{"ok": true}'
+
+    monkeypatch.setattr(llm, "_groq", answer)
+    assert llm.json("system", "user") == {"ok": True}
+    assert seen == ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    assert "120b->openai/gpt-oss-20b" in llm.switched[0]
 
 
 def test_every_model_call_is_logged_with_its_purpose(monkeypatch):
@@ -97,7 +115,7 @@ def test_free_hosts_of_the_same_model_take_over_in_order(monkeypatch):
     assert llm.json("s", "u", purpose="read bid B1") == {"ok": True}
     assert sent[-1] == ("https://openrouter.ai/api/v1/chat/completions", "openai/gpt-oss-120b:free")
     assert llm.meter.steps[-1]["provider"] == "openrouter" and llm.meter.steps[-1]["ok"]
-    assert "groq->openrouter" in llm.switched[0]
+    assert any("groq->openrouter" in s for s in llm.switched)
 
 
 def test_a_host_without_a_key_is_skipped(monkeypatch):

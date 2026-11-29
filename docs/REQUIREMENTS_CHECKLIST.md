@@ -34,10 +34,10 @@ this repository a judge can check. Status: **met**, **partly met** (with the gap
 
 | Criterion | Where we stand |
 |---|---|
-| Accuracy | Current internal evidence score 28/40. Known UPS, missing-price and switchgear failures have regressions. The newest complete public-package regression has 63/63 dispositions and no missing-base bid ranked, but provisional usefulness is 1/7 correct autonomous decisions with 5/7 unnecessary handoffs. Independent fresh validation is pending. |
+| Accuracy | Current internal evidence score 28/40. Known UPS, missing-price and switchgear failures have regressions. The complete public package has 63/63 dispositions and no missing-base bid ranked, but remains a development regression case. Its last valid provisional baseline was 1/7 correct autonomous decisions with 5/7 unnecessary handoffs; the corrected live rerun was rate-limited and is not scored. Independent fresh validation is pending. |
 | Customer value | Package review answers the real question (who to award, what is missing, what will be late) in one table; follow-up drafts for every gap; a web page for managers with a one-click source viewer (the cited page, quote highlighted) and a review queue |
 | Trustworthiness | Sources on every answer, verified quotes, 0 fabricated citations, cautious handoffs, failures never become claims |
-| Build quality | Clean-checkout evidence is preserved; exact-tree browser upload/source/save/reopen passed; cost and time per run are measured; 221/221 candidate tests passed in 658.28 seconds. |
+| Build quality | Clean-checkout evidence is preserved; exact-tree browser upload/source/save/reopen passed; cost and time per run are measured; 229/229 candidate tests passed in 255.52 seconds. |
 
 ## What to submit (Round 1, by Sunday 6 December 2026)
 
@@ -47,7 +47,7 @@ this repository a judge can check. Status: **met**, **partly met** (with the gap
 | Code repository link with README | https://github.com/Amaan-Khan-09/amber-procurement-specialists |
 | Demo video, up to 5 minutes, solving a realistic example end to end | to do (script: `docs/DEMO_SCRIPT.md`) |
 | Pitch deck, 8 to 10 slides | slide copy complete; roster and final video link pending (`docs/PITCH_DECK.md`) |
-| Names and affiliations of all team members | to do |
+| Names and affiliations of all team members | team-size gate met: Amaan-Khan-09 and K. Nithish; both affiliations still to do |
 
 Also from the rules: original work created during the hackathon period (repository history starts 21 Nov 2026; Round 1
 opened 9 Nov); IP terms "will be shared before launch" (check the Devpost page before submitting).

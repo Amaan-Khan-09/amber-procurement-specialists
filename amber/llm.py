@@ -32,6 +32,7 @@ DEFAULTS = {
     "gemini": os.getenv("AMBER_GEMINI_MODEL", "gemini-3.8-flash"),
     "ollama": os.getenv("AMBER_OLLAMA_MODEL", "qwen3:8b"),
 }
+GROQ_FALLBACK_MODEL = os.getenv("AMBER_GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")
 
 # Other hosts of the same open-weight model through an OpenAI-compatible API. Each is used only if its key is set.
 # Free tiers by default, so they may serve as automatic fallbacks (unlike a paid provider, which is opt-in).
@@ -133,6 +134,7 @@ class LLM:
         chain = [p.strip() for p in os.getenv("AMBER_FALLBACK", FREE_FALLBACKS).split(",") if p.strip()]
         self.fallbacks = [p for p in chain if p != self.provider and p in DEFAULTS and _has_key(p)]
         self.switched: list[str] = []
+        self._groq_small_tried = self.provider != "groq" or self.model == GROQ_FALLBACK_MODEL
 
     @property
     def local(self) -> bool:
@@ -161,6 +163,15 @@ class LLM:
                 log(True)
                 return out
             except LLMError as e:
+                # Groq publishes model-specific free limits. Try the smaller
+                # model with the same key before requiring another account or
+                # degrading the remaining requirements to "not checked".
+                if self.provider == "groq" and not self._groq_small_tried and "HTTP 429" in str(e):
+                    old = self.model
+                    self.model = GROQ_FALLBACK_MODEL
+                    self._groq_small_tried = True
+                    self.switched.append(f"groq:{old}->{self.model}: {str(e)[:120]}")
+                    continue
                 if "invalid JSON" in str(e) or not self.fallbacks:
                     log(False, str(e))
                     raise

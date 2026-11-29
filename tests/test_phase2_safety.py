@@ -197,3 +197,93 @@ def test_unmarked_choice_list_cannot_be_approved_as_selected():
     assert citation and decision.verdict == Verdict.unclear
     assert confidence <= 0.5
     assert "listed as a choice" in decision.why
+
+
+def test_selected_project_drawing_can_prove_a_material_conflict():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, """APPROVED SUBMITTAL
+Purchase Order 12345
+Drawing Number D-100
+12GA THICK MILD STEEL CABINET
+""")])
+    condition = {"kind": "text", "attribute": "enclosure_material",
+                 "terms": ["stainless steel"], "requirement": "stainless-steel cabinet"}
+    decision, citation, confidence = _decide_condition(condition, None, doc)
+    assert decision.verdict == Verdict.deviates
+    assert citation and "MILD STEEL CABINET" in citation.quote
+    assert confidence >= 0.9
+
+
+def test_unmapped_dimension_on_selected_drawing_requires_engineer():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, """CUSTOMER APPROVAL
+PO Number 12345
+DWG NO. D-100
+DIMENSIONS ARE IN INCHES
+66.32 42.00 36.50 29.50
+""")])
+    condition = {"kind": "numeric", "attribute": "compartment_depth",
+                 "op": "between", "min": 18, "max": 24, "unit": "in"}
+    decision, citation, confidence = _decide_condition(condition, None, doc)
+    assert decision.verdict == Verdict.unclear
+    assert "drawing contains dimensions" in decision.why
+    assert citation and confidence < 0.7
+
+
+def test_unlabelled_drawing_number_cannot_autonomously_settle_a_dimension():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, """CUSTOMER APPROVAL
+PO Number 12345
+DWG NO. D-100
+DIMENSIONS ARE IN INCHES
+24.00 66.32 42.00 36.50
+""")])
+    condition = {"kind": "numeric", "attribute": "secondary_compartment_width",
+                 "op": ">=", "value": 24, "unit": "in"}
+    offer = {"stated": True, "values": [24], "unit": "in", "quote": "24.00", "page": 1,
+             "selected": True, "meets": "yes"}
+    decision, citation, confidence = _decide_condition(condition, offer, doc)
+    assert decision.verdict == Verdict.unclear
+    assert "not labelled" in decision.why
+    assert citation and confidence < 0.7
+
+
+def test_conditionless_named_fluid_clause_uses_selected_configuration_conflict():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, """APPROVED SUBMITTAL
+Purchase Order 12345
+Drawing Number D-100
+FILLED WITH MINERAL OIL
+""")])
+    reqs = [{"req_id": "R01", "locator": "2.1.B", "requirement": "Use Envirotemp FR3 natural ester fluid",
+             "conditions": [], "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.1.B",
+                                                    "quote": "Use Envirotemp FR3 natural ester fluid"}}]
+    findings, _ = decide_all(reqs, {}, doc)
+    assert findings[0].status == Verdict.deviates
+    assert findings[0].confidence >= 0.9
+    assert any("MINERAL OIL" in c.quote for c in findings[0].citations)
+
+
+def test_spaced_drawing_code_is_grounded_in_verified_quote():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, "MUNSELL 7GY 3.29/1.5")])
+    condition = {"cid": "R40a", "kind": "text", "attribute": "paint_color",
+                 "terms": ["Munsell No. 7GY3.29/1.5"], "match": "all"}
+    offer = {"stated": True, "values": ["Munsell No. 7GY3.29/1.5"],
+             "quote": "MUNSELL 7GY 3.29/1.5", "page": 1, "selected": True, "meets": "yes"}
+
+    decision, citation, confidence = _decide_condition(condition, offer, doc)
+
+    assert decision.verdict == Verdict.complies
+    assert citation and confidence >= 0.7
+
+
+def test_fluid_conflict_does_not_replace_missing_numeric_temperature_evidence():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, """APPROVED SUBMITTAL
+Purchase Order 12345
+Drawing Number D-100
+FILLED WITH MINERAL OIL
+""")])
+    condition = {"kind": "numeric", "attribute": "max_winding_temp_at_base_kva",
+                 "op": "<=", "value": 55, "unit": "degC",
+                 "requirement": "FR3-filled transformer shall not exceed 55 deg C at base kVA"}
+
+    decision, citation, confidence = _decide_condition(condition, None, doc)
+
+    assert decision.verdict != Verdict.deviates
+    assert not citation or "MINERAL OIL" not in citation.quote

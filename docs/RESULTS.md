@@ -2,6 +2,23 @@
 
 ## Phase 2 candidate, 29 November 2026
 
+The latest candidate adds general selected-configuration handling without
+turning family-catalogue availability into an approval. A project drawing may
+prove an explicit material/fluid contradiction; unlabeled drawing dimensions
+go to an engineer; drawing identifiers tolerate harmless spacing and `No.`
+differences. A numeric temperature condition cannot inherit an unrelated fluid
+deviation. Groq HTTP 429 now tries the smaller free Groq model with the same key
+before failing safely. The focused suite passed 60/60 and the complete suite
+passed **229/229 in 255.52 seconds**.
+
+The v3 live diagnostic completed 63/63 dispositions and corrected the three
+previous dimension routes, but inspection found the numeric/material
+cross-contamination described above. It is superseded and not scored. The
+corrected v4 attempt exhausted both free Groq model limits after five successful
+calls; it withheld award and ranked no missing-base bid, but left 61 clauses
+unclear and is not accuracy evidence. This preserves the Groq allowance as a
+first-ten-minutes risk rather than hiding it.
+
 The newest reproducible package evidence is
 [`eval/final_heldout/RUNLOG.md`](../eval/final_heldout/RUNLOG.md). A complete
 public California transformer specification and approved supplier submittal

@@ -246,3 +246,9 @@ def test_missing_words_in_a_quote_are_not_a_contradiction():
              "page": 1, "meets": "unknown"}
     d, cite, conf = _decide_condition(cond, offer, doc)
     assert d.verdict == Verdict.unclear and conf < 0.70  # was a confident 'deviates' (held-out G4 R07)
+
+
+def test_spaced_drawing_code_matches_the_same_compact_code():
+    req = {"kind": "text", "terms": ["Munsell No. 7GY3.29/1.5"], "match": "all"}
+    offer = {"values": ["MUNSELL 7GY 3.29/1.5"], "selected": True}
+    assert decide(req, offer, evidence="MUNSELL 7GY 3.29/1.5").verdict == Verdict.complies

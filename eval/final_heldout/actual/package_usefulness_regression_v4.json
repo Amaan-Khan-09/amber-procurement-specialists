@@ -1,0 +1,3427 @@
+{
+  "tool": "run_package_review",
+  "version": "1.0",
+  "result": {
+    "package": "CSP Sacramento 225 kVA pad-mounted transformer procurement",
+    "comparison": [
+      {
+        "bid": "A",
+        "product": "Maddox MIT-PAD-101",
+        "base": 96500.0,
+        "leveled_cost": 96500.0,
+        "scope_gaps": [
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "submittal": "reject",
+        "submittal_summary": {
+          "complies": 0,
+          "deviates": 2,
+          "missing": 0,
+          "unclear": 61
+        },
+        "same_product": "match",
+        "arrival_P50": "2027-07-04",
+        "arrival_P90": "2027-07-16",
+        "p_late": 1.0
+      },
+      {
+        "bid": "B",
+        "product": "Maddox MIT-PAD-101",
+        "base": 88000.0,
+        "leveled_cost": 108000.0,
+        "scope_gaps": [
+          "S3",
+          "S4"
+        ],
+        "submittal": "not supplied",
+        "submittal_summary": null,
+        "same_product": null,
+        "arrival_P50": "2027-07-04",
+        "arrival_P90": "2027-07-21",
+        "p_late": 1.0
+      },
+      {
+        "bid": "J",
+        "product": null,
+        "base": null,
+        "leveled_cost": null,
+        "scope_gaps": [],
+        "submittal": "not supplied",
+        "submittal_summary": null,
+        "same_product": null,
+        "arrival_P50": null,
+        "arrival_P90": null,
+        "p_late": null
+      }
+    ],
+    "decision": {
+      "recommend": null,
+      "auto_award": false,
+      "options": [
+        {
+          "bid": "A",
+          "reason": "lowest leveled cost",
+          "adjusted": 96500.0,
+          "lead_max_weeks": 22.0
+        }
+      ],
+      "notes": [
+        "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them",
+        "B: no product submittal checked yet - request it before award",
+        "J: no product submittal checked yet - request it before award",
+        "no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately",
+        "no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately",
+        "every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)"
+      ],
+      "level_bids_reason": "bids not read: J | A person should decide: A needs clarification on S2, S3, S4, S5"
+    },
+    "parts": {
+      "level_bids": {
+        "package": "CSP Sacramento 225 kVA pad-mounted transformer procurement",
+        "quantity": 1,
+        "scope": [
+          {
+            "id": "S1",
+            "item": "One 225 kVA, three-phase, pad-mounted liquid-filled transformer, 13,200 V primary, 208Y/120 V secondary, exact selected configuration MIT-PAD-101."
+          },
+          {
+            "id": "S2",
+            "item": "Freight to Represa, California, included in the base price."
+          },
+          {
+            "id": "S3",
+            "item": "Factory routine test reports included."
+          },
+          {
+            "id": "S4",
+            "item": "Field installation, termination, and commissioning included."
+          },
+          {
+            "id": "S5",
+            "item": "Five-year transformer warranty included."
+          }
+        ],
+        "matrix": {
+          "A": {
+            "S1": "included",
+            "S2": "unclear",
+            "S3": "unclear",
+            "S4": "unclear",
+            "S5": "unclear"
+          },
+          "B": {
+            "S1": "included",
+            "S2": "included",
+            "S3": "excluded",
+            "S4": "excluded",
+            "S5": "included"
+          }
+        },
+        "products": {
+          "A": "Maddox MIT-PAD-101",
+          "B": "Maddox MIT-PAD-101"
+        },
+        "product_citations": {
+          "A": {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+            "match": "exact",
+            "ocr": false
+          },
+          "B": {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+            "match": "exact",
+            "ocr": false
+          }
+        },
+        "uncovered_scope": [
+          {
+            "id": "S3",
+            "item": "Factory routine test reports included.",
+            "statuses": {
+              "A": "unclear",
+              "B": "excluded"
+            },
+            "allowance": 2000.0
+          },
+          {
+            "id": "S4",
+            "item": "Field installation, termination, and commissioning included.",
+            "statuses": {
+              "A": "unclear",
+              "B": "excluded"
+            },
+            "allowance": 18000.0
+          }
+        ],
+        "leveling": {
+          "A": {
+            "base": 96500.0,
+            "adjustments": {},
+            "adjusted": 96500.0,
+            "notes": [],
+            "to_confirm": {},
+            "adjusted_if_confirmed": 96500.0
+          },
+          "B": {
+            "base": 88000.0,
+            "adjustments": {
+              "S3": 2000.0,
+              "S4": 18000.0
+            },
+            "adjusted": 108000.0,
+            "notes": [
+              "S3: excluded, owner's allowance 2,000",
+              "S4: excluded, owner's allowance 18,000"
+            ],
+            "to_confirm": {},
+            "adjusted_if_confirmed": 108000.0
+          }
+        },
+        "lead_time": {
+          "A": {
+            "min_weeks": 18,
+            "max_weeks": 22,
+            "basis": "after_submittal_approval",
+            "quote": "Delivery: 18 to 22 weeks after approved submittal",
+            "citation": {
+              "doc_id": "bid-a",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 18 to 22 weeks after approved submittal",
+              "match": "exact",
+              "ocr": false
+            }
+          },
+          "B": {
+            "min_weeks": 26,
+            "max_weeks": 32,
+            "basis": "after_order",
+            "quote": "Delivery: 26 to 32 weeks after order.",
+            "citation": {
+              "doc_id": "bid-b",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 26 to 32 weeks after order.",
+              "match": "exact",
+              "ocr": false
+            }
+          }
+        },
+        "terms": {
+          "A": [
+            {
+              "note": "Price valid through 15 December 2026",
+              "quote": "Price valid through 15 December 2026",
+              "risk": "none",
+              "citation": {
+                "doc_id": "bid-a",
+                "page": 1,
+                "locator": "",
+                "quote": "Price valid through 15 December 2026",
+                "match": "exact",
+                "ocr": false
+              }
+            }
+          ],
+          "B": [
+            {
+              "note": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+              "quote": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+              "risk": "unquantified_cost",
+              "citation": {
+                "doc_id": "bid-b",
+                "page": 1,
+                "locator": "",
+                "quote": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+                "match": "exact",
+                "ocr": false
+              }
+            }
+          ]
+        },
+        "award": {
+          "recommend": null,
+          "auto_award": false,
+          "ranked": [
+            "A",
+            "B"
+          ],
+          "options": [
+            {
+              "bid": "A",
+              "reason": "lowest leveled cost",
+              "adjusted": 96500.0,
+              "lead_max_weeks": 22.0
+            }
+          ],
+          "unpriced": [],
+          "clarify_before_award": [
+            "A"
+          ],
+          "blockers": [
+            "A needs clarification on S2, S3, S4, S5"
+          ],
+          "why": "bids not read: J | A person should decide: A needs clarification on S2, S3, S4, S5"
+        },
+        "unread_bids": {
+          "J": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+        },
+        "provider_switches": [
+          "groq:openai/gpt-oss-120b->openai/gpt-oss-20b: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` servic"
+        ]
+      },
+      "delivery": {
+        "as_of": "2026-11-29",
+        "ranked": [
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to A",
+            "need": "2027-05-03",
+            "P10": "2027-06-23",
+            "P50": "2027-07-04",
+            "P90": "2027-07-16",
+            "p_late": 1.0,
+            "risk": "high"
+          },
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to B",
+            "need": "2027-05-03",
+            "P10": "2027-06-18",
+            "P50": "2027-07-04",
+            "P90": "2027-07-21",
+            "p_late": 1.0,
+            "risk": "high"
+          }
+        ],
+        "method": "weighted mixture of cited published lead-time ranges (+ vendor quote, weight 2), plus procurement and submittal cycles; no model calls"
+      },
+      "submittals": {
+        "A": {
+          "tag": "TX-H1",
+          "spec": "cdcr-transformer-specification",
+          "submittal": "cdcr-maddox-approved-submittal",
+          "summary": {
+            "complies": 0,
+            "deviates": 2,
+            "missing": 0,
+            "unclear": 61
+          },
+          "overall": "reject",
+          "coverage": {
+            "parsed_product_clauses": 63,
+            "dispositions": 63,
+            "not_checkable": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14",
+              "R15",
+              "R16",
+              "R17",
+              "R18",
+              "R19",
+              "R20",
+              "R21",
+              "R22",
+              "R23",
+              "R24",
+              "R25",
+              "R26",
+              "R27",
+              "R28",
+              "R29",
+              "R30",
+              "R31",
+              "R32",
+              "R33",
+              "R34",
+              "R35",
+              "R36",
+              "R37",
+              "R38",
+              "R39",
+              "R40",
+              "R41",
+              "R42",
+              "R43",
+              "R44",
+              "R45",
+              "R46",
+              "R47",
+              "R48",
+              "R49",
+              "R50",
+              "R51",
+              "R52",
+              "R53",
+              "R54",
+              "R55",
+              "R56",
+              "R57",
+              "R58",
+              "R59",
+              "R60",
+              "R61",
+              "R62",
+              "R63"
+            ],
+            "scope": "product section"
+          },
+          "rows": [
+            {
+              "req_id": "R01",
+              "locator": "PART 2",
+              "requirement": "PART 2 - PRODUCTS",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R02",
+              "locator": "2.1",
+              "requirement": "2.1 PAD-MOUNTED, LIQUID-FILLED TRANSFORMERS",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R03",
+              "locator": "2.1.A (Description)",
+              "requirement": "A. Description: ANSI C57.12.13, IEEE C57.12.00, IEEE C57.12.22, pad-mounted, 2-winding transformers. Stainless-steel tan",
+              "verdict": "deviates",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R04",
+              "locator": "2.1.B",
+              "requirement": "B. The dielectric coolant shall be listed less-flammable fluid meeting the requirements of California Electrical Code Se",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R05",
+              "locator": "2.1.C",
+              "requirement": "C. The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65 deg C average winding temperature rise rating.",
+              "verdict": "deviates",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R06",
+              "locator": "2.1.D (Basic Impulse Level)",
+              "requirement": "D. Basic Impulse Level: 30kV",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R07",
+              "locator": "2.1.E",
+              "requirement": "E. The transformer shall be furnished with full capacity high-voltage traps. The tap-changer shall be clearly labeled to",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R08",
+              "locator": "2.1.F (High-Voltage Switch)",
+              "requirement": "F. High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for three, two position load bre",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R09",
+              "locator": "2.1.G (Primary Fuses)",
+              "requirement": "G. Primary Fuses: 150-kV fuse assembly with fuses complying with IEEE C37.47. Rating of current-limiting fuses shall be ",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R10",
+              "locator": "2.1.G.1",
+              "requirement": "1. Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed switch in transformer ",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R11",
+              "locator": "2.1.G.2",
+              "requirement": "2. Internal liquid-immersed cartridge fuses.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R12",
+              "locator": "2.1.G.3",
+              "requirement": "3. Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R13",
+              "locator": "2.1.G.4",
+              "requirement": "4. Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses. Bay-O-Net fuses shall be exter",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R14",
+              "locator": "2.1.G.5",
+              "requirement": "5. Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer tank.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R15",
+              "locator": "2.1.H (High-Voltage Terminations and Equipment)",
+              "requirement": "H. High-Voltage Terminations and Equipment: Dead front with universal-type bushing wells for dead-front bushing-well ins",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R16",
+              "locator": "2.1.H.1 (Bushing-Well Inserts)",
+              "requirement": "1. Bushing-Well Inserts: One for each high-voltage bushing well.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R17",
+              "locator": "2.1.H.2 (Surge Arresters)",
+              "requirement": "2. Surge Arresters: Dead-front, elbow-type, metal-oxide-varistor units.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R18",
+              "locator": "2.1.H.3 (Parking Stands)",
+              "requirement": "3. Parking Stands: One for each high-voltage bushing well.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R19",
+              "locator": "2.1.H.4 (Portable Insulated Bushings)",
+              "requirement": "4. Portable Insulated Bushings: Arranged for parking insulated, high-voltage, load-break cable terminators; one for each",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R20",
+              "locator": "2.1.I (Accessories)",
+              "requirement": "I. Accessories:",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R21",
+              "locator": "2.1.I.1 (Drain Valve)",
+              "requirement": "1. Drain Valve: 1 inch with sampling device.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R22",
+              "locator": "2.1.I.2",
+              "requirement": "2. Dial-type thermometer.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R23",
+              "locator": "2.1.I.3",
+              "requirement": "3. Liquid-level gage.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R24",
+              "locator": "2.1.I.4",
+              "requirement": "4. Pressure-vacuum gage.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R25",
+              "locator": "2.1.I.5 (Pressure Relief Device)",
+              "requirement": "5. Pressure Relief Device: Self-sealing with an indicator.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R26",
+              "locator": "2.1.I.6",
+              "requirement": "6. Mounting provisions for low-voltage current transformers.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R27",
+              "locator": "2.1.I.7",
+              "requirement": "7. Mounting provisions for low-voltage potential transformers.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R28",
+              "locator": "2.1.I.8",
+              "requirement": "8. Busway terminal connection at low-voltage compartment.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R29",
+              "locator": "2.1.I.9",
+              "requirement": "9. Alarm contacts for gages and thermometer listed above.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R30",
+              "locator": "2.1.J (Compartment dimensions shall be as follows)",
+              "requirement": "J. Compartment dimensions shall be as follows:",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R31",
+              "locator": "2.1.J.1 (Height)",
+              "requirement": "1. Height: Maximum of 66 inches or the transformer height plus 2 inches (approximately).",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R32",
+              "locator": "2.1.J.2 (Depth)",
+              "requirement": "2. Depth: 18 inches minimum, 24 inches maximum.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R33",
+              "locator": "2.1.J.3 (Width)",
+              "requirement": "3. Width:",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R34",
+              "locator": "2.1.J.3.a (Primary Compartment)",
+              "requirement": "a. Primary Compartment: 42 inches minimum.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R35",
+              "locator": "2.1.J.3.b (Secondary Compartment)",
+              "requirement": "b. Secondary Compartment: 24 inches minimum.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R36",
+              "locator": "2.1.K (Manufacture)",
+              "requirement": "K. Manufacture:",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R37",
+              "locator": "2.1.K.1",
+              "requirement": "1. ABB",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R38",
+              "locator": "2.1.K.2",
+              "requirement": "2. General Electric",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R39",
+              "locator": "2.1.K.3",
+              "requirement": "3. Or equal.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R40",
+              "locator": "2.1.L",
+              "requirement": "L. Finish color to be Munsell No. 7GY3.29/1.5.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R41",
+              "locator": "2.1.M",
+              "requirement": "M. Provide secondary bus supports using an insulating material to prevent spade from bending due to cable weight.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R42",
+              "locator": "2.1.N",
+              "requirement": "N. Provide oil level gauge with normal level at full loaded rated temperature rise indicated.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R43",
+              "locator": "2.1.O",
+              "requirement": "O. Provide bronze drain and sampling plug with FPT plugged discharge.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R44",
+              "locator": "2.1.P",
+              "requirement": "P. Provide three point vault style latches, chromium plated with 4-inch handle and provisions for padlocking.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R45",
+              "locator": "2.1.Q",
+              "requirement": "Q. Provide Grounding Pads – Steel ground pad welded to tank wall in primary and secondary",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R46",
+              "locator": "2.2",
+              "requirement": "2.2 IDENTIFICATION DEVICES",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R47",
+              "locator": "2.2.A (Nameplates)",
+              "requirement": "A. Nameplates: Engraved, laminated-plastic or metal nameplate for each transformer, mounted with corrosion-resistant scr",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R48",
+              "locator": "2.3",
+              "requirement": "2.3 SEISMIC RESTRAINTS CDCR-SDD 20151207 26 12 16 - 5 MARCH 24, 2022",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R49",
+              "locator": "2.3.A",
+              "requirement": "A. Design and fabricate transformers, and anchorage devices for them, to withstand static and seismic forces in any dire",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R50",
+              "locator": "2.4",
+              "requirement": "2.4 SOURCE QUALITY CONTROL",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R51",
+              "locator": "2.4.A (Factory Tests)",
+              "requirement": "A. Factory Tests: Perform design and routine tests according to standards specified for components. Conduct transformer ",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R52",
+              "locator": "2.4.B (Factory Tests)",
+              "requirement": "B. Factory Tests: Perform the following factory-certified tests on each transformer:",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R53",
+              "locator": "2.4.B.1",
+              "requirement": "1. Resistance measurements of all windings on rated-voltage connection and on tap extreme connections.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R54",
+              "locator": "2.4.B.2",
+              "requirement": "2. Ratios on rated-voltage connection and on tap extreme connections.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R55",
+              "locator": "2.4.B.3",
+              "requirement": "3. Polarity and phase relation on rated-voltage connection.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R56",
+              "locator": "2.4.B.4",
+              "requirement": "4. No-load loss at rated voltage on rated-voltage connection.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R57",
+              "locator": "2.4.B.5",
+              "requirement": "5. Excitation current at rated voltage on rated-voltage connection.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R58",
+              "locator": "2.4.B.6",
+              "requirement": "6. Impedance and load loss at rated current on rated-voltage connection and on tap extreme connections.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R59",
+              "locator": "2.4.B.7",
+              "requirement": "7. Applied potential.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R60",
+              "locator": "2.4.B.8",
+              "requirement": "8. Induced potential.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R61",
+              "locator": "2.4.B.9 (Temperature Test)",
+              "requirement": "9. Temperature Test: If transformer is supplied with auxiliary cooling equipment to provide more than one rating, test a",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R62",
+              "locator": "2.4.B.9.a",
+              "requirement": "a. Temperature test is not required if record of temperature test on an essentially duplicate unit is available.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R63",
+              "locator": "2.4.B.10",
+              "requirement": "10. University Representative will witness all required factory tests. Notify University Representative at least 14 days",
+              "verdict": "unclear",
+              "confidence": 0.0
+            }
+          ],
+          "unread_scanned_pages": [],
+          "provider_switches": [
+            "groq:openai/gpt-oss-120b->openai/gpt-oss-20b: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` servic"
+          ]
+        }
+      }
+    },
+    "follow_ups": [
+      {
+        "to": "Bidder A",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Freight to Represa, California, included in the base price.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n2. S3 Factory routine test reports included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. S4 Field installation, termination, and commissioning included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. S5 Five-year transformer warranty included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 4
+      },
+      {
+        "to": "Bidder B",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S3 Factory routine test reports included.\n   Your proposal: bid-b p.1: \"Factory routine test reports are excluded.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n2. S4 Field installation, termination, and commissioning included.\n   Your proposal: bid-b p.1: \"Field installation, termination, and commissioning are by others.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. Commercial term: Budgetary price valid for 10 days and subject to unquantified metals surcharge.\n   Your proposal: bid-b p.1: \"Budgetary price valid for 10 days and subject to unquantified metals surcharge.\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 2
+      },
+      {
+        "to": "Supplier of cdcr-maddox-approved-submittal",
+        "kind": "submittal_review",
+        "subject": "Project Alpha TX-H1 - submittal review comments (63 items)",
+        "body": "Hello,\n\nWe have reviewed your submittal (cdcr-maddox-approved-submittal) against the project specification. Please respond to each item below.\n\n1. PART 2 - PRODUCTS (spec PART 2)\n   Specification: cdcr-transformer-specification p.3, PART 2 (scanned page): \"PART 2 - PRODUCTS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n2. 2.1 PAD-MOUNTED, LIQUID-FILLED TRANSFORMERS (spec 2.1)\n   Specification: cdcr-transformer-specification p.3, 2.1 (scanned page): \"2.1 PAD-MOUNTED, LIQUID-FILLED TRANSFORMERS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. A. Description: ANSI C57.12.13, IEEE C57.12.00, IEEE C57.12.22, pad-mounted, 2-winding transformers. Stainless-steel tan (spec 2.1.A (Description))\n   Specification: cdcr-transformer-specification p.3, 2.1.A (Description) (scanned page): \"A. Description: ANSI C57.12.13, IEEE C57.12.00, IEEE C57.12.22, pad-mounted, 2-winding transformers. Stainless-steel\"\n   Your submittal: cdcr-maddox-approved-submittal p.2: \"33.00 5) 12GA THICK MILD STEEL CABINET 31.00 05\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n4. B. The dielectric coolant shall be listed less-flammable fluid meeting the requirements of California Electrical Code Se (spec 2.1.B)\n   Specification: cdcr-transformer-specification p.3, 2.1.B (scanned page): \"B. The dielectric coolant shall be listed less-flammable fluid meeting the requirements\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. C. The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65 deg C average winding temperature rise rating. (spec 2.1.C)\n   Specification: cdcr-transformer-specification p.4, 2.1.C (scanned page): \"C. The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65\"\n   Your submittal: cdcr-maddox-approved-submittal p.2: \"H3B 2) FILLED W/MINERAL OIL 5.00H3A 4.76 3) SECOND NP LOCATED INSIDE LV DOOR\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n6. D. Basic Impulse Level: 30kV (spec 2.1.D (Basic Impulse Level))\n   Specification: cdcr-transformer-specification p.4, 2.1.D (Basic Impulse Level) (scanned page): \"D. Basic Impulse Level: 30kV\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. E. The transformer shall be furnished with full capacity high-voltage traps. The tap-changer shall be clearly labeled to (spec 2.1.E)\n   Specification: cdcr-transformer-specification p.4, 2.1.E (scanned page): \"E. The transformer shall be furnished with full capacity high-voltage traps. The\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n8. F. High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for three, two position load bre (spec 2.1.F (High-Voltage Switch))\n   Specification: cdcr-transformer-specification p.4, 2.1.F (High-Voltage Switch) (scanned page): \"F. High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n9. G. Primary Fuses: 150-kV fuse assembly with fuses complying with IEEE C37.47. Rating of current-limiting fuses shall be  (spec 2.1.G (Primary Fuses))\n   Specification: cdcr-transformer-specification p.4, 2.1.G (Primary Fuses) (scanned page): \"G. Primary Fuses: 150-kV fuse assembly with fuses complying with IEEE C37.47.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. 1. Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed switch in transformer  (spec 2.1.G.1)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.1 (scanned page): \"1. Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n11. 2. Internal liquid-immersed cartridge fuses. (spec 2.1.G.2)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.2 (scanned page): \"2. Internal liquid-immersed cartridge fuses.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n12. 3. Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank. (spec 2.1.G.3)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.3 (scanned page): \"3. Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n13. 4. Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses. Bay-O-Net fuses shall be exter (spec 2.1.G.4)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.4 (scanned page): \"4. Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses. Bay-O-Net\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n14. 5. Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer tank. (spec 2.1.G.5)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.5 (scanned page): \"5. Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n15. H. High-Voltage Terminations and Equipment: Dead front with universal-type bushing wells for dead-front bushing-well ins (spec 2.1.H (High-Voltage Terminations and Equipment))\n   Specification: cdcr-transformer-specification p.4, 2.1.H (High-Voltage Terminations and Equipment) (scanned page): \"H. High-Voltage Terminations and Equipment: Dead front with universal-type bushing wells for\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n16. 1. Bushing-Well Inserts: One for each high-voltage bushing well. (spec 2.1.H.1 (Bushing-Well Inserts))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.1 (Bushing-Well Inserts) (scanned page): \"1. Bushing-Well Inserts: One for each high-voltage bushing well.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n17. 2. Surge Arresters: Dead-front, elbow-type, metal-oxide-varistor units. (spec 2.1.H.2 (Surge Arresters))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.2 (Surge Arresters) (scanned page): \"2. Surge Arresters: Dead-front, elbow-type, metal-oxide-varistor units.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n18. 3. Parking Stands: One for each high-voltage bushing well. (spec 2.1.H.3 (Parking Stands))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.3 (Parking Stands) (scanned page): \"3. Parking Stands: One for each high-voltage bushing well.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n19. 4. Portable Insulated Bushings: Arranged for parking insulated, high-voltage, load-break cable terminators; one for each (spec 2.1.H.4 (Portable Insulated Bushings))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.4 (Portable Insulated Bushings) (scanned page): \"4. Portable Insulated Bushings: Arranged for parking insulated, high-voltage, load-break cable terminators;\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n20. I. Accessories: (spec 2.1.I (Accessories))\n   Specification: cdcr-transformer-specification p.4, 2.1.I (Accessories) (scanned page): \"I. Accessories:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n21. 1. Drain Valve: 1 inch with sampling device. (spec 2.1.I.1 (Drain Valve))\n   Specification: cdcr-transformer-specification p.4, 2.1.I.1 (Drain Valve) (scanned page): \"1. Drain Valve: 1 inch with sampling device.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n22. 2. Dial-type thermometer. (spec 2.1.I.2)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.2 (scanned page): \"2. Dial-type thermometer.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n23. 3. Liquid-level gage. (spec 2.1.I.3)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.3 (scanned page): \"3. Liquid-level gage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n24. 4. Pressure-vacuum gage. (spec 2.1.I.4)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.4 (scanned page): \"4. Pressure-vacuum gage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n25. 5. Pressure Relief Device: Self-sealing with an indicator. (spec 2.1.I.5 (Pressure Relief Device))\n   Specification: cdcr-transformer-specification p.5, 2.1.I.5 (Pressure Relief Device) (scanned page): \"5. Pressure Relief Device: Self-sealing with an indicator.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n26. 6. Mounting provisions for low-voltage current transformers. (spec 2.1.I.6)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.6 (scanned page): \"6. Mounting provisions for low-voltage current transformers.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n27. 7. Mounting provisions for low-voltage potential transformers. (spec 2.1.I.7)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.7 (scanned page): \"7. Mounting provisions for low-voltage potential transformers.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n28. 8. Busway terminal connection at low-voltage compartment. (spec 2.1.I.8)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.8 (scanned page): \"8. Busway terminal connection at low-voltage compartment.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n29. 9. Alarm contacts for gages and thermometer listed above. (spec 2.1.I.9)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.9 (scanned page): \"9. Alarm contacts for gages and thermometer listed above.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n30. J. Compartment dimensions shall be as follows: (spec 2.1.J (Compartment dimensions shall be as follows))\n   Specification: cdcr-transformer-specification p.5, 2.1.J (Compartment dimensions shall be as follows) (scanned page): \"J. Compartment dimensions shall be as follows:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n31. 1. Height: Maximum of 66 inches or the transformer height plus 2 inches (approximately). (spec 2.1.J.1 (Height))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.1 (Height) (scanned page): \"1. Height: Maximum of 66 inches or the transformer height plus 2\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n32. 2. Depth: 18 inches minimum, 24 inches maximum. (spec 2.1.J.2 (Depth))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.2 (Depth) (scanned page): \"2. Depth: 18 inches minimum, 24 inches maximum.\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n33. 3. Width: (spec 2.1.J.3 (Width))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.3 (Width) (scanned page): \"3. Width:\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n34. a. Primary Compartment: 42 inches minimum. (spec 2.1.J.3.a (Primary Compartment))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.3.a (Primary Compartment) (scanned page): \"a. Primary Compartment: 42 inches minimum.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n35. b. Secondary Compartment: 24 inches minimum. (spec 2.1.J.3.b (Secondary Compartment))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.3.b (Secondary Compartment) (scanned page): \"b. Secondary Compartment: 24 inches minimum.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n36. K. Manufacture: (spec 2.1.K (Manufacture))\n   Specification: cdcr-transformer-specification p.5, 2.1.K (Manufacture) (scanned page): \"K. Manufacture:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n37. 1. ABB (spec 2.1.K.1)\n   Specification: cdcr-transformer-specification p.5, 2.1.K.1 (scanned page): \"1. ABB\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n38. 2. General Electric (spec 2.1.K.2)\n   Specification: cdcr-transformer-specification p.5, 2.1.K.2 (scanned page): \"2. General Electric\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n39. 3. Or equal. (spec 2.1.K.3)\n   Specification: cdcr-transformer-specification p.5, 2.1.K.3 (scanned page): \"3. Or equal.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n40. L. Finish color to be Munsell No. 7GY3.29/1.5. (spec 2.1.L)\n   Specification: cdcr-transformer-specification p.5, 2.1.L (scanned page): \"L. Finish color to be Munsell No. 7GY3.29/1.5.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n41. M. Provide secondary bus supports using an insulating material to prevent spade from bending due to cable weight. (spec 2.1.M)\n   Specification: cdcr-transformer-specification p.5, 2.1.M (scanned page): \"M. Provide secondary bus supports using an insulating material to prevent spade\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n42. N. Provide oil level gauge with normal level at full loaded rated temperature rise indicated. (spec 2.1.N)\n   Specification: cdcr-transformer-specification p.5, 2.1.N (scanned page): \"N. Provide oil level gauge with normal level at full loaded rated\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n43. O. Provide bronze drain and sampling plug with FPT plugged discharge. (spec 2.1.O)\n   Specification: cdcr-transformer-specification p.5, 2.1.O (scanned page): \"O. Provide bronze drain and sampling plug with FPT plugged discharge.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n44. P. Provide three point vault style latches, chromium plated with 4-inch handle and provisions for padlocking. (spec 2.1.P)\n   Specification: cdcr-transformer-specification p.5, 2.1.P (scanned page): \"P. Provide three point vault style latches, chromium plated with 4-inch handle\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n45. Q. Provide Grounding Pads – Steel ground pad welded to tank wall in primary and secondary (spec 2.1.Q)\n   Specification: cdcr-transformer-specification p.5, 2.1.Q (scanned page): \"Q. Provide Grounding Pads – Steel ground pad welded to tank wall\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n46. 2.2 IDENTIFICATION DEVICES (spec 2.2)\n   Specification: cdcr-transformer-specification p.5, 2.2 (scanned page): \"2.2 IDENTIFICATION DEVICES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n47. A. Nameplates: Engraved, laminated-plastic or metal nameplate for each transformer, mounted with corrosion-resistant scr (spec 2.2.A (Nameplates))\n   Specification: cdcr-transformer-specification p.5, 2.2.A (Nameplates) (scanned page): \"A. Nameplates: Engraved, laminated-plastic or metal nameplate for each transformer, mounted with\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n48. 2.3 SEISMIC RESTRAINTS CDCR-SDD 20151207 26 12 16 - 5 MARCH 24, 2022 (spec 2.3)\n   Specification: cdcr-transformer-specification p.5, 2.3 (scanned page): \"2.3 SEISMIC RESTRAINTS CDCR-SDD 20151207 26 12 16 - 5 MARCH 24,\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n49. A. Design and fabricate transformers, and anchorage devices for them, to withstand static and seismic forces in any dire (spec 2.3.A)\n   Specification: cdcr-transformer-specification p.6, 2.3.A (scanned page): \"A. Design and fabricate transformers, and anchorage devices for them, to withstand\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n50. 2.4 SOURCE QUALITY CONTROL (spec 2.4)\n   Specification: cdcr-transformer-specification p.6, 2.4 (scanned page): \"2.4 SOURCE QUALITY CONTROL\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n51. A. Factory Tests: Perform design and routine tests according to standards specified for components. Conduct transformer  (spec 2.4.A (Factory Tests))\n   Specification: cdcr-transformer-specification p.6, 2.4.A (Factory Tests) (scanned page): \"A. Factory Tests: Perform design and routine tests according to standards specified\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n52. B. Factory Tests: Perform the following factory-certified tests on each transformer: (spec 2.4.B (Factory Tests))\n   Specification: cdcr-transformer-specification p.6, 2.4.B (Factory Tests) (scanned page): \"B. Factory Tests: Perform the following factory-certified tests on each transformer:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n53. 1. Resistance measurements of all windings on rated-voltage connection and on tap extreme connections. (spec 2.4.B.1)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.1 (scanned page): \"1. Resistance measurements of all windings on rated-voltage connection and on tap\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n54. 2. Ratios on rated-voltage connection and on tap extreme connections. (spec 2.4.B.2)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.2 (scanned page): \"2. Ratios on rated-voltage connection and on tap extreme connections.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n55. 3. Polarity and phase relation on rated-voltage connection. (spec 2.4.B.3)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.3 (scanned page): \"3. Polarity and phase relation on rated-voltage connection.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n56. 4. No-load loss at rated voltage on rated-voltage connection. (spec 2.4.B.4)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.4 (scanned page): \"4. No-load loss at rated voltage on rated-voltage connection.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n57. 5. Excitation current at rated voltage on rated-voltage connection. (spec 2.4.B.5)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.5 (scanned page): \"5. Excitation current at rated voltage on rated-voltage connection.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n58. 6. Impedance and load loss at rated current on rated-voltage connection and on tap extreme connections. (spec 2.4.B.6)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.6 (scanned page): \"6. Impedance and load loss at rated current on rated-voltage connection and\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n59. 7. Applied potential. (spec 2.4.B.7)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.7 (scanned page): \"7. Applied potential.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n60. 8. Induced potential. (spec 2.4.B.8)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.8 (scanned page): \"8. Induced potential.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n61. 9. Temperature Test: If transformer is supplied with auxiliary cooling equipment to provide more than one rating, test a (spec 2.4.B.9 (Temperature Test))\n   Specification: cdcr-transformer-specification p.6, 2.4.B.9 (Temperature Test) (scanned page): \"9. Temperature Test: If transformer is supplied with auxiliary cooling equipment to\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n62. a. Temperature test is not required if record of temperature test on an essentially duplicate unit is available. (spec 2.4.B.9.a)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.9.a (scanned page): \"a. Temperature test is not required if record of temperature test on\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n63. 10. University Representative will witness all required factory tests. Notify University Representative at least 14 days (spec 2.4.B.10)\n   Specification: cdcr-transformer-specification p.6, 2.4.B.10 (scanned page): \"10. University Representative will witness all required factory tests. Notify University Representative\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 63
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-package",
+      "claim": "package review: 3 bids, 1 submittals checked",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Base total: $96,500.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them | B: no product submittal checked yet - request it before award | J: no product submittal checked yet - request it before award | no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately | no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately | every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)",
+      "data": {
+        "recommend": null,
+        "auto_award": false,
+        "options": [
+          {
+            "bid": "A",
+            "reason": "lowest leveled cost",
+            "adjusted": 96500.0,
+            "lead_max_weeks": 22.0
+          }
+        ],
+        "notes": [
+          "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them",
+          "B: no product submittal checked yet - request it before award",
+          "J: no product submittal checked yet - request it before award",
+          "no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately",
+          "no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately",
+          "every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)"
+        ],
+        "level_bids_reason": "bids not read: J | A person should decide: A needs clarification on S2, S3, S4, S5"
+      }
+    },
+    {
+      "id": "F-same-product-A",
+      "claim": "A: the submittal is for the product bid (NP688905)",
+      "status": "complies",
+      "confidence": 0.9,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "REV ISSUE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "the model NP688905 from the bid appears in the submittal",
+      "data": {
+        "bid": "A",
+        "status": "match",
+        "token": "NP688905",
+        "citation": {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "REV ISSUE",
+          "match": "exact",
+          "ocr": false
+        }
+      }
+    },
+    {
+      "id": "level_bids/F-A-S1",
+      "claim": "A S1: included",
+      "status": "complies",
+      "confidence": 0.81,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "One configured transformer, Maddox MIT-PAD-101, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+          "match": "table",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S2",
+      "claim": "A S2: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S2",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S3",
+      "claim": "A S3: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S3",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S4",
+      "claim": "A S4: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S4",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S5",
+      "claim": "A S5: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S5",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S1",
+      "claim": "B S1: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S2",
+      "claim": "B S2: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "The base total includes one configured transformer, freight to Represa, and a five-year transformer warranty.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S2",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S3",
+      "claim": "B S3: excluded",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Factory routine test reports are excluded.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "excluded",
+      "data": {
+        "bid": "B",
+        "scope_id": "S3",
+        "scope_status": "excluded",
+        "adjustment": 2000.0
+      }
+    },
+    {
+      "id": "level_bids/F-B-S4",
+      "claim": "B S4: excluded",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Field installation, termination, and commissioning are by others.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "excluded",
+      "data": {
+        "bid": "B",
+        "scope_id": "S4",
+        "scope_status": "excluded",
+        "adjustment": 18000.0
+      }
+    },
+    {
+      "id": "level_bids/F-B-S5",
+      "claim": "B S5: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "The base total includes one configured transformer, freight to Represa, and a five-year transformer warranty.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S5",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-uncovered-S3",
+      "claim": "No bid includes S3 Factory routine test reports included. in its base price",
+      "status": "missing",
+      "confidence": 0.85,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Factory routine test reports are excluded.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A unclear, B excluded: ask every bidder to price it, or plan to buy it separately (owner's allowance 2,000)",
+      "data": {
+        "scope_id": "S3",
+        "uncovered": true,
+        "statuses": {
+          "A": "unclear",
+          "B": "excluded"
+        }
+      }
+    },
+    {
+      "id": "level_bids/F-uncovered-S4",
+      "claim": "No bid includes S4 Field installation, termination, and commissioning included. in its base price",
+      "status": "missing",
+      "confidence": 0.85,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Field installation, termination, and commissioning are by others.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A unclear, B excluded: ask every bidder to price it, or plan to buy it separately (owner's allowance 18,000)",
+      "data": {
+        "scope_id": "S4",
+        "uncovered": true,
+        "statuses": {
+          "A": "unclear",
+          "B": "excluded"
+        }
+      }
+    },
+    {
+      "id": "level_bids/F-award",
+      "claim": "award recommendation",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Base total: $96,500.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "bids not read: J | A person should decide: A needs clarification on S2, S3, S4, S5",
+      "data": {
+        "recommend": null,
+        "auto_award": false,
+        "ranked": [
+          "A",
+          "B"
+        ],
+        "options": [
+          {
+            "bid": "A",
+            "reason": "lowest leveled cost",
+            "adjusted": 96500.0,
+            "lead_max_weeks": 22.0
+          }
+        ],
+        "unpriced": [],
+        "clarify_before_award": [
+          "A"
+        ],
+        "blockers": [
+          "A needs clarification on S2, S3, S4, S5"
+        ],
+        "why": "bids not read: J | A person should decide: A needs clarification on S2, S3, S4, S5"
+      }
+    },
+    {
+      "id": "level_bids/F-J-unread",
+      "claim": "J could not be read",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio | no verified source | no verified source",
+      "data": {
+        "bid": "J"
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-market (not ordered)",
+      "claim": "TX-H: no lead-time evidence",
+      "status": "missing",
+      "confidence": 0.3,
+      "citations": [],
+      "needs_human": true,
+      "why": "no published lead times for ",
+      "data": {}
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_A",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to A: P50 arrival 2027-07-04, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.55,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "if awarded to A and ordered by 2026-12-13; submittal check found deviations: one resubmittal cycle added; 1 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to A",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-06-23",
+          "P50": "2027-07-04",
+          "P90": "2027-07-16"
+        },
+        "lead_weeks": {
+          "P10": 18.5,
+          "P50": 20.0,
+          "P90": 21.75
+        },
+        "submittal_weeks": 9.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -9,
+        "latest_order_date_80pct": "2026-10-04",
+        "actions": [
+          "place the order by 2026-10-04 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-07-04 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              18.0,
+              22.0
+            ],
+            "weight": 2.0,
+            "source": "A bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_B",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to B: P50 arrival 2027-07-04, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.55,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 26 to 32 weeks after order.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "if awarded to B and ordered by 2026-12-13; 1 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to B",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-06-18",
+          "P50": "2027-07-04",
+          "P90": "2027-07-21"
+        },
+        "lead_weeks": {
+          "P10": 26.75,
+          "P50": 29.0,
+          "P90": 31.5
+        },
+        "submittal_weeks": 0.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -9,
+        "latest_order_date_80pct": "2026-09-28",
+        "actions": [
+          "place the order by 2026-09-28 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-07-04 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              26.0,
+              32.0
+            ],
+            "weight": 2.0,
+            "source": "B bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "submittal:A/F-R01",
+      "claim": "PART 2 - PRODUCTS",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "PART 2",
+          "quote": "PART 2 - PRODUCTS",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R01",
+        "locator": "PART 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R02",
+      "claim": "2.1 PAD-MOUNTED, LIQUID-FILLED TRANSFORMERS",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "2.1",
+          "quote": "2.1 PAD-MOUNTED, LIQUID-FILLED TRANSFORMERS",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R03",
+      "claim": "A. Description: ANSI C57.12.13, IEEE C57.12.00, IEEE C57.12.22, pad-mounted, 2-winding transformers. Stainless-steel tan",
+      "status": "deviates",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "2.1.A (Description)",
+          "quote": "A. Description: ANSI C57.12.13, IEEE C57.12.00, IEEE C57.12.22, pad-mounted, 2-winding transformers. Stainless-steel",
+          "match": "clause",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "33.00 5) 12GA THICK MILD STEEL CABINET 31.00 05",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "selected project configuration states mild steel, which conflicts with the specified material or fluid",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.1.A (Description)",
+        "conditions": [],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "submittal:A/F-R04",
+      "claim": "B. The dielectric coolant shall be listed less-flammable fluid meeting the requirements of California Electrical Code Se",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "2.1.B",
+          "quote": "B. The dielectric coolant shall be listed less-flammable fluid meeting the requirements",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.1.B",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R05",
+      "claim": "C. The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65 deg C average winding temperature rise rating.",
+      "status": "deviates",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.C",
+          "quote": "C. The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65",
+          "match": "clause",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "H3B 2) FILLED W/MINERAL OIL 5.00H3A 4.76 3) SECOND NP LOCATED INSIDE LV DOOR",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "selected project configuration states mineral oil, which conflicts with the specified material or fluid",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.1.C",
+        "conditions": [],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "submittal:A/F-R06",
+      "claim": "D. Basic Impulse Level: 30kV",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.D (Basic Impulse Level)",
+          "quote": "D. Basic Impulse Level: 30kV",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.1.D (Basic Impulse Level)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R07",
+      "claim": "E. The transformer shall be furnished with full capacity high-voltage traps. The tap-changer shall be clearly labeled to",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.E",
+          "quote": "E. The transformer shall be furnished with full capacity high-voltage traps. The",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R07",
+        "locator": "2.1.E",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R08",
+      "claim": "F. High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for three, two position load bre",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.F (High-Voltage Switch)",
+          "quote": "F. High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R08",
+        "locator": "2.1.F (High-Voltage Switch)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R09",
+      "claim": "G. Primary Fuses: 150-kV fuse assembly with fuses complying with IEEE C37.47. Rating of current-limiting fuses shall be ",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G (Primary Fuses)",
+          "quote": "G. Primary Fuses: 150-kV fuse assembly with fuses complying with IEEE C37.47.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R09",
+        "locator": "2.1.G (Primary Fuses)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R10",
+      "claim": "1. Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed switch in transformer ",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.1",
+          "quote": "1. Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R10",
+        "locator": "2.1.G.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R11",
+      "claim": "2. Internal liquid-immersed cartridge fuses.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.2",
+          "quote": "2. Internal liquid-immersed cartridge fuses.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R11",
+        "locator": "2.1.G.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R12",
+      "claim": "3. Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.3",
+          "quote": "3. Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R12",
+        "locator": "2.1.G.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R13",
+      "claim": "4. Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses. Bay-O-Net fuses shall be exter",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.4",
+          "quote": "4. Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses. Bay-O-Net",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R13",
+        "locator": "2.1.G.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R14",
+      "claim": "5. Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer tank.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.5",
+          "quote": "5. Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R14",
+        "locator": "2.1.G.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R15",
+      "claim": "H. High-Voltage Terminations and Equipment: Dead front with universal-type bushing wells for dead-front bushing-well ins",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H (High-Voltage Terminations and Equipment)",
+          "quote": "H. High-Voltage Terminations and Equipment: Dead front with universal-type bushing wells for",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R15",
+        "locator": "2.1.H (High-Voltage Terminations and Equipment)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R16",
+      "claim": "1. Bushing-Well Inserts: One for each high-voltage bushing well.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.1 (Bushing-Well Inserts)",
+          "quote": "1. Bushing-Well Inserts: One for each high-voltage bushing well.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R16",
+        "locator": "2.1.H.1 (Bushing-Well Inserts)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R17",
+      "claim": "2. Surge Arresters: Dead-front, elbow-type, metal-oxide-varistor units.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.2 (Surge Arresters)",
+          "quote": "2. Surge Arresters: Dead-front, elbow-type, metal-oxide-varistor units.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R17",
+        "locator": "2.1.H.2 (Surge Arresters)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R18",
+      "claim": "3. Parking Stands: One for each high-voltage bushing well.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.3 (Parking Stands)",
+          "quote": "3. Parking Stands: One for each high-voltage bushing well.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R18",
+        "locator": "2.1.H.3 (Parking Stands)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R19",
+      "claim": "4. Portable Insulated Bushings: Arranged for parking insulated, high-voltage, load-break cable terminators; one for each",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.4 (Portable Insulated Bushings)",
+          "quote": "4. Portable Insulated Bushings: Arranged for parking insulated, high-voltage, load-break cable terminators;",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R19",
+        "locator": "2.1.H.4 (Portable Insulated Bushings)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R20",
+      "claim": "I. Accessories:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.I (Accessories)",
+          "quote": "I. Accessories:",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R20",
+        "locator": "2.1.I (Accessories)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R21",
+      "claim": "1. Drain Valve: 1 inch with sampling device.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.I.1 (Drain Valve)",
+          "quote": "1. Drain Valve: 1 inch with sampling device.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R21",
+        "locator": "2.1.I.1 (Drain Valve)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R22",
+      "claim": "2. Dial-type thermometer.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.2",
+          "quote": "2. Dial-type thermometer.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R22",
+        "locator": "2.1.I.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R23",
+      "claim": "3. Liquid-level gage.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.3",
+          "quote": "3. Liquid-level gage.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R23",
+        "locator": "2.1.I.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R24",
+      "claim": "4. Pressure-vacuum gage.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.4",
+          "quote": "4. Pressure-vacuum gage.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R24",
+        "locator": "2.1.I.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R25",
+      "claim": "5. Pressure Relief Device: Self-sealing with an indicator.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.5 (Pressure Relief Device)",
+          "quote": "5. Pressure Relief Device: Self-sealing with an indicator.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R25",
+        "locator": "2.1.I.5 (Pressure Relief Device)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R26",
+      "claim": "6. Mounting provisions for low-voltage current transformers.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.6",
+          "quote": "6. Mounting provisions for low-voltage current transformers.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R26",
+        "locator": "2.1.I.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R27",
+      "claim": "7. Mounting provisions for low-voltage potential transformers.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.7",
+          "quote": "7. Mounting provisions for low-voltage potential transformers.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R27",
+        "locator": "2.1.I.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R28",
+      "claim": "8. Busway terminal connection at low-voltage compartment.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.8",
+          "quote": "8. Busway terminal connection at low-voltage compartment.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R28",
+        "locator": "2.1.I.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R29",
+      "claim": "9. Alarm contacts for gages and thermometer listed above.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.9",
+          "quote": "9. Alarm contacts for gages and thermometer listed above.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R29",
+        "locator": "2.1.I.9",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R30",
+      "claim": "J. Compartment dimensions shall be as follows:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J (Compartment dimensions shall be as follows)",
+          "quote": "J. Compartment dimensions shall be as follows:",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R30",
+        "locator": "2.1.J (Compartment dimensions shall be as follows)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R31",
+      "claim": "1. Height: Maximum of 66 inches or the transformer height plus 2 inches (approximately).",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.1 (Height)",
+          "quote": "1. Height: Maximum of 66 inches or the transformer height plus 2",
+          "match": "clause",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+      "data": {
+        "req_id": "R31",
+        "locator": "2.1.J.1 (Height)",
+        "conditions": [],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R32",
+      "claim": "2. Depth: 18 inches minimum, 24 inches maximum.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.2 (Depth)",
+          "quote": "2. Depth: 18 inches minimum, 24 inches maximum.",
+          "match": "clause",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+      "data": {
+        "req_id": "R32",
+        "locator": "2.1.J.2 (Depth)",
+        "conditions": [],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R33",
+      "claim": "3. Width:",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.3 (Width)",
+          "quote": "3. Width:",
+          "match": "clause",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+      "data": {
+        "req_id": "R33",
+        "locator": "2.1.J.3 (Width)",
+        "conditions": [],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R34",
+      "claim": "a. Primary Compartment: 42 inches minimum.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.3.a (Primary Compartment)",
+          "quote": "a. Primary Compartment: 42 inches minimum.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R34",
+        "locator": "2.1.J.3.a (Primary Compartment)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R35",
+      "claim": "b. Secondary Compartment: 24 inches minimum.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.3.b (Secondary Compartment)",
+          "quote": "b. Secondary Compartment: 24 inches minimum.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R35",
+        "locator": "2.1.J.3.b (Secondary Compartment)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R36",
+      "claim": "K. Manufacture:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K (Manufacture)",
+          "quote": "K. Manufacture:",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R36",
+        "locator": "2.1.K (Manufacture)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R37",
+      "claim": "1. ABB",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K.1",
+          "quote": "1. ABB",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R37",
+        "locator": "2.1.K.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R38",
+      "claim": "2. General Electric",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K.2",
+          "quote": "2. General Electric",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R38",
+        "locator": "2.1.K.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R39",
+      "claim": "3. Or equal.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K.3",
+          "quote": "3. Or equal.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R39",
+        "locator": "2.1.K.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R40",
+      "claim": "L. Finish color to be Munsell No. 7GY3.29/1.5.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.L",
+          "quote": "L. Finish color to be Munsell No. 7GY3.29/1.5.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R40",
+        "locator": "2.1.L",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R41",
+      "claim": "M. Provide secondary bus supports using an insulating material to prevent spade from bending due to cable weight.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.M",
+          "quote": "M. Provide secondary bus supports using an insulating material to prevent spade",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R41",
+        "locator": "2.1.M",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R42",
+      "claim": "N. Provide oil level gauge with normal level at full loaded rated temperature rise indicated.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.N",
+          "quote": "N. Provide oil level gauge with normal level at full loaded rated",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R42",
+        "locator": "2.1.N",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R43",
+      "claim": "O. Provide bronze drain and sampling plug with FPT plugged discharge.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.O",
+          "quote": "O. Provide bronze drain and sampling plug with FPT plugged discharge.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R43",
+        "locator": "2.1.O",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R44",
+      "claim": "P. Provide three point vault style latches, chromium plated with 4-inch handle and provisions for padlocking.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.P",
+          "quote": "P. Provide three point vault style latches, chromium plated with 4-inch handle",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R44",
+        "locator": "2.1.P",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R45",
+      "claim": "Q. Provide Grounding Pads – Steel ground pad welded to tank wall in primary and secondary",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.Q",
+          "quote": "Q. Provide Grounding Pads – Steel ground pad welded to tank wall",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R45",
+        "locator": "2.1.Q",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R46",
+      "claim": "2.2 IDENTIFICATION DEVICES",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.2",
+          "quote": "2.2 IDENTIFICATION DEVICES",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R46",
+        "locator": "2.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R47",
+      "claim": "A. Nameplates: Engraved, laminated-plastic or metal nameplate for each transformer, mounted with corrosion-resistant scr",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.2.A (Nameplates)",
+          "quote": "A. Nameplates: Engraved, laminated-plastic or metal nameplate for each transformer, mounted with",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R47",
+        "locator": "2.2.A (Nameplates)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R48",
+      "claim": "2.3 SEISMIC RESTRAINTS CDCR-SDD 20151207 26 12 16 - 5 MARCH 24, 2022",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.3",
+          "quote": "2.3 SEISMIC RESTRAINTS CDCR-SDD 20151207 26 12 16 - 5 MARCH 24,",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R48",
+        "locator": "2.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R49",
+      "claim": "A. Design and fabricate transformers, and anchorage devices for them, to withstand static and seismic forces in any dire",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.3.A",
+          "quote": "A. Design and fabricate transformers, and anchorage devices for them, to withstand",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R49",
+        "locator": "2.3.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R50",
+      "claim": "2.4 SOURCE QUALITY CONTROL",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4",
+          "quote": "2.4 SOURCE QUALITY CONTROL",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R50",
+        "locator": "2.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R51",
+      "claim": "A. Factory Tests: Perform design and routine tests according to standards specified for components. Conduct transformer ",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.A (Factory Tests)",
+          "quote": "A. Factory Tests: Perform design and routine tests according to standards specified",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R51",
+        "locator": "2.4.A (Factory Tests)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R52",
+      "claim": "B. Factory Tests: Perform the following factory-certified tests on each transformer:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B (Factory Tests)",
+          "quote": "B. Factory Tests: Perform the following factory-certified tests on each transformer:",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R52",
+        "locator": "2.4.B (Factory Tests)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R53",
+      "claim": "1. Resistance measurements of all windings on rated-voltage connection and on tap extreme connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.1",
+          "quote": "1. Resistance measurements of all windings on rated-voltage connection and on tap",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R53",
+        "locator": "2.4.B.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R54",
+      "claim": "2. Ratios on rated-voltage connection and on tap extreme connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.2",
+          "quote": "2. Ratios on rated-voltage connection and on tap extreme connections.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R54",
+        "locator": "2.4.B.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R55",
+      "claim": "3. Polarity and phase relation on rated-voltage connection.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.3",
+          "quote": "3. Polarity and phase relation on rated-voltage connection.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R55",
+        "locator": "2.4.B.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R56",
+      "claim": "4. No-load loss at rated voltage on rated-voltage connection.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.4",
+          "quote": "4. No-load loss at rated voltage on rated-voltage connection.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R56",
+        "locator": "2.4.B.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R57",
+      "claim": "5. Excitation current at rated voltage on rated-voltage connection.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.5",
+          "quote": "5. Excitation current at rated voltage on rated-voltage connection.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R57",
+        "locator": "2.4.B.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R58",
+      "claim": "6. Impedance and load loss at rated current on rated-voltage connection and on tap extreme connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.6",
+          "quote": "6. Impedance and load loss at rated current on rated-voltage connection and",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R58",
+        "locator": "2.4.B.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R59",
+      "claim": "7. Applied potential.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.7",
+          "quote": "7. Applied potential.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R59",
+        "locator": "2.4.B.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R60",
+      "claim": "8. Induced potential.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.8",
+          "quote": "8. Induced potential.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R60",
+        "locator": "2.4.B.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R61",
+      "claim": "9. Temperature Test: If transformer is supplied with auxiliary cooling equipment to provide more than one rating, test a",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.9 (Temperature Test)",
+          "quote": "9. Temperature Test: If transformer is supplied with auxiliary cooling equipment to",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R61",
+        "locator": "2.4.B.9 (Temperature Test)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R62",
+      "claim": "a. Temperature test is not required if record of temperature test on an essentially duplicate unit is available.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.9.a",
+          "quote": "a. Temperature test is not required if record of temperature test on",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R62",
+        "locator": "2.4.B.9.a",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R63",
+      "claim": "10. University Representative will witness all required factory tests. Notify University Representative at least 14 days",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.10",
+          "quote": "10. University Representative will witness all required factory tests. Notify University Representative",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio",
+      "data": {
+        "req_id": "R63",
+        "locator": "2.4.B.10",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-package",
+      "reason": "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them | B: no product submittal checked yet - request it before award | J: no product submittal checked yet - request it before award | no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately | no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately | every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)"
+    },
+    {
+      "finding_id": "level_bids/F-A-S2",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-A-S3",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-A-S4",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-A-S5",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-uncovered-S3",
+      "reason": "A unclear, B excluded: ask every bidder to price it, or plan to buy it separately (owner's allowance 2,000)"
+    },
+    {
+      "finding_id": "level_bids/F-uncovered-S4",
+      "reason": "A unclear, B excluded: ask every bidder to price it, or plan to buy it separately (owner's allowance 18,000)"
+    },
+    {
+      "finding_id": "level_bids/F-award",
+      "reason": "bids not read: J | A person should decide: A needs clarification on S2, S3, S4, S5"
+    },
+    {
+      "finding_id": "level_bids/F-J-unread",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio | no verified source | no verified source"
+    },
+    {
+      "finding_id": "delivery/F-TX-H-market (not ordered)",
+      "reason": "no published lead times for "
+    },
+    {
+      "finding_id": "delivery/F-TX-H-award_to_A",
+      "reason": "if awarded to A and ordered by 2026-12-13; submittal check found deviations: one resubmittal cycle added; 1 evidence sources"
+    },
+    {
+      "finding_id": "delivery/F-TX-H-award_to_B",
+      "reason": "if awarded to B and ordered by 2026-12-13; 1 evidence sources"
+    },
+    {
+      "finding_id": "submittal:A/F-R01",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R02",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R04",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R06",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R07",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R08",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R09",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R10",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R11",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R12",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R13",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R14",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R15",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R16",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R17",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R18",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R19",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R20",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R21",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R22",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R23",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R24",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R25",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R26",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R27",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R28",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R29",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R30",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R31",
+      "reason": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension"
+    },
+    {
+      "finding_id": "submittal:A/F-R32",
+      "reason": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension"
+    },
+    {
+      "finding_id": "submittal:A/F-R33",
+      "reason": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension"
+    },
+    {
+      "finding_id": "submittal:A/F-R34",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R35",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R36",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R37",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R38",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R39",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R40",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R41",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R42",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R43",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R44",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R45",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R46",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R47",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R48",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R49",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R50",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R51",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R52",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R53",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R54",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R55",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R56",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R57",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R58",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R59",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R60",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R61",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R62",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    },
+    {
+      "finding_id": "submittal:A/F-R63",
+      "reason": "model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organizatio"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "tokens_in": 1382,
+        "tokens_out": 1076,
+        "cost_usd": 0.000853,
+        "calls": 2
+      },
+      {
+        "name": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "tokens_in": 1687,
+        "tokens_out": 652,
+        "cost_usd": 0.000322,
+        "calls": 3
+      }
+    ],
+    "latency_ms": 21468,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "read bid form bid-form",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 452,
+        "tokens_out": 608,
+        "ms": 1824,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "read bid bid-a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 930,
+        "tokens_out": 468,
+        "ms": 1427,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 322,
+        "tokens_out": 61,
+        "ms": 365,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "read bid bid-b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 940,
+        "tokens_out": 453,
+        "ms": 969,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 425,
+        "tokens_out": 138,
+        "ms": 550,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "read bid bid-j",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 13222,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 7,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 63,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 8,
+        "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 72,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 9,
+        "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 60,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 10,
+        "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 54,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 11,
+        "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 58,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 12,
+        "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 60,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 13,
+        "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 65,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 14,
+        "purpose": "structure spec requirements R50, R51, R52, R53, R54, R55, R56",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 148,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      },
+      {
+        "step": 15,
+        "purpose": "structure spec requirements R57, R58, R59, R60, R61, R62, R63",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 78,
+        "ok": false,
+        "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `(hidden)` service tier `on_demand` on tokens per day (TPD"
+      }
+    ]
+  }
+}
