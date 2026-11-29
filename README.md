@@ -1,15 +1,16 @@
 # Amber procurement specialists
 
-**Candidate status, 28 Nov 2026: hold for submission.** The Phase 1 missing-price,
+**Candidate status, 29 Nov 2026: hold for submission.** The Phase 1 missing-price,
 UPS comparator and switchgear-coverage failures have live reruns, and a clean
 archive completed the web upload, cited-page review and saved decision path.
-The first complete public transformer-section run exposed unsupported approvals
-from an unselected product-family catalog. A deterministic guard now sends
-such catalogs for a selected model and option schedule; the only whole-document
-post-fix result is a **replay** because Groq hit its daily token limit. The
+The newest complete public package exposed hidden scanned body pages and a
+lost product identifier. The general fixes raised coverage from 8 to 63
+dispositions and restored the product link. Bid J remained unpriced and
+unranked, and no award was made. Because the fixes were informed by that
+package, it is regression evidence rather than a fresh held-out score. The
 provisional labels have not had independent human review. See
-[`eval/phase2_real/RUNLOG.md`](eval/phase2_real/RUNLOG.md) for commands, costs,
-failures and the remaining gates. The 87/100 internal target is not earned.
+[`eval/final_heldout/RUNLOG.md`](eval/final_heldout/RUNLOG.md) for commands,
+costs, failures and the remaining gates. The 87/100 internal target is not earned.
 
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
@@ -169,8 +170,9 @@ py -3.11 -m venv .venv
 ```
 
 To verify the code after exploring the app, run
-`.venv\Scripts\python.exe -m pytest -q` (218 passed on the 28 Nov candidate;
-the complete suite took about 10 minutes on the project machine).
+`.venv\Scripts\python.exe -m pytest -q`. The 29 November candidate passed
+**221/221 tests in 658.28 seconds (10:58)**; the command and result are also in
+`eval/final_heldout/RUNLOG.md`.
 
 Open http://127.0.0.1:8000. Without a working model, use **Saved results** and **Delivery risk** to inspect findings,
 source words, review actions and the case-file demo. A live submittal or bid reading needs a configured model.

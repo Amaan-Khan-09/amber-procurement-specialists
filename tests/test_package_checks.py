@@ -36,6 +36,19 @@ def test_substitution_is_caught_and_a_match_is_cited(tmp_path):
     assert same_product("a generator", str(sub))["status"] == "unknown"
 
 
+def test_selected_drawing_number_recovers_match_when_pdf_model_text_is_garbled(tmp_path):
+    sub = tmp_path / "submittal.txt"
+    sub.write_text("Drawing number NP688905.001\n0,7-PAD-101", encoding="utf-8")
+    result = same_product(
+        "Maddox MIT-PAD-101",
+        str(sub),
+        "Offered product Maddox MIT-PAD-101, drawing NP688905.001",
+    )
+    assert result["status"] == "match"
+    assert result["token"] == "NP688905"
+    assert result["citation"]["quote"] == "Drawing number NP688905.001"
+
+
 def test_follow_up_tells_every_bidder_when_no_bid_includes_an_item():
     cite = {"doc_id": "b1", "page": 1, "locator": "", "quote": "Rigging by others.", "match": "exact", "ocr": False}
     res = {"tool": "level_bids",

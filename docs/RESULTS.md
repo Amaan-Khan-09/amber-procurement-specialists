@@ -2,6 +2,29 @@
 
 ## Phase 2 candidate, 29 November 2026
 
+The newest reproducible package evidence is
+[`eval/final_heldout/RUNLOG.md`](../eval/final_heldout/RUNLOG.md). A complete
+public California transformer specification and approved supplier submittal
+were frozen with simulated bids and delivery evidence. The first read exposed
+general PDF-scan and product-linking failures; after fixing them the regression
+run produced 63/63 clause dispositions (3 complies, 0 deviates, 8 missing,
+52 unclear), linked the exact offered product, kept the missing-price bid out
+of the ranking, and withheld award. The run cost an estimated $0.042799 and
+took 499.276 seconds. Because the code was tuned after this case, it is no
+longer a fresh held-out evaluation.
+
+Against the frozen provisional labels, the post-fix regression had zero
+critical unsupported approvals and zero missing-base bids ranked, but only
+1/7 correct autonomous decisions among provisionally answerable labels and
+5/7 unnecessary handoffs. Three provisional engineer-review labels remained
+unresolved but were routed as supplier missing-evidence actions, so the
+mandatory-escalation gate is not certified. Independent review is pending.
+
+The exact-tree browser check completed upload, opened a highlighted cited page,
+saved a review action and reopened it. Groq returned HTTP 429 after one call;
+Amber completed safely with 7/7 visible unclear dispositions. This is evidence
+of graceful failure and persistence, not autonomous accuracy.
+
 The reproducible run log is [`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md).
 Known-failure live reruns: the missing-price bid is unpriced and blocks award;
 the two UPS comparator errors are now human review; and all 26 parsed

@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -22,6 +23,7 @@ class Page:
     ocr: bool = False
     raw: str = ""  # the same text in the PDF's own order, which keeps columns apart (empty for scans and text files)
     layout: str = ""  # layout-aware reading (columns apart, table rows together); only when that reading is on
+    partial_scan: bool = False  # repeated digital header with an image-only body
 
 
 @dataclass
@@ -34,7 +36,8 @@ class Document:
 
     @property
     def scanned_pages(self) -> list[int]:
-        return [p.number for p in self.pages if not p.ocr and len(p.text.strip()) < MIN_TEXT_CHARS]
+        return [p.number for p in self.pages
+                if not p.ocr and (len(p.text.strip()) < MIN_TEXT_CHARS or p.partial_scan)]
 
     def page(self, number: int) -> Page | None:
         return self.pages[number - 1] if 1 <= number <= len(self.pages) else None
@@ -68,15 +71,28 @@ def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
         doc.pages = [Page(1, path.read_text(encoding="utf-8", errors="replace"))]
         return doc
     pdf = pymupdf.open(path)
+    pages = []
     for i, pg in enumerate(pdf, 1):
         text = pg.get_text("text", sort=True)
-        page = Page(i, text, raw=pg.get_text("text"))
-        if len(text.strip()) < MIN_TEXT_CHARS and ocr is not None:
+        pages.append(Page(i, text, raw=pg.get_text("text")))
+
+    # Some scan workflows add a real text header to every page and place the
+    # specification body in a non-extractable page form. A simple character
+    # threshold calls that page readable. Repeated, short header-only text is a
+    # stronger general signal: mask page numbers and compare across the document.
+    signatures = [re.sub(r"\d+", "#", re.sub(r"\s+", " ", p.text)).strip() for p in pages]
+    repeated = Counter(s for s in signatures if s and len(s) < 500)
+    threshold = max(3, len(pages) // 2)
+    for page, sig in zip(pages, signatures):
+        page.partial_scan = repeated.get(sig, 0) >= threshold
+
+    for page, pg in zip(pages, pdf):
+        if (len(page.text.strip()) < MIN_TEXT_CHARS or page.partial_scan) and ocr is not None:
             try:
-                page.text, page.ocr = _ocr_cached(doc.sha256, i, pg, ocr), True
+                page.text, page.ocr = _ocr_cached(doc.sha256, page.number, pg, ocr), True
             except Exception:  # OCR unavailable: the page stays unread and is reported as such
                 pass
-        doc.pages.append(page)
+    doc.pages = pages
     if layout_reading.enabled():
         texts = layout_reading.pages(path, doc.sha256, len(doc.pages))
         for page, text in zip(doc.pages, texts or []):

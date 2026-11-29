@@ -1,0 +1,1604 @@
+{
+  "tool": "run_package_review",
+  "version": "1.0",
+  "result": {
+    "package": "CSP Sacramento 225 kVA pad-mounted transformer procurement",
+    "comparison": [
+      {
+        "bid": "A",
+        "product": "Maddox MIT-PAD-101",
+        "base": 96500.0,
+        "leveled_cost": 96500.0,
+        "scope_gaps": [
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "submittal": "review",
+        "submittal_summary": {
+          "complies": 0,
+          "deviates": 0,
+          "missing": 0,
+          "unclear": 8
+        },
+        "same_product": "absent",
+        "arrival_P50": "2027-06-06",
+        "arrival_P90": "2027-06-18",
+        "p_late": 1.0
+      },
+      {
+        "bid": "B",
+        "product": "Maddox MIT-PAD-101",
+        "base": 88000.0,
+        "leveled_cost": 108000.0,
+        "scope_gaps": [
+          "S3",
+          "S4"
+        ],
+        "submittal": "not supplied",
+        "submittal_summary": null,
+        "same_product": null,
+        "arrival_P50": "2027-07-04",
+        "arrival_P90": "2027-07-21",
+        "p_late": 1.0
+      },
+      {
+        "bid": "J",
+        "product": "Maddox MIT-PAD-101",
+        "base": null,
+        "leveled_cost": null,
+        "scope_gaps": [
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "submittal": "not supplied",
+        "submittal_summary": null,
+        "same_product": null,
+        "arrival_P50": "2027-04-04",
+        "arrival_P90": "2027-04-16",
+        "p_late": 0.0
+      }
+    ],
+    "decision": {
+      "recommend": null,
+      "auto_award": false,
+      "options": [
+        {
+          "bid": "A",
+          "reason": "lowest leveled cost",
+          "adjusted": 96500.0,
+          "lead_max_weeks": 22.0
+        }
+      ],
+      "notes": [
+        "A: the submittal does not name the product bid (Maddox MIT-PAD-101) - possible substitution; confirm before relying on the check",
+        "B: no product submittal checked yet - request it before award",
+        "J: no product submittal checked yet - request it before award",
+        "no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately",
+        "no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately"
+      ],
+      "level_bids_reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A needs clarification on S2, S3, S4, S5"
+    },
+    "parts": {
+      "level_bids": {
+        "package": "CSP Sacramento 225 kVA pad-mounted transformer procurement",
+        "quantity": 1,
+        "scope": [
+          {
+            "id": "S1",
+            "item": "One 225 kVA, three-phase, pad-mounted liquid-filled transformer, 13,200 V primary, 208Y/120 V secondary, exact selected configuration MIT-PAD-101."
+          },
+          {
+            "id": "S2",
+            "item": "Freight to Represa, California, included in the base price."
+          },
+          {
+            "id": "S3",
+            "item": "Factory routine test reports included."
+          },
+          {
+            "id": "S4",
+            "item": "Field installation, termination, and commissioning included."
+          },
+          {
+            "id": "S5",
+            "item": "Five-year transformer warranty included."
+          }
+        ],
+        "matrix": {
+          "A": {
+            "S1": "included",
+            "S2": "unclear",
+            "S3": "unclear",
+            "S4": "unclear",
+            "S5": "unclear"
+          },
+          "B": {
+            "S1": "included",
+            "S2": "included",
+            "S3": "excluded",
+            "S4": "excluded",
+            "S5": "included"
+          },
+          "J": {
+            "S1": "included",
+            "S2": "alternate",
+            "S3": "unclear",
+            "S4": "unclear",
+            "S5": "silent"
+          }
+        },
+        "products": {
+          "A": "Maddox MIT-PAD-101",
+          "B": "Maddox MIT-PAD-101",
+          "J": "Maddox MIT-PAD-101"
+        },
+        "product_citations": {
+          "A": {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+            "match": "exact",
+            "ocr": false
+          },
+          "B": {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+            "match": "exact",
+            "ocr": false
+          },
+          "J": {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+            "match": "exact",
+            "ocr": false
+          }
+        },
+        "uncovered_scope": [
+          {
+            "id": "S3",
+            "item": "Factory routine test reports included.",
+            "statuses": {
+              "A": "unclear",
+              "B": "excluded",
+              "J": "unclear"
+            },
+            "allowance": 2000.0
+          },
+          {
+            "id": "S4",
+            "item": "Field installation, termination, and commissioning included.",
+            "statuses": {
+              "A": "unclear",
+              "B": "excluded",
+              "J": "unclear"
+            },
+            "allowance": 18000.0
+          }
+        ],
+        "leveling": {
+          "A": {
+            "base": 96500.0,
+            "adjustments": {},
+            "adjusted": 96500.0,
+            "notes": [],
+            "to_confirm": {},
+            "adjusted_if_confirmed": 96500.0
+          },
+          "B": {
+            "base": 88000.0,
+            "adjustments": {
+              "S3": 2000.0,
+              "S4": 18000.0
+            },
+            "adjusted": 108000.0,
+            "notes": [
+              "S3: excluded, owner's allowance 2,000",
+              "S4: excluded, owner's allowance 18,000"
+            ],
+            "to_confirm": {},
+            "adjusted_if_confirmed": 108000.0
+          },
+          "J": {
+            "base": null,
+            "adjustments": {
+              "S2": 3500.0,
+              "S5": 3500.0
+            },
+            "adjusted": null,
+            "notes": [
+              "No verified base price: ask the bidder for a complete price before ranking",
+              "S2: bidder's alternate price 3,500",
+              "S5: silent, owner's allowance 3,500"
+            ],
+            "to_confirm": {},
+            "adjusted_if_confirmed": null
+          }
+        },
+        "lead_time": {
+          "A": {
+            "min_weeks": 18,
+            "max_weeks": 22,
+            "basis": "after_submittal_approval",
+            "quote": "Delivery: 18 to 22 weeks after approved submittal",
+            "citation": {
+              "doc_id": "bid-a",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 18 to 22 weeks after approved submittal",
+              "match": "exact",
+              "ocr": false
+            }
+          },
+          "B": {
+            "min_weeks": 26,
+            "max_weeks": 32,
+            "basis": "after_order",
+            "quote": "Delivery: 26 to 32 weeks after order.",
+            "citation": {
+              "doc_id": "bid-b",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 26 to 32 weeks after order.",
+              "match": "exact",
+              "ocr": false
+            }
+          },
+          "J": {
+            "min_weeks": 14,
+            "max_weeks": 18,
+            "basis": "after_order",
+            "quote": "Delivery: 14 to 18 weeks after order, subject to production-slot confirmation.",
+            "citation": {
+              "doc_id": "bid-j",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 14 to 18 weeks after order, subject to production-slot confirmation.",
+              "match": "exact",
+              "ocr": false
+            }
+          }
+        },
+        "terms": {
+          "A": [
+            {
+              "note": "Price valid through 15 December 2026",
+              "quote": "Price valid through 15 December 2026",
+              "risk": "none",
+              "citation": {
+                "doc_id": "bid-a",
+                "page": 1,
+                "locator": "",
+                "quote": "Price valid through 15 December 2026",
+                "match": "exact",
+                "ocr": false
+              }
+            }
+          ],
+          "B": [
+            {
+              "note": "budgetary price valid for 10 days",
+              "quote": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+              "risk": "short_validity",
+              "citation": {
+                "doc_id": "bid-b",
+                "page": 1,
+                "locator": "",
+                "quote": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+                "match": "exact",
+                "ocr": false
+              }
+            },
+            {
+              "note": "subject to unquantified metals surcharge",
+              "quote": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+              "risk": "unquantified_cost",
+              "citation": {
+                "doc_id": "bid-b",
+                "page": 1,
+                "locator": "",
+                "quote": "Budgetary price valid for 10 days and subject to unquantified metals surcharge.",
+                "match": "exact",
+                "ocr": false
+              }
+            }
+          ],
+          "J": []
+        },
+        "award": {
+          "recommend": null,
+          "auto_award": false,
+          "ranked": [
+            "A",
+            "B"
+          ],
+          "options": [
+            {
+              "bid": "A",
+              "reason": "lowest leveled cost",
+              "adjusted": 96500.0,
+              "lead_max_weeks": 22.0
+            }
+          ],
+          "unpriced": [
+            "J"
+          ],
+          "clarify_before_award": [
+            "A",
+            "J"
+          ],
+          "blockers": [
+            "unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price",
+            "A needs clarification on S2, S3, S4, S5"
+          ],
+          "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A needs clarification on S2, S3, S4, S5"
+        },
+        "unread_bids": {},
+        "provider_switches": []
+      },
+      "delivery": {
+        "as_of": "2026-11-29",
+        "ranked": [
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to A",
+            "need": "2027-05-03",
+            "P10": "2027-05-26",
+            "P50": "2027-06-06",
+            "P90": "2027-06-18",
+            "p_late": 1.0,
+            "risk": "high"
+          },
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to B",
+            "need": "2027-05-03",
+            "P10": "2027-06-18",
+            "P50": "2027-07-04",
+            "P90": "2027-07-21",
+            "p_late": 1.0,
+            "risk": "high"
+          },
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to J",
+            "need": "2027-05-03",
+            "P10": "2027-03-24",
+            "P50": "2027-04-04",
+            "P90": "2027-04-16",
+            "p_late": 0.0,
+            "risk": "low"
+          }
+        ],
+        "method": "weighted mixture of cited published lead-time ranges (+ vendor quote, weight 2), plus procurement and submittal cycles; no model calls"
+      },
+      "submittals": {
+        "A": {
+          "tag": "TX-H1",
+          "spec": "cdcr-transformer-specification",
+          "submittal": "cdcr-maddox-approved-submittal",
+          "summary": {
+            "complies": 0,
+            "deviates": 0,
+            "missing": 0,
+            "unclear": 8
+          },
+          "overall": "review",
+          "coverage": {
+            "parsed_product_clauses": 8,
+            "dispositions": 8,
+            "not_checkable": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08"
+            ],
+            "scope": "document pages (no numbered clauses found)"
+          },
+          "rows": [
+            {
+              "req_id": "R01",
+              "locator": "page 1",
+              "requirement": "Header page identification",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R02",
+              "locator": "page 2",
+              "requirement": "Header page identification",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R03",
+              "locator": "page 3",
+              "requirement": "Header page identification",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R04",
+              "locator": "page 4",
+              "requirement": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 4 of 8",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R05",
+              "locator": "page 5",
+              "requirement": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 5 of 8",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R06",
+              "locator": "page 6",
+              "requirement": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 6 of 8",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R07",
+              "locator": "page 7",
+              "requirement": "TBB Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R08",
+              "locator": "page 8",
+              "requirement": "Reference to bid and specification document",
+              "verdict": "unclear",
+              "confidence": 0.3
+            }
+          ],
+          "unread_scanned_pages": [],
+          "provider_switches": []
+        }
+      }
+    },
+    "follow_ups": [
+      {
+        "to": "Bidder A",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Freight to Represa, California, included in the base price.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n2. S3 Factory routine test reports included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. S4 Field installation, termination, and commissioning included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. S5 Five-year transformer warranty included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 4
+      },
+      {
+        "to": "Bidder B",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S3 Factory routine test reports included.\n   Your proposal: bid-b p.1: \"Factory routine test reports are excluded.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n2. S4 Field installation, termination, and commissioning included.\n   Your proposal: bid-b p.1: \"Field installation, termination, and commissioning are by others.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. Commercial term: budgetary price valid for 10 days\n   Your proposal: bid-b p.1: \"Budgetary price valid for 10 days and subject to unquantified metals surcharge.\"\n   Request: Please extend the price validity to at least 60 days.\n\n4. Commercial term: subject to unquantified metals surcharge\n   Your proposal: bid-b p.1: \"Budgetary price valid for 10 days and subject to unquantified metals surcharge.\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 2
+      },
+      {
+        "to": "Bidder J",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Freight to Represa, California, included in the base price.\n   Your proposal: bid-j p.1: \"Freight is $3,500 as an alternate.\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n2. S3 Factory routine test reports included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. S4 Field installation, termination, and commissioning included.\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. S5 Five-year transformer warranty included.\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 4
+      },
+      {
+        "to": "Supplier of cdcr-maddox-approved-submittal",
+        "kind": "submittal_review",
+        "subject": "Project Alpha TX-H1 - submittal review comments (8 items)",
+        "body": "Hello,\n\nWe have reviewed your submittal (cdcr-maddox-approved-submittal) against the project specification. Please respond to each item below.\n\n1. Header page identification (spec page 1)\n   Specification: cdcr-transformer-specification p.1, page 1: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n2. Header page identification (spec page 2)\n   Specification: cdcr-transformer-specification p.2, page 2: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. Header page identification (spec page 3)\n   Specification: cdcr-transformer-specification p.3, page 3: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n4. Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 4 of 8 (spec page 4)\n   Specification: cdcr-transformer-specification p.4, page 4: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 5 of 8 (spec page 5)\n   Specification: cdcr-transformer-specification p.5, page 5: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n6. Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 6 of 8 (spec page 6)\n   Specification: cdcr-transformer-specification p.6, page 6: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. TBB Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications (spec page 7)\n   Specification: cdcr-transformer-specification p.7, page 7: \"TBB Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n8. Reference to bid and specification document (spec page 8)\n   Specification: cdcr-transformer-specification p.8, page 8: \"Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 8
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-package",
+      "claim": "package review: 3 bids, 1 submittals checked",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Base total: $96,500.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A: the submittal does not name the product bid (Maddox MIT-PAD-101) - possible substitution; confirm before relying on the check | B: no product submittal checked yet - request it before award | J: no product submittal checked yet - request it before award | no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately | no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately",
+      "data": {
+        "recommend": null,
+        "auto_award": false,
+        "options": [
+          {
+            "bid": "A",
+            "reason": "lowest leveled cost",
+            "adjusted": 96500.0,
+            "lead_max_weeks": 22.0
+          }
+        ],
+        "notes": [
+          "A: the submittal does not name the product bid (Maddox MIT-PAD-101) - possible substitution; confirm before relying on the check",
+          "B: no product submittal checked yet - request it before award",
+          "J: no product submittal checked yet - request it before award",
+          "no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately",
+          "no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately"
+        ],
+        "level_bids_reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A needs clarification on S2, S3, S4, S5"
+      }
+    },
+    {
+      "id": "F-same-product-A",
+      "claim": "A: possible substitution: the submittal does not name Maddox MIT-PAD-101",
+      "status": "deviates",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "none of MIT-PAD-101 appears in the submittal text",
+      "data": {
+        "bid": "A",
+        "status": "absent",
+        "tokens": [
+          "MIT-PAD-101"
+        ]
+      }
+    },
+    {
+      "id": "level_bids/F-A-S1",
+      "claim": "A S1: included",
+      "status": "complies",
+      "confidence": 0.81,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "One configured transformer, Maddox MIT-PAD-101, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+          "match": "table",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S2",
+      "claim": "A S2: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S2",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S3",
+      "claim": "A S3: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S3",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S4",
+      "claim": "A S4: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S4",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S5",
+      "claim": "A S5: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "the quote given for this status is not in the bid | no verified source | no verified source",
+      "data": {
+        "bid": "A",
+        "scope_id": "S5",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S1",
+      "claim": "B S1: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S2",
+      "claim": "B S2: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "The base total includes one configured transformer, freight to Represa, and a five-year transformer warranty.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S2",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S3",
+      "claim": "B S3: excluded",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Factory routine test reports are excluded.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "excluded",
+      "data": {
+        "bid": "B",
+        "scope_id": "S3",
+        "scope_status": "excluded",
+        "adjustment": 2000.0
+      }
+    },
+    {
+      "id": "level_bids/F-B-S4",
+      "claim": "B S4: excluded",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Field installation, termination, and commissioning are by others.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "excluded",
+      "data": {
+        "bid": "B",
+        "scope_id": "S4",
+        "scope_status": "excluded",
+        "adjustment": 18000.0
+      }
+    },
+    {
+      "id": "level_bids/F-B-S5",
+      "claim": "B S5: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "and a five-year transformer warranty.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S5",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S1",
+      "claim": "J S1: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-j",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "J",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S2",
+      "claim": "J S2: alternate",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-j",
+          "page": 1,
+          "locator": "",
+          "quote": "Freight is $3,500 as an alternate.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "alternate",
+      "data": {
+        "bid": "J",
+        "scope_id": "S2",
+        "scope_status": "alternate",
+        "adjustment": 3500.0
+      }
+    },
+    {
+      "id": "level_bids/F-J-S3",
+      "claim": "J S3: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "reported as not mentioned, but the bid mentions ['factory', 'routine', 'test', 'reports'] | no verified source | no verified source",
+      "data": {
+        "bid": "J",
+        "scope_id": "S3",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S4",
+      "claim": "J S4: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "reported as not mentioned, but the bid mentions ['installation', 'termination', 'commissioning'] | no verified source | no verified source",
+      "data": {
+        "bid": "J",
+        "scope_id": "S4",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S5",
+      "claim": "J S5: silent",
+      "status": "missing",
+      "confidence": 0.8,
+      "citations": [],
+      "needs_human": false,
+      "why": "Five-year warranty is unpriced and unconfirmed.",
+      "data": {
+        "bid": "J",
+        "scope_id": "S5",
+        "scope_status": "silent",
+        "adjustment": 3500.0
+      }
+    },
+    {
+      "id": "level_bids/F-J-base",
+      "claim": "J has no verified base price",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [],
+      "needs_human": true,
+      "why": "Ask the bidder for a complete base price; this bid cannot be ranked | no verified source | no verified source",
+      "data": {
+        "bid": "J"
+      }
+    },
+    {
+      "id": "level_bids/F-uncovered-S3",
+      "claim": "No bid includes S3 Factory routine test reports included. in its base price",
+      "status": "missing",
+      "confidence": 0.85,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Factory routine test reports are excluded.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A unclear, B excluded, J unclear: ask every bidder to price it, or plan to buy it separately (owner's allowance 2,000)",
+      "data": {
+        "scope_id": "S3",
+        "uncovered": true,
+        "statuses": {
+          "A": "unclear",
+          "B": "excluded",
+          "J": "unclear"
+        }
+      }
+    },
+    {
+      "id": "level_bids/F-uncovered-S4",
+      "claim": "No bid includes S4 Field installation, termination, and commissioning included. in its base price",
+      "status": "missing",
+      "confidence": 0.85,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Field installation, termination, and commissioning are by others.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A unclear, B excluded, J unclear: ask every bidder to price it, or plan to buy it separately (owner's allowance 18,000)",
+      "data": {
+        "scope_id": "S4",
+        "uncovered": true,
+        "statuses": {
+          "A": "unclear",
+          "B": "excluded",
+          "J": "unclear"
+        }
+      }
+    },
+    {
+      "id": "level_bids/F-award",
+      "claim": "award recommendation",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Base total: $96,500.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A needs clarification on S2, S3, S4, S5",
+      "data": {
+        "recommend": null,
+        "auto_award": false,
+        "ranked": [
+          "A",
+          "B"
+        ],
+        "options": [
+          {
+            "bid": "A",
+            "reason": "lowest leveled cost",
+            "adjusted": 96500.0,
+            "lead_max_weeks": 22.0
+          }
+        ],
+        "unpriced": [
+          "J"
+        ],
+        "clarify_before_award": [
+          "A",
+          "J"
+        ],
+        "blockers": [
+          "unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price",
+          "A needs clarification on S2, S3, S4, S5"
+        ],
+        "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A needs clarification on S2, S3, S4, S5"
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-market (not ordered)",
+      "claim": "TX-H: no lead-time evidence",
+      "status": "missing",
+      "confidence": 0.3,
+      "citations": [],
+      "needs_human": true,
+      "why": "no published lead times for ",
+      "data": {}
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_A",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to A: P50 arrival 2027-06-06, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.55,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "if awarded to A and ordered by 2026-12-13; 1 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to A",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-05-26",
+          "P50": "2027-06-06",
+          "P90": "2027-06-18"
+        },
+        "lead_weeks": {
+          "P10": 18.5,
+          "P50": 20.0,
+          "P90": 21.75
+        },
+        "submittal_weeks": 5.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -5,
+        "latest_order_date_80pct": "2026-11-01",
+        "actions": [
+          "place the order by 2026-11-01 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-06-06 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              18.0,
+              22.0
+            ],
+            "weight": 2.0,
+            "source": "A bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_B",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to B: P50 arrival 2027-07-04, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.55,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 26 to 32 weeks after order.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "if awarded to B and ordered by 2026-12-13; 1 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to B",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-06-18",
+          "P50": "2027-07-04",
+          "P90": "2027-07-21"
+        },
+        "lead_weeks": {
+          "P10": 26.75,
+          "P50": 29.0,
+          "P90": 31.5
+        },
+        "submittal_weeks": 0.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -9,
+        "latest_order_date_80pct": "2026-09-28",
+        "actions": [
+          "place the order by 2026-09-28 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-07-04 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              26.0,
+              32.0
+            ],
+            "weight": 2.0,
+            "source": "B bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_J",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to J: P50 arrival 2027-04-04, need 2027-05-03, P(late) 0%",
+      "status": "complies",
+      "confidence": 0.55,
+      "citations": [
+        {
+          "doc_id": "bid-j",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 14 to 18 weeks after order, subject to production-slot confirmation.",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "if awarded to J and ordered by 2026-12-13; 1 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to J",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-03-24",
+          "P50": "2027-04-04",
+          "P90": "2027-04-16"
+        },
+        "lead_weeks": {
+          "P10": 14.5,
+          "P50": 16.0,
+          "P90": 17.75
+        },
+        "submittal_weeks": 0.0,
+        "p_late": 0.0,
+        "risk": "low",
+        "float_weeks_at_P50": 4,
+        "latest_order_date_80pct": "2027-01-03",
+        "actions": [
+          "place the order by 2027-01-03 for an 80% chance of arriving by 2027-05-03"
+        ],
+        "evidence": [
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              14.0,
+              18.0
+            ],
+            "weight": 2.0,
+            "source": "J bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "submittal:A/F-R01",
+      "claim": "Header page identification",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 1,
+          "locator": "page 1",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R01",
+        "locator": "page 1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R02",
+      "claim": "Header page identification",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 2,
+          "locator": "page 2",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R02",
+        "locator": "page 2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R03",
+      "claim": "Header page identification",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "page 3",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R03",
+        "locator": "page 3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R04",
+      "claim": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 4 of 8",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "page 4",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R04",
+        "locator": "page 4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R05",
+      "claim": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 5 of 8",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "page 5",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R05",
+        "locator": "page 5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R06",
+      "claim": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications Page 6 of 8",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "page 6",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R06",
+        "locator": "page 6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R07",
+      "claim": "TBB Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 7,
+          "locator": "page 7",
+          "quote": "TBB Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R07",
+        "locator": "page 7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R08",
+      "claim": "Reference to bid and specification document",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 8,
+          "locator": "page 8",
+          "quote": "Bid Number C5612105-D, Rebid 1 California Department of Corrections and Rehabilitation (CDCR) Exhibit A-2 Specifications",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R08",
+        "locator": "page 8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-package",
+      "reason": "A: the submittal does not name the product bid (Maddox MIT-PAD-101) - possible substitution; confirm before relying on the check | B: no product submittal checked yet - request it before award | J: no product submittal checked yet - request it before award | no bid includes S3 (Factory routine test reports included.): ask every bidder to price it, or buy it separately | no bid includes S4 (Field installation, termination, and commissioning included.): ask every bidder to price it, or buy it separately"
+    },
+    {
+      "finding_id": "F-same-product-A",
+      "reason": "none of MIT-PAD-101 appears in the submittal text"
+    },
+    {
+      "finding_id": "level_bids/F-A-S2",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-A-S3",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-A-S4",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-A-S5",
+      "reason": "the quote given for this status is not in the bid | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-J-S3",
+      "reason": "reported as not mentioned, but the bid mentions ['factory', 'routine', 'test', 'reports'] | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-J-S4",
+      "reason": "reported as not mentioned, but the bid mentions ['installation', 'termination', 'commissioning'] | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-J-base",
+      "reason": "Ask the bidder for a complete base price; this bid cannot be ranked | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-uncovered-S3",
+      "reason": "A unclear, B excluded, J unclear: ask every bidder to price it, or plan to buy it separately (owner's allowance 2,000)"
+    },
+    {
+      "finding_id": "level_bids/F-uncovered-S4",
+      "reason": "A unclear, B excluded, J unclear: ask every bidder to price it, or plan to buy it separately (owner's allowance 18,000)"
+    },
+    {
+      "finding_id": "level_bids/F-award",
+      "reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A needs clarification on S2, S3, S4, S5"
+    },
+    {
+      "finding_id": "delivery/F-TX-H-market (not ordered)",
+      "reason": "no published lead times for "
+    },
+    {
+      "finding_id": "delivery/F-TX-H-award_to_A",
+      "reason": "if awarded to A and ordered by 2026-12-13; 1 evidence sources"
+    },
+    {
+      "finding_id": "delivery/F-TX-H-award_to_B",
+      "reason": "if awarded to B and ordered by 2026-12-13; 1 evidence sources"
+    },
+    {
+      "finding_id": "delivery/F-TX-H-award_to_J",
+      "reason": "if awarded to J and ordered by 2026-12-13; 1 evidence sources"
+    },
+    {
+      "finding_id": "submittal:A/F-R01",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R02",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R03",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R04",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R05",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R06",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R07",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R08",
+      "reason": "requirement could not be turned into a checkable condition"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "tokens_in": 8953,
+        "tokens_out": 3295,
+        "cost_usd": 0.00332,
+        "calls": 12
+      }
+    ],
+    "latency_ms": 31126,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "read bid form bid-form",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 452,
+        "tokens_out": 608,
+        "ms": 1682,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "read bid bid-a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 930,
+        "tokens_out": 468,
+        "ms": 1431,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 322,
+        "tokens_out": 58,
+        "ms": 573,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "read bid bid-b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 940,
+        "tokens_out": 658,
+        "ms": 1781,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 412,
+        "tokens_out": 122,
+        "ms": 652,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "read bid bid-j",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 920,
+        "tokens_out": 485,
+        "ms": 1965,
+        "ok": true
+      },
+      {
+        "step": 7,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 329,
+        "tokens_out": 54,
+        "ms": 561,
+        "ok": true
+      },
+      {
+        "step": 8,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1296,
+        "tokens_out": 34,
+        "ms": 364,
+        "ok": true
+      },
+      {
+        "step": 9,
+        "purpose": "retry omitted spec clauses R01, R02, R03",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 888,
+        "tokens_out": 213,
+        "ms": 907,
+        "ok": true
+      },
+      {
+        "step": 10,
+        "purpose": "retry omitted spec clauses R04, R05, R06",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 888,
+        "tokens_out": 309,
+        "ms": 6120,
+        "ok": true
+      },
+      {
+        "step": 11,
+        "purpose": "retry omitted spec clauses R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 736,
+        "tokens_out": 141,
+        "ms": 7827,
+        "ok": true
+      },
+      {
+        "step": 12,
+        "purpose": "structure spec requirements R08",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 840,
+        "tokens_out": 145,
+        "ms": 5856,
+        "ok": true
+      }
+    ]
+  }
+}

@@ -35,11 +35,14 @@ def model_tokens(product: str | None) -> list[str]:
     return out
 
 
-def same_product(product: str | None, submittal_path: str) -> dict:
+def same_product(product: str | None, submittal_path: str, bid_evidence: str | None = None) -> dict:
     """Is the submittal for the product the bidder offered? Checked in code: a model designation from the bid must
     appear in the submittal's text. The line it appears on is cited. A substitution is the classic way a cheap bid
     becomes an expensive problem, so an absent model goes to a person."""
-    tokens = model_tokens(product)
+    # A PDF's custom font can garble the printed model while leaving its drawing
+    # or configuration number readable. Keep the bid's verified product quote as
+    # a second identifier source rather than relying on the model-name field alone.
+    tokens = list(dict.fromkeys(model_tokens(product) + model_tokens(bid_evidence)))
     if not tokens:
         return {"status": "unknown", "why": "the bid names no model designation to look for"}
     doc = docs.load(submittal_path)
@@ -68,7 +71,15 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
     lb = level_bids(bid_form, bids, llm=llm)
     sub_res = {b: check_submittal(spec, p, tag, schedule, checklist=checklist, llm=llm) for b, p in submittals.items()}
 
-    same = {b: same_product(lb.result["products"].get(b), p) for b, p in submittals.items()}
+    product_citations = lb.result.get("product_citations") or {}
+    same = {
+        b: same_product(
+            lb.result["products"].get(b),
+            p,
+            (product_citations.get(b) or {}).get("quote"),
+        )
+        for b, p in submittals.items()
+    }
 
     lead = {}
     for b, lt in (lb.result.get("lead_time") or {}).items():

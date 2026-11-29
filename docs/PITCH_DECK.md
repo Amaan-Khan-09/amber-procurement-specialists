@@ -1,41 +1,106 @@
-# Nine-slide submission deck content (candidate outline)
+# Amber Procure — nine-slide submission deck
 
-The final visual deck remains on hold with the submission. Use the verified
-screenshots and numbers in [`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md).
-The contest materials call for **8–10 slides** and a video no longer than five
-minutes. Confirm team names, college, repository URL and demo URL before export.
+This is the finished slide copy and visual brief. Replace bracketed roster and
+video fields before export. Do not turn provisional or regression results into
+an independent-validation claim.
 
-1. **Amber Procure.** Track 03 Vertical Agents, Students. Team names and
-   college. One line: “Evidence-backed procurement review for critical power.”
-2. **The purchase decision.** A spec, supplier offer, bids and a need date
-   produce separate claims. The risk is acting on an attractive number without
-   its required scope or operating condition.
-3. **The judge's first upload.** Show the custom-project form with two PDFs.
-   State the measured 7/7 dispositions on the fictional first-use pair and
-   identify it as fictional.
-4. **A correct handoff.** Show the 40 °C specification beside the 30 °C
-   supplier rating, both page quotes highlighted, plus the request for a
-   40 °C rating. The reviewer’s saved note is visible.
-5. **The specialists share evidence.** Diagram the Alpha case from bid scope
-   and leveled price through submittal check and delivery forecast to award
-   blockers. Name Alpha as a fictional worked case.
-6. **Missing price changes the ranking.** Show live bid `J` as unpriced and
-   outside the priced ranking; the award remains blocked pending complete
-   pricing. State that a quoted zero is handled separately.
-7. **Safety learned from unfamiliar inputs.** Show UPS comparator correction,
-   switchgear maker coverage, and the complete public transformer-section
-   failure. Before the catalog guard, 7 of 26 provisional labels were unsafe
-   approvals. The post-guard number is a replay, and autonomous decisions on
-   that catalog pair are zero.
-8. **Measured build.** Clean archive install, nine MCP tools listed, cited
-   delivery call, browser upload/source/review persistence; Groq model,
-   estimated cost and latency. Include final full-suite count only once it
-   completes on the candidate.
-9. **Where the decision stands.** Submission hold until live post-guard rerun,
-   independent labels on a fresh project-specific pair, and final candidate
-   browser/test checks. Close with the repository and demo links after verifying
-   them.
+## Slide 1 — Amber Procure
 
-Do not use the older 76% “unseen” claim or an 87/100 score in the final deck.
-The first is based on AI-assisted labels and a different test setup; the
-second has not been earned by this build.
+**Evidence-backed procurement review for critical power equipment**
+
+Kaya AI Grand Challenge · Track 03 Vertical Agents · Students
+
+Team: **[2–4 member names and affiliations required]**
+
+Visual: product screen showing a finding, both cited pages and the next action.
+
+## Slide 2 — One purchase, four ways to get it wrong
+
+- A specification can hide a mandatory operating condition.
+- A supplier PDF can describe a family, not the selected configuration.
+- The apparently lowest bid may omit its base price or required scope.
+- The technically acceptable option may arrive after the required date.
+
+Amber joins compliance, commercial and delivery evidence before recommending
+an award. Visual: four inputs converging on one decision card.
+
+## Slide 3 — A judge starts with their own PDFs
+
+1. Upload a spec and supplier PDF—no Project Alpha tag required.
+2. Receive one visible disposition for every parsed clause.
+3. Open the cited page with the exact words highlighted.
+4. Save a reviewer action and reopen the case.
+
+Measured 29 November browser rehearsal: 7/7 dispositions, cited page opened,
+review persisted. Groq was rate-limited after one call; Amber failed safely to
+`unclear` with engineer actions. Visual: upload and saved-result screenshots.
+
+## Slide 4 — The standout moment: evidence changes the action
+
+Example: the requirement asks for a rating at **40 °C** while the supplier
+states a larger number at **30 °C**. Amber does not compare the numbers without
+their operating condition. It shows both page quotes and asks for the missing
+40 °C evidence.
+
+Visual: side-by-side page viewer, highlighted phrases, one next-action banner.
+
+## Slide 5 — Specialists share one evidence record
+
+Bid leveling → product/submittal check → delivery forecast → award blockers →
+supplier and engineer follow-ups.
+
+Project Alpha is the fictional worked case. Every handoff carries document,
+page, quote, confidence and unresolved owner. Visual: the handoff chain with a
+small evidence card passed between steps.
+
+## Slide 6 — Missing price never becomes zero
+
+In the complete-package regression, bid J has `null` base and adjusted prices.
+It remains outside the priced ranking even though its delivery forecast is the
+only one before the required date. Amber withholds award and asks for complete
+pricing. An explicitly quoted zero is preserved as a real value.
+
+Visual: A/B priced ranking; J in an “unpriced—action required” lane.
+
+## Slide 7 — Unfamiliar documents improved the product
+
+The frozen public package exposed two general failures:
+
+- repeated digital headers hid scanned body pages;
+- a garbled model number discarded a verified drawing identifier.
+
+After the fixes: **8 → 63 dispositions**, exact product link restored, no
+missing-base bid ranked, no automatic award. This package is now regression
+evidence—not a fresh held-out score. Visual: before/after coverage bar and the
+two regression tests.
+
+## Slide 8 — Measured safety, honest limits
+
+| Measure | Result |
+|---|---:|
+| Critical unsupported approvals, provisional regression labels | 0 |
+| Missing-base bids in priced ranking | 0 |
+| Correct autonomous decisions among 7 provisionally answerable labels | 1/7 |
+| Unnecessary handoffs | 5/7 |
+| Complete-package cost / latency | $0.042799 / 499.276 s |
+
+Independent review is pending. Three provisional engineer-review routes are
+not certified. Visual: safety gates in green, usefulness gates in amber/red.
+
+## Slide 9 — Submission decision and links
+
+**Current internal score: 78/100. Target: 87/100. Recommendation: HOLD.**
+
+Release gates:
+
+1. independent reviewer completes the frozen worksheet;
+2. a fresh package passes zero unsupported approvals, zero missed mandatory
+   escalations and zero missing-base bids ranked;
+3. useful autonomous decisions meet the predeclared target;
+4. 2–4 person roster, video and final links are confirmed.
+
+Repository: https://github.com/Amaan-Khan-09/amber-procurement-specialists
+
+Read-only demo: https://amaan-khan-09.github.io/amber-procurement-specialists/demo/
+
+Video: **[add final five-minute link]**

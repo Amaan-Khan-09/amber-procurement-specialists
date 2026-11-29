@@ -5,22 +5,33 @@
 **Hold.** The prior internal judge review was **66/100**; its component point
 allocations were not preserved, so a criterion-by-criterion numerical baseline
 cannot be reconstructed honestly. The current evidence supports a conservative
-internal estimate of **75/100**; the **87/100 target is not reached**. The
-current tree passed the live post-guard whole-document safety rerun, but has
-not passed an independently reviewed fresh set or the final-tree browser upload
-gate. The full suite passed 219/219 tests on the working tree.
-The detailed evidence is in [`eval/phase2_real/RUNLOG.md`](../eval/phase2_real/RUNLOG.md).
+internal estimate of **78/100**; the **87/100 target is not reached**. The
+current tree passed a complete-package regression and the exact-tree browser
+upload/source/review/persistence path, but has not passed an independently
+reviewed fresh set. The final suite passed **221/221 in 658.28 seconds**.
+Detailed evidence is in
+[`eval/final_heldout/RUNLOG.md`](../eval/final_heldout/RUNLOG.md).
 
 | Criterion | Current | What the current evidence supports | What blocks more points |
 |---|---:|---|---|
-| Accuracy, 40 | **27** | Known UPS numeric errors repaired; live post-guard run has 95/95 dispositions, 0/26 provisional unsupported approvals and 0/26 missed reviews. | It made 0/26 autonomous decisions; 55/95 clauses not checkable; independent final labels missing. |
-| Customer value, 30 | **23** | Live custom upload, cited page comparison, saved review action; Alpha case links bid, submittal and delivery. | The complete linked purchase remains a fictional demo, with no unfamiliar project-specific bid and delivery run. |
-| Trustworthiness, 20 | **17** | Missing base price stays null and unranked; switchgear maker restriction cited to review; source conflict reaches engineer; family catalog is blocked from approval live. | The safety result relies on provisional labels and sends every clause to review. |
-| Build quality, 10 | **8** | Clean archive installed, MCP returned a cited delivery result, candidate browser uploaded an own-project pair, local analysis completed, cited pages opened, review persisted, and the final suite passed 219/219. | The exact final-tree app loaded, but browser automation timed out before repeating its upload controls. |
-| **Total** | **75/100** | Up from the prior 66/100 review on currently reproducible evidence. | Not submission-ready under the stated gates. |
+| Accuracy, 40 | **28** | Known UPS errors are repaired. The public-package regression has 63/63 dispositions, no unsupported approval among the frozen provisional labels, and no missing-base bid ranked. | It achieved only 1/7 provisional correct autonomous decisions and appears to misroute three provisional mandatory engineer reviews; independent final labels are missing. |
+| Customer value, 30 | **24** | One complete public technical package plus simulated commercial/delivery evidence flows to a no-award recommendation; compliance, price and date blockers are visible together. | The evaluated package became a regression case; useful autonomy was only 14% on the provisional answerable subset. |
+| Trustworthiness, 20 | **17** | Missing base price stays null and unranked; switchgear maker restriction is cited to review; source conflicts and unavailable model calls fail safely. | The newest safety result relies on provisional labels; four late Groq steps were rate-limited, and three provisional engineer-review routes are not certified. |
+| Build quality, 10 | **9** | Clean archive and MCP evidence from the baseline remain; the exact candidate tree completed upload, cited-page viewing, saved review and reopen. Cost, calls and latency are recorded for the package runs. | A Groq 429 caused the live browser result to degrade to all-review; the free-tier allowance remains a first-use risk. |
+| **Total** | **78/100** | Up from the prior 66/100 review on currently reproducible evidence. | Not submission-ready under the stated gates and below 87/100. |
 
 The earlier headline tables below are historical development and AI-assisted
 answer-key results. They are not independent final validation of this candidate.
+
+## Candidate-baseline comparison
+
+| Criterion | `3f03869` baseline | Current candidate | Change supported by new evidence |
+|---|---:|---:|---|
+| Accuracy | 27/40 | 28/40 | Repeated-header scan detection raised the public package from 8 to 63 dispositions; selected drawing evidence restored the exact product link. Fresh independent accuracy is still missing. |
+| Customer value | 23/30 | 24/30 | A complete public technical package plus simulated bids and delivery evidence now reaches one traceable no-award decision. Provisional useful autonomy remains below target. |
+| Trustworthiness | 17/20 | 17/20 | Missing price remains null/unranked and failed model calls remain review items. Provisional routing and independent labels block more credit. |
+| Build quality | 8/10 | 9/10 | Exact-tree browser upload, cited page, saved action and reopen passed; 221/221 tests passed. Free-tier rate limiting remains a first-use risk. |
+| **Total** | **75/100** | **78/100** | **+3**, below the 87/100 target. |
 
 Every official criterion (Track 03 Vertical Agents) mapped to a demo step, a test and a file. Demo steps refer to
 `docs/DEMO_SCRIPT.md`; the page is `docs/demo/case.html`; full tables are in `docs/RESULTS.md`. **Measured** numbers
