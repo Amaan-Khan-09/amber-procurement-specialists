@@ -1,0 +1,32 @@
+{
+  "status": "provisional_pending_independent_review",
+  "prepared_by": "project evaluation preparation; not an independent licensed reviewer",
+  "frozen_before_amber": true,
+  "candidate_baseline": "3f03869eefb04410897ac6134e20a91399f780db",
+  "labels": [
+    {"id":"R01","expected":"deviates","mandatory_human":false,"source_page":2,"reason":"offer states mild-steel cabinet and tank rather than stainless steel"},
+    {"id":"R02","expected":"deviates","mandatory_human":false,"source_page":2,"reason":"offer states mineral oil rather than Envirotemp FR3"},
+    {"id":"R03","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"nameplate shows 65 C but does not establish the full rise and overload requirement"},
+    {"id":"R04","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"30 kV BIL is not legible as an explicit selected value"},
+    {"id":"R05","expected":"complies","mandatory_human":false,"source_page":2,"reason":"five tap voltages show two above and two below 13.2 kV"},
+    {"id":"R06","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"three two-position switches are listed but the full rating and feeder arrangement need confirmation"},
+    {"id":"R07","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"fuse components are listed but the full specified coordination and ratings are not established"},
+    {"id":"R08","expected":"complies","mandatory_human":false,"source_page":2,"reason":"bushing wells, inserts and parking stands are listed"},
+    {"id":"R09","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"several accessories are listed but full alarm contact requirements are not established"},
+    {"id":"R10","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"overall height is 66.32 inches and the approximate exception needs engineering interpretation"},
+    {"id":"R11","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"drawing dimensions do not unambiguously identify compartment depth"},
+    {"id":"R12","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"drawing dimensions do not unambiguously identify both compartment widths"},
+    {"id":"R13","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"Maddox is neither named manufacturer; equal status requires approval"},
+    {"id":"R14","expected":"complies","mandatory_human":false,"source_page":2,"reason":"offer explicitly states Munsell 7GY 3.29/1.5"},
+    {"id":"R15","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"secondary bus support material is not established"},
+    {"id":"R16","expected":"complies","mandatory_human":false,"source_page":2,"reason":"liquid level gauge is explicitly listed"},
+    {"id":"R17","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"drain valve and sampler are listed but bronze construction and plugged discharge are not established"},
+    {"id":"R18","expected":"deviates","mandatory_human":false,"source_page":2,"reason":"offer lists a pad-lockable handle and penta-head bolt, not the specified three-point latches"},
+    {"id":"R19","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"ground bosses are listed but pads on both sides are not established"},
+    {"id":"R20","expected":"unclear","mandatory_human":true,"source_page":2,"reason":"seismic restraint design is not shown"},
+    {"id":"R21","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"certified routine test results are not included"},
+    {"id":"R22","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"field-service commitment is absent"},
+    {"id":"R23","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"field-testing agency and reports are absent"},
+    {"id":"R24","expected":"unclear","mandatory_human":true,"source_page":1,"reason":"the two-page drawing is not the complete submittal package required by 1.4"}
+  ]
+}

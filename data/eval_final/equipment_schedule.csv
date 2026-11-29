@@ -1,0 +1,2 @@
+tag,item,qty,spec_section,standby_kw,standby_kva,power_factor,voltage,phases,wires,frequency_hz,ups_kva,bus_amps,short_circuit_ka,transformer_kva,primary_kv,need_on_site,notes
+TX-H1,Pad-mounted liquid-filled transformer,1,26 12 16,,,,208Y/120,3,4,60,,,,225,13.2,2027-05-03,CSP Sacramento held-out evaluation; simulated commercial schedule

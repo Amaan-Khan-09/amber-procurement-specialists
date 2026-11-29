@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2026-11-29T05:45:00+05:30",
+  "candidate_baseline": "3f03869eefb04410897ac6134e20a91399f780db",
+  "official_event_url": "https://caleprocure.ca.gov/event/5225/0000033334",
+  "inputs": [
+    {"path":"data/eval_final/cdcr_transformer_specification.pdf","sha256":"8bdaf64ea81964424d02eca159a8a93719f493cf73e7553af20a237dfb093ce5","kind":"public_original","pages":8},
+    {"path":"data/eval_final/cdcr_maddox_approved_submittal.pdf","sha256":"bc341248c3888f928bd080e0a8f23bd7ec38dbfaa51568a12f289c2484ec221a","kind":"public_original","pages":2},
+    {"path":"data/eval_final/bid_form.txt","sha256":"87ccf3bd0bdc05484866ac0e71e890ab5857f08f0debb7c06dc22a4a37c3e58a","kind":"simulated"},
+    {"path":"data/eval_final/bid_A.txt","sha256":"1fb750a41adaeab84d22da5346df028d379eb4ba3e46d530e7db2f8f23e001e4","kind":"simulated"},
+    {"path":"data/eval_final/bid_B.txt","sha256":"0414c9397140f1dac949a04d17d47ca8469a8b903841b0a37d8e2f34c3bee981","kind":"simulated"},
+    {"path":"data/eval_final/bid_J.txt","sha256":"228cecb7ec26ff4088c5dc2df9ef3b156de77de89842f0707ce7e2c10eda9d4b","kind":"simulated"},
+    {"path":"data/eval_final/equipment_schedule.csv","sha256":"9248e934038cf07c788b4105e15789bf245cdc7b89f51081204436721057e0d6","kind":"simulated"},
+    {"path":"data/eval_final/po_status.csv","sha256":"4a9344cedcd26fd69469a714e96209b1c1f6074ae387ebaced73d25125e60cf5","kind":"simulated"},
+    {"path":"data/eval_final/delivery_evidence.txt","sha256":"c2f284a684cb3c24782e03211cce978e23052cc0065d46947de2e50cfd928415","kind":"simulated"}
+  ]
+}

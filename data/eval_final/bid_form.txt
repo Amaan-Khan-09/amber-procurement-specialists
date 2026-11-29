@@ -1,0 +1,18 @@
+SIMULATED COMMERCIAL LAYER FOR HELD-OUT EVALUATION — NOT A REAL SOLICITATION
+Package: CSP Sacramento 225 kVA pad-mounted transformer procurement
+Quantity: 1 transformer
+Required on site: 2027-05-03
+
+S1 One 225 kVA, three-phase, pad-mounted liquid-filled transformer, 13,200 V primary, 208Y/120 V secondary, exact selected configuration MIT-PAD-101.
+S2 Freight to Represa, California, included in the base price.
+S3 Factory routine test reports included.
+S4 Field installation, termination, and commissioning included.
+S5 Five-year transformer warranty included.
+
+Owner leveling allowances:
+S2 freight: $4,000 lump sum.
+S3 factory reports: $2,000 lump sum.
+S4 installation and commissioning: $18,000 lump sum.
+S5 warranty extension: $3,500 lump sum.
+
+This simulated bid form is test data. It does not modify or represent the CDCR solicitation.
