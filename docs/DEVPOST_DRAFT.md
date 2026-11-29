@@ -17,6 +17,10 @@ the Devpost team section, not here.
 
 **Track:** Track 03, Vertical Agents · **Division:** Students
 
+**Team:** Mohammed Amaan Khan — CMR Institute of Technology; K. Nithish — TKR
+College. The official rules require 2–4 members and do not require student team
+members to attend the same college.
+
 ---
 
 ## Project name

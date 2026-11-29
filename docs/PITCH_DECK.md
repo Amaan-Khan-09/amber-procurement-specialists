@@ -1,8 +1,8 @@
 # Amber Procure — nine-slide submission deck
 
-This is the finished slide copy and visual brief. Replace bracketed roster and
-video fields before export. Do not turn provisional or regression results into
-an independent-validation claim.
+This is the repository copy for the nine-slide submission deck. Add the final
+video link before submission. Do not turn provisional or regression results
+into an independent-validation claim.
 
 ## Slide 1 — Amber Procure
 
@@ -10,9 +10,9 @@ an independent-validation claim.
 
 Kaya AI Grand Challenge · Track 03 Vertical Agents · Students
 
-Team: **Amaan-Khan-09 · K. Nithish**
+Team: **Mohammed Amaan Khan · K. Nithish**
 
-Affiliations: **[add both colleges/affiliations before export]**
+Affiliations: **CMR Institute of Technology · TKR College**
 
 Visual: product screen showing a finding, both cited pages and the next action.
 
@@ -101,7 +101,7 @@ Release gates:
 2. a fresh package passes zero unsupported approvals, zero missed mandatory
    escalations and zero missing-base bids ranked;
 3. useful autonomous decisions meet the predeclared target;
-4. both team affiliations, video and final links are confirmed.
+4. the video and final submission links are confirmed.
 
 Repository: https://github.com/Amaan-Khan-09/amber-procurement-specialists
 

@@ -16,8 +16,8 @@ target is not earned; the evidence-backed score is 79/100.
 
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
-Team: **Amaan-Khan-09** and **K. Nithish**. College/affiliation details still
-need to be added to the Devpost roster and final deck before submission.
+Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **K. Nithish**,
+TKR College. Both members enter in the Students division.
 
 Procurement specialists for a construction or data-center project (all eight on the challenge's list), exposed as **MCP tools** so Amber (or any
 MCP client) can call them. They work on the critical-power package (generators, UPS, switchgear, transformers)

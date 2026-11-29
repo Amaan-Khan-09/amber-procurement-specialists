@@ -106,6 +106,6 @@ suite passed 64/64 before this clean full rerun.
 - Public GitHub repository: reachable on 29 November 2026.
 - GitHub Pages demo and case page: HTTP 200 on 29 November 2026.
 - Devpost challenge page: reachable and states that teams require 2–4 members.
-- Team-size gate: **confirmed by the entrant** as Amaan-Khan-09 and K. Nithish.
-  Their college/affiliation details are still required in the Devpost roster and
-  final deck. Git authorship remains separate from team membership.
+- Team-size gate: **confirmed by the entrant** as Mohammed Amaan Khan of CMR
+  Institute of Technology and K. Nithish of TKR College. Both enter as students.
+  Git authorship remains separate from team membership.
