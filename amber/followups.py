@@ -76,19 +76,35 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
     scope = {s["id"]: s["item"] for s in lb.get("scope", [])}
     uncovered = {u["id"] for u in lb.get("uncovered_scope") or []}
     by_bid: dict[str, list[dict]] = defaultdict(list)
+    missing_base: dict[str, dict] = {}
     for f in findings:
         d = f.get("data") or {}
         if d.get("scope_status") in ASK_BID and d.get("bid"):
             by_bid[d["bid"]].append(f)
+        elif d.get("bid") and (str(f.get("id", "")).endswith("-base") or "no verified base price" in str(f.get("claim", "")).lower()):
+            missing_base[d["bid"]] = f
+    term_bids = {b for b, ts in (lb.get("terms") or {}).items()
+                 if any(t.get("risk") in ("unquantified_cost", "short_validity", "not_firm") and t.get("citation") for t in (ts or []))}
     drafts = []
-    for bid, fs in sorted(by_bid.items()):
+    for bid in sorted(set(by_bid) | set(missing_base) | term_bids):
+        fs = by_bid.get(bid, [])
         product = (lb.get("products") or {}).get(bid) or ""
         lines = ["Hello,", "", f"Thank you for your proposal for {lb.get('package') or 'this package'}"
                  + (f" ({product})" if product else "") + ". Before we can compare bids on the same scope, please "
                  "clarify the items below.", ""]
         cites = []
         n = 0
-        for n, f in enumerate(sorted(fs, key=lambda x: x["data"]["scope_id"]), 1):
+        if bid in missing_base:
+            bf = missing_base[bid]
+            n += 1
+            lines.append(f"{n}. Base price: No verified base price was offered.")
+            for c in bf.get("citations", [])[:1]:
+                lines.append(f"   Your proposal: {_cite_line(c)}")
+                cites.append(c)
+            lines.append("   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.")
+            lines.append("")
+        for f in sorted(fs, key=lambda x: x["data"]["scope_id"]):
+            n += 1
             sid, st = f["data"]["scope_id"], f["data"]["scope_status"]
             lines.append(f"{n}. {sid} {scope.get(sid, '')}")
             for c in f.get("citations", [])[:1]:
@@ -109,7 +125,7 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
         lines += ["Thank you.", f"Procurement, {project}"]
         drafts.append({"to": f"Bidder {bid}", "kind": "bid_clarification",
                        "subject": f"{project} - {lb.get('package') or 'bid'}: clarification request",
-                       "body": "\n".join(lines), "items": len(fs), "citations": cites})
+                       "body": "\n".join(lines), "items": n, "citations": cites})
     return drafts
 
 

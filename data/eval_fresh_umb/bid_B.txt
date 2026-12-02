@@ -1,0 +1,18 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Bidder: Bidder B (Chesapeake Standby Corp.)
+Quote Reference: CSC-1000-26 (SIMULATED BID)
+Equipment Offered: Cummins C1000D6R Stationary Diesel Generator Set
+
+Base Lump Sum Price: $392,000 USD
+
+Scope & Pricing Schedule:
+S1 1000 kW / 1250 kVA diesel engine-generator set is included in base bid.
+S2 Weatherproof sound-attenuated steel enclosure with critical silencer is included in base bid.
+S3 Coolant jacket heater, starting batteries, and UL 1236 battery charger are included in base bid.
+S4 Sub-base double-wall UL 142 fuel tank (72-hour) is included in base bid.
+S5 Factory testing, site start-up, and owner training: included in base bid.
+
+Commercial Terms & Delivery:
+Lead time: 42-50 weeks ARO.
+Pricing validity: 45 days.
+Payment terms: 30% deposit at PO, 70% prior to shipment.

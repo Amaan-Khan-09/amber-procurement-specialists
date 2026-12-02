@@ -119,6 +119,9 @@ def parse(doc: Document) -> list[Clause]:
     return clauses
 
 
+_HEADING_ONLY = re.compile(r"^\s*PART\s+\d+\s*(?:[-–—:.]+\s*)?(?:GENERAL|PRODUCTS?|EXECUTION)?\s*$", re.I)
+
+
 def products(clauses: list[Clause]) -> list[Clause]:
-    """PART 2 clauses: the ones a submittal is checked against."""
-    return [c for c in clauses if c.part == 2]
+    """PART 2 clauses: the ones a submittal is checked against (skipping bare PART 2 section headings)."""
+    return [c for c in clauses if c.part == 2 and not (c.locator == "PART 2" and _HEADING_ONLY.match(c.text))]

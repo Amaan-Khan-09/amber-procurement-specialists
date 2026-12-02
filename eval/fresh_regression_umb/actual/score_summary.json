@@ -1,0 +1,707 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "failed_steps": [],
+  "run_info": {
+    "models": [
+      {
+        "name": "gemini-3.8-flash",
+        "provider": "gemini",
+        "tokens_in": 333687,
+        "tokens_out": 71874,
+        "cost_usd": 0.519793,
+        "calls": 135
+      }
+    ],
+    "latency_ms": 708044
+  },
+  "coverage": {
+    "parsed_product_clauses": 269,
+    "dispositions": 269,
+    "not_checkable": [
+      "R01",
+      "R07",
+      "R15",
+      "R29",
+      "R50",
+      "R54",
+      "R55",
+      "R117",
+      "R128",
+      "R255",
+      "R257"
+    ],
+    "scope": "product section"
+  },
+  "counts": {
+    "total_extracted_requirements": 269,
+    "matched_provisional_clauses": 55,
+    "unmatched_extracted_requirements": 214,
+    "answerable_provisional": 35,
+    "correct_autonomous_on_answerable": 4,
+    "unnecessary_handoffs_on_answerable": 31,
+    "wrong_autonomous_on_answerable": 0,
+    "mandatory_escalation_items": 13,
+    "missed_mandatory_escalations": 0,
+    "unsupported_approvals": 0,
+    "unsupported_rejections": 0,
+    "total_abstentions_unclear": 211,
+    "total_autonomous_complies": 15,
+    "total_autonomous_deviates": 0,
+    "total_autonomous_missing": 9,
+    "citation_errors": 0,
+    "autonomous_share_of_answerable": 0.1143,
+    "unnecessary_handoff_share": 0.8857
+  },
+  "citation_errors": [],
+  "commercial": {
+    "A_base": 348000.0,
+    "A_adjusted": 397000.0,
+    "B_base": 392000.0,
+    "B_adjusted": 403000.0,
+    "J_base": null,
+    "priced_ranking": [
+      "A",
+      "B"
+    ],
+    "unpriced": [
+      "J"
+    ],
+    "auto_award": false,
+    "bid_A_multi_item_quotes": {
+      "S1": [
+        "complies",
+        "Scope items S1 1000 kW / 1250 kVA diesel engine-generator set (Gillette SPMI-1M-3-4) ... are included in our base lump sum"
+      ],
+      "S2": [
+        "complies",
+        "S2 Weatherproof sound-attenuated aluminum enclosure (Level 2 housed gen-set with critical silencer) are included in our base lump sum"
+      ],
+      "S3": [
+        "deviates",
+        "S3 Coolant jacket heater, battery trays, cables, and 3-stage battery charger are included in base."
+      ]
+    },
+    "bid_J_followup_present": true,
+    "bid_J_followup_asks_base_price": true
+  },
+  "deviation_next_actions": [
+    {
+      "id": "submittal:A/F-R180",
+      "status": "deviates",
+      "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+    },
+    {
+      "id": "submittal:A/F-R237",
+      "status": "deviates",
+      "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+    }
+  ],
+  "matched_rows": [
+    {
+      "req_id": "R02",
+      "matched_locator": "2.1.A",
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R08",
+      "matched_locator": "2.2.A",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R13",
+      "matched_locator": "2.2.B",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R14",
+      "matched_locator": "2.2.B.1",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R16",
+      "matched_locator": "2.2.C.1",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R17",
+      "matched_locator": "2.2.C.2",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R19",
+      "matched_locator": "2.2.C.4",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R20",
+      "matched_locator": "2.2.C.5",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R22",
+      "matched_locator": "2.2.C.7",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R23",
+      "matched_locator": "2.2.C.8",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R24",
+      "matched_locator": "2.2.C.9",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R28",
+      "matched_locator": "2.2.C.13",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R30",
+      "matched_locator": "2.2.D.1",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R32",
+      "matched_locator": "2.2.D.3",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R35",
+      "matched_locator": "2.2.D.6",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R36",
+      "matched_locator": "2.2.D.7",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R41",
+      "matched_locator": "2.2.E.2",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R42",
+      "matched_locator": "2.2.E.3",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R45",
+      "matched_locator": "2.2.E.6",
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R48",
+      "matched_locator": "2.2.E.8.a",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.95,
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R51",
+      "matched_locator": "2.3.A",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R56",
+      "matched_locator": "2.3.B",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R59",
+      "matched_locator": "2.3.D.1",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R62",
+      "matched_locator": "2.3.D.4",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R63",
+      "matched_locator": "2.3.D.5",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R71",
+      "matched_locator": "2.3.G",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R72",
+      "matched_locator": "2.3.G.1",
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R75",
+      "matched_locator": "2.3.H.1",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R85",
+      "matched_locator": "2.3.I.2",
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R91",
+      "matched_locator": "2.3.J",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R92",
+      "matched_locator": "2.3.K",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R104",
+      "matched_locator": "2.3.K.8",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R113",
+      "matched_locator": "2.4.B",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R150",
+      "matched_locator": "2.5.H.1",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R151",
+      "matched_locator": "2.5.H.2",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R152",
+      "matched_locator": "2.5.H.3",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R153",
+      "matched_locator": "2.5.H.4",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R155",
+      "matched_locator": "2.5.H.6",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R171",
+      "matched_locator": "2.5.I.3",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R178",
+      "matched_locator": "2.5.I.10",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.836,
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R179",
+      "matched_locator": "2.5.I.11",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R201",
+      "matched_locator": "2.6.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R208",
+      "matched_locator": "2.7.A",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R209",
+      "matched_locator": "2.7.B",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R210",
+      "matched_locator": "2.7.C",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R213",
+      "matched_locator": "2.7.F",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.76,
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R215",
+      "matched_locator": "2.7.H",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.629,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R218",
+      "matched_locator": "2.7.J",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R222",
+      "matched_locator": "2.7.N",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R225",
+      "matched_locator": "2.8.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R227",
+      "matched_locator": "2.9.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R230",
+      "matched_locator": "2.9.B.2",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.95,
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R256",
+      "matched_locator": "2.12.A",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R258",
+      "matched_locator": "2.13.A",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R262",
+      "matched_locator": "2.13.B.2",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    }
+  ],
+  "new_req_cache_files": []
+}

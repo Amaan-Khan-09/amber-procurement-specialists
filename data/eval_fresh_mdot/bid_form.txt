@@ -1,0 +1,14 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+# Project: Kemper County Facility Standby Power (Fresh Package GEN-F)
+# Spec basis: MDOT Section 26 32 13 (Special Provision 907-242-33, Project BWO-5123-35(001))
+
+Package: Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1)
+Quantity: 1
+Currency: USD
+
+Scope Items:
+- S1 | Packaged 45 kW natural gas standby generator set (Kohler 45REZG or approved equal), radiator cooled, 12 V starting system, UL 2200 | allowance: $36,000
+- S2 | Critical-grade exhaust silencer, flex exhaust connector, and insulated wall thimble | allowance: $2,500
+- S3 | 225 A automatic transfer switch (ATS) | allowance: $6,500
+- S4 | 5-year extended manufacturer warranty | allowance: $2,400
+- S5 | Factory production test, site start-up, commissioning, and owner training | allowance: $1,850

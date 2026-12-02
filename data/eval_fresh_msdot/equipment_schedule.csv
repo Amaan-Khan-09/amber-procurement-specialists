@@ -1,0 +1,2 @@
+tag,item,qty,spec_section,standby_kw,standby_kva,power_factor,voltage,phases,wires,frequency_hz,ups_kva,bus_amps,short_circuit_ka,transformer_kva,primary_kv,need_on_site,notes
+GEN-1,Standby diesel generator set 600 kW,1,26 32 13,600,750,0.8,277/480,3,4,60,,,,,,2027-06-15,MDOT-MS fresh evaluation package

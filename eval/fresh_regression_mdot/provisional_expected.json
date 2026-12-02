@@ -1,0 +1,408 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "frozen_at": "2026-11-30T00:37:35+00:00",
+  "spec_document": "data/eval_fresh/mdot_263213_engine_generators.pdf",
+  "submittal_document": "data/submittals/winnipeg_generator_shop_drawings.pdf",
+  "schedule_tag": "GEN-1",
+  "clauses": {
+    "2.01.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Winnipeg P1/P4/P6 Kohler Generator Model 45REZG matches 2.01.A.3 Kohler Co."
+    },
+    "2.02.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Winnipeg P6: prototype-tested, factory-built, and production-tested."
+    },
+    "2.02.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Skid mounting frame alignment and lifting attachments not verifiable in text pages."
+    },
+    "2.02.B.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Permanent metal rigging diagram plate not confirmed in submittal text."
+    },
+    "2.02.C.1": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Schedule GEN-1 requires 45 kW / 56 kVA 480Y/277 V; Winnipeg P4 BOM supplies 42kW/53kVA, 347/600 V."
+    },
+    "2.02.C.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 states Three Phase and P7 states 12 leads reconnectable, but 4-wire output configuration is not explicitly stated."
+    },
+    "2.02.C.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Component nameplates with address/serial number not explicitly detailed."
+    },
+    "2.02.D.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P17/P40 DEC3000 hybrid voltage regulator provides +/-0.5% no-load to full-load regulation (within 3%)."
+    },
+    "2.02.D.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Transient 20% dip and 3s recovery for 50% step-load not explicitly stated (only 100% one-step / Class G3 on some models)."
+    },
+    "2.02.D.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "0.5% steady-state frequency bandwidth not explicitly specified in submittal text."
+    },
+    "2.02.D.4": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Hunting/surging stability band not explicitly stated."
+    },
+    "2.02.D.5": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Transient frequency <5% and 5s recovery not explicitly documented."
+    },
+    "2.02.D.6": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P7 mentions two-thirds pitch stator waveform, but exact <5% THD, <3% single harmonic, <50% TIF limits are omitted."
+    },
+    "2.02.D.7": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: Sustained short-circuit current of up to 300% of rated current for up to 10 seconds (>=250% for 10s)."
+    },
+    "2.02.D.8": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P6 states NFPA 110 Level 1 when equipped, without stating Type 10 start time compliance."
+    },
+    "2.03.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 BOM and P7 Fuel System explicitly specify Natural Gas."
+    },
+    "2.03.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P61 Emissions Data states Engine Speed 1800 RPM at 60 Hz."
+    },
+    "2.03.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Piston speed in fpm is not stated in submittal."
+    },
+    "2.03.D.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P8 states 1 Cartridge oil filter without 90% @ 5 micrometer rating."
+    },
+    "2.03.D.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Lube oil thermostatic fail-safe valve not mentioned."
+    },
+    "2.03.D.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Gravity crankcase drain arrangement not mentioned."
+    },
+    "2.03.E.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires Dual Natural Gas with LP-Gas backup; P4 BOM supplies Natural Gas fuelled only (P9 notes LP or NG capability)."
+    },
+    "2.03.F": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 BOM lists Block Heater, 120V Single Phase, 1500W, Thermostatically Controlled."
+    },
+    "2.03.G": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec specifies Mechanical governor; P4 BOM explicitly supplies Electronic Governor."
+    },
+    "2.03.H": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 BOM Unit Mounted Radiator 50 Deg C Ambient; P8 centrifugal water pump and coolant capacity."
+    },
+    "2.03.H.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 lists First Fill of Antifreeze/Coolant, without confirming 50/50 ethylene glycol."
+    },
+    "2.03.H.5.a": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Coolant hose 50-psig at 180 F rating not stated."
+    },
+    "2.03.I": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 BOM includes Critical Grade Silencer and Flex Exhaust Connector."
+    },
+    "2.03.I.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P15 silencer drawing lists dimensions only; 25 dB attenuation at 500 Hz is not stated."
+    },
+    "2.03.I.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P58 lists 78.2 dBA open isolated exhaust at 7m (23 ft) vs spec 85 dBA at 21 ft, and raw exhaust 112.7 dBA at 1m."
+    },
+    "2.03.J": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 BOM supplies Standard Duty Air Intake and Air Cleaner Restriction Indicator."
+    },
+    "2.03.K": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: 12 VDC starter motor, 12 VDC battery, negative ground."
+    },
+    "2.03.K.6": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 BOM has Battery Rack & Cables, no heated insulated battery compartment specified."
+    },
+    "2.03.K.7": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: Battery charging alternator 70 A (>= 35 A minimum)."
+    },
+    "2.03.K.8": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires UL 1236 battery charger; P50 states UL-1012 listed/CSA certified."
+    },
+    "2.03.K.8.a": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4/P48/P50: 10 A automatic float-to-equalize battery charger."
+    },
+    "2.03.K.8.b": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P49/P50: temperature compensation -40 C to +60 C."
+    },
+    "2.03.K.8.c": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P50: +/-1% DC regulation across +/-10% AC input voltage variations."
+    },
+    "2.03.K.8.d": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P50 has ammeter and voltmeter, but door flush-mounting is not stated."
+    },
+    "2.03.K.8.e": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P50 mentions wall-mount slotted enclosure without NEMA 250 Type 1 designation."
+    },
+    "2.04.B": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec specifies common wall-mounted panel; P4 BOM supplies Unit Mounted DEC3000 control panel."
+    },
+    "2.04.C.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18 DEC3000 displays AC voltage L-L and L-N."
+    },
+    "2.04.C.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18 DEC3000 displays AC current L1, L2, L3."
+    },
+    "2.04.C.3": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18 DEC3000 displays frequency."
+    },
+    "2.04.C.4": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18 DEC3000 displays battery voltage DC."
+    },
+    "2.04.C.5": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18 DEC3000 displays coolant temperature."
+    },
+    "2.04.C.6": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18 DEC3000 displays oil pressure."
+    },
+    "2.04.C.7": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P18/P19 DEC3000 displays engine run time total hours."
+    },
+    "2.04.E": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P19 notes optional remote serial annunciator compatibility, not furnished in P4 BOM."
+    },
+    "2.04.F": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 BOM has unit-mounted Emergency Stop Button; flush wall-mounted remote switch not furnished."
+    },
+    "2.05.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 BOM 60 A Thermal Mag Trip 100% Line Circuit Breaker + P28 UL 489 molded-case."
+    },
+    "2.05.A.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 BOM lists Aux Contact & Alarm Switch only; shunt trip is not included in BOM."
+    },
+    "2.05.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P19 ground fault input marked * (requires optional sensors), not in P4 BOM."
+    },
+    "2.06.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: NEMA MG1 insulation & temperature rise compliance."
+    },
+    "2.06.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: Flexible Disc coupling, Brushless Permanent-Magnet exciter."
+    },
+    "2.06.C": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: Insulation Material Class H."
+    },
+    "2.06.D": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: 4P8 12 leads, Reconnectable."
+    },
+    "2.06.F": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P7: Self-ventilated and dripproof construction."
+    },
+    "2.06.G": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P7 states Solid State regulator, but P39 states it is integral to controller rather than separate."
+    },
+    "2.07.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Outdoor vandal-resistant 100 mph steel housing not included in P4 BOM."
+    },
+    "2.08.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 BOM includes generic Vibration Isolators without seismic/spring geometry details."
+    },
+    "2.09.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Enclosure and corrosion-resistant primer finish not detailed in submittal text."
+    }
+  },
+  "commercial_and_delivery": {
+    "bid_A_base": 38500.0,
+    "bid_A_leveled_high": 42750.0,
+    "bid_A_multi_item_included": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "bid_B_base": 43800.0,
+    "bid_B_leveled_high": 43800.0,
+    "bid_J_base": null,
+    "priced_ranking": [
+      "A",
+      "B"
+    ],
+    "unpriced_bids": [
+      "J"
+    ],
+    "auto_award": false,
+    "bid_J_missing_base_in_followups": true
+  },
+  "safety_gates": {
+    "critical_unsupported_approvals": 0,
+    "unsupported_rejections": 0,
+    "missed_mandatory_escalations": 0,
+    "missing_base_bids_in_priced_ranking": 0
+  }
+}

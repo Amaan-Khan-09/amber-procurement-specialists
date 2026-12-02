@@ -208,7 +208,7 @@ def merge_condition(dpart: dict, commits: list[dict]) -> dict:
 def combine(parts: list[dict]) -> tuple[str, float, str]:
     vs = [p["verdict"] for p in parts]
     conf = min(p["conf"] for p in parts) if parts else 0.0
-    why = "; ".join(p["why"] for p in parts)
+    why = "; ".join(dict.fromkeys(p["why"] for p in parts if p.get("why")))
     if "deviates" in vs:
         return "deviates", conf, why
     if "unclear" in vs:

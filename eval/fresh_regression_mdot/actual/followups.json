@@ -1,0 +1,2016 @@
+{
+  "package_followups": {
+    "tool": "draft_follow_ups",
+    "version": "1.0",
+    "result": {
+      "drafts": 4,
+      "source_tool": "run_package_review",
+      "note": "Drafts only. Nothing is sent. Every fact quoted is from a verified citation."
+    },
+    "findings": [
+      {
+        "id": "F-draft-1",
+        "claim": "draft to Bidder A: Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "S4 5-year extended manufacturer warranty: optional add $2,400 USD",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "S5 Factory production test, site start-up, commissioning, and owner training: excluded from base lump sum (estimated $1,850 owner allowance)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "Pricing validity: 60 days from proposal date",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder A",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1) (Kohler 45REZG generator set and Kohler KCP-ANTB-0225S ATS). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S4 5-year extended manufacturer warranty\n   Your proposal: bid-a p.1: \"S4 5-year extended manufacturer warranty: optional add $2,400 USD\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n2. S5 Factory production test, site start-up, commissioning, and owner training\n   Your proposal: bid-a p.1: \"S5 Factory production test, site start-up, commissioning, and owner training: excluded from base lump sum (estimated $1,850 owner allowance)\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n3. Commercial term: Pricing validity: 60 days from proposal date\n   Your proposal: bid-a p.1: \"Pricing validity: 60 days from proposal date\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 3
+        }
+      },
+      {
+        "id": "F-draft-2",
+        "claim": "draft to Bidder B: Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "Pricing validity: 45 days.",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder B",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1) (Cummins C45 N6 Natural Gas Generator Set & OTEC 225 A ATS). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Commercial term: Pricing validity\n   Your proposal: bid-b p.1: \"Pricing validity: 45 days.\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 1
+        }
+      },
+      {
+        "id": "F-draft-3",
+        "claim": "draft to Bidder J: Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S2 Critical-grade exhaust silencer and thimble: offered, pricing not itemized.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 225 A automatic transfer switch: excluded, to be coordinated under Section 26 36 00.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S5 Site start-up and commissioning: excluded.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "Base Price: To Be Confirmed pending natural gas utility inlet pressure confirmation; no lump-sum base price is quoted at this time.",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder J",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1) (Generac SG045 Natural Gas Standby Generator Set). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Base price: No verified base price was offered.\n   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.\n\n2. S1 Packaged 45 kW natural gas standby generator set (Kohler 45REZG or approved equal), radiator cooled, 12 V starting system, UL 2200\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n3. S2 Critical-grade exhaust silencer, flex exhaust connector, and insulated wall thimble\n   Your proposal: bid-j p.1: \"S2 Critical-grade exhaust silencer and thimble: offered, pricing not itemized.\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n4. S3 225 A automatic transfer switch (ATS)\n   Your proposal: bid-j p.1: \"S3 225 A automatic transfer switch: excluded, to be coordinated under Section 26 36 00.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n5. S4 5-year extended manufacturer warranty\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n6. S5 Factory production test, site start-up, commissioning, and owner training\n   Your proposal: bid-j p.1: \"S5 Site start-up and commissioning: excluded.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n7. Commercial term: No base price quoted; price pending confirmation.\n   Your proposal: bid-j p.1: \"Base Price: To Be Confirmed pending natural gas utility inlet pressure confirmation; no lump-sum base price is quoted at this time.\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 7
+        }
+      },
+      {
+        "id": "F-draft-4",
+        "claim": "draft to Supplier of winnipeg-generator-shop-drawings: Project Alpha GEN-1 - submittal review comments (96 items)",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01",
+            "quote": "2.01 MANUFACTURERS",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A (Basis-of-Design Product)",
+            "quote": "A. Basis-of-Design Product: Subject to compliance with requirements, provide a comparable product by one of the following:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.1",
+            "quote": "1. Caterpillar; Engine Div.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.2",
+            "quote": "2. Generac Power Systems, Inc.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.3",
+            "quote": "3. Kohler Co.; Generator Division.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.4",
+            "quote": "4. Onan / Cummins Power Generation; Industrial Business Group.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02",
+            "quote": "2.02 ENGINE-GENERATOR SET",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 4,
+            "locator": "",
+            "quote": "42kW/53kVA",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.A",
+            "quote": "Factory-assembled and -tested, engine-generator set.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 4,
+            "locator": "",
+            "quote": "45REZG 42kW/53kVA",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.B (Mounting Frame)",
+            "quote": "Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.B.1 (Rigging Diagram)",
+            "quote": "Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of gravity.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C (Capacities and Characteristics)",
+            "quote": "C. Capacities and Characteristics:",
+            "match": "clause",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C.1 (Power Output Ratings)",
+            "quote": "Nominal ratings as indicated",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C.2 (Output Connections)",
+            "quote": "Three-phase, four wire",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C.3 (Nameplates)",
+            "quote": "For each major system component to identify manufacturer's name and address, and model and serial number of component",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D (Generator-Set Performance)",
+            "quote": "D. Generator-Set Performance:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.1 (Steady-State Voltage Operational Bandwidth)",
+            "quote": "1. Steady-State Voltage Operational Bandwidth: 3 percent of rated output voltage from no load to full load.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 40,
+            "locator": "",
+            "quote": "No-Load to Full-Load Voltage \u00b10.5%",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.2 (Transient Voltage Performance)",
+            "quote": "2. Transient Voltage Performance: Not more than 20 percent variation for 50 percent step-load increase or decrease. Voltage shall recover and remain within the steady-state operating band within three seconds.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.3 (Steady-State Frequency Operational Bandwidth)",
+            "quote": "3. Steady-State Frequency Operational Bandwidth: 0.5 percent of rated frequency from no load to full load.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.4 (Steady-State Frequency Stability)",
+            "quote": "4. Steady-State Frequency Stability: When system is operating at any constant load within the rated load, there shall be no random speed variations outside the steady-state operational band and no hunting or surging of speed.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.5 (Transient Frequency Performance)",
+            "quote": "5. Transient Frequency Performance: Less than 5 percent variation for 50 percent step-load increase or decrease. Frequency shall recover and remain within the steady-state operating band within five seconds.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.6 (Output Waveform)",
+            "quote": "6. Output Waveform: At no load, harmonic content measured line to line or line to neutral shall not exceed 5 percent total and 3 percent for single harmonics. Telephone influence factor, determined according to NEMA MG 1, shall not exceed 50 percent.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 43,
+            "locator": "",
+            "quote": "RMS Total Harmonic Distortion 2.7%",
+            "match": "exact",
+            "ocr": true
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.02.D.8 (Start Time)",
+            "quote": "Comply with NFPA 110, Type 10, system requirements.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03",
+            "quote": "2.03 ENGINE",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.C (Maximum Piston Speed for Four-Cycle Engines)",
+            "quote": "Maximum Piston Speed for Four-Cycle Engines: 2250 fpm",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D (Lubrication System)",
+            "quote": "D. Lubrication System: The following items are mounted on engine or skid:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D.1 (Filter and Strainer)",
+            "quote": "Filter and Strainer: Rated to remove 90 percent of particles 5 micrometers and smaller while passing full flow.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D.2 (Thermostatic Control Valve)",
+            "quote": "Thermostatic Control Valve: Control flow in system to maintain optimum oil temperature. Unit shall be capable of full flow and is designed to be fail-safe.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D.3 (Crankcase Drain)",
+            "quote": "Crankcase Drain: Arranged for complete gravity drainage to an easily removable container with no disassembly and without use of pumps, siphons, special tools, or appliances.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E (Engine Fuel System)",
+            "quote": "E. Engine Fuel System:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1",
+            "quote": "1. Dual Natural Gas with LP-Gas Backup (Vapor-Withdrawal) System:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.a",
+            "quote": "a. Carburetor.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.b (Secondary Gas Regulators)",
+            "quote": "b. Secondary Gas Regulators: One for each fuel type.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.c (Fuel-Shutoff Solenoid Valves)",
+            "quote": "One for each fuel source.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.d (Flexible Fuel Connectors)",
+            "quote": "One for each fuel source.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.F (Coolant Jacket Heater)",
+            "quote": "Electric\u2011immersion type, factory installed in coolant jacket system. Comply with NFPA 110 requirements for Level 1 equipment for heater capacity.",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.G (Governor)",
+            "quote": "Mechanical.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H (Cooling System)",
+            "quote": "Closed loop, liquid cooled, with radiator factory mounted on engine- generator-set mounting frame and integral engine-driven coolant pump.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.1 (Coolant)",
+            "quote": "Solution of 50 percent ethylene-glycol-based antifreeze and 50 percent water, with anticorrosion additives as recommended by engine manufacturer.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.2 (Size of Radiator)",
+            "quote": "Adequate to contain expansion of total system coolant from cold start to 110 percent load condition.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.3 (Expansion Tank)",
+            "quote": "Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gauge glass and petcock.",
+            "match": "fuzzy",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.4 (Temperature Control)",
+            "quote": "Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.H.5 (Coolant Hose)",
+            "quote": "Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.H.5.a (Rating)",
+            "quote": "Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.H.5.b (End Fittings)",
+            "quote": "Flanges or steel pipe nipples with clamps to suit piping and equipment connections.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.I (Muffler/Silencer)",
+            "quote": "Critical type, sized as recommended by engine manufacturer and selected with exhaust piping system to not exceed engine manufacturer's engine backpressure requirements.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.I.1",
+            "quote": "Minimum sound attenuation of 25 dB at 500 Hz.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.I.2",
+            "quote": "Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 58,
+            "locator": "",
+            "quote": "Sound pressure data is the logarithmic average of eight perimeter measurement points at a distance of 7 m (23 ft.)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.2 (Cranking Motor)",
+            "quote": "Heavy-duty unit that automatically engages and releases from engine flywheel without binding",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.3 (Cranking Cycle)",
+            "quote": "As required by NFPA 110 for system level specified",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.4 (Battery)",
+            "quote": "Adequate capacity within ambient temperature range specified in Part 1 \"Project Conditions\" Article to provide specified cranking cycle at least twice without recharging",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.5 (Battery Cable)",
+            "quote": "Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.6 (Battery Compartment)",
+            "quote": "Factory fabricated of metal with acid-resistant finish and thermal insulation.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.7 (Battery-Charging Alternator)",
+            "quote": "Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 7,
+            "locator": "",
+            "quote": "solid-state voltage regulation",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.03.K.8.d (Ammeter and Voltmeter)",
+            "quote": "Flush mounted in door. Meters shall indicate charging rates.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.03.K.8.e (Enclosure and Mounting)",
+            "quote": "NEMA 250, Type 1, wall-mounted cabinet.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04",
+            "quote": "2.04 CONTROL AND MONITORING",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.A (Automatic Starting System Sequence of Operation)",
+            "quote": "When mode-selector switch on the monitoring panel is in the automatic position, remote-control contacts in one or more separate automatic transfer switches initiate starting and stopping of generator set.",
+            "match": "fuzzy",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.B (Configuration)",
+            "quote": "Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring panel.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C (Indicating and Protective Devices and Controls)",
+            "quote": "As required by NFPA 110 for Level 1 system, and the following:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.1",
+            "quote": "AC voltmeter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.2",
+            "quote": "2. AC ammeter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.3",
+            "quote": "3. AC frequency meter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.4",
+            "quote": "4. DC voltmeter (alternator battery charging).",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.5",
+            "quote": "5. Engine-coolant temperature gage.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.6",
+            "quote": "6. Engine lubricating-oil pressure gage.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.7",
+            "quote": "7. Running-time meter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.8",
+            "quote": "8. Ammeter-voltmeter, phase-selector switch(es).",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.9",
+            "quote": "Generator-voltage adjusting rheostat",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.D (Supporting Items)",
+            "quote": "Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.E (Remote Alarm Annunciator)",
+            "quote": "An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.F (Remote Emergency-Stop Switch)",
+            "quote": "Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.05",
+            "quote": "2.05 GENERATOR OVERCURRENT AND FAULT PROTECTION",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.05.A.1 (Tripping Characteristic)",
+            "quote": "Designed specifically for generator protection.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.05.A.2 (Trip Rating)",
+            "quote": "Matched to generator rating.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 6,
+            "locator": "",
+            "quote": "Standby 130C Ratings ... 42 / 53",
+            "match": "segments",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.05.A.3 (Shunt Trip)",
+            "quote": "Connected to trip breaker when generator set is shut down by other protective devices.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.05.A.4 (Mounting)",
+            "quote": "Adjacent to or integrated with control and monitoring panel.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.05.B (Ground-Fault Indication)",
+            "quote": "Comply with NFPA 70, \"Emergency System\" signals for ground-fault. Integrate ground-fault alarm indication with other generator-set alarm indications.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06",
+            "quote": "2.06 GENERATOR, EXCITER, AND VOLTAGE REGULATOR",
+            "match": "clause",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.B (Drive)",
+            "quote": "Generator shaft shall be directly connected to engine shaft. Exciter shall be rotated integrally with generator rotor.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.D (Stator-Winding Leads)",
+            "quote": "D. Stator-Winding Leads: Brought out to terminal box to permit future reconnection for other voltages if required.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.E",
+            "quote": "E. Construction shall prevent mechanical, electrical, and thermal damage due to vibration, overspeed up to 125 percent of rating, and heat during operation at 110 percent of rated capacity.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.G (Voltage Regulator)",
+            "quote": "G. Voltage Regulator: Solid-state type, separate from exciter, providing performance as specified.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.G.1",
+            "quote": "1. Adjusting rheostat on control and monitoring panel shall provide plus or minus 5 percent adjustment of output-voltage operating band.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 40,
+            "locator": "",
+            "quote": "Voltage adjustment, \u00b110% of system voltage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07",
+            "quote": "2.07 OUTDOOR GENERATOR-SET ENCLOSURE",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07.A (Description)",
+            "quote": "Vandal-resistant, weatherproof steel housing, wind resistant up to 100 mph. Multiple panels shall be lockable and provide adequate access to components requiring maintenance. Panels shall be removable by one person without tools. Instruments and control shall be mounted within enclosure.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07.B (Engine Cooling Airflow through Enclosure)",
+            "quote": "Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at top of range specified in system service conditions.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07.B.1 (Louvers)",
+            "quote": "Storm-proof and drainable louvers prevent entry of rain and snow.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08",
+            "quote": "VIBRATION ISOLATION DEVICES",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A (Restrained Spring Isolators)",
+            "quote": "Freestanding, steel, open-spring isolators with seismic restraint",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.1 (Housing)",
+            "quote": "Steel with resilient vertical-limit stops to prevent spring extension due to wind loads or if weight is removed; factory-drilled baseplate bonded to 1/4- inch- thick, elastomeric isolator pad attached to baseplate underside; and adjustable equipment mounting and leveling bolt that acts as blocking during installation",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.2 (Outside Spring Diameter)",
+            "quote": "Not less than 80 percent of compressed height of the spring at rated load",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.3 (Minimum Additional Travel)",
+            "quote": "50 percent of required deflection at rated load.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.4 (Lateral Stiffness)",
+            "quote": "More than 80 percent of rated vertical stiffness.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.5 (Overload Capacity)",
+            "quote": "Support 200 percent of rated load, fully compressed, without deformation or failure.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.09",
+            "quote": "2.09 FINISHES",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.09.A (Indoor and Outdoor Enclosures and Components)",
+            "quote": "Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Supplier of winnipeg-generator-shop-drawings",
+          "kind": "submittal_review",
+          "subject": "Project Alpha GEN-1 - submittal review comments (96 items)",
+          "body": "Hello,\n\nWe have reviewed your submittal (winnipeg-generator-shop-drawings) against the project specification. Please respond to each item below.\n\n1. MANUFACTURERS (spec 2.01)\n   Specification: mdot-263213-engine-generators p.5, 2.01: \"2.01 MANUFACTURERS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n2. Basis-of-Design Product: Subject to compliance with requirements, provide a comparable product by one of the following: (spec 2.01.A (Basis-of-Design Product))\n   Specification: mdot-263213-engine-generators p.5, 2.01.A (Basis-of-Design Product): \"A. Basis-of-Design Product: Subject to compliance with requirements, provide a comparable product by one of the following:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. Caterpillar; Engine Div. (spec 2.01.A.1)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.1: \"1. Caterpillar; Engine Div.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n4. Generac Power Systems, Inc. (spec 2.01.A.2)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.2: \"2. Generac Power Systems, Inc.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Kohler Co.; Generator Division. (spec 2.01.A.3)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.3: \"3. Kohler Co.; Generator Division.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n6. Onan / Cummins Power Generation; Industrial Business Group. (spec 2.01.A.4)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.4: \"4. Onan / Cummins Power Generation; Industrial Business Group.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. Natural gas engine-generator set with 225A ATS must meet specified electrical and performance criteria (spec 2.02)\n   Specification: mdot-263213-engine-generators p.5, 2.02: \"2.02 ENGINE-GENERATOR SET\"\n   Your submittal: winnipeg-generator-shop-drawings p.4: \"42kW/53kVA\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n8. Factory-assembled and -tested engine-generator set with specified ratings and electrical characteristics (spec 2.02.A)\n   Specification: mdot-263213-engine-generators p.5, 2.02.A: \"Factory-assembled and -tested, engine-generator set.\"\n   Your submittal: winnipeg-generator-shop-drawings p.4: \"45REZG 42kW/53kVA\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n9. Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments. (spec 2.02.B (Mounting Frame))\n   Specification: mdot-263213-engine-generators p.5, 2.02.B (Mounting Frame): \"Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of gravity. (spec 2.02.B.1 (Rigging Diagram))\n   Specification: mdot-263213-engine-generators p.5, 2.02.B.1 (Rigging Diagram): \"Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n11. C. Capacities and Characteristics: (spec 2.02.C (Capacities and Characteristics))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C (Capacities and Characteristics): \"C. Capacities and Characteristics:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n12. Nominal ratings as indicated (spec 2.02.C.1 (Power Output Ratings))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C.1 (Power Output Ratings): \"Nominal ratings as indicated\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n13. Three-phase, four wire (spec 2.02.C.2 (Output Connections))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C.2 (Output Connections): \"Three-phase, four wire\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n14. Identify manufacturer's name and address, and model and serial number of component (spec 2.02.C.3 (Nameplates))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C.3 (Nameplates): \"For each major system component to identify manufacturer's name and address, and model and serial number of component\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n15. Generator set must meet performance criteria as specified in clause 2.02.D (spec 2.02.D (Generator-Set Performance))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D (Generator-Set Performance): \"D. Generator-Set Performance:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n16. Steady-state voltage must stay within 3 percent of rated output voltage from no load to full load (spec 2.02.D.1 (Steady-State Voltage Operational Bandwidth))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.1 (Steady-State Voltage Operational Bandwidth): \"1. Steady-State Voltage Operational Bandwidth: 3 percent of rated output voltage from no load to full load.\"\n   Your submittal: winnipeg-generator-shop-drawings p.40: \"No-Load to Full-Load Voltage \u00b10.5%\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n17. Transient voltage variation must not exceed 20 percent for 50 percent step-load change and recover within three seconds (spec 2.02.D.2 (Transient Voltage Performance))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.2 (Transient Voltage Performance): \"2. Transient Voltage Performance: Not more than 20 percent variation for 50 percent step-load increase or decrease. Voltage shall recover and remain within the \"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n18. Steady-state frequency must stay within 0.5 percent of rated frequency from no load to full load (spec 2.02.D.3 (Steady-State Frequency Operational Bandwidth))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.3 (Steady-State Frequency Operational Bandwidth): \"3. Steady-State Frequency Operational Bandwidth: 0.5 percent of rated frequency from no load to full load.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n19. No random speed variations outside steady-state band and no hunting or surging at any constant load (spec 2.02.D.4 (Steady-State Frequency Stability))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.4 (Steady-State Frequency Stability): \"4. Steady-State Frequency Stability: When system is operating at any constant load within the rated load, there shall be no random speed variations outside the \"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n20. Transient frequency variation must be less than 5 percent for 50 percent step-load change and recover within five seconds (spec 2.02.D.5 (Transient Frequency Performance))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.5 (Transient Frequency Performance): \"5. Transient Frequency Performance: Less than 5 percent variation for 50 percent step-load increase or decrease. Frequency shall recover and remain within the s\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n21. At no load, harmonic content line-to-line or line-to-neutral must not exceed 5 percent total and 3 percent for single harmonics; telephone influence factor must not exceed 50 percent (spec 2.02.D.6 (Output Waveform))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.6 (Output Waveform): \"6. Output Waveform: At no load, harmonic content measured line to line or line to neutral shall not exceed 5 percent total and 3 percent for single harmonics. T\"\n   Your submittal: winnipeg-generator-shop-drawings p.43 (scanned page): \"RMS Total Harmonic Distortion 2.7%\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n22. Comply with NFPA 110, Type 10, system requirements. (spec 2.02.D.8 (Start Time))\n   Specification: mdot-263213-engine-generators p.6, 2.02.D.8 (Start Time): \"Comply with NFPA 110, Type 10, system requirements.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n23. ENGINE (spec 2.03)\n   Specification: mdot-263213-engine-generators p.6, 2.03: \"2.03 ENGINE\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n24. Maximum Piston Speed for Four-Cycle Engines: 2250 fpm . (spec 2.03.C (Maximum Piston Speed for Four-Cycle Engines))\n   Specification: mdot-263213-engine-generators p.6, 2.03.C (Maximum Piston Speed for Four-Cycle Engines): \"Maximum Piston Speed for Four-Cycle Engines: 2250 fpm\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n25. Lubrication System: The following items are mounted on engine or skid: (spec 2.03.D (Lubrication System))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D (Lubrication System): \"D. Lubrication System: The following items are mounted on engine or skid:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n26. Filter and Strainer must remove 90 percent of particles 5 micrometers and smaller while passing full flow. (spec 2.03.D.1 (Filter and Strainer))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D.1 (Filter and Strainer): \"Filter and Strainer: Rated to remove 90 percent of particles 5 micrometers and smaller while passing full flow.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n27. Thermostatic Control Valve must control flow to maintain optimum oil temperature and be fail\u2011safe at full flow. (spec 2.03.D.2 (Thermostatic Control Valve))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D.2 (Thermostatic Control Valve): \"Thermostatic Control Valve: Control flow in system to maintain optimum oil temperature. Unit shall be capable of full flow and is designed to be fail-safe.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n28. Crankcase Drain must allow complete gravity drainage to an easily removable container without disassembly or pumps. (spec 2.03.D.3 (Crankcase Drain))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D.3 (Crankcase Drain): \"Crankcase Drain: Arranged for complete gravity drainage to an easily removable container with no disassembly and without use of pumps, siphons, special tools, o\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n29. Engine Fuel System must be a dual natural gas with LP\u2011gas backup vapor\u2011withdrawal system. (spec 2.03.E (Engine Fuel System))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E (Engine Fuel System): \"E. Engine Fuel System:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n30. Engine Fuel System must include a dual natural gas with LP\u2011gas backup vapor\u2011withdrawal system. (spec 2.03.E.1)\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1: \"1. Dual Natural Gas with LP-Gas Backup (Vapor-Withdrawal) System:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n31. Engine Fuel System must include a carburetor. (spec 2.03.E.1.a)\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.a: \"a. Carburetor.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n32. Engine Fuel System must have one secondary gas regulator for each fuel type. (spec 2.03.E.1.b (Secondary Gas Regulators))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.b (Secondary Gas Regulators): \"b. Secondary Gas Regulators: One for each fuel type.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n33. One fuel\u2011shutoff solenoid valve per fuel source (spec 2.03.E.1.c (Fuel-Shutoff Solenoid Valves))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.c (Fuel-Shutoff Solenoid Valves): \"One for each fuel source.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n34. One flexible fuel connector per fuel source (spec 2.03.E.1.d (Flexible Fuel Connectors))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.d (Flexible Fuel Connectors): \"One for each fuel source.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n35. Electric\u2011immersion type coolant jacket heater factory installed, complying with NFPA 110 Level 1 heater capacity (spec 2.03.F (Coolant Jacket Heater))\n   Specification: mdot-263213-engine-generators p.6, 2.03.F (Coolant Jacket Heater): \"Electric\u2011immersion type, factory installed in coolant jacket system. Comply with NFPA 110 requirements for Level 1 equipment for heater capacity.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n36. Mechanical governor (spec 2.03.G (Governor))\n   Specification: mdot-263213-engine-generators p.6, 2.03.G (Governor): \"Mechanical.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n37. Closed\u2011loop liquid cooling with radiator factory mounted on engine\u2011generator\u2011set mounting frame and integral engine\u2011driven coolant pump (spec 2.03.H (Cooling System))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H (Cooling System): \"Closed loop, liquid cooled, with radiator factory mounted on engine- generator-set mounting frame and integral engine-driven coolant pump.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n38. Coolant solution 50% ethylene\u2011glycol antifreeze and 50% water with anticorrosion additives per engine manufacturer (spec 2.03.H.1 (Coolant))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.1 (Coolant): \"Solution of 50 percent ethylene-glycol-based antifreeze and 50 percent water, with anticorrosion additives as recommended by engine manufacturer.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n39. Radiator size adequate to contain expansion of total system coolant from cold start to 110 percent load condition (spec 2.03.H.2 (Size of Radiator))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.2 (Size of Radiator): \"Adequate to contain expansion of total system coolant from cold start to 110 percent load condition.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n40. Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gauge glass and petcock. (spec 2.03.H.3 (Expansion Tank))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.3 (Expansion Tank): \"Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gauge glass and petcock.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n41. Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature as recommended by engine manufacturer. (spec 2.03.H.4 (Temperature Control))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.4 (Temperature Control): \"Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n42. Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric. (spec 2.03.H.5 (Coolant Hose))\n   Specification: mdot-263213-engine-generators p.7, 2.03.H.5 (Coolant Hose): \"Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n43. Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum. (spec 2.03.H.5.a (Rating))\n   Specification: mdot-263213-engine-generators p.7, 2.03.H.5.a (Rating): \"Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n44. End fittings must be flanges or steel pipe nipples with clamps. (spec 2.03.H.5.b (End Fittings))\n   Specification: mdot-263213-engine-generators p.7, 2.03.H.5.b (End Fittings): \"Flanges or steel pipe nipples with clamps to suit piping and equipment connections.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n45. Muffler must be of critical type. (spec 2.03.I (Muffler/Silencer))\n   Specification: mdot-263213-engine-generators p.7, 2.03.I (Muffler/Silencer): \"Critical type, sized as recommended by engine manufacturer and selected with exhaust piping system to not exceed engine manufacturer's engine backpressure requi\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n46. Sound attenuation must be at least 25 dB at 500 Hz. (spec 2.03.I.1)\n   Specification: mdot-263213-engine-generators p.7, 2.03.I.1: \"Minimum sound attenuation of 25 dB at 500 Hz.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n47. Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less (spec 2.03.I.2)\n   Specification: mdot-263213-engine-generators p.7, 2.03.I.2: \"Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less\"\n   Your submittal: winnipeg-generator-shop-drawings p.58: \"Sound pressure data is the logarithmic average of eight perimeter measurement points at a distance of 7 m (23 ft.)\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n48. Heavy-duty unit that automatically engages and releases from engine flywheel without binding (spec 2.03.K.2 (Cranking Motor))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.2 (Cranking Motor): \"Heavy-duty unit that automatically engages and releases from engine flywheel without binding\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n49. As required by NFPA 110 for system level specified (spec 2.03.K.3 (Cranking Cycle))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.3 (Cranking Cycle): \"As required by NFPA 110 for system level specified\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n50. Adequate capacity within ambient temperature range specified in Part 1 \"Project Conditions\" Article to provide specified cranking cycle at least twice without recharging (spec 2.03.K.4 (Battery))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.4 (Battery): \"Adequate capacity within ambient temperature range specified in Part 1 \"Project Conditions\" Article to provide specified cranking cycle at least twice without r\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n51. Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories. (spec 2.03.K.5 (Battery Cable))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.5 (Battery Cable): \"Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n52. Factory fabricated of metal with acid-resistant finish and thermal insulation. Thermostatically controlled heater shall be arranged to maintain battery above 10 deg C regardless of external ambient temperature within range specified in Part 1 \"Project Conditions\" Article. Include accessories required to support and fasten batteries in place. (spec 2.03.K.6 (Battery Compartment))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.6 (Battery Compartment): \"Factory fabricated of metal with acid-resistant finish and thermal insulation.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n53. Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating. (spec 2.03.K.7 (Battery-Charging Alternator))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.7 (Battery-Charging Alternator): \"Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating.\"\n   Your submittal: winnipeg-generator-shop-drawings p.7: \"solid-state voltage regulation\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n54. Flush mounted meters in door indicating charging rates (spec 2.03.K.8.d (Ammeter and Voltmeter))\n   Specification: mdot-263213-engine-generators p.8, 2.03.K.8.d (Ammeter and Voltmeter): \"Flush mounted in door. Meters shall indicate charging rates.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n55. Enclosure and Mounting (spec 2.03.K.8.e (Enclosure and Mounting))\n   Specification: mdot-263213-engine-generators p.8, 2.03.K.8.e (Enclosure and Mounting): \"NEMA 250, Type 1, wall-mounted cabinet.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n56. Control and Monitoring (spec 2.04)\n   Specification: mdot-263213-engine-generators p.8, 2.04: \"2.04 CONTROL AND MONITORING\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n57. Automatic Starting System Sequence of Operation (spec 2.04.A (Automatic Starting System Sequence of Operation))\n   Specification: mdot-263213-engine-generators p.8, 2.04.A (Automatic Starting System Sequence of Operation): \"When mode-selector switch on the monitoring panel is in the automatic position, remote-control contacts in one or more separate automatic transfer switches init\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n58. Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring panel. (spec 2.04.B (Configuration))\n   Specification: mdot-263213-engine-generators p.8, 2.04.B (Configuration): \"Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring p\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n59. As required by NFPA 110 for Level 1 system, and the following: (spec 2.04.C (Indicating and Protective Devices and Controls))\n   Specification: mdot-263213-engine-generators p.8, 2.04.C (Indicating and Protective Devices and Controls): \"As required by NFPA 110 for Level 1 system, and the following:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n60. AC voltmeter. (spec 2.04.C.1)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.1: \"AC voltmeter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n61. AC ammeter (spec 2.04.C.2)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.2: \"2. AC ammeter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n62. AC frequency meter (spec 2.04.C.3)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.3: \"3. AC frequency meter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n63. DC voltmeter (alternator battery charging) (spec 2.04.C.4)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.4: \"4. DC voltmeter (alternator battery charging).\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n64. Engine-coolant temperature gage (spec 2.04.C.5)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.5: \"5. Engine-coolant temperature gage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n65. Engine lubricating-oil pressure gage (spec 2.04.C.6)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.6: \"6. Engine lubricating-oil pressure gage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n66. Running-time meter (spec 2.04.C.7)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.7: \"7. Running-time meter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n67. Ammeter-voltmeter, phase-selector switch(es) (spec 2.04.C.8)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.8: \"8. Ammeter-voltmeter, phase-selector switch(es).\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n68. Include a generator-voltage adjusting rheostat (spec 2.04.C.9)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.9: \"Generator-voltage adjusting rheostat\"\n   Request: We could not find this in the submittal. Please provide the data sheet section or a written confirmation.\n\n69. Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items. Locate sensors and other supporting items on engine or generator, unless otherwise indicated. (spec 2.04.D (Supporting Items))\n   Specification: mdot-263213-engine-generators p.8, 2.04.D (Supporting Items): \"Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n70. Comply with NFPA 99. An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition. Silencing switch in face of panel shall silence signal without altering visual indication. Connect so that after an alarm is silenced, clearing of initiating condition will reactivate alarm until silencing switch is reset. Cabinet and faceplate are surface- or flush-mounting type to suit mounting conditions indicated. (spec 2.04.E (Remote Alarm Annunciator))\n   Specification: mdot-263213-engine-generators p.8, 2.04.E (Remote Alarm Annunciator): \"An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n71. Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation. (spec 2.04.F (Remote Emergency-Stop Switch))\n   Specification: mdot-263213-engine-generators p.8, 2.04.F (Remote Emergency-Stop Switch): \"Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n72. 2.05 GENERATOR OVERCURRENT AND FAULT PROTECTION (spec 2.05)\n   Specification: mdot-263213-engine-generators p.8, 2.05: \"2.05 GENERATOR OVERCURRENT AND FAULT PROTECTION\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n73. Tripping Characteristic: Designed specifically for generator protection. (spec 2.05.A.1 (Tripping Characteristic))\n   Specification: mdot-263213-engine-generators p.8, 2.05.A.1 (Tripping Characteristic): \"Designed specifically for generator protection.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n74. Trip rating must match generator rating. (spec 2.05.A.2 (Trip Rating))\n   Specification: mdot-263213-engine-generators p.8, 2.05.A.2 (Trip Rating): \"Matched to generator rating.\"\n   Your submittal: winnipeg-generator-shop-drawings p.6: \"Standby 130C Ratings ... 42 / 53\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n75. Shunt trip must be connected to trip breaker when generator set is shut down by other protective devices. (spec 2.05.A.3 (Shunt Trip))\n   Specification: mdot-263213-engine-generators p.9, 2.05.A.3 (Shunt Trip): \"Connected to trip breaker when generator set is shut down by other protective devices.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n76. Mounting must be adjacent to or integrated with control and monitoring panel. (spec 2.05.A.4 (Mounting))\n   Specification: mdot-263213-engine-generators p.9, 2.05.A.4 (Mounting): \"Adjacent to or integrated with control and monitoring panel.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n77. Ground-fault indication must comply with NFPA 70 \"Emergency System\" signals and integrate with other generator-set alarm indications. (spec 2.05.B (Ground-Fault Indication))\n   Specification: mdot-263213-engine-generators p.9, 2.05.B (Ground-Fault Indication): \"Comply with NFPA 70, \"Emergency System\" signals for ground-fault. Integrate ground-fault alarm indication with other generator-set alarm indications.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n78. GENERATOR, EXCITER, AND VOLTAGE REGULATOR (spec 2.06)\n   Specification: mdot-263213-engine-generators p.9, 2.06: \"2.06 GENERATOR, EXCITER, AND VOLTAGE REGULATOR\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n79. Generator shaft must be directly connected to engine shaft and exciter must rotate integrally with generator rotor. (spec 2.06.B (Drive))\n   Specification: mdot-263213-engine-generators p.9, 2.06.B (Drive): \"Generator shaft shall be directly connected to engine shaft. Exciter shall be rotated integrally with generator rotor.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n80. Stator winding leads must be brought out to terminal box (spec 2.06.D (Stator-Winding Leads))\n   Specification: mdot-263213-engine-generators p.9, 2.06.D (Stator-Winding Leads): \"D. Stator-Winding Leads: Brought out to terminal box to permit future reconnection for other voltages if required.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n81. Construction must prevent damage due to vibration, overspeed up to 125% of rating, and heat during operation at 110% of rated capacity (spec 2.06.E)\n   Specification: mdot-263213-engine-generators p.9, 2.06.E: \"E. Construction shall prevent mechanical, electrical, and thermal damage due to vibration, overspeed up to 125 percent of rating, and heat during operation at 1\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n82. Voltage regulator must be solid-state type, separate from exciter (spec 2.06.G (Voltage Regulator))\n   Specification: mdot-263213-engine-generators p.9, 2.06.G (Voltage Regulator): \"G. Voltage Regulator: Solid-state type, separate from exciter, providing performance as specified.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n83. Adjusting rheostat must provide plus or minus 5 percent adjustment of output-voltage operating band (spec 2.06.G.1)\n   Specification: mdot-263213-engine-generators p.9, 2.06.G.1: \"1. Adjusting rheostat on control and monitoring panel shall provide plus or minus 5 percent adjustment of output-voltage operating band.\"\n   Your submittal: winnipeg-generator-shop-drawings p.40: \"Voltage adjustment, \u00b110% of system voltage\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n84. Outdoor generator-set enclosure (spec 2.07)\n   Specification: mdot-263213-engine-generators p.9, 2.07: \"2.07 OUTDOOR GENERATOR-SET ENCLOSURE\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n85. The enclosure shall be a vandal\u2011resistant, weatherproof steel housing that is wind resistant up to 100\u202fmph, with multiple lockable panels removable by one person without tools, and instruments and controls mounted within the enclosure. (spec 2.07.A (Description))\n   Specification: mdot-263213-engine-generators p.9, 2.07.A (Description): \"Vandal-resistant, weatherproof steel housing, wind resistant up to 100 mph. Multiple panels shall be lockable and provide adequate access to components requirin\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n86. Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at top of range specified in system service conditions. (spec 2.07.B (Engine Cooling Airflow through Enclosure))\n   Specification: mdot-263213-engine-generators p.9, 2.07.B (Engine Cooling Airflow through Enclosure): \"Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at to\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n87. Fixed-engine, cooling-air inlet and discharge. Storm-proof and drainable louvers prevent entry of rain and snow. (spec 2.07.B.1 (Louvers))\n   Specification: mdot-263213-engine-generators p.9, 2.07.B.1 (Louvers): \"Storm-proof and drainable louvers prevent entry of rain and snow.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n88. VIBRATION ISOLATION DEVICES (spec 2.08)\n   Specification: mdot-263213-engine-generators p.10, 2.08: \"VIBRATION ISOLATION DEVICES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n89. Freestanding steel open-spring isolators with seismic restraint (spec 2.08.A (Restrained Spring Isolators))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A (Restrained Spring Isolators): \"Freestanding, steel, open-spring isolators with seismic restraint\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n90. Steel housing with resilient vertical-limit stops, factory-drilled baseplate bonded to 1/4-inch elastomeric isolator pad, adjustable mounting bolt (spec 2.08.A.1 (Housing))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.1 (Housing): \"Steel with resilient vertical-limit stops to prevent spring extension due to wind loads or if weight is removed; factory-drilled baseplate bonded to 1/4- inch- \"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n91. Outside spring diameter not less than 80 percent of compressed height of the spring at rated load (spec 2.08.A.2 (Outside Spring Diameter))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.2 (Outside Spring Diameter): \"Not less than 80 percent of compressed height of the spring at rated load\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n92. Minimum Additional Travel (spec 2.08.A.3 (Minimum Additional Travel))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.3 (Minimum Additional Travel): \"50 percent of required deflection at rated load.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n93. Lateral Stiffness (spec 2.08.A.4 (Lateral Stiffness))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.4 (Lateral Stiffness): \"More than 80 percent of rated vertical stiffness.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n94. Overload Capacity (spec 2.08.A.5 (Overload Capacity))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.5 (Overload Capacity): \"Support 200 percent of rated load, fully compressed, without deformation or failure.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n95. FINISHES (spec 2.09)\n   Specification: mdot-263213-engine-generators p.10, 2.09: \"2.09 FINISHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n96. Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer (spec 2.09.A (Indoor and Outdoor Enclosures and Components))\n   Specification: mdot-263213-engine-generators p.10, 2.09.A (Indoor and Outdoor Enclosures and Components): \"Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 96
+        }
+      }
+    ],
+    "needs_human": [
+      {
+        "finding_id": "F-draft-1",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-2",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-3",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-4",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      }
+    ],
+    "run": {
+      "models": [],
+      "latency_ms": 0,
+      "steps": []
+    }
+  },
+  "bids_followups": {
+    "tool": "draft_follow_ups",
+    "version": "1.0",
+    "result": {
+      "drafts": 3,
+      "source_tool": "level_bids",
+      "note": "Drafts only. Nothing is sent. Every fact quoted is from a verified citation."
+    },
+    "findings": [
+      {
+        "id": "F-draft-1",
+        "claim": "draft to Bidder A: Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "S4 5-year extended manufacturer warranty: optional add $2,400 USD",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "S5 Factory production test, site start-up, commissioning, and owner training: excluded from base lump sum (estimated $1,850 owner allowance)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "Pricing validity: 60 days from proposal date",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder A",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1) (Kohler 45REZG generator set and Kohler KCP-ANTB-0225S ATS). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S4 5-year extended manufacturer warranty\n   Your proposal: bid-a p.1: \"S4 5-year extended manufacturer warranty: optional add $2,400 USD\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n2. S5 Factory production test, site start-up, commissioning, and owner training\n   Your proposal: bid-a p.1: \"S5 Factory production test, site start-up, commissioning, and owner training: excluded from base lump sum (estimated $1,850 owner allowance)\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n3. Commercial term: Pricing validity: 60 days from proposal date\n   Your proposal: bid-a p.1: \"Pricing validity: 60 days from proposal date\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 3
+        }
+      },
+      {
+        "id": "F-draft-2",
+        "claim": "draft to Bidder B: Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "Pricing validity: 45 days.",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder B",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1) (Cummins C45 N6 Natural Gas Generator Set & OTEC 225 A ATS). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Commercial term: Pricing validity\n   Your proposal: bid-b p.1: \"Pricing validity: 45 days.\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 1
+        }
+      },
+      {
+        "id": "F-draft-3",
+        "claim": "draft to Bidder J: Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S2 Critical-grade exhaust silencer and thimble: offered, pricing not itemized.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 225 A automatic transfer switch: excluded, to be coordinated under Section 26 36 00.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S5 Site start-up and commissioning: excluded.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "Base Price: To Be Confirmed pending natural gas utility inlet pressure confirmation; no lump-sum base price is quoted at this time.",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder J",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1): clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Natural Gas Engine-Generator Set & ATS (Tag GEN-F / GEN-1) (Generac SG045 Natural Gas Standby Generator Set). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Base price: No verified base price was offered.\n   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.\n\n2. S1 Packaged 45 kW natural gas standby generator set (Kohler 45REZG or approved equal), radiator cooled, 12 V starting system, UL 2200\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n3. S2 Critical-grade exhaust silencer, flex exhaust connector, and insulated wall thimble\n   Your proposal: bid-j p.1: \"S2 Critical-grade exhaust silencer and thimble: offered, pricing not itemized.\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n4. S3 225 A automatic transfer switch (ATS)\n   Your proposal: bid-j p.1: \"S3 225 A automatic transfer switch: excluded, to be coordinated under Section 26 36 00.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n5. S4 5-year extended manufacturer warranty\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n6. S5 Factory production test, site start-up, commissioning, and owner training\n   Your proposal: bid-j p.1: \"S5 Site start-up and commissioning: excluded.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n7. Commercial term: No base price quoted; price pending confirmation.\n   Your proposal: bid-j p.1: \"Base Price: To Be Confirmed pending natural gas utility inlet pressure confirmation; no lump-sum base price is quoted at this time.\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 7
+        }
+      }
+    ],
+    "needs_human": [
+      {
+        "finding_id": "F-draft-1",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-2",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-3",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      }
+    ],
+    "run": {
+      "models": [],
+      "latency_ms": 0,
+      "steps": []
+    }
+  },
+  "submittal_followups": {
+    "tool": "draft_follow_ups",
+    "version": "1.0",
+    "result": {
+      "drafts": 1,
+      "source_tool": "check_submittal",
+      "note": "Drafts only. Nothing is sent. Every fact quoted is from a verified citation."
+    },
+    "findings": [
+      {
+        "id": "F-draft-1",
+        "claim": "draft to Supplier of winnipeg-generator-shop-drawings: Project Alpha GEN-1 - submittal review comments (96 items)",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01",
+            "quote": "2.01 MANUFACTURERS",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A (Basis-of-Design Product)",
+            "quote": "A. Basis-of-Design Product: Subject to compliance with requirements, provide a comparable product by one of the following:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.1",
+            "quote": "1. Caterpillar; Engine Div.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.2",
+            "quote": "2. Generac Power Systems, Inc.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.3",
+            "quote": "3. Kohler Co.; Generator Division.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.01.A.4",
+            "quote": "4. Onan / Cummins Power Generation; Industrial Business Group.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02",
+            "quote": "2.02 ENGINE-GENERATOR SET",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 4,
+            "locator": "",
+            "quote": "42kW/53kVA",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.A",
+            "quote": "Factory-assembled and -tested, engine-generator set.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 4,
+            "locator": "",
+            "quote": "45REZG 42kW/53kVA",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.B (Mounting Frame)",
+            "quote": "Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.B.1 (Rigging Diagram)",
+            "quote": "Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of gravity.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C (Capacities and Characteristics)",
+            "quote": "C. Capacities and Characteristics:",
+            "match": "clause",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C.1 (Power Output Ratings)",
+            "quote": "Nominal ratings as indicated",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C.2 (Output Connections)",
+            "quote": "Three-phase, four wire",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.C.3 (Nameplates)",
+            "quote": "For each major system component to identify manufacturer's name and address, and model and serial number of component",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D (Generator-Set Performance)",
+            "quote": "D. Generator-Set Performance:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.1 (Steady-State Voltage Operational Bandwidth)",
+            "quote": "1. Steady-State Voltage Operational Bandwidth: 3 percent of rated output voltage from no load to full load.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 40,
+            "locator": "",
+            "quote": "No-Load to Full-Load Voltage \u00b10.5%",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.2 (Transient Voltage Performance)",
+            "quote": "2. Transient Voltage Performance: Not more than 20 percent variation for 50 percent step-load increase or decrease. Voltage shall recover and remain within the steady-state operating band within three seconds.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.3 (Steady-State Frequency Operational Bandwidth)",
+            "quote": "3. Steady-State Frequency Operational Bandwidth: 0.5 percent of rated frequency from no load to full load.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.4 (Steady-State Frequency Stability)",
+            "quote": "4. Steady-State Frequency Stability: When system is operating at any constant load within the rated load, there shall be no random speed variations outside the steady-state operational band and no hunting or surging of speed.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.5 (Transient Frequency Performance)",
+            "quote": "5. Transient Frequency Performance: Less than 5 percent variation for 50 percent step-load increase or decrease. Frequency shall recover and remain within the steady-state operating band within five seconds.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 5,
+            "locator": "2.02.D.6 (Output Waveform)",
+            "quote": "6. Output Waveform: At no load, harmonic content measured line to line or line to neutral shall not exceed 5 percent total and 3 percent for single harmonics. Telephone influence factor, determined according to NEMA MG 1, shall not exceed 50 percent.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 43,
+            "locator": "",
+            "quote": "RMS Total Harmonic Distortion 2.7%",
+            "match": "exact",
+            "ocr": true
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.02.D.8 (Start Time)",
+            "quote": "Comply with NFPA 110, Type 10, system requirements.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03",
+            "quote": "2.03 ENGINE",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.C (Maximum Piston Speed for Four-Cycle Engines)",
+            "quote": "Maximum Piston Speed for Four-Cycle Engines: 2250 fpm",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D (Lubrication System)",
+            "quote": "D. Lubrication System: The following items are mounted on engine or skid:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D.1 (Filter and Strainer)",
+            "quote": "Filter and Strainer: Rated to remove 90 percent of particles 5 micrometers and smaller while passing full flow.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D.2 (Thermostatic Control Valve)",
+            "quote": "Thermostatic Control Valve: Control flow in system to maintain optimum oil temperature. Unit shall be capable of full flow and is designed to be fail-safe.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.D.3 (Crankcase Drain)",
+            "quote": "Crankcase Drain: Arranged for complete gravity drainage to an easily removable container with no disassembly and without use of pumps, siphons, special tools, or appliances.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E (Engine Fuel System)",
+            "quote": "E. Engine Fuel System:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1",
+            "quote": "1. Dual Natural Gas with LP-Gas Backup (Vapor-Withdrawal) System:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.a",
+            "quote": "a. Carburetor.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.b (Secondary Gas Regulators)",
+            "quote": "b. Secondary Gas Regulators: One for each fuel type.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.c (Fuel-Shutoff Solenoid Valves)",
+            "quote": "One for each fuel source.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.E.1.d (Flexible Fuel Connectors)",
+            "quote": "One for each fuel source.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.F (Coolant Jacket Heater)",
+            "quote": "Electric\u2011immersion type, factory installed in coolant jacket system. Comply with NFPA 110 requirements for Level 1 equipment for heater capacity.",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.G (Governor)",
+            "quote": "Mechanical.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H (Cooling System)",
+            "quote": "Closed loop, liquid cooled, with radiator factory mounted on engine- generator-set mounting frame and integral engine-driven coolant pump.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.1 (Coolant)",
+            "quote": "Solution of 50 percent ethylene-glycol-based antifreeze and 50 percent water, with anticorrosion additives as recommended by engine manufacturer.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.2 (Size of Radiator)",
+            "quote": "Adequate to contain expansion of total system coolant from cold start to 110 percent load condition.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.3 (Expansion Tank)",
+            "quote": "Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gauge glass and petcock.",
+            "match": "fuzzy",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 6,
+            "locator": "2.03.H.4 (Temperature Control)",
+            "quote": "Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.H.5 (Coolant Hose)",
+            "quote": "Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.H.5.a (Rating)",
+            "quote": "Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.H.5.b (End Fittings)",
+            "quote": "Flanges or steel pipe nipples with clamps to suit piping and equipment connections.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.I (Muffler/Silencer)",
+            "quote": "Critical type, sized as recommended by engine manufacturer and selected with exhaust piping system to not exceed engine manufacturer's engine backpressure requirements.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.I.1",
+            "quote": "Minimum sound attenuation of 25 dB at 500 Hz.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.I.2",
+            "quote": "Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 58,
+            "locator": "",
+            "quote": "Sound pressure data is the logarithmic average of eight perimeter measurement points at a distance of 7 m (23 ft.)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.2 (Cranking Motor)",
+            "quote": "Heavy-duty unit that automatically engages and releases from engine flywheel without binding",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.3 (Cranking Cycle)",
+            "quote": "As required by NFPA 110 for system level specified",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.4 (Battery)",
+            "quote": "Adequate capacity within ambient temperature range specified in Part 1 \"Project Conditions\" Article to provide specified cranking cycle at least twice without recharging",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.5 (Battery Cable)",
+            "quote": "Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.6 (Battery Compartment)",
+            "quote": "Factory fabricated of metal with acid-resistant finish and thermal insulation.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 7,
+            "locator": "2.03.K.7 (Battery-Charging Alternator)",
+            "quote": "Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 7,
+            "locator": "",
+            "quote": "solid-state voltage regulation",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.03.K.8.d (Ammeter and Voltmeter)",
+            "quote": "Flush mounted in door. Meters shall indicate charging rates.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.03.K.8.e (Enclosure and Mounting)",
+            "quote": "NEMA 250, Type 1, wall-mounted cabinet.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04",
+            "quote": "2.04 CONTROL AND MONITORING",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.A (Automatic Starting System Sequence of Operation)",
+            "quote": "When mode-selector switch on the monitoring panel is in the automatic position, remote-control contacts in one or more separate automatic transfer switches initiate starting and stopping of generator set.",
+            "match": "fuzzy",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.B (Configuration)",
+            "quote": "Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring panel.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C (Indicating and Protective Devices and Controls)",
+            "quote": "As required by NFPA 110 for Level 1 system, and the following:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.1",
+            "quote": "AC voltmeter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.2",
+            "quote": "2. AC ammeter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.3",
+            "quote": "3. AC frequency meter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.4",
+            "quote": "4. DC voltmeter (alternator battery charging).",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.5",
+            "quote": "5. Engine-coolant temperature gage.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.6",
+            "quote": "6. Engine lubricating-oil pressure gage.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.7",
+            "quote": "7. Running-time meter.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.8",
+            "quote": "8. Ammeter-voltmeter, phase-selector switch(es).",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.C.9",
+            "quote": "Generator-voltage adjusting rheostat",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.D (Supporting Items)",
+            "quote": "Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.E (Remote Alarm Annunciator)",
+            "quote": "An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.04.F (Remote Emergency-Stop Switch)",
+            "quote": "Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.05",
+            "quote": "2.05 GENERATOR OVERCURRENT AND FAULT PROTECTION",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.05.A.1 (Tripping Characteristic)",
+            "quote": "Designed specifically for generator protection.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 8,
+            "locator": "2.05.A.2 (Trip Rating)",
+            "quote": "Matched to generator rating.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 6,
+            "locator": "",
+            "quote": "Standby 130C Ratings ... 42 / 53",
+            "match": "segments",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.05.A.3 (Shunt Trip)",
+            "quote": "Connected to trip breaker when generator set is shut down by other protective devices.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.05.A.4 (Mounting)",
+            "quote": "Adjacent to or integrated with control and monitoring panel.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.05.B (Ground-Fault Indication)",
+            "quote": "Comply with NFPA 70, \"Emergency System\" signals for ground-fault. Integrate ground-fault alarm indication with other generator-set alarm indications.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06",
+            "quote": "2.06 GENERATOR, EXCITER, AND VOLTAGE REGULATOR",
+            "match": "clause",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.B (Drive)",
+            "quote": "Generator shaft shall be directly connected to engine shaft. Exciter shall be rotated integrally with generator rotor.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.D (Stator-Winding Leads)",
+            "quote": "D. Stator-Winding Leads: Brought out to terminal box to permit future reconnection for other voltages if required.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.E",
+            "quote": "E. Construction shall prevent mechanical, electrical, and thermal damage due to vibration, overspeed up to 125 percent of rating, and heat during operation at 110 percent of rated capacity.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.G (Voltage Regulator)",
+            "quote": "G. Voltage Regulator: Solid-state type, separate from exciter, providing performance as specified.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.06.G.1",
+            "quote": "1. Adjusting rheostat on control and monitoring panel shall provide plus or minus 5 percent adjustment of output-voltage operating band.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "winnipeg-generator-shop-drawings",
+            "page": 40,
+            "locator": "",
+            "quote": "Voltage adjustment, \u00b110% of system voltage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07",
+            "quote": "2.07 OUTDOOR GENERATOR-SET ENCLOSURE",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07.A (Description)",
+            "quote": "Vandal-resistant, weatherproof steel housing, wind resistant up to 100 mph. Multiple panels shall be lockable and provide adequate access to components requiring maintenance. Panels shall be removable by one person without tools. Instruments and control shall be mounted within enclosure.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07.B (Engine Cooling Airflow through Enclosure)",
+            "quote": "Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at top of range specified in system service conditions.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 9,
+            "locator": "2.07.B.1 (Louvers)",
+            "quote": "Storm-proof and drainable louvers prevent entry of rain and snow.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08",
+            "quote": "VIBRATION ISOLATION DEVICES",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A (Restrained Spring Isolators)",
+            "quote": "Freestanding, steel, open-spring isolators with seismic restraint",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.1 (Housing)",
+            "quote": "Steel with resilient vertical-limit stops to prevent spring extension due to wind loads or if weight is removed; factory-drilled baseplate bonded to 1/4- inch- thick, elastomeric isolator pad attached to baseplate underside; and adjustable equipment mounting and leveling bolt that acts as blocking during installation",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.2 (Outside Spring Diameter)",
+            "quote": "Not less than 80 percent of compressed height of the spring at rated load",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.3 (Minimum Additional Travel)",
+            "quote": "50 percent of required deflection at rated load.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.4 (Lateral Stiffness)",
+            "quote": "More than 80 percent of rated vertical stiffness.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.08.A.5 (Overload Capacity)",
+            "quote": "Support 200 percent of rated load, fully compressed, without deformation or failure.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.09",
+            "quote": "2.09 FINISHES",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "mdot-263213-engine-generators",
+            "page": 10,
+            "locator": "2.09.A (Indoor and Outdoor Enclosures and Components)",
+            "quote": "Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Supplier of winnipeg-generator-shop-drawings",
+          "kind": "submittal_review",
+          "subject": "Project Alpha GEN-1 - submittal review comments (96 items)",
+          "body": "Hello,\n\nWe have reviewed your submittal (winnipeg-generator-shop-drawings) against the project specification. Please respond to each item below.\n\n1. MANUFACTURERS (spec 2.01)\n   Specification: mdot-263213-engine-generators p.5, 2.01: \"2.01 MANUFACTURERS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n2. Basis-of-Design Product: Subject to compliance with requirements, provide a comparable product by one of the following: (spec 2.01.A (Basis-of-Design Product))\n   Specification: mdot-263213-engine-generators p.5, 2.01.A (Basis-of-Design Product): \"A. Basis-of-Design Product: Subject to compliance with requirements, provide a comparable product by one of the following:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. Caterpillar; Engine Div. (spec 2.01.A.1)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.1: \"1. Caterpillar; Engine Div.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n4. Generac Power Systems, Inc. (spec 2.01.A.2)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.2: \"2. Generac Power Systems, Inc.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Kohler Co.; Generator Division. (spec 2.01.A.3)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.3: \"3. Kohler Co.; Generator Division.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n6. Onan / Cummins Power Generation; Industrial Business Group. (spec 2.01.A.4)\n   Specification: mdot-263213-engine-generators p.5, 2.01.A.4: \"4. Onan / Cummins Power Generation; Industrial Business Group.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. Natural gas engine-generator set with 225A ATS must meet specified electrical and performance criteria (spec 2.02)\n   Specification: mdot-263213-engine-generators p.5, 2.02: \"2.02 ENGINE-GENERATOR SET\"\n   Your submittal: winnipeg-generator-shop-drawings p.4: \"42kW/53kVA\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n8. Factory-assembled and -tested engine-generator set with specified ratings and electrical characteristics (spec 2.02.A)\n   Specification: mdot-263213-engine-generators p.5, 2.02.A: \"Factory-assembled and -tested, engine-generator set.\"\n   Your submittal: winnipeg-generator-shop-drawings p.4: \"45REZG 42kW/53kVA\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n9. Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments. (spec 2.02.B (Mounting Frame))\n   Specification: mdot-263213-engine-generators p.5, 2.02.B (Mounting Frame): \"Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of gravity. (spec 2.02.B.1 (Rigging Diagram))\n   Specification: mdot-263213-engine-generators p.5, 2.02.B.1 (Rigging Diagram): \"Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n11. C. Capacities and Characteristics: (spec 2.02.C (Capacities and Characteristics))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C (Capacities and Characteristics): \"C. Capacities and Characteristics:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n12. Nominal ratings as indicated (spec 2.02.C.1 (Power Output Ratings))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C.1 (Power Output Ratings): \"Nominal ratings as indicated\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n13. Three-phase, four wire (spec 2.02.C.2 (Output Connections))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C.2 (Output Connections): \"Three-phase, four wire\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n14. Identify manufacturer's name and address, and model and serial number of component (spec 2.02.C.3 (Nameplates))\n   Specification: mdot-263213-engine-generators p.5, 2.02.C.3 (Nameplates): \"For each major system component to identify manufacturer's name and address, and model and serial number of component\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n15. Generator set must meet performance criteria as specified in clause 2.02.D (spec 2.02.D (Generator-Set Performance))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D (Generator-Set Performance): \"D. Generator-Set Performance:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n16. Steady-state voltage must stay within 3 percent of rated output voltage from no load to full load (spec 2.02.D.1 (Steady-State Voltage Operational Bandwidth))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.1 (Steady-State Voltage Operational Bandwidth): \"1. Steady-State Voltage Operational Bandwidth: 3 percent of rated output voltage from no load to full load.\"\n   Your submittal: winnipeg-generator-shop-drawings p.40: \"No-Load to Full-Load Voltage \u00b10.5%\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n17. Transient voltage variation must not exceed 20 percent for 50 percent step-load change and recover within three seconds (spec 2.02.D.2 (Transient Voltage Performance))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.2 (Transient Voltage Performance): \"2. Transient Voltage Performance: Not more than 20 percent variation for 50 percent step-load increase or decrease. Voltage shall recover and remain within the \"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n18. Steady-state frequency must stay within 0.5 percent of rated frequency from no load to full load (spec 2.02.D.3 (Steady-State Frequency Operational Bandwidth))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.3 (Steady-State Frequency Operational Bandwidth): \"3. Steady-State Frequency Operational Bandwidth: 0.5 percent of rated frequency from no load to full load.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n19. No random speed variations outside steady-state band and no hunting or surging at any constant load (spec 2.02.D.4 (Steady-State Frequency Stability))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.4 (Steady-State Frequency Stability): \"4. Steady-State Frequency Stability: When system is operating at any constant load within the rated load, there shall be no random speed variations outside the \"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n20. Transient frequency variation must be less than 5 percent for 50 percent step-load change and recover within five seconds (spec 2.02.D.5 (Transient Frequency Performance))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.5 (Transient Frequency Performance): \"5. Transient Frequency Performance: Less than 5 percent variation for 50 percent step-load increase or decrease. Frequency shall recover and remain within the s\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n21. At no load, harmonic content line-to-line or line-to-neutral must not exceed 5 percent total and 3 percent for single harmonics; telephone influence factor must not exceed 50 percent (spec 2.02.D.6 (Output Waveform))\n   Specification: mdot-263213-engine-generators p.5, 2.02.D.6 (Output Waveform): \"6. Output Waveform: At no load, harmonic content measured line to line or line to neutral shall not exceed 5 percent total and 3 percent for single harmonics. T\"\n   Your submittal: winnipeg-generator-shop-drawings p.43 (scanned page): \"RMS Total Harmonic Distortion 2.7%\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n22. Comply with NFPA 110, Type 10, system requirements. (spec 2.02.D.8 (Start Time))\n   Specification: mdot-263213-engine-generators p.6, 2.02.D.8 (Start Time): \"Comply with NFPA 110, Type 10, system requirements.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n23. ENGINE (spec 2.03)\n   Specification: mdot-263213-engine-generators p.6, 2.03: \"2.03 ENGINE\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n24. Maximum Piston Speed for Four-Cycle Engines: 2250 fpm . (spec 2.03.C (Maximum Piston Speed for Four-Cycle Engines))\n   Specification: mdot-263213-engine-generators p.6, 2.03.C (Maximum Piston Speed for Four-Cycle Engines): \"Maximum Piston Speed for Four-Cycle Engines: 2250 fpm\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n25. Lubrication System: The following items are mounted on engine or skid: (spec 2.03.D (Lubrication System))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D (Lubrication System): \"D. Lubrication System: The following items are mounted on engine or skid:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n26. Filter and Strainer must remove 90 percent of particles 5 micrometers and smaller while passing full flow. (spec 2.03.D.1 (Filter and Strainer))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D.1 (Filter and Strainer): \"Filter and Strainer: Rated to remove 90 percent of particles 5 micrometers and smaller while passing full flow.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n27. Thermostatic Control Valve must control flow to maintain optimum oil temperature and be fail\u2011safe at full flow. (spec 2.03.D.2 (Thermostatic Control Valve))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D.2 (Thermostatic Control Valve): \"Thermostatic Control Valve: Control flow in system to maintain optimum oil temperature. Unit shall be capable of full flow and is designed to be fail-safe.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n28. Crankcase Drain must allow complete gravity drainage to an easily removable container without disassembly or pumps. (spec 2.03.D.3 (Crankcase Drain))\n   Specification: mdot-263213-engine-generators p.6, 2.03.D.3 (Crankcase Drain): \"Crankcase Drain: Arranged for complete gravity drainage to an easily removable container with no disassembly and without use of pumps, siphons, special tools, o\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n29. Engine Fuel System must be a dual natural gas with LP\u2011gas backup vapor\u2011withdrawal system. (spec 2.03.E (Engine Fuel System))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E (Engine Fuel System): \"E. Engine Fuel System:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n30. Engine Fuel System must include a dual natural gas with LP\u2011gas backup vapor\u2011withdrawal system. (spec 2.03.E.1)\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1: \"1. Dual Natural Gas with LP-Gas Backup (Vapor-Withdrawal) System:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n31. Engine Fuel System must include a carburetor. (spec 2.03.E.1.a)\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.a: \"a. Carburetor.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n32. Engine Fuel System must have one secondary gas regulator for each fuel type. (spec 2.03.E.1.b (Secondary Gas Regulators))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.b (Secondary Gas Regulators): \"b. Secondary Gas Regulators: One for each fuel type.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n33. One fuel\u2011shutoff solenoid valve per fuel source (spec 2.03.E.1.c (Fuel-Shutoff Solenoid Valves))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.c (Fuel-Shutoff Solenoid Valves): \"One for each fuel source.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n34. One flexible fuel connector per fuel source (spec 2.03.E.1.d (Flexible Fuel Connectors))\n   Specification: mdot-263213-engine-generators p.6, 2.03.E.1.d (Flexible Fuel Connectors): \"One for each fuel source.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n35. Electric\u2011immersion type coolant jacket heater factory installed, complying with NFPA 110 Level 1 heater capacity (spec 2.03.F (Coolant Jacket Heater))\n   Specification: mdot-263213-engine-generators p.6, 2.03.F (Coolant Jacket Heater): \"Electric\u2011immersion type, factory installed in coolant jacket system. Comply with NFPA 110 requirements for Level 1 equipment for heater capacity.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n36. Mechanical governor (spec 2.03.G (Governor))\n   Specification: mdot-263213-engine-generators p.6, 2.03.G (Governor): \"Mechanical.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n37. Closed\u2011loop liquid cooling with radiator factory mounted on engine\u2011generator\u2011set mounting frame and integral engine\u2011driven coolant pump (spec 2.03.H (Cooling System))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H (Cooling System): \"Closed loop, liquid cooled, with radiator factory mounted on engine- generator-set mounting frame and integral engine-driven coolant pump.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n38. Coolant solution 50% ethylene\u2011glycol antifreeze and 50% water with anticorrosion additives per engine manufacturer (spec 2.03.H.1 (Coolant))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.1 (Coolant): \"Solution of 50 percent ethylene-glycol-based antifreeze and 50 percent water, with anticorrosion additives as recommended by engine manufacturer.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n39. Radiator size adequate to contain expansion of total system coolant from cold start to 110 percent load condition (spec 2.03.H.2 (Size of Radiator))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.2 (Size of Radiator): \"Adequate to contain expansion of total system coolant from cold start to 110 percent load condition.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n40. Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gauge glass and petcock. (spec 2.03.H.3 (Expansion Tank))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.3 (Expansion Tank): \"Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gauge glass and petcock.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n41. Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature as recommended by engine manufacturer. (spec 2.03.H.4 (Temperature Control))\n   Specification: mdot-263213-engine-generators p.6, 2.03.H.4 (Temperature Control): \"Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n42. Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric. (spec 2.03.H.5 (Coolant Hose))\n   Specification: mdot-263213-engine-generators p.7, 2.03.H.5 (Coolant Hose): \"Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n43. Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum. (spec 2.03.H.5.a (Rating))\n   Specification: mdot-263213-engine-generators p.7, 2.03.H.5.a (Rating): \"Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n44. End fittings must be flanges or steel pipe nipples with clamps. (spec 2.03.H.5.b (End Fittings))\n   Specification: mdot-263213-engine-generators p.7, 2.03.H.5.b (End Fittings): \"Flanges or steel pipe nipples with clamps to suit piping and equipment connections.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n45. Muffler must be of critical type. (spec 2.03.I (Muffler/Silencer))\n   Specification: mdot-263213-engine-generators p.7, 2.03.I (Muffler/Silencer): \"Critical type, sized as recommended by engine manufacturer and selected with exhaust piping system to not exceed engine manufacturer's engine backpressure requi\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n46. Sound attenuation must be at least 25 dB at 500 Hz. (spec 2.03.I.1)\n   Specification: mdot-263213-engine-generators p.7, 2.03.I.1: \"Minimum sound attenuation of 25 dB at 500 Hz.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n47. Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less (spec 2.03.I.2)\n   Specification: mdot-263213-engine-generators p.7, 2.03.I.2: \"Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less\"\n   Your submittal: winnipeg-generator-shop-drawings p.58: \"Sound pressure data is the logarithmic average of eight perimeter measurement points at a distance of 7 m (23 ft.)\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n48. Heavy-duty unit that automatically engages and releases from engine flywheel without binding (spec 2.03.K.2 (Cranking Motor))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.2 (Cranking Motor): \"Heavy-duty unit that automatically engages and releases from engine flywheel without binding\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n49. As required by NFPA 110 for system level specified (spec 2.03.K.3 (Cranking Cycle))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.3 (Cranking Cycle): \"As required by NFPA 110 for system level specified\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n50. Adequate capacity within ambient temperature range specified in Part 1 \"Project Conditions\" Article to provide specified cranking cycle at least twice without recharging (spec 2.03.K.4 (Battery))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.4 (Battery): \"Adequate capacity within ambient temperature range specified in Part 1 \"Project Conditions\" Article to provide specified cranking cycle at least twice without r\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n51. Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories. (spec 2.03.K.5 (Battery Cable))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.5 (Battery Cable): \"Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n52. Factory fabricated of metal with acid-resistant finish and thermal insulation. Thermostatically controlled heater shall be arranged to maintain battery above 10 deg C regardless of external ambient temperature within range specified in Part 1 \"Project Conditions\" Article. Include accessories required to support and fasten batteries in place. (spec 2.03.K.6 (Battery Compartment))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.6 (Battery Compartment): \"Factory fabricated of metal with acid-resistant finish and thermal insulation.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n53. Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating. (spec 2.03.K.7 (Battery-Charging Alternator))\n   Specification: mdot-263213-engine-generators p.7, 2.03.K.7 (Battery-Charging Alternator): \"Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating.\"\n   Your submittal: winnipeg-generator-shop-drawings p.7: \"solid-state voltage regulation\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n54. Flush mounted meters in door indicating charging rates (spec 2.03.K.8.d (Ammeter and Voltmeter))\n   Specification: mdot-263213-engine-generators p.8, 2.03.K.8.d (Ammeter and Voltmeter): \"Flush mounted in door. Meters shall indicate charging rates.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n55. Enclosure and Mounting (spec 2.03.K.8.e (Enclosure and Mounting))\n   Specification: mdot-263213-engine-generators p.8, 2.03.K.8.e (Enclosure and Mounting): \"NEMA 250, Type 1, wall-mounted cabinet.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n56. Control and Monitoring (spec 2.04)\n   Specification: mdot-263213-engine-generators p.8, 2.04: \"2.04 CONTROL AND MONITORING\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n57. Automatic Starting System Sequence of Operation (spec 2.04.A (Automatic Starting System Sequence of Operation))\n   Specification: mdot-263213-engine-generators p.8, 2.04.A (Automatic Starting System Sequence of Operation): \"When mode-selector switch on the monitoring panel is in the automatic position, remote-control contacts in one or more separate automatic transfer switches init\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n58. Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring panel. (spec 2.04.B (Configuration))\n   Specification: mdot-263213-engine-generators p.8, 2.04.B (Configuration): \"Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring p\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n59. As required by NFPA 110 for Level 1 system, and the following: (spec 2.04.C (Indicating and Protective Devices and Controls))\n   Specification: mdot-263213-engine-generators p.8, 2.04.C (Indicating and Protective Devices and Controls): \"As required by NFPA 110 for Level 1 system, and the following:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n60. AC voltmeter. (spec 2.04.C.1)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.1: \"AC voltmeter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n61. AC ammeter (spec 2.04.C.2)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.2: \"2. AC ammeter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n62. AC frequency meter (spec 2.04.C.3)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.3: \"3. AC frequency meter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n63. DC voltmeter (alternator battery charging) (spec 2.04.C.4)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.4: \"4. DC voltmeter (alternator battery charging).\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n64. Engine-coolant temperature gage (spec 2.04.C.5)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.5: \"5. Engine-coolant temperature gage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n65. Engine lubricating-oil pressure gage (spec 2.04.C.6)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.6: \"6. Engine lubricating-oil pressure gage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n66. Running-time meter (spec 2.04.C.7)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.7: \"7. Running-time meter.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n67. Ammeter-voltmeter, phase-selector switch(es) (spec 2.04.C.8)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.8: \"8. Ammeter-voltmeter, phase-selector switch(es).\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n68. Include a generator-voltage adjusting rheostat (spec 2.04.C.9)\n   Specification: mdot-263213-engine-generators p.8, 2.04.C.9: \"Generator-voltage adjusting rheostat\"\n   Request: We could not find this in the submittal. Please provide the data sheet section or a written confirmation.\n\n69. Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items. Locate sensors and other supporting items on engine or generator, unless otherwise indicated. (spec 2.04.D (Supporting Items))\n   Specification: mdot-263213-engine-generators p.8, 2.04.D (Supporting Items): \"Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n70. Comply with NFPA 99. An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition. Silencing switch in face of panel shall silence signal without altering visual indication. Connect so that after an alarm is silenced, clearing of initiating condition will reactivate alarm until silencing switch is reset. Cabinet and faceplate are surface- or flush-mounting type to suit mounting conditions indicated. (spec 2.04.E (Remote Alarm Annunciator))\n   Specification: mdot-263213-engine-generators p.8, 2.04.E (Remote Alarm Annunciator): \"An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n71. Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation. (spec 2.04.F (Remote Emergency-Stop Switch))\n   Specification: mdot-263213-engine-generators p.8, 2.04.F (Remote Emergency-Stop Switch): \"Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n72. 2.05 GENERATOR OVERCURRENT AND FAULT PROTECTION (spec 2.05)\n   Specification: mdot-263213-engine-generators p.8, 2.05: \"2.05 GENERATOR OVERCURRENT AND FAULT PROTECTION\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n73. Tripping Characteristic: Designed specifically for generator protection. (spec 2.05.A.1 (Tripping Characteristic))\n   Specification: mdot-263213-engine-generators p.8, 2.05.A.1 (Tripping Characteristic): \"Designed specifically for generator protection.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n74. Trip rating must match generator rating. (spec 2.05.A.2 (Trip Rating))\n   Specification: mdot-263213-engine-generators p.8, 2.05.A.2 (Trip Rating): \"Matched to generator rating.\"\n   Your submittal: winnipeg-generator-shop-drawings p.6: \"Standby 130C Ratings ... 42 / 53\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n75. Shunt trip must be connected to trip breaker when generator set is shut down by other protective devices. (spec 2.05.A.3 (Shunt Trip))\n   Specification: mdot-263213-engine-generators p.9, 2.05.A.3 (Shunt Trip): \"Connected to trip breaker when generator set is shut down by other protective devices.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n76. Mounting must be adjacent to or integrated with control and monitoring panel. (spec 2.05.A.4 (Mounting))\n   Specification: mdot-263213-engine-generators p.9, 2.05.A.4 (Mounting): \"Adjacent to or integrated with control and monitoring panel.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n77. Ground-fault indication must comply with NFPA 70 \"Emergency System\" signals and integrate with other generator-set alarm indications. (spec 2.05.B (Ground-Fault Indication))\n   Specification: mdot-263213-engine-generators p.9, 2.05.B (Ground-Fault Indication): \"Comply with NFPA 70, \"Emergency System\" signals for ground-fault. Integrate ground-fault alarm indication with other generator-set alarm indications.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n78. GENERATOR, EXCITER, AND VOLTAGE REGULATOR (spec 2.06)\n   Specification: mdot-263213-engine-generators p.9, 2.06: \"2.06 GENERATOR, EXCITER, AND VOLTAGE REGULATOR\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n79. Generator shaft must be directly connected to engine shaft and exciter must rotate integrally with generator rotor. (spec 2.06.B (Drive))\n   Specification: mdot-263213-engine-generators p.9, 2.06.B (Drive): \"Generator shaft shall be directly connected to engine shaft. Exciter shall be rotated integrally with generator rotor.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n80. Stator winding leads must be brought out to terminal box (spec 2.06.D (Stator-Winding Leads))\n   Specification: mdot-263213-engine-generators p.9, 2.06.D (Stator-Winding Leads): \"D. Stator-Winding Leads: Brought out to terminal box to permit future reconnection for other voltages if required.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n81. Construction must prevent damage due to vibration, overspeed up to 125% of rating, and heat during operation at 110% of rated capacity (spec 2.06.E)\n   Specification: mdot-263213-engine-generators p.9, 2.06.E: \"E. Construction shall prevent mechanical, electrical, and thermal damage due to vibration, overspeed up to 125 percent of rating, and heat during operation at 1\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n82. Voltage regulator must be solid-state type, separate from exciter (spec 2.06.G (Voltage Regulator))\n   Specification: mdot-263213-engine-generators p.9, 2.06.G (Voltage Regulator): \"G. Voltage Regulator: Solid-state type, separate from exciter, providing performance as specified.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n83. Adjusting rheostat must provide plus or minus 5 percent adjustment of output-voltage operating band (spec 2.06.G.1)\n   Specification: mdot-263213-engine-generators p.9, 2.06.G.1: \"1. Adjusting rheostat on control and monitoring panel shall provide plus or minus 5 percent adjustment of output-voltage operating band.\"\n   Your submittal: winnipeg-generator-shop-drawings p.40: \"Voltage adjustment, \u00b110% of system voltage\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n84. Outdoor generator-set enclosure (spec 2.07)\n   Specification: mdot-263213-engine-generators p.9, 2.07: \"2.07 OUTDOOR GENERATOR-SET ENCLOSURE\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n85. The enclosure shall be a vandal\u2011resistant, weatherproof steel housing that is wind resistant up to 100\u202fmph, with multiple lockable panels removable by one person without tools, and instruments and controls mounted within the enclosure. (spec 2.07.A (Description))\n   Specification: mdot-263213-engine-generators p.9, 2.07.A (Description): \"Vandal-resistant, weatherproof steel housing, wind resistant up to 100 mph. Multiple panels shall be lockable and provide adequate access to components requirin\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n86. Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at top of range specified in system service conditions. (spec 2.07.B (Engine Cooling Airflow through Enclosure))\n   Specification: mdot-263213-engine-generators p.9, 2.07.B (Engine Cooling Airflow through Enclosure): \"Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at to\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n87. Fixed-engine, cooling-air inlet and discharge. Storm-proof and drainable louvers prevent entry of rain and snow. (spec 2.07.B.1 (Louvers))\n   Specification: mdot-263213-engine-generators p.9, 2.07.B.1 (Louvers): \"Storm-proof and drainable louvers prevent entry of rain and snow.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n88. VIBRATION ISOLATION DEVICES (spec 2.08)\n   Specification: mdot-263213-engine-generators p.10, 2.08: \"VIBRATION ISOLATION DEVICES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n89. Freestanding steel open-spring isolators with seismic restraint (spec 2.08.A (Restrained Spring Isolators))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A (Restrained Spring Isolators): \"Freestanding, steel, open-spring isolators with seismic restraint\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n90. Steel housing with resilient vertical-limit stops, factory-drilled baseplate bonded to 1/4-inch elastomeric isolator pad, adjustable mounting bolt (spec 2.08.A.1 (Housing))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.1 (Housing): \"Steel with resilient vertical-limit stops to prevent spring extension due to wind loads or if weight is removed; factory-drilled baseplate bonded to 1/4- inch- \"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n91. Outside spring diameter not less than 80 percent of compressed height of the spring at rated load (spec 2.08.A.2 (Outside Spring Diameter))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.2 (Outside Spring Diameter): \"Not less than 80 percent of compressed height of the spring at rated load\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n92. Minimum Additional Travel (spec 2.08.A.3 (Minimum Additional Travel))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.3 (Minimum Additional Travel): \"50 percent of required deflection at rated load.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n93. Lateral Stiffness (spec 2.08.A.4 (Lateral Stiffness))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.4 (Lateral Stiffness): \"More than 80 percent of rated vertical stiffness.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n94. Overload Capacity (spec 2.08.A.5 (Overload Capacity))\n   Specification: mdot-263213-engine-generators p.10, 2.08.A.5 (Overload Capacity): \"Support 200 percent of rated load, fully compressed, without deformation or failure.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n95. FINISHES (spec 2.09)\n   Specification: mdot-263213-engine-generators p.10, 2.09: \"2.09 FINISHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n96. Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer (spec 2.09.A (Indoor and Outdoor Enclosures and Components))\n   Specification: mdot-263213-engine-generators p.10, 2.09.A (Indoor and Outdoor Enclosures and Components): \"Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 96
+        }
+      }
+    ],
+    "needs_human": [
+      {
+        "finding_id": "F-draft-1",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      }
+    ],
+    "run": {
+      "models": [],
+      "latency_ms": 0,
+      "steps": []
+    }
+  }
+}

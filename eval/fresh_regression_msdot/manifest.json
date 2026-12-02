@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_run",
+  "frozen_at": "2026-12-01T14:20:54.727144+00:00",
+  "label_status": "provisional (awaiting independent human reviewer)",
+  "spec": {
+    "path": "data/eval_fresh/ms_spec.pdf",
+    "source_url": "https://mdot.ms.gov/bidsystem_data/20140325/ADDENDUMS/502587301_1.pdf",
+    "sha256": "e4b11c36ca474a32eb6d7363dfc428151eaf07151cf9bf35b84c7d82e4c095c2",
+    "pages": 14,
+    "part2_clauses": 110
+  },
+  "submittal": {
+    "path": "data/eval_fresh/taylor_TD600.pdf",
+    "source_url": "https://www.taylorpowergenerators.com/spec-sheets/TD600.pdf",
+    "sha256": "06ba5f33511da55dc6103e99c6eafcc1036e2d3cd6d339068e825e5514f57e39",
+    "pages": 4
+  },
+  "commercial_and_schedule": [
+    "data/eval_fresh/equipment_schedule.csv",
+    "data/eval_fresh/po_status.csv",
+    "data/eval_fresh/bid_form.txt",
+    "data/eval_fresh/bid_A.txt",
+    "data/eval_fresh/bid_B.txt",
+    "data/eval_fresh/bid_J.txt",
+    "data/leadtime_sources/leadtime_evidence.csv"
+  ]
+}

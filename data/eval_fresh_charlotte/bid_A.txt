@@ -1,0 +1,8 @@
+SIMULATED VENDOR BID A (NOT A REAL COMMERCIAL QUOTE)
+Bidder: Bidder A (Piedmont Critical Power Supply)
+Offered Equipment: Kohler Model KD1500 (Orderable Model GMKD1500, Alternator KH04920TO4D), 1500 kW / 1875 kVA, 480V 3-phase.
+Base lump sum price: $412,000 USD.
+Lead time: 36 weeks ARO.
+Commercial Scope Matrix:
+Scope items S1 1500 kW / 1875 kVA diesel generator set (Kohler KD1500 / GMKD1500) and S2 weatherproof sound-attenuated Level 2 aluminum enclosure with UL 142 tank are included in our base lump sum; S3 starting batteries, battery rack, cables, and UL 1236 battery charger are excluded from base (add $26,000 if required).
+S4 Shop factory load-bank test and certified test report: included in our base lump sum.

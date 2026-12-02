@@ -1,0 +1,5 @@
+BID FORM — PACKAGE GEN-FINAL (600 kW STANDBY GENERATOR)
+S1: 600 kW / 750 kVA generator set, 277/480V 3-phase 60Hz (Spec 26 32 13)
+S2: Sound-attenuated outdoor housing, block heater, and standard accessories
+S3: Battery charger and starting battery rack assembly
+S4: Factory load-bank test and certified test report prior to shipment

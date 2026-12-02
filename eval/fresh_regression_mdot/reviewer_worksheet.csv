@@ -1,0 +1,94 @@
+requirement_id,spec_page,spec_locator,requirement_summary,expected_disposition,source_document,source_page,source_quote,human_review_mandatory,label_certainty,reviewer_name,reviewer_qualification,review_date,notes
+F-001,5,2.01.A.1,1. Caterpillar; Engine Div.,,,,,,,,,,awaiting blind independent human review
+F-002,5,2.01.A.2,"2. Generac Power Systems, Inc.",,,,,,,,,,awaiting blind independent human review
+F-003,5,2.01.A.3,3. Kohler Co.; Generator Division.,,,,,,,,,,awaiting blind independent human review
+F-004,5,2.01.A.4,4. Onan / Cummins Power Generation; Industrial Business Group.,,,,,,,,,,awaiting blind independent human review
+F-005,5,2.02.A,"A. Factory-assembled and -tested, engine-generator set.",,,,,,,,,,awaiting blind independent human review
+F-006,5,2.02.B,B. Mounting Frame: Maintain alignment of mounted components without depending on concrete foundation; and have lifting attachments.,,,,,,,,,,awaiting blind independent human review
+F-007,5,2.02.B.1,1. Rigging Diagram: Inscribed on metal plate permanently attached to mounting frame to indicate location and lifting capacity of each lifting attachment and generator-set center of gravity.,,,,,,,,,,awaiting blind independent human review
+F-008,5,2.02.C.1,1. Power Output Ratings: Nominal ratings as indicated.,,,,,,,,,,awaiting blind independent human review
+F-009,5,2.02.C.2,"2. Output Connections: Three-phase, four wire.",,,,,,,,,,awaiting blind independent human review
+F-010,5,2.02.C.3,"3. Nameplates: For each major system component to identify manufacturer's name and address, and model and serial number of component.",,,,,,,,,,awaiting blind independent human review
+F-011,5,2.02.D.1,1. Steady-State Voltage Operational Bandwidth: 3 percent of rated output voltage from no load to full load.,,,,,,,,,,awaiting blind independent human review
+F-012,5,2.02.D.2,2. Transient Voltage Performance: Not more than 20 percent variation for 50 percent step-load increase or decrease. Voltage shall recover and remain within the steady-state operating band within three seconds.,,,,,,,,,,awaiting blind independent human review
+F-013,5,2.02.D.3,3. Steady-State Frequency Operational Bandwidth: 0.5 percent of rated frequency from no load to full load.,,,,,,,,,,awaiting blind independent human review
+F-014,5,2.02.D.4,"4. Steady-State Frequency Stability: When system is operating at any constant load within the rated load, there shall be no random speed variations outside the steady-state operational band and no hunting or surging of speed.",,,,,,,,,,awaiting blind independent human review
+F-015,5,2.02.D.5,5. Transient Frequency Performance: Less than 5 percent variation for 50 percent step-load increase or decrease. Frequency shall recover and remain within the steady-state operating band within five seconds.,,,,,,,,,,awaiting blind independent human review
+F-016,5,2.02.D.6,"6. Output Waveform: At no load, harmonic content measured line to line or line to neutral shall not exceed 5 percent total and 3 percent for single harmonics. Telephone influence factor, determined according to NEMA MG 1, shall not exceed 50 percent.",,,,,,,,,,awaiting blind independent human review
+F-017,6,2.02.D.7,"7. Sustained Short-Circuit Current: For a 3-phase, bolted short circuit at system output terminals, system shall supply a minimum of 250 percent of rated full-load current for not less than 10 seconds and then clear the fault automatically, without damage to generator system components.",,,,,,,,,,awaiting blind independent human review
+F-018,6,2.02.D.8,"8. Start Time: Comply with NFPA 110, Type 10, system requirements.",,,,,,,,,,awaiting blind independent human review
+F-019,6,2.03.A,A. Fuel: Natural gas.,,,,,,,,,,awaiting blind independent human review
+F-020,6,2.03.B,B. Rated Engine Speed: 1800 rpm.,,,,,,,,,,awaiting blind independent human review
+F-021,6,2.03.C,C. Maximum Piston Speed for Four-Cycle Engines: 2250 fpm .,,,,,,,,,,awaiting blind independent human review
+F-022,6,2.03.D.1,1. Filter and Strainer: Rated to remove 90 percent of particles 5 micrometers and smaller while passing full flow.,,,,,,,,,,awaiting blind independent human review
+F-023,6,2.03.D.2,2. Thermostatic Control Valve: Control flow in system to maintain optimum oil temperature. Unit shall be capable of full flow and is designed to be fail-safe.,,,,,,,,,,awaiting blind independent human review
+F-024,6,2.03.D.3,"3. Crankcase Drain: Arranged for complete gravity drainage to an easily removable container with no disassembly and without use of pumps, siphons, special tools, or appliances.",,,,,,,,,,awaiting blind independent human review
+F-025,6,2.03.E.1.a,a. Carburetor.,,,,,,,,,,awaiting blind independent human review
+F-026,6,2.03.E.1.b,b. Secondary Gas Regulators: One for each fuel type.,,,,,,,,,,awaiting blind independent human review
+F-027,6,2.03.E.1.c,c. Fuel-Shutoff Solenoid Valves: One for each fuel source.,,,,,,,,,,awaiting blind independent human review
+F-028,6,2.03.E.1.d,d. Flexible Fuel Connectors: One for each fuel source.,,,,,,,,,,awaiting blind independent human review
+F-029,6,2.03.F,"F. Coolant Jacket Heater: Electric-immersion type, factory installed in coolant jacket system. Comply with NFPA 110 requirements for Level 1 equipment for heater capacity.",,,,,,,,,,awaiting blind independent human review
+F-030,6,2.03.G,G. Governor: Mechanical.,,,,,,,,,,awaiting blind independent human review
+F-031,6,2.03.H,"H. Cooling System: Closed loop, liquid cooled, with radiator factory mounted on engine- generator-set mounting frame and integral engine-driven coolant pump.",,,,,,,,,,awaiting blind independent human review
+F-032,6,2.03.H.1,"1. Coolant: Solution of 50 percent ethylene-glycol-based antifreeze and 50 percent water, with anticorrosion additives as recommended by engine manufacturer.",,,,,,,,,,awaiting blind independent human review
+F-033,6,2.03.H.2,2. Size of Radiator: Adequate to contain expansion of total system coolant from cold start to 110 percent load condition.,,,,,,,,,,awaiting blind independent human review
+F-034,6,2.03.H.3,3. Expansion Tank: Constructed of welded steel plate and rated to withstand maximum closed-loop coolant system pressure for engine used. Equip with gage glass and petcock.,,,,,,,,,,awaiting blind independent human review
+F-035,6,2.03.H.4,"4. Temperature Control: Self-contained, thermostatic-control valve modulates coolant flow automatically to maintain optimum constant coolant temperature as recommended by engine manufacturer.",,,,,,,,,,awaiting blind independent human review
+F-036,7,2.03.H.5,"5. Coolant Hose: Flexible assembly with inside surface of nonporous rubber and outer covering of aging-, ultraviolet-, and abrasion-resistant fabric.",,,,,,,,,,awaiting blind independent human review
+F-037,7,2.03.H.5.a,"a. Rating: 50-psig maximum working pressure with coolant at 180 deg F., and noncollapsible under vacuum.",,,,,,,,,,awaiting blind independent human review
+F-038,7,2.03.H.5.b,b. End Fittings: Flanges or steel pipe nipples with clamps to suit piping and equipment connections.,,,,,,,,,,awaiting blind independent human review
+F-039,7,2.03.I,"I. Muffler/Silencer: Critical type, sized as recommended by engine manufacturer and selected with exhaust piping system to not exceed engine manufacturer's engine backpressure requirements.",,,,,,,,,,awaiting blind independent human review
+F-040,7,2.03.I.1,1. Minimum sound attenuation of 25 dB at 500 Hz.,,,,,,,,,,awaiting blind independent human review
+F-041,7,2.03.I.2,2. Sound level measured at a distance of 21 feet from exhaust discharge after installation is complete shall be 85 dBA or less.,,,,,,,,,,awaiting blind independent human review
+F-042,7,2.03.J,"J. Air-Intake Filter: Standard-duty, engine-mounted air cleaner with replaceable dry-filter element and ""blocked filter"" indicator.",,,,,,,,,,awaiting blind independent human review
+F-043,7,2.03.K,"K. Starting System: 12-V electric, with negative ground.",,,,,,,,,,awaiting blind independent human review
+F-044,7,2.03.K.1,"1. Components: Sized so they will not be damaged during a full engine-cranking cycle with ambient temperature at maximum specified in Part 1 ""Project Conditions"" Article.",,,,,,,,,,awaiting blind independent human review
+F-045,7,2.03.K.2,2. Cranking Motor: Heavy-duty unit that automatically engages and releases from engine flywheel without binding.,,,,,,,,,,awaiting blind independent human review
+F-046,7,2.03.K.3,3. Cranking Cycle: As required by NFPA 110 for system level specified.,,,,,,,,,,awaiting blind independent human review
+F-047,7,2.03.K.4,"4. Battery: Adequate capacity within ambient temperature range specified in Part 1 ""Project Conditions"" Article to provide specified cranking cycle at least twice without recharging.",,,,,,,,,,awaiting blind independent human review
+F-048,7,2.03.K.5,5. Battery Cable: Size as recommended by engine manufacturer for cable length indicated. Include required interconnecting conductors and connection accessories.,,,,,,,,,,awaiting blind independent human review
+F-049,7,2.03.K.6,"6. Battery Compartment: Factory fabricated of metal with acid-resistant finish and thermal insulation. Thermostatically controlled heater shall be arranged to maintain battery above 10 deg C regardless of external ambient temperature within range specified in Part 1 ""Project Conditions"" Article. Include accessories required to support and fasten batteries in place.",,,,,,,,,,awaiting blind independent human review
+F-050,7,2.03.K.7,7. Battery-Charging Alternator: Factory mounted on engine with solid-state voltage regulation and 35-A minimum continuous rating.,,,,,,,,,,awaiting blind independent human review
+F-051,7,2.03.K.8.a,a. Operation: Equalizing-charging rate of 10 A shall be initiated automatically after battery has lost charge until an adjustable equalizing voltage is achieved at battery terminals. Unit shall then be automatically switched to a lower float-charging mode and shall continue to operate in that mode until battery is discharged again.,,,,,,,,,,awaiting blind independent human review
+F-052,7,2.03.K.8.b,b. Automatic Temperature Compensation: Adjust float and equalize voltages for variations in ambient temperature from minus 40 deg C to plus 60 deg C to prevent overcharging at high temperatures and undercharging at low temperatures.,,,,,,,,,,awaiting blind independent human review
+F-053,7,2.03.K.8.c,c. Automatic Voltage Regulation: Maintain constant output voltage regardless of input voltage variations up to plus or minus 10 percent.,,,,,,,,,,awaiting blind independent human review
+F-054,8,2.03.K.8.d,d. Ammeter and Voltmeter: Flush mounted in door. Meters shall indicate charging rates.,,,,,,,,,,awaiting blind independent human review
+F-055,8,2.03.K.8.e,"e. Enclosure and Mounting: NEMA 250, Type 1, wall-mounted cabinet.",,,,,,,,,,awaiting blind independent human review
+F-056,8,2.04.A,"A. Automatic Starting System Sequence of Operation: When mode-selector switch on the control and monitoring panel is in the automatic position, remote-control contacts in one or more separate automatic transfer switches initiate starting and stopping of generator set. When mode-selector switch is switched to the on position, generator set starts. The off position of same switch initiates generator-set shutdown. When generator set is running, specified system or equipment failures or derangements automatically shut down generator set and initiate alarms. Operation of a remote emergency-stop switch also shuts down generator set.",,,,,,,,,,awaiting blind independent human review
+F-057,8,2.04.B,"B. Configuration: Operating and safety indications, protective devices, basic system controls, and engine gages shall be grouped in a common wall-mounted control and monitoring panel.",,,,,,,,,,awaiting blind independent human review
+F-058,8,2.04.C.1,1. AC voltmeter.,,,,,,,,,,awaiting blind independent human review
+F-059,8,2.04.C.2,2. AC ammeter.,,,,,,,,,,awaiting blind independent human review
+F-060,8,2.04.C.3,3. AC frequency meter.,,,,,,,,,,awaiting blind independent human review
+F-061,8,2.04.C.4,4. DC voltmeter (alternator battery charging).,,,,,,,,,,awaiting blind independent human review
+F-062,8,2.04.C.5,5. Engine-coolant temperature gage.,,,,,,,,,,awaiting blind independent human review
+F-063,8,2.04.C.6,6. Engine lubricating-oil pressure gage.,,,,,,,,,,awaiting blind independent human review
+F-064,8,2.04.C.7,7. Running-time meter.,,,,,,,,,,awaiting blind independent human review
+F-065,8,2.04.C.8,"8. Ammeter-voltmeter, phase-selector switch(es).",,,,,,,,,,awaiting blind independent human review
+F-066,8,2.04.C.9,9. Generator-voltage adjusting rheostat.,,,,,,,,,,awaiting blind independent human review
+F-067,8,2.04.D,"D. Supporting Items: Include sensors, transducers, terminals, relays, and other devices and include wiring required to support specified items. Locate sensors and other supporting items on engine or generator, unless otherwise indicated.",,,,,,,,,,awaiting blind independent human review
+F-068,8,2.04.E,"E. Remote Alarm Annunciator: Comply with NFPA 99. An LED labeled with proper alarm conditions shall identify each alarm event and a common audible signal shall sound for each alarm condition. Silencing switch in face of panel shall silence signal without altering visual indication. Connect so that after an alarm is silenced, clearing of initiating condition will reactivate alarm until silencing switch is reset. Cabinet and faceplate are surface- or flush-mounting type to suit mounting conditions indicated.",,,,,,,,,,awaiting blind independent human review
+F-069,8,2.04.F,"F. Remote Emergency-Stop Switch: Flush; wall mounted, unless otherwise indicated; and labeled. Push button shall be protected from accidental operation.",,,,,,,,,,awaiting blind independent human review
+F-070,8,2.05.A,"A. Generator Circuit Breaker: Molded-case, thermal-magnetic type; 100 percent rated; complying with NEMA AB 1 and UL 489.",,,,,,,,,,awaiting blind independent human review
+F-071,8,2.05.A.1,1. Tripping Characteristic: Designed specifically for generator protection.,,,,,,,,,,awaiting blind independent human review
+F-072,8,2.05.A.2,2. Trip Rating: Matched to generator rating.,,,,,,,,,,awaiting blind independent human review
+F-073,9,2.05.A.3,3. Shunt Trip: Connected to trip breaker when generator set is shut down by other protective devices.,,,,,,,,,,awaiting blind independent human review
+F-074,9,2.05.A.4,4. Mounting: Adjacent to or integrated with control and monitoring panel.,,,,,,,,,,awaiting blind independent human review
+F-075,9,2.05.B,"B. Ground-Fault Indication: Comply with NFPA 70, ""Emergency System"" signals for ground-fault. Integrate ground-fault alarm indication with other generator-set alarm indications.",,,,,,,,,,awaiting blind independent human review
+F-076,9,2.06.A,A. Comply with NEMA MG 1.,,,,,,,,,,awaiting blind independent human review
+F-077,9,2.06.B,B. Drive: Generator shaft shall be directly connected to engine shaft. Exciter shall be rotated integrally with generator rotor.,,,,,,,,,,awaiting blind independent human review
+F-078,9,2.06.C,C. Electrical Insulation: Class H or Class F.,,,,,,,,,,awaiting blind independent human review
+F-079,9,2.06.D,D. Stator-Winding Leads: Brought out to terminal box to permit future reconnection for other voltages if required.,,,,,,,,,,awaiting blind independent human review
+F-080,9,2.06.E,"E. Construction shall prevent mechanical, electrical, and thermal damage due to vibration, overspeed up to 125 percent of rating, and heat during operation at 110 percent of rated capacity.",,,,,,,,,,awaiting blind independent human review
+F-081,9,2.06.F,F. Enclosure: Dripproof.,,,,,,,,,,awaiting blind independent human review
+F-082,9,2.06.G,"G. Voltage Regulator: Solid-state type, separate from exciter, providing performance as specified.",,,,,,,,,,awaiting blind independent human review
+F-083,9,2.06.G.1,1. Adjusting rheostat on control and monitoring panel shall provide plus or minus 5 percent adjustment of output-voltage operating band.,,,,,,,,,,awaiting blind independent human review
+F-084,9,2.07.A,"A. Description: Vandal-resistant, weatherproof steel housing, wind resistant up to 100 mph. Multiple panels shall be lockable and provide adequate access to components requiring maintenance. Panels shall be removable by one person without tools. Instruments and control shall be mounted within enclosure.",,,,,,,,,,awaiting blind independent human review
+F-085,9,2.07.B,B. Engine Cooling Airflow through Enclosure: Maintain temperature rise of system components within required limits when unit operates at 110 percent of rated load for 2 hours with ambient temperature at top of range specified in system service conditions.,,,,,,,,,,awaiting blind independent human review
+F-086,9,2.07.B.1,"1. Louvers: Fixed-engine, cooling-air inlet and discharge. Storm-proof and drainable louvers prevent entry of rain and snow.",,,,,,,,,,awaiting blind independent human review
+F-087,10,2.08.A,"A. Restrained Spring Isolators: Freestanding, steel, open-spring isolators with seismic restraint.",,,,,,,,,,awaiting blind independent human review
+F-088,10,2.08.A.1,"1. Housing: Steel with resilient vertical-limit stops to prevent spring extension due to wind loads or if weight is removed; factory-drilled baseplate bonded to 1/4- inch- thick, elastomeric isolator pad attached to baseplate underside; and adjustable equipment mounting and leveling bolt that acts as blocking during installation.",,,,,,,,,,awaiting blind independent human review
+F-089,10,2.08.A.2,2. Outside Spring Diameter: Not less than 80 percent of compressed height of the spring at rated load.,,,,,,,,,,awaiting blind independent human review
+F-090,10,2.08.A.3,3. Minimum Additional Travel: 50 percent of required deflection at rated load.,,,,,,,,,,awaiting blind independent human review
+F-091,10,2.08.A.4,4. Lateral Stiffness: More than 80 percent of rated vertical stiffness.,,,,,,,,,,awaiting blind independent human review
+F-092,10,2.08.A.5,"5. Overload Capacity: Support 200 percent of rated load, fully compressed, without deformation or failure.",,,,,,,,,,awaiting blind independent human review
+F-093,10,2.09.A,A. Indoor and Outdoor Enclosures and Components: Manufacturer's standard finish over corrosion-resistant pretreatment and compatible primer.,,,,,,,,,,awaiting blind independent human review

@@ -1,0 +1,6 @@
+SIMULATED BID FORM FOR TESTING - PROJECT ALPHA FRESH EVAL
+Scope schedule for Standby Generator Package (GEN-1, 500 kW / 625 kVA, 480Y/277V, 3-phase, 60 Hz):
+S1: Furnish 500 kW / 625 kVA standby diesel generator set (HIPOWER HRMW 580 T6, 509 kW / 636 kVA standby).
+S2: Furnish weatherproof sound-attenuated 11-gauge steel enclosure (H1R) and integral subbase fuel tank.
+S3: Furnish UL 1236-BBHH 10A dual battery charger and starting batteries with rack and cables.
+S4: Perform factory load-bank test and certified test report.

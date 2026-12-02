@@ -1,0 +1,10 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Subject: Factory Lead-Time Check — GEN-F (1000 kW Standby Diesel Engine-Generator Set)
+As-of Date: 2026-12-01
+Required On-Site Date (GEN-1): 2027-09-15 (41.1 weeks from as-of date)
+
+1. Bidder A (Piedmont Power Systems / Gillette SPMI-1M-3-4) quotes 36-44 weeks after receipt of approved submittals.
+2. Bidder B (Chesapeake Standby Corp. / Cummins C1000D6R) quotes 42-50 weeks ARO.
+3. Bidder J (Potomac Generators LLC / Generac SD1000, unpriced) estimates 20-24 weeks ARO preliminary build slot prior to firm pricing.
+4. Industry benchmark context (see data/leadtime_sources/leadtime_evidence.csv):
+   - LT-001: Diesel gensets 500-1000 kW range 32-48 weeks (verified live HTTP 200 against terrapincg.com).

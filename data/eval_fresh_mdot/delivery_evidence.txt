@@ -1,0 +1,11 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Subject: Factory Lead-Time Check — GEN-F (45 kW Natural Gas Generator Set & 225 A ATS)
+As-of Date: 2026-11-30
+Required On-Site Date (GEN-1): 2027-05-15
+
+1. Bidder A (Kohler 45REZG + KCP-ANTB-0225S ATS) quotes 18-24 weeks after approved submittals (submittal_review + shipping not yet approved as of 2026-11-30).
+2. Bidder B (Cummins C45 N6) quotes 26-32 weeks ARO.
+3. Bidder J (Generac SG045, unpriced) claims 10-12 weeks ARO expedited factory slot, unverified without commercial PO release.
+4. Industry benchmark context (see data/leadtime_sources/leadtime_evidence.csv):
+   - LT-017: Automatic transfer switches (ATS) market lead time 24-40 weeks by size and configuration (verified live against terrapincg.com).
+   - LT-006: Generator sets market unbanded 12-20 weeks (dissenting small/custom source vs larger 32-48+ week diesel packages LT-001..LT-004).

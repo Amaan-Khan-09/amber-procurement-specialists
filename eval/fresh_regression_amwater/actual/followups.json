@@ -1,0 +1,1520 @@
+{
+  "package_followups": {
+    "tool": "draft_follow_ups",
+    "version": "1.0",
+    "result": {
+      "drafts": 4,
+      "source_tool": "run_package_review",
+      "note": "Drafts only. Nothing is sent. Every fact quoted is from a verified citation."
+    },
+    "findings": [
+      {
+        "id": "F-draft-1",
+        "claim": "draft to Bidder A: Project Alpha - Standby Generator Package: clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 UL 1236-BBHH 10A battery charger is excluded from base (add $14,500 if required)",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder A",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Generator Package: clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Generator Package (HIPOWER Model HRMW 580 T6 (MTU 10V1600G20S / Mecc Alte ECO40-2L/4)). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S3 Furnish dual battery charger and starting batteries with rack and cables\n   Your proposal: bid-a p.1: \"S3 UL 1236-BBHH 10A battery charger is excluded from base (add $14,500 if required)\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period. No bid we received includes this item, so we are asking every bidder to price it.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 1
+        }
+      },
+      {
+        "id": "F-draft-2",
+        "claim": "draft to Bidder B: Project Alpha - Standby Generator Package: clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "S2 Weatherproof enclosure & subbase tank: included",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 UL 1236-BBHH 10A battery charger & batteries: included",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "S4 Factory load-bank test: excluded (add $6,500 allowance)",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder B",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Generator Package: clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Generator Package (Cummins C500D6R). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Furnish weatherproof sound-attenuated steel enclosure and integral subbase fuel tank\n   Your proposal: bid-b p.1: \"S2 Weatherproof enclosure & subbase tank: included\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n2. S3 Furnish dual battery charger and starting batteries with rack and cables\n   Your proposal: bid-b p.1: \"S3 UL 1236-BBHH 10A battery charger & batteries: included\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. S4 Perform factory load-bank test and certified test report\n   Your proposal: bid-b p.1: \"S4 Factory load-bank test: excluded (add $6,500 allowance)\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 3
+        }
+      },
+      {
+        "id": "F-draft-3",
+        "claim": "draft to Bidder J: Project Alpha - Standby Generator Package: clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S2 Enclosure & tank: qualified (requires final wind-load approval)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 Battery charger: excluded",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "Base lump sum pricing to be confirmed after engineering coordination",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder J",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Generator Package: clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Generator Package (HIPOWER HRMW 580 T6, 509 kW / 636 kVA standby). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Base price: No verified base price was offered.\n   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.\n\n2. S2 Furnish weatherproof sound-attenuated steel enclosure and integral subbase fuel tank\n   Your proposal: bid-j p.1: \"S2 Enclosure & tank: qualified (requires final wind-load approval)\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S3 Furnish dual battery charger and starting batteries with rack and cables\n   Your proposal: bid-j p.1: \"S3 Battery charger: excluded\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. Commercial term: Pricing is not firm; subject to engineering coordination\n   Your proposal: bid-j p.1: \"Base lump sum pricing to be confirmed after engineering coordination\"\n   Request: Please confirm this as a firm bid against the bid form.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 4
+        }
+      },
+      {
+        "id": "F-draft-4",
+        "claim": "draft to Supplier of hrmw580-ds: Project Alpha GEN-1 - submittal review comments (53 items)",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.01",
+            "quote": "2.01 ACCEPTABLE MANUFACTURERS",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.01.A",
+            "quote": "Caterpillar, Cummins, Generac, or approved equal.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "HIPOWER Sound Attenuated Enclosure: Model - H1R",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.02",
+            "quote": "2.02 GENERATOR SET",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.02.A",
+            "quote": "A. System Capacity",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.02.A.2",
+            "quote": "The generator set rating shall be based on emergency / standby service. Generator shall begin providing rated power not greater than 10 seconds",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Standby - Applicable for a varying emergency load for the duration of a utility power outage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B",
+            "quote": "B. Performance",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.1",
+            "quote": "Voltage regulation shall be plus or minus 0.5 percent for any constant load between no load and rated load",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 2,
+            "locator": "",
+            "quote": "Voltage regulation, no load to full load \u00b1 1%",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.3",
+            "quote": "accept a single step load of 100% nameplate kW and power factor, less applicable de-rating factors",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Capable of full rated load acceptance in one step",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.4",
+            "quote": "recovering to a minimum of 90% of rated no load voltage following the application of the specified kVA load",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.5",
+            "quote": "with not more than 5% total harmonic distortion at full linear load, when measured from line to neutral",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Line harmonics 5% maximum",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.7",
+            "quote": "The generator shall be compatible with VFD\u2019s on equipment motors.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.8 (Transient Frequency Performance)",
+            "quote": "Transient Frequency Performance: Less than 2-Hz variation for 50% step-load increase or decrease. Frequency shall recover and remain within the steady-state operating band within three seconds.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.C",
+            "quote": "C. Construction",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.C.1",
+            "quote": "The engine-generator set shall be mounted on a heavy-duty steel base to maintain alignment between components. The base shall incorporate a battery tray with hold-down clamps within the rails.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "mounted between the assembly and a heavy-duty steel base",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.C.2",
+            "quote": "All switches, lamps, and meters in the control system shall be oil-tight and dust-tight. All active control components shall be installed within a UL/NEMA 3R enclosure. There shall be no exposed points in the control (with the door open) that operate in excess of 50 V.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Covered panel NEMA 3R/IP67rated weather proof assembly",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.D",
+            "quote": "D. Connections",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.02.D.1",
+            "quote": "The generator set load connections shall be composed of silver or tin plated copper bus bars, drilled to accept mechanical or compression terminations of the number and type as shown on the Drawings.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Auxiliary bus bars with mechanical lugs",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.02.D.2",
+            "quote": "Power connections to auxiliary devices shall be made at the devices, with required protection located at a wall-mounted common distribution panel.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.02.D.3",
+            "quote": "Generator set control interfaces to other system components shall be made on a permanently labeled terminal block assembly.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03",
+            "quote": "2.03 ENGINE AND ENGINE EQUIPMENT",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03.B",
+            "quote": "Engine protection devices shall have sensing elements located on the engine to initiate preliminary alarms and engine shutdowns",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03.C",
+            "quote": "Engine shall be radiator cooled by engine mounted radiator system including belt driven pusher fan, cooling pump, and thermostat temperature control.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Cooling: Radiator with belt driven pusher fan.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03.D",
+            "quote": "Contractor shall provide the generator set with suitable spring / pad type vibration isolators and mount on structural steel base.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "with mobile style anti-vibration isolators, mounted between the assembly and a heavy-duty steel base.",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.04",
+            "quote": "2.04 STARTING AND CONTROL BATTERIES",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.04.A",
+            "quote": "Starting and control batteries shall be calcium/lead antimony type, 24 V DC, sized as recommended by the engine manufacturer",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 2,
+            "locator": "",
+            "quote": "Starting motor & alternator 24 volt",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.05",
+            "quote": "2.05 EXHAUST SYSTEM",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.05.A",
+            "quote": "Muffler shall be constructed from stainless steel unless specifically noted otherwise. The average noise emission shall be less than 85 dB(A)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Exhaust: Effective low noise, steel residential-type exhaust",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06",
+            "quote": "2.06 BATTERY CHARGER",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A",
+            "quote": "Provide a minimum 10 amp battery charger for each generator set battery bank.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A.1",
+            "quote": "Chargers shall be UL 1236-BBHH listed and CSA or C-UL certified for use in emergency applications.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A.2",
+            "quote": "The charger shall be compliant with UL 991 requirements for vibration resistance.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A.3",
+            "quote": "The charger shall comply with the requirements of EN 61000-4-5 for voltage surge resistance; EN 50082-2 for immunity; EN 61000-4-2 for ESD",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.B",
+            "quote": "The fuel tank shall have adequate capacity in compliance with all national and local regulations.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.C",
+            "quote": "The sub-base fuel tank shall be double wall, constructed of corrosion resistant steel and shall comply with NFPA 37.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "steel base contains a welded sub-base fuel tank with external filling system. The base has 110% containment capability",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.D",
+            "quote": "The fuel tank shall be UL listed.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.E",
+            "quote": "Where required, the indoor day tank and in-skid fuel transfer tank shall be double wall, made of aluminized steel with welded construction, and pressure tested to 3 PSI.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "welded sub-base fuel tank with external filling system",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.08.A",
+            "quote": "synchronous, four pole, 2/3 pitch, revolving field, drip- proof construction, single pre-lubricated sealed bearing, air cooled by a direct drive centrifugal blower fan, and directly connected to the engine with flexible drive disc",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Alternator Type 4-pole, rotating field",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.B",
+            "quote": "capable of delivering rated output (KVA) at rated frequency and power factor, at any voltage not more than 5 percent above or below rated voltage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.C",
+            "quote": "permanent magnet generator (PMG) shall be included to provide a reliable source of excitation power for optimum motor starting and short circuit performance",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "brushless alternator with permanent magnetic generator (PMG)",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.D (For generator set rated 600 V ac and lower)",
+            "quote": "sub-transient reactance of the alternator shall not exceed 15 percent, based on the standby rating of the generator set",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E",
+            "quote": "For generator set rated higher than 600 V ac up to 15,000 V ac:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E.1",
+            "quote": "Provide two embedded resistance temperature detectors per phase and temperature indication equipment. The control system shall annunciate high alternator temperature",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E.2",
+            "quote": "Provide anti-condensation heater for the alternator",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Alternator anti-condensation heaters",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E.3",
+            "quote": "sub-transient reactance of the alternator shall not exceed 12 percent, based on the standby rating",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09",
+            "quote": "2.09 GENERATOR CONTROLS",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.A",
+            "quote": "lighted, unit mounted control panel with NEMA 250, Type 1 enclosure with engine and generator controls and indicators",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 4,
+            "locator": "",
+            "quote": "The DSE model 8610 digital control panel: Is back-lit with four line LCD text display",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.B",
+            "quote": "For outdoor applications, unit mounted control panel shall be provided with a NEMA 250 Type 3R enclosure",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.C",
+            "quote": "The generator set mounted control panel shall include the following features and functions:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.C.1",
+            "quote": "Control switches including emergency stop switch, reset switch, and panel lamp switch",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 4,
+            "locator": "",
+            "quote": "water temperature gauge, siren and emergency stop button.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.C.4",
+            "quote": "Engine status monitoring including a digital status panel on generator set control for engine oil pressure, engine coolant temperature, engine oil temperature, engine speed, number of hours of operations, number of start attempts, battery voltage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 4,
+            "locator": "",
+            "quote": "Instrumentation and gauges included: 3 ammeters, frequency meter, voltmeter plus selector, hour meter, fuel gauge, battery charger gauge, oil pressure gauge, water temperature gauge",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 8,
+            "locator": "2.09.E",
+            "quote": "Contractor shall provide fixed access stairs with walking platform and handrails to all operating features.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 8,
+            "locator": "2.10",
+            "quote": "MAIN LINE CIRCUIT BREAKER (FOR LOW VOLTAGE)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 8,
+            "locator": "2.10.A",
+            "quote": "The generator set shall be provided with a mounted main line circuit breaker, sized to carry the rated output current of the generator set.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Main line ABB UL listed circuit breaker for overload protection",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Supplier of hrmw580-ds",
+          "kind": "submittal_review",
+          "subject": "Project Alpha GEN-1 - submittal review comments (53 items)",
+          "body": "Hello,\n\nWe have reviewed your submittal (hrmw580-ds) against the project specification. Please respond to each item below.\n\n1. Acceptable manufacturers section header (spec 2.01)\n   Specification: amwater-263213 p.3, 2.01: \"2.01 ACCEPTABLE MANUFACTURERS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n2. Generator set shall be manufactured by Caterpillar, Cummins, Generac, or approved equal (spec 2.01.A)\n   Specification: amwater-263213 p.3, 2.01.A: \"Caterpillar, Cummins, Generac, or approved equal.\"\n   Your submittal: hrmw580-ds p.3: \"HIPOWER Sound Attenuated Enclosure: Model - H1R\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. Generator set equipment section header (spec 2.02)\n   Specification: amwater-263213 p.3, 2.02: \"2.02 GENERATOR SET\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n4. System capacity requirements header (spec 2.02.A)\n   Specification: amwater-263213 p.3, 2.02.A: \"A. System Capacity\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Generator set rating shall be based on standby service and shall begin providing rated power within 10 seconds after loss of utility power (spec 2.02.A.2)\n   Specification: amwater-263213 p.3, 2.02.A.2: \"The generator set rating shall be based on emergency / standby service. Generator shall begin providing rated power not greater than 10 seconds\"\n   Your submittal: hrmw580-ds p.1: \"Standby - Applicable for a varying emergency load for the duration of a utility power outage\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n6. Generator performance requirements header (spec 2.02.B)\n   Specification: amwater-263213 p.4, 2.02.B: \"B. Performance\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. Maintain steady-state voltage regulation within +/-0.5% from no load to rated load and random voltage variation within +/-0.5%. (spec 2.02.B.1)\n   Specification: amwater-263213 p.4, 2.02.B.1: \"Voltage regulation shall be plus or minus 0.5 percent for any constant load between no load and rated load\"\n   Your submittal: hrmw580-ds p.2: \"Voltage regulation, no load to full load \u00b1 1%\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n8. Generator set must accept a single-step load of 100% nameplate kW and power factor at operating temperature. (spec 2.02.B.3)\n   Specification: amwater-263213 p.4, 2.02.B.3: \"accept a single step load of 100% nameplate kW and power factor, less applicable de-rating factors\"\n   Your submittal: hrmw580-ds p.1: \"Capable of full rated load acceptance in one step\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n9. Ensure maximum voltage dip does not exceed 25% and recovery reaches a minimum of 90% of rated no-load voltage upon application of specified load. (spec 2.02.B.4)\n   Specification: amwater-263213 p.4, 2.02.B.4: \"recovering to a minimum of 90% of rated no load voltage following the application of the specified kVA load\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. Alternator waveform distortion must not exceed 5% THD, 3% for any single harmonic, no triplen harmonics, and TIF less than 40. (spec 2.02.B.5)\n   Specification: amwater-263213 p.4, 2.02.B.5: \"with not more than 5% total harmonic distortion at full linear load, when measured from line to neutral\"\n   Your submittal: hrmw580-ds p.3: \"Line harmonics 5% maximum\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n11. Generator must be compatible with variable frequency drives on equipment motors. (spec 2.02.B.7)\n   Specification: amwater-263213 p.4, 2.02.B.7: \"The generator shall be compatible with VFD\u2019s on equipment motors.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n12. Transient frequency variation for a 50% step-load increase or decrease shall be less than 2 Hz, and frequency must recover within three seconds. (spec 2.02.B.8 (Transient Frequency Performance))\n   Specification: amwater-263213 p.4, 2.02.B.8 (Transient Frequency Performance): \"Transient Frequency Performance: Less than 2-Hz variation for 50% step-load increase or decrease. Frequency shall recover and remain within the steady-state ope\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n13. Construction heading (spec 2.02.C)\n   Specification: amwater-263213 p.4, 2.02.C: \"C. Construction\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n14. Engine-generator set shall be mounted on a heavy-duty steel base with a battery tray and hold-down clamps within the rails. (spec 2.02.C.1)\n   Specification: amwater-263213 p.4, 2.02.C.1: \"The engine-generator set shall be mounted on a heavy-duty steel base to maintain alignment between components. The base shall incorporate a battery tray with ho\"\n   Your submittal: hrmw580-ds p.1: \"mounted between the assembly and a heavy-duty steel base\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n15. Control switches, lamps, and meters must be oil-tight and dust-tight, active control components housed in a UL/NEMA 3R enclosure, and exposed points with door open limited to max 50 V. (spec 2.02.C.2)\n   Specification: amwater-263213 p.4, 2.02.C.2: \"All switches, lamps, and meters in the control system shall be oil-tight and dust-tight. All active control components shall be installed within a UL/NEMA 3R en\"\n   Your submittal: hrmw580-ds p.3: \"Covered panel NEMA 3R/IP67rated weather proof assembly\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n16. Connections heading (spec 2.02.D)\n   Specification: amwater-263213 p.4, 2.02.D: \"D. Connections\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n17. Load connections shall be composed of silver- or tin-plated copper bus bars drilled for mechanical or compression terminations. (spec 2.02.D.1)\n   Specification: amwater-263213 p.5, 2.02.D.1: \"The generator set load connections shall be composed of silver or tin plated copper bus bars, drilled to accept mechanical or compression terminations of the nu\"\n   Your submittal: hrmw580-ds p.3: \"Auxiliary bus bars with mechanical lugs\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n18. Auxiliary device power connections shall be made at the devices with protection at a wall-mounted common distribution panel. (spec 2.02.D.2)\n   Specification: amwater-263213 p.5, 2.02.D.2: \"Power connections to auxiliary devices shall be made at the devices, with required protection located at a wall-mounted common distribution panel.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n19. Control interfaces to other system components must be provided on a permanently labeled terminal block assembly with function labels. (spec 2.02.D.3)\n   Specification: amwater-263213 p.5, 2.02.D.3: \"Generator set control interfaces to other system components shall be made on a permanently labeled terminal block assembly.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n20. Section heading for engine and engine equipment. (spec 2.03)\n   Specification: amwater-263213 p.5, 2.03: \"2.03 ENGINE AND ENGINE EQUIPMENT\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n21. Engine protection sensing elements must be mounted directly on the engine to trigger alarms and shutdowns. (spec 2.03.B)\n   Specification: amwater-263213 p.5, 2.03.B: \"Engine protection devices shall have sensing elements located on the engine to initiate preliminary alarms and engine shutdowns\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n22. Engine must include an engine-mounted radiator with belt-driven pusher fan, cooling pump, thermostat control, and a duct adapter flange. (spec 2.03.C)\n   Specification: amwater-263213 p.5, 2.03.C: \"Engine shall be radiator cooled by engine mounted radiator system including belt driven pusher fan, cooling pump, and thermostat temperature control.\"\n   Your submittal: hrmw580-ds p.1: \"Cooling: Radiator with belt driven pusher fan.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n23. Generator set must be provided with spring/pad vibration isolators mounted on a structural steel base. (spec 2.03.D)\n   Specification: amwater-263213 p.5, 2.03.D: \"Contractor shall provide the generator set with suitable spring / pad type vibration isolators and mount on structural steel base.\"\n   Your submittal: hrmw580-ds p.1: \"with mobile style anti-vibration isolators, mounted between the assembly and a heavy-duty steel base.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n24. Section heading for starting and control batteries. (spec 2.04)\n   Specification: amwater-263213 p.5, 2.04: \"2.04 STARTING AND CONTROL BATTERIES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n25. Starting and control batteries must be 24 V DC calcium/lead antimony type, capable of at least three 15-second cranking cycles at 40\u00b0F ambient when fully charged. (spec 2.04.A)\n   Specification: amwater-263213 p.5, 2.04.A: \"Starting and control batteries shall be calcium/lead antimony type, 24 V DC, sized as recommended by the engine manufacturer\"\n   Your submittal: hrmw580-ds p.2: \"Starting motor & alternator 24 volt\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n26. Exhaust system heading (spec 2.05)\n   Specification: amwater-263213 p.5, 2.05: \"2.05 EXHAUST SYSTEM\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n27. Exhaust muffler must be critical grade constructed from stainless steel, with average noise emission less than 85 dB(A) at 3 ft distance measured 5 ft above grade at full load. (spec 2.05.A)\n   Specification: amwater-263213 p.5, 2.05.A: \"Muffler shall be constructed from stainless steel unless specifically noted otherwise. The average noise emission shall be less than 85 dB(A)\"\n   Your submittal: hrmw580-ds p.1: \"Exhaust: Effective low noise, steel residential-type exhaust\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n28. Battery charger heading (spec 2.06)\n   Specification: amwater-263213 p.6, 2.06: \"2.06 BATTERY CHARGER\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n29. Provide a battery charger rated for a minimum of 10 A for each generator set battery bank. (spec 2.06.A)\n   Specification: amwater-263213 p.6, 2.06.A: \"Provide a minimum 10 amp battery charger for each generator set battery bank.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n30. Battery chargers must be UL 1236-BBHH listed and CSA or C-UL certified for emergency applications. (spec 2.06.A.1)\n   Specification: amwater-263213 p.6, 2.06.A.1: \"Chargers shall be UL 1236-BBHH listed and CSA or C-UL certified for use in emergency applications.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n31. Battery charger must be compliant with UL 991 vibration resistance requirements. (spec 2.06.A.2)\n   Specification: amwater-263213 p.6, 2.06.A.2: \"The charger shall be compliant with UL 991 requirements for vibration resistance.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n32. Battery charger must comply with EN 61000-4-5, EN 50082-2, EN 61000-4-2, EN 61000-4-3, ANSI/IEEE C62.41 category B, IN61000-4-4, EN61000-4-6, and FCC Part 15 Class A standards (spec 2.06.A.3)\n   Specification: amwater-263213 p.6, 2.06.A.3: \"The charger shall comply with the requirements of EN 61000-4-5 for voltage surge resistance; EN 50082-2 for immunity; EN 61000-4-2 for ESD\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n33. Fuel tank shall have adequate capacity compliant with national and local regulations (spec 2.07.B)\n   Specification: amwater-263213 p.6, 2.07.B: \"The fuel tank shall have adequate capacity in compliance with all national and local regulations.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n34. Sub-base fuel tank must be double wall, constructed of corrosion-resistant steel, and comply with NFPA 37 (spec 2.07.C)\n   Specification: amwater-263213 p.6, 2.07.C: \"The sub-base fuel tank shall be double wall, constructed of corrosion resistant steel and shall comply with NFPA 37.\"\n   Your submittal: hrmw580-ds p.1: \"steel base contains a welded sub-base fuel tank with external filling system. The base has 110% containment capability\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n35. Fuel tank must be UL listed (spec 2.07.D)\n   Specification: amwater-263213 p.6, 2.07.D: \"The fuel tank shall be UL listed.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n36. Where required, indoor day tank and in-skid fuel transfer tank must be double wall, aluminized steel welded construction, pressure tested to 3 PSI (spec 2.07.E)\n   Specification: amwater-263213 p.6, 2.07.E: \"Where required, the indoor day tank and in-skid fuel transfer tank shall be double wall, made of aluminized steel with welded construction, and pressure tested \"\n   Your submittal: hrmw580-ds p.1: \"welded sub-base fuel tank with external filling system\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n37. AC generator must be synchronous, 4-pole, 2/3 pitch, revolving field, drip-proof, single pre-lubricated sealed bearing, direct-drive centrifugal blower fan air cooled, flexible drive disc connection, with UL 1446 listed Class H insulation, and full load temperature rise by resistance not exceeding 125\u00b0C. (spec 2.08.A)\n   Specification: amwater-263213 p.6, 2.08.A: \"synchronous, four pole, 2/3 pitch, revolving field, drip- proof construction, single pre-lubricated sealed bearing, air cooled by a direct drive centrifugal blo\"\n   Your submittal: hrmw580-ds p.3: \"Alternator Type 4-pole, rotating field\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n38. Generator must be capable of delivering rated kVA at rated frequency and power factor across a voltage range within \u00b15 percent of rated voltage. (spec 2.08.B)\n   Specification: amwater-263213 p.7, 2.08.B: \"capable of delivering rated output (KVA) at rated frequency and power factor, at any voltage not more than 5 percent above or below rated voltage\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n39. Provide a permanent magnet generator (PMG) excitation system capable of sustaining and regulating single-phase or three-phase fault current at approximately 300% of rated current for up to 10 seconds. (spec 2.08.C)\n   Specification: amwater-263213 p.7, 2.08.C: \"permanent magnet generator (PMG) shall be included to provide a reliable source of excitation power for optimum motor starting and short circuit performance\"\n   Your submittal: hrmw580-ds p.1: \"brushless alternator with permanent magnetic generator (PMG)\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n40. For generator sets rated 600 V AC and lower, alternator sub-transient reactance must not exceed 15 percent based on standby rating. (spec 2.08.D (For generator set rated 600 V ac and lower))\n   Specification: amwater-263213 p.7, 2.08.D (For generator set rated 600 V ac and lower): \"sub-transient reactance of the alternator shall not exceed 15 percent, based on the standby rating of the generator set\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n41. Applicability header for generator sets rated higher than 600 V ac up to 15,000 V ac (spec 2.08.E)\n   Specification: amwater-263213 p.7, 2.08.E: \"For generator set rated higher than 600 V ac up to 15,000 V ac:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n42. Provide two embedded resistance temperature detectors per phase with temperature indication equipment, and control system annunciation of high alternator temperature fault condition (spec 2.08.E.1)\n   Specification: amwater-263213 p.7, 2.08.E.1: \"Provide two embedded resistance temperature detectors per phase and temperature indication equipment. The control system shall annunciate high alternator temper\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n43. Alternator must be provided with an anti-condensation heater. (spec 2.08.E.2)\n   Specification: amwater-263213 p.7, 2.08.E.2: \"Provide anti-condensation heater for the alternator\"\n   Your submittal: hrmw580-ds p.3: \"Alternator anti-condensation heaters\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n44. Alternator sub-transient reactance based on standby rating must not exceed 12 percent. (spec 2.08.E.3)\n   Specification: amwater-263213 p.7, 2.08.E.3: \"sub-transient reactance of the alternator shall not exceed 12 percent, based on the standby rating\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n45. Section heading for generator controls. (spec 2.09)\n   Specification: amwater-263213 p.7, 2.09: \"2.09 GENERATOR CONTROLS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n46. Provide a lighted, unit-mounted, factory-built, wired, tested, and shock-mounted control panel with engine and generator controls and indicators. (spec 2.09.A)\n   Specification: amwater-263213 p.7, 2.09.A: \"lighted, unit mounted control panel with NEMA 250, Type 1 enclosure with engine and generator controls and indicators\"\n   Your submittal: hrmw580-ds p.4: \"The DSE model 8610 digital control panel: Is back-lit with four line LCD text display\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n47. For outdoor applications, unit-mounted control panel must be provided with a NEMA 250 Type 3R enclosure. (spec 2.09.B)\n   Specification: amwater-263213 p.7, 2.09.B: \"For outdoor applications, unit mounted control panel shall be provided with a NEMA 250 Type 3R enclosure\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n48. The generator set shall have a mounted control panel providing specified features and functions. (spec 2.09.C)\n   Specification: amwater-263213 p.7, 2.09.C: \"The generator set mounted control panel shall include the following features and functions:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n49. Control panel must include control switches including emergency stop switch, reset switch, and panel lamp switch. (spec 2.09.C.1)\n   Specification: amwater-263213 p.7, 2.09.C.1: \"Control switches including emergency stop switch, reset switch, and panel lamp switch\"\n   Your submittal: hrmw580-ds p.4: \"water temperature gauge, siren and emergency stop button.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n50. Control panel shall feature digital engine status monitoring including oil pressure, coolant temperature, oil temperature, engine speed, run hours, start attempts, and battery voltage. (spec 2.09.C.4)\n   Specification: amwater-263213 p.7, 2.09.C.4: \"Engine status monitoring including a digital status panel on generator set control for engine oil pressure, engine coolant temperature, engine oil temperature, \"\n   Your submittal: hrmw580-ds p.4: \"Instrumentation and gauges included: 3 ammeters, frequency meter, voltmeter plus selector, hour meter, fuel gauge, battery charger gauge, oil pressure gauge, wa\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n51. Provide fixed access stairs with walking platform and handrails if the control panel is above normal reach due to sub-base tank height. (spec 2.09.E)\n   Specification: amwater-263213 p.8, 2.09.E: \"Contractor shall provide fixed access stairs with walking platform and handrails to all operating features.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n52. Main line circuit breaker (for low voltage) section heading (spec 2.10)\n   Specification: amwater-263213 p.8, 2.10: \"MAIN LINE CIRCUIT BREAKER (FOR LOW VOLTAGE)\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n53. The generator set must include a mounted main line circuit breaker sized to carry the rated output current, featuring either an electronic trip unit or thermal-magnetic trip with over-current protection to protect the alternator. (spec 2.10.A)\n   Specification: amwater-263213 p.8, 2.10.A: \"The generator set shall be provided with a mounted main line circuit breaker, sized to carry the rated output current of the generator set.\"\n   Your submittal: hrmw580-ds p.3: \"Main line ABB UL listed circuit breaker for overload protection\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 53
+        }
+      }
+    ],
+    "needs_human": [
+      {
+        "finding_id": "F-draft-1",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-2",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-3",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-4",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      }
+    ],
+    "run": {
+      "models": [],
+      "latency_ms": 0,
+      "steps": []
+    }
+  },
+  "bids_followups": {
+    "tool": "draft_follow_ups",
+    "version": "1.0",
+    "result": {
+      "drafts": 3,
+      "source_tool": "level_bids",
+      "note": "Drafts only. Nothing is sent. Every fact quoted is from a verified citation."
+    },
+    "findings": [
+      {
+        "id": "F-draft-1",
+        "claim": "draft to Bidder A: Project Alpha - Standby Generator Package: clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 UL 1236-BBHH 10A battery charger is excluded from base (add $14,500 if required)",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder A",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Generator Package: clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Generator Package (HIPOWER Model HRMW 580 T6 (MTU 10V1600G20S / Mecc Alte ECO40-2L/4)). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S3 Furnish dual battery charger and starting batteries with rack and cables\n   Your proposal: bid-a p.1: \"S3 UL 1236-BBHH 10A battery charger is excluded from base (add $14,500 if required)\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period. No bid we received includes this item, so we are asking every bidder to price it.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 1
+        }
+      },
+      {
+        "id": "F-draft-2",
+        "claim": "draft to Bidder B: Project Alpha - Standby Generator Package: clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "S2 Weatherproof enclosure & subbase tank: included",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 UL 1236-BBHH 10A battery charger & batteries: included",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "S4 Factory load-bank test: excluded (add $6,500 allowance)",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder B",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Generator Package: clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Generator Package (Cummins C500D6R). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Furnish weatherproof sound-attenuated steel enclosure and integral subbase fuel tank\n   Your proposal: bid-b p.1: \"S2 Weatherproof enclosure & subbase tank: included\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n2. S3 Furnish dual battery charger and starting batteries with rack and cables\n   Your proposal: bid-b p.1: \"S3 UL 1236-BBHH 10A battery charger & batteries: included\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change. No bid we received includes this item, so we are asking every bidder to price it.\n\n3. S4 Perform factory load-bank test and certified test report\n   Your proposal: bid-b p.1: \"S4 Factory load-bank test: excluded (add $6,500 allowance)\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 3
+        }
+      },
+      {
+        "id": "F-draft-3",
+        "claim": "draft to Bidder J: Project Alpha - Standby Generator Package: clarification request",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S2 Enclosure & tank: qualified (requires final wind-load approval)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "S3 Battery charger: excluded",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "Base lump sum pricing to be confirmed after engineering coordination",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Bidder J",
+          "kind": "bid_clarification",
+          "subject": "Project Alpha - Standby Generator Package: clarification request",
+          "body": "Hello,\n\nThank you for your proposal for Standby Generator Package (HIPOWER HRMW 580 T6, 509 kW / 636 kVA standby). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Base price: No verified base price was offered.\n   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.\n\n2. S2 Furnish weatherproof sound-attenuated steel enclosure and integral subbase fuel tank\n   Your proposal: bid-j p.1: \"S2 Enclosure & tank: qualified (requires final wind-load approval)\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S3 Furnish dual battery charger and starting batteries with rack and cables\n   Your proposal: bid-j p.1: \"S3 Battery charger: excluded\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. Commercial term: Pricing is not firm; subject to engineering coordination\n   Your proposal: bid-j p.1: \"Base lump sum pricing to be confirmed after engineering coordination\"\n   Request: Please confirm this as a firm bid against the bid form.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 4
+        }
+      }
+    ],
+    "needs_human": [
+      {
+        "finding_id": "F-draft-1",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-2",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      },
+      {
+        "finding_id": "F-draft-3",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      }
+    ],
+    "run": {
+      "models": [],
+      "latency_ms": 0,
+      "steps": []
+    }
+  },
+  "submittal_followups": {
+    "tool": "draft_follow_ups",
+    "version": "1.0",
+    "result": {
+      "drafts": 1,
+      "source_tool": "check_submittal",
+      "note": "Drafts only. Nothing is sent. Every fact quoted is from a verified citation."
+    },
+    "findings": [
+      {
+        "id": "F-draft-1",
+        "claim": "draft to Supplier of hrmw580-ds: Project Alpha GEN-1 - submittal review comments (53 items)",
+        "status": "unclear",
+        "confidence": 0.6,
+        "citations": [
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.01",
+            "quote": "2.01 ACCEPTABLE MANUFACTURERS",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.01.A",
+            "quote": "Caterpillar, Cummins, Generac, or approved equal.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "HIPOWER Sound Attenuated Enclosure: Model - H1R",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.02",
+            "quote": "2.02 GENERATOR SET",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.02.A",
+            "quote": "A. System Capacity",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 3,
+            "locator": "2.02.A.2",
+            "quote": "The generator set rating shall be based on emergency / standby service. Generator shall begin providing rated power not greater than 10 seconds",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Standby - Applicable for a varying emergency load for the duration of a utility power outage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B",
+            "quote": "B. Performance",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.1",
+            "quote": "Voltage regulation shall be plus or minus 0.5 percent for any constant load between no load and rated load",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 2,
+            "locator": "",
+            "quote": "Voltage regulation, no load to full load \u00b1 1%",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.3",
+            "quote": "accept a single step load of 100% nameplate kW and power factor, less applicable de-rating factors",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Capable of full rated load acceptance in one step",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.4",
+            "quote": "recovering to a minimum of 90% of rated no load voltage following the application of the specified kVA load",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.5",
+            "quote": "with not more than 5% total harmonic distortion at full linear load, when measured from line to neutral",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Line harmonics 5% maximum",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.7",
+            "quote": "The generator shall be compatible with VFD\u2019s on equipment motors.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.B.8 (Transient Frequency Performance)",
+            "quote": "Transient Frequency Performance: Less than 2-Hz variation for 50% step-load increase or decrease. Frequency shall recover and remain within the steady-state operating band within three seconds.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.C",
+            "quote": "C. Construction",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.C.1",
+            "quote": "The engine-generator set shall be mounted on a heavy-duty steel base to maintain alignment between components. The base shall incorporate a battery tray with hold-down clamps within the rails.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "mounted between the assembly and a heavy-duty steel base",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.C.2",
+            "quote": "All switches, lamps, and meters in the control system shall be oil-tight and dust-tight. All active control components shall be installed within a UL/NEMA 3R enclosure. There shall be no exposed points in the control (with the door open) that operate in excess of 50 V.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Covered panel NEMA 3R/IP67rated weather proof assembly",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 4,
+            "locator": "2.02.D",
+            "quote": "D. Connections",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.02.D.1",
+            "quote": "The generator set load connections shall be composed of silver or tin plated copper bus bars, drilled to accept mechanical or compression terminations of the number and type as shown on the Drawings.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Auxiliary bus bars with mechanical lugs",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.02.D.2",
+            "quote": "Power connections to auxiliary devices shall be made at the devices, with required protection located at a wall-mounted common distribution panel.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.02.D.3",
+            "quote": "Generator set control interfaces to other system components shall be made on a permanently labeled terminal block assembly.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03",
+            "quote": "2.03 ENGINE AND ENGINE EQUIPMENT",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03.B",
+            "quote": "Engine protection devices shall have sensing elements located on the engine to initiate preliminary alarms and engine shutdowns",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03.C",
+            "quote": "Engine shall be radiator cooled by engine mounted radiator system including belt driven pusher fan, cooling pump, and thermostat temperature control.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Cooling: Radiator with belt driven pusher fan.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.03.D",
+            "quote": "Contractor shall provide the generator set with suitable spring / pad type vibration isolators and mount on structural steel base.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "with mobile style anti-vibration isolators, mounted between the assembly and a heavy-duty steel base.",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.04",
+            "quote": "2.04 STARTING AND CONTROL BATTERIES",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.04.A",
+            "quote": "Starting and control batteries shall be calcium/lead antimony type, 24 V DC, sized as recommended by the engine manufacturer",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 2,
+            "locator": "",
+            "quote": "Starting motor & alternator 24 volt",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.05",
+            "quote": "2.05 EXHAUST SYSTEM",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 5,
+            "locator": "2.05.A",
+            "quote": "Muffler shall be constructed from stainless steel unless specifically noted otherwise. The average noise emission shall be less than 85 dB(A)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "Exhaust: Effective low noise, steel residential-type exhaust",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06",
+            "quote": "2.06 BATTERY CHARGER",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A",
+            "quote": "Provide a minimum 10 amp battery charger for each generator set battery bank.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A.1",
+            "quote": "Chargers shall be UL 1236-BBHH listed and CSA or C-UL certified for use in emergency applications.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A.2",
+            "quote": "The charger shall be compliant with UL 991 requirements for vibration resistance.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.06.A.3",
+            "quote": "The charger shall comply with the requirements of EN 61000-4-5 for voltage surge resistance; EN 50082-2 for immunity; EN 61000-4-2 for ESD",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.B",
+            "quote": "The fuel tank shall have adequate capacity in compliance with all national and local regulations.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.C",
+            "quote": "The sub-base fuel tank shall be double wall, constructed of corrosion resistant steel and shall comply with NFPA 37.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "steel base contains a welded sub-base fuel tank with external filling system. The base has 110% containment capability",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.D",
+            "quote": "The fuel tank shall be UL listed.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.07.E",
+            "quote": "Where required, the indoor day tank and in-skid fuel transfer tank shall be double wall, made of aluminized steel with welded construction, and pressure tested to 3 PSI.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "welded sub-base fuel tank with external filling system",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 6,
+            "locator": "2.08.A",
+            "quote": "synchronous, four pole, 2/3 pitch, revolving field, drip- proof construction, single pre-lubricated sealed bearing, air cooled by a direct drive centrifugal blower fan, and directly connected to the engine with flexible drive disc",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Alternator Type 4-pole, rotating field",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.B",
+            "quote": "capable of delivering rated output (KVA) at rated frequency and power factor, at any voltage not more than 5 percent above or below rated voltage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.C",
+            "quote": "permanent magnet generator (PMG) shall be included to provide a reliable source of excitation power for optimum motor starting and short circuit performance",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 1,
+            "locator": "",
+            "quote": "brushless alternator with permanent magnetic generator (PMG)",
+            "match": "table",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.D (For generator set rated 600 V ac and lower)",
+            "quote": "sub-transient reactance of the alternator shall not exceed 15 percent, based on the standby rating of the generator set",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E",
+            "quote": "For generator set rated higher than 600 V ac up to 15,000 V ac:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E.1",
+            "quote": "Provide two embedded resistance temperature detectors per phase and temperature indication equipment. The control system shall annunciate high alternator temperature",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E.2",
+            "quote": "Provide anti-condensation heater for the alternator",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Alternator anti-condensation heaters",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.08.E.3",
+            "quote": "sub-transient reactance of the alternator shall not exceed 12 percent, based on the standby rating",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09",
+            "quote": "2.09 GENERATOR CONTROLS",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.A",
+            "quote": "lighted, unit mounted control panel with NEMA 250, Type 1 enclosure with engine and generator controls and indicators",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 4,
+            "locator": "",
+            "quote": "The DSE model 8610 digital control panel: Is back-lit with four line LCD text display",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.B",
+            "quote": "For outdoor applications, unit mounted control panel shall be provided with a NEMA 250 Type 3R enclosure",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.C",
+            "quote": "The generator set mounted control panel shall include the following features and functions:",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.C.1",
+            "quote": "Control switches including emergency stop switch, reset switch, and panel lamp switch",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 4,
+            "locator": "",
+            "quote": "water temperature gauge, siren and emergency stop button.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 7,
+            "locator": "2.09.C.4",
+            "quote": "Engine status monitoring including a digital status panel on generator set control for engine oil pressure, engine coolant temperature, engine oil temperature, engine speed, number of hours of operations, number of start attempts, battery voltage",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 4,
+            "locator": "",
+            "quote": "Instrumentation and gauges included: 3 ammeters, frequency meter, voltmeter plus selector, hour meter, fuel gauge, battery charger gauge, oil pressure gauge, water temperature gauge",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 8,
+            "locator": "2.09.E",
+            "quote": "Contractor shall provide fixed access stairs with walking platform and handrails to all operating features.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 8,
+            "locator": "2.10",
+            "quote": "MAIN LINE CIRCUIT BREAKER (FOR LOW VOLTAGE)",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "amwater-263213",
+            "page": 8,
+            "locator": "2.10.A",
+            "quote": "The generator set shall be provided with a mounted main line circuit breaker, sized to carry the rated output current of the generator set.",
+            "match": "exact",
+            "ocr": false
+          },
+          {
+            "doc_id": "hrmw580-ds",
+            "page": 3,
+            "locator": "",
+            "quote": "Main line ABB UL listed circuit breaker for overload protection",
+            "match": "exact",
+            "ocr": false
+          }
+        ],
+        "needs_human": true,
+        "why": "a draft for a person to review and send; every fact in it is a verified quote",
+        "data": {
+          "to": "Supplier of hrmw580-ds",
+          "kind": "submittal_review",
+          "subject": "Project Alpha GEN-1 - submittal review comments (53 items)",
+          "body": "Hello,\n\nWe have reviewed your submittal (hrmw580-ds) against the project specification. Please respond to each item below.\n\n1. Acceptable manufacturers section header (spec 2.01)\n   Specification: amwater-263213 p.3, 2.01: \"2.01 ACCEPTABLE MANUFACTURERS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n2. Generator set shall be manufactured by Caterpillar, Cummins, Generac, or approved equal (spec 2.01.A)\n   Specification: amwater-263213 p.3, 2.01.A: \"Caterpillar, Cummins, Generac, or approved equal.\"\n   Your submittal: hrmw580-ds p.3: \"HIPOWER Sound Attenuated Enclosure: Model - H1R\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. Generator set equipment section header (spec 2.02)\n   Specification: amwater-263213 p.3, 2.02: \"2.02 GENERATOR SET\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n4. System capacity requirements header (spec 2.02.A)\n   Specification: amwater-263213 p.3, 2.02.A: \"A. System Capacity\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Generator set rating shall be based on standby service and shall begin providing rated power within 10 seconds after loss of utility power (spec 2.02.A.2)\n   Specification: amwater-263213 p.3, 2.02.A.2: \"The generator set rating shall be based on emergency / standby service. Generator shall begin providing rated power not greater than 10 seconds\"\n   Your submittal: hrmw580-ds p.1: \"Standby - Applicable for a varying emergency load for the duration of a utility power outage\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n6. Generator performance requirements header (spec 2.02.B)\n   Specification: amwater-263213 p.4, 2.02.B: \"B. Performance\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. Maintain steady-state voltage regulation within +/-0.5% from no load to rated load and random voltage variation within +/-0.5%. (spec 2.02.B.1)\n   Specification: amwater-263213 p.4, 2.02.B.1: \"Voltage regulation shall be plus or minus 0.5 percent for any constant load between no load and rated load\"\n   Your submittal: hrmw580-ds p.2: \"Voltage regulation, no load to full load \u00b1 1%\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n8. Generator set must accept a single-step load of 100% nameplate kW and power factor at operating temperature. (spec 2.02.B.3)\n   Specification: amwater-263213 p.4, 2.02.B.3: \"accept a single step load of 100% nameplate kW and power factor, less applicable de-rating factors\"\n   Your submittal: hrmw580-ds p.1: \"Capable of full rated load acceptance in one step\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n9. Ensure maximum voltage dip does not exceed 25% and recovery reaches a minimum of 90% of rated no-load voltage upon application of specified load. (spec 2.02.B.4)\n   Specification: amwater-263213 p.4, 2.02.B.4: \"recovering to a minimum of 90% of rated no load voltage following the application of the specified kVA load\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. Alternator waveform distortion must not exceed 5% THD, 3% for any single harmonic, no triplen harmonics, and TIF less than 40. (spec 2.02.B.5)\n   Specification: amwater-263213 p.4, 2.02.B.5: \"with not more than 5% total harmonic distortion at full linear load, when measured from line to neutral\"\n   Your submittal: hrmw580-ds p.3: \"Line harmonics 5% maximum\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n11. Generator must be compatible with variable frequency drives on equipment motors. (spec 2.02.B.7)\n   Specification: amwater-263213 p.4, 2.02.B.7: \"The generator shall be compatible with VFD\u2019s on equipment motors.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n12. Transient frequency variation for a 50% step-load increase or decrease shall be less than 2 Hz, and frequency must recover within three seconds. (spec 2.02.B.8 (Transient Frequency Performance))\n   Specification: amwater-263213 p.4, 2.02.B.8 (Transient Frequency Performance): \"Transient Frequency Performance: Less than 2-Hz variation for 50% step-load increase or decrease. Frequency shall recover and remain within the steady-state ope\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n13. Construction heading (spec 2.02.C)\n   Specification: amwater-263213 p.4, 2.02.C: \"C. Construction\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n14. Engine-generator set shall be mounted on a heavy-duty steel base with a battery tray and hold-down clamps within the rails. (spec 2.02.C.1)\n   Specification: amwater-263213 p.4, 2.02.C.1: \"The engine-generator set shall be mounted on a heavy-duty steel base to maintain alignment between components. The base shall incorporate a battery tray with ho\"\n   Your submittal: hrmw580-ds p.1: \"mounted between the assembly and a heavy-duty steel base\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n15. Control switches, lamps, and meters must be oil-tight and dust-tight, active control components housed in a UL/NEMA 3R enclosure, and exposed points with door open limited to max 50 V. (spec 2.02.C.2)\n   Specification: amwater-263213 p.4, 2.02.C.2: \"All switches, lamps, and meters in the control system shall be oil-tight and dust-tight. All active control components shall be installed within a UL/NEMA 3R en\"\n   Your submittal: hrmw580-ds p.3: \"Covered panel NEMA 3R/IP67rated weather proof assembly\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n16. Connections heading (spec 2.02.D)\n   Specification: amwater-263213 p.4, 2.02.D: \"D. Connections\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n17. Load connections shall be composed of silver- or tin-plated copper bus bars drilled for mechanical or compression terminations. (spec 2.02.D.1)\n   Specification: amwater-263213 p.5, 2.02.D.1: \"The generator set load connections shall be composed of silver or tin plated copper bus bars, drilled to accept mechanical or compression terminations of the nu\"\n   Your submittal: hrmw580-ds p.3: \"Auxiliary bus bars with mechanical lugs\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n18. Auxiliary device power connections shall be made at the devices with protection at a wall-mounted common distribution panel. (spec 2.02.D.2)\n   Specification: amwater-263213 p.5, 2.02.D.2: \"Power connections to auxiliary devices shall be made at the devices, with required protection located at a wall-mounted common distribution panel.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n19. Control interfaces to other system components must be provided on a permanently labeled terminal block assembly with function labels. (spec 2.02.D.3)\n   Specification: amwater-263213 p.5, 2.02.D.3: \"Generator set control interfaces to other system components shall be made on a permanently labeled terminal block assembly.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n20. Section heading for engine and engine equipment. (spec 2.03)\n   Specification: amwater-263213 p.5, 2.03: \"2.03 ENGINE AND ENGINE EQUIPMENT\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n21. Engine protection sensing elements must be mounted directly on the engine to trigger alarms and shutdowns. (spec 2.03.B)\n   Specification: amwater-263213 p.5, 2.03.B: \"Engine protection devices shall have sensing elements located on the engine to initiate preliminary alarms and engine shutdowns\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n22. Engine must include an engine-mounted radiator with belt-driven pusher fan, cooling pump, thermostat control, and a duct adapter flange. (spec 2.03.C)\n   Specification: amwater-263213 p.5, 2.03.C: \"Engine shall be radiator cooled by engine mounted radiator system including belt driven pusher fan, cooling pump, and thermostat temperature control.\"\n   Your submittal: hrmw580-ds p.1: \"Cooling: Radiator with belt driven pusher fan.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n23. Generator set must be provided with spring/pad vibration isolators mounted on a structural steel base. (spec 2.03.D)\n   Specification: amwater-263213 p.5, 2.03.D: \"Contractor shall provide the generator set with suitable spring / pad type vibration isolators and mount on structural steel base.\"\n   Your submittal: hrmw580-ds p.1: \"with mobile style anti-vibration isolators, mounted between the assembly and a heavy-duty steel base.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n24. Section heading for starting and control batteries. (spec 2.04)\n   Specification: amwater-263213 p.5, 2.04: \"2.04 STARTING AND CONTROL BATTERIES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n25. Starting and control batteries must be 24 V DC calcium/lead antimony type, capable of at least three 15-second cranking cycles at 40\u00b0F ambient when fully charged. (spec 2.04.A)\n   Specification: amwater-263213 p.5, 2.04.A: \"Starting and control batteries shall be calcium/lead antimony type, 24 V DC, sized as recommended by the engine manufacturer\"\n   Your submittal: hrmw580-ds p.2: \"Starting motor & alternator 24 volt\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n26. Exhaust system heading (spec 2.05)\n   Specification: amwater-263213 p.5, 2.05: \"2.05 EXHAUST SYSTEM\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n27. Exhaust muffler must be critical grade constructed from stainless steel, with average noise emission less than 85 dB(A) at 3 ft distance measured 5 ft above grade at full load. (spec 2.05.A)\n   Specification: amwater-263213 p.5, 2.05.A: \"Muffler shall be constructed from stainless steel unless specifically noted otherwise. The average noise emission shall be less than 85 dB(A)\"\n   Your submittal: hrmw580-ds p.1: \"Exhaust: Effective low noise, steel residential-type exhaust\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n28. Battery charger heading (spec 2.06)\n   Specification: amwater-263213 p.6, 2.06: \"2.06 BATTERY CHARGER\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n29. Provide a battery charger rated for a minimum of 10 A for each generator set battery bank. (spec 2.06.A)\n   Specification: amwater-263213 p.6, 2.06.A: \"Provide a minimum 10 amp battery charger for each generator set battery bank.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n30. Battery chargers must be UL 1236-BBHH listed and CSA or C-UL certified for emergency applications. (spec 2.06.A.1)\n   Specification: amwater-263213 p.6, 2.06.A.1: \"Chargers shall be UL 1236-BBHH listed and CSA or C-UL certified for use in emergency applications.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n31. Battery charger must be compliant with UL 991 vibration resistance requirements. (spec 2.06.A.2)\n   Specification: amwater-263213 p.6, 2.06.A.2: \"The charger shall be compliant with UL 991 requirements for vibration resistance.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n32. Battery charger must comply with EN 61000-4-5, EN 50082-2, EN 61000-4-2, EN 61000-4-3, ANSI/IEEE C62.41 category B, IN61000-4-4, EN61000-4-6, and FCC Part 15 Class A standards (spec 2.06.A.3)\n   Specification: amwater-263213 p.6, 2.06.A.3: \"The charger shall comply with the requirements of EN 61000-4-5 for voltage surge resistance; EN 50082-2 for immunity; EN 61000-4-2 for ESD\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n33. Fuel tank shall have adequate capacity compliant with national and local regulations (spec 2.07.B)\n   Specification: amwater-263213 p.6, 2.07.B: \"The fuel tank shall have adequate capacity in compliance with all national and local regulations.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n34. Sub-base fuel tank must be double wall, constructed of corrosion-resistant steel, and comply with NFPA 37 (spec 2.07.C)\n   Specification: amwater-263213 p.6, 2.07.C: \"The sub-base fuel tank shall be double wall, constructed of corrosion resistant steel and shall comply with NFPA 37.\"\n   Your submittal: hrmw580-ds p.1: \"steel base contains a welded sub-base fuel tank with external filling system. The base has 110% containment capability\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n35. Fuel tank must be UL listed (spec 2.07.D)\n   Specification: amwater-263213 p.6, 2.07.D: \"The fuel tank shall be UL listed.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n36. Where required, indoor day tank and in-skid fuel transfer tank must be double wall, aluminized steel welded construction, pressure tested to 3 PSI (spec 2.07.E)\n   Specification: amwater-263213 p.6, 2.07.E: \"Where required, the indoor day tank and in-skid fuel transfer tank shall be double wall, made of aluminized steel with welded construction, and pressure tested \"\n   Your submittal: hrmw580-ds p.1: \"welded sub-base fuel tank with external filling system\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n37. AC generator must be synchronous, 4-pole, 2/3 pitch, revolving field, drip-proof, single pre-lubricated sealed bearing, direct-drive centrifugal blower fan air cooled, flexible drive disc connection, with UL 1446 listed Class H insulation, and full load temperature rise by resistance not exceeding 125\u00b0C. (spec 2.08.A)\n   Specification: amwater-263213 p.6, 2.08.A: \"synchronous, four pole, 2/3 pitch, revolving field, drip- proof construction, single pre-lubricated sealed bearing, air cooled by a direct drive centrifugal blo\"\n   Your submittal: hrmw580-ds p.3: \"Alternator Type 4-pole, rotating field\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n38. Generator must be capable of delivering rated kVA at rated frequency and power factor across a voltage range within \u00b15 percent of rated voltage. (spec 2.08.B)\n   Specification: amwater-263213 p.7, 2.08.B: \"capable of delivering rated output (KVA) at rated frequency and power factor, at any voltage not more than 5 percent above or below rated voltage\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n39. Provide a permanent magnet generator (PMG) excitation system capable of sustaining and regulating single-phase or three-phase fault current at approximately 300% of rated current for up to 10 seconds. (spec 2.08.C)\n   Specification: amwater-263213 p.7, 2.08.C: \"permanent magnet generator (PMG) shall be included to provide a reliable source of excitation power for optimum motor starting and short circuit performance\"\n   Your submittal: hrmw580-ds p.1: \"brushless alternator with permanent magnetic generator (PMG)\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n40. For generator sets rated 600 V AC and lower, alternator sub-transient reactance must not exceed 15 percent based on standby rating. (spec 2.08.D (For generator set rated 600 V ac and lower))\n   Specification: amwater-263213 p.7, 2.08.D (For generator set rated 600 V ac and lower): \"sub-transient reactance of the alternator shall not exceed 15 percent, based on the standby rating of the generator set\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n41. Applicability header for generator sets rated higher than 600 V ac up to 15,000 V ac (spec 2.08.E)\n   Specification: amwater-263213 p.7, 2.08.E: \"For generator set rated higher than 600 V ac up to 15,000 V ac:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n42. Provide two embedded resistance temperature detectors per phase with temperature indication equipment, and control system annunciation of high alternator temperature fault condition (spec 2.08.E.1)\n   Specification: amwater-263213 p.7, 2.08.E.1: \"Provide two embedded resistance temperature detectors per phase and temperature indication equipment. The control system shall annunciate high alternator temper\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n43. Alternator must be provided with an anti-condensation heater. (spec 2.08.E.2)\n   Specification: amwater-263213 p.7, 2.08.E.2: \"Provide anti-condensation heater for the alternator\"\n   Your submittal: hrmw580-ds p.3: \"Alternator anti-condensation heaters\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n44. Alternator sub-transient reactance based on standby rating must not exceed 12 percent. (spec 2.08.E.3)\n   Specification: amwater-263213 p.7, 2.08.E.3: \"sub-transient reactance of the alternator shall not exceed 12 percent, based on the standby rating\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n45. Section heading for generator controls. (spec 2.09)\n   Specification: amwater-263213 p.7, 2.09: \"2.09 GENERATOR CONTROLS\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n46. Provide a lighted, unit-mounted, factory-built, wired, tested, and shock-mounted control panel with engine and generator controls and indicators. (spec 2.09.A)\n   Specification: amwater-263213 p.7, 2.09.A: \"lighted, unit mounted control panel with NEMA 250, Type 1 enclosure with engine and generator controls and indicators\"\n   Your submittal: hrmw580-ds p.4: \"The DSE model 8610 digital control panel: Is back-lit with four line LCD text display\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n47. For outdoor applications, unit-mounted control panel must be provided with a NEMA 250 Type 3R enclosure. (spec 2.09.B)\n   Specification: amwater-263213 p.7, 2.09.B: \"For outdoor applications, unit mounted control panel shall be provided with a NEMA 250 Type 3R enclosure\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n48. The generator set shall have a mounted control panel providing specified features and functions. (spec 2.09.C)\n   Specification: amwater-263213 p.7, 2.09.C: \"The generator set mounted control panel shall include the following features and functions:\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n49. Control panel must include control switches including emergency stop switch, reset switch, and panel lamp switch. (spec 2.09.C.1)\n   Specification: amwater-263213 p.7, 2.09.C.1: \"Control switches including emergency stop switch, reset switch, and panel lamp switch\"\n   Your submittal: hrmw580-ds p.4: \"water temperature gauge, siren and emergency stop button.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n50. Control panel shall feature digital engine status monitoring including oil pressure, coolant temperature, oil temperature, engine speed, run hours, start attempts, and battery voltage. (spec 2.09.C.4)\n   Specification: amwater-263213 p.7, 2.09.C.4: \"Engine status monitoring including a digital status panel on generator set control for engine oil pressure, engine coolant temperature, engine oil temperature, \"\n   Your submittal: hrmw580-ds p.4: \"Instrumentation and gauges included: 3 ammeters, frequency meter, voltmeter plus selector, hour meter, fuel gauge, battery charger gauge, oil pressure gauge, wa\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n51. Provide fixed access stairs with walking platform and handrails if the control panel is above normal reach due to sub-base tank height. (spec 2.09.E)\n   Specification: amwater-263213 p.8, 2.09.E: \"Contractor shall provide fixed access stairs with walking platform and handrails to all operating features.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n52. Main line circuit breaker (for low voltage) section heading (spec 2.10)\n   Specification: amwater-263213 p.8, 2.10: \"MAIN LINE CIRCUIT BREAKER (FOR LOW VOLTAGE)\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n53. The generator set must include a mounted main line circuit breaker sized to carry the rated output current, featuring either an electronic trip unit or thermal-magnetic trip with over-current protection to protect the alternator. (spec 2.10.A)\n   Specification: amwater-263213 p.8, 2.10.A: \"The generator set shall be provided with a mounted main line circuit breaker, sized to carry the rated output current of the generator set.\"\n   Your submittal: hrmw580-ds p.3: \"Main line ABB UL listed circuit breaker for overload protection\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\nThank you.\nProcurement, Project Alpha",
+          "items": 53
+        }
+      }
+    ],
+    "needs_human": [
+      {
+        "finding_id": "F-draft-1",
+        "reason": "a draft for a person to review and send; every fact in it is a verified quote"
+      }
+    ],
+    "run": {
+      "models": [],
+      "latency_ms": 0,
+      "steps": []
+    }
+  }
+}

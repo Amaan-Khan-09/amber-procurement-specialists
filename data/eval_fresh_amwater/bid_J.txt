@@ -1,0 +1,10 @@
+SIMULATED VENDOR BID J (NOT A REAL COMMERCIAL QUOTE)
+Bidder: Bidder J (Carolina Standby Co.)
+Offered Equipment: HIPOWER HRMW 580 T6, 509 kW / 636 kVA standby.
+Price: Base lump sum pricing to be confirmed after engineering coordination.
+Lead time: 34 weeks ARO.
+Commercial Scope Matrix:
+S1 Generator set: included.
+S2 Enclosure & tank: qualified (requires final wind-load approval).
+S3 Battery charger: excluded.
+S4 Factory load-bank test: included.

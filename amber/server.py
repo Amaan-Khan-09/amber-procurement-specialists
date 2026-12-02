@@ -18,7 +18,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from . import __version__
-from .llm import LLM
+from .llm import LLM, LLMError
 from .schema import ToolResult
 from .bids import level_bids as _level_bids
 from .delivery import assess_delivery_risk as _assess
@@ -66,7 +66,10 @@ async def check_submittal(spec_path: str, submittal_path: str, tag: str = "User 
                           provider: str | None = None) -> ToolResult:
     args = (_path(spec_path), _path(submittal_path), tag, _path(schedule_path) if schedule_path else None)
     llm = LLM(provider=provider)
-    res = await anyio.to_thread.run_sync(lambda: _check_submittal(*args, checklist=checklist, llm=llm))
+    try:
+        res = await anyio.to_thread.run_sync(lambda: _check_submittal(*args, checklist=checklist, llm=llm))
+    except LLMError as e:
+        raise ToolError(str(e)) from e
     return res
 
 
@@ -84,7 +87,10 @@ async def level_bids(bid_form_path: str, bids: dict[str, str], provider: str | N
     form = _path(bid_form_path)
     paths = {k: _path(v) for k, v in bids.items()}
     llm = LLM(provider=provider)
-    res = await anyio.to_thread.run_sync(lambda: _level_bids(form, paths, llm=llm))
+    try:
+        res = await anyio.to_thread.run_sync(lambda: _level_bids(form, paths, llm=llm))
+    except LLMError as e:
+        raise ToolError(str(e)) from e
     return res
 
 
@@ -126,7 +132,10 @@ async def run_package_review(bid_form_path: str, bids: dict[str, str], spec_path
               tag=tag, tag_group=tag_group, schedule=_path(schedule_path), po_status=_path(po_status_path),
               evidence=_path(evidence_path), as_of=as_of,
               submittals={k: _path(v) for k, v in (submittals or {}).items()}, llm=LLM(provider=provider))
-    res = await anyio.to_thread.run_sync(lambda: _package(**kw))
+    try:
+        res = await anyio.to_thread.run_sync(lambda: _package(**kw))
+    except LLMError as e:
+        raise ToolError(str(e)) from e
     return res
 
 
@@ -155,7 +164,7 @@ async def find_products(tag: str, spec_path: str, library: list[str] | None = No
     llm = LLM(provider=provider)
     try:
         return await anyio.to_thread.run_sync(lambda: _find(spec, tag, sched, files, checklist, llm=llm))
-    except ValueError as e:
+    except (ValueError, LLMError) as e:
         raise ToolError(str(e)) from e
 
 

@@ -1,0 +1,366 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "frozen_at": "2026-11-30T23:45:13+00:00",
+  "spec_document": "data/eval_fresh/umb_263213_engine_generators.pdf",
+  "submittal_document": "data/submittals/spmi_1MW_ULS_data_sheet.pdf",
+  "schedule_tag": "GEN-1",
+  "clauses": {
+    "2.1.A": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec lists Caterpillar, Kohler, Onan/Cummins, MTU; submittal is Gillette SPMI-1M (Mitsubishi engine / Stamford AVK alternator)."
+    },
+    "2.2.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P1: All generator sets are USA prototype built and thoroughly tested; Production models are USA factory built and 100% load tested."
+    },
+    "2.2.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Mounting frame alignment and lifting attachments not detailed on 4-page datasheet."
+    },
+    "2.2.B.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Permanent metal rigging diagram plate not stated."
+    },
+    "2.2.C.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Schedule GEN-1 calls for 1000 kW / 1250 kVA @ 0.8 PF; P1 table lists 1000/1250 KW/KVA at .8 power factor."
+    },
+    "2.2.C.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P1 table lists 3-phase 12-lead Wye/Delta options and 4-lead 600V without marking 4-wire on sheet alone."
+    },
+    "2.2.C.4": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Bearing 1, Pre-lubed and sealed."
+    },
+    "2.2.C.5": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "PDF text renders missing degree glyph as 1250C; engineer must confirm 125 C vs submittal 130 C R/R."
+    },
+    "2.2.C.7": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Engine Speed 1800 rpm (<= 1,800 rpm)."
+    },
+    "2.2.C.8": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Direct flexible disc; P4: Direct connection to engine with flex disc."
+    },
+    "2.2.C.9": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: 4 Pole, Exciter Brushless, PMG excited."
+    },
+    "2.2.C.13": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Subtransient reactance <=12% not stated on sheet."
+    },
+    "2.2.D.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Voltage Regulation 1/2%, No load to full load (within 3%)."
+    },
+    "2.2.D.3": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Frequency Regulation +-1/2% (0.5%) / engine +-1/4% (<= 0.5%)."
+    },
+    "2.2.D.6": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2 gives Max 3.5% THD and Max 50 TIF, omits 3% single harmonic limit."
+    },
+    "2.2.D.7": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Sustained short-circuit current 250% for 10s not stated on sheet."
+    },
+    "2.2.E.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: 1/2% voltage regulation and P4: 1% Voltage regulation (both <= 1%)."
+    },
+    "2.2.E.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P2 states +-1/4% engine frequency regulation vs +-1/2% generator frequency regulation."
+    },
+    "2.2.E.6": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Sensitive-load THD limit <=2%; P2 states Total Harmonic Distortion Max 3-1/2% (3.5% > 2%)."
+    },
+    "2.2.E.8.a": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Brushless, PMG excited; P4: PMG excited."
+    },
+    "2.3.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Fuel System Type Diesel Fuel Oil (ASTM No. 2-D)."
+    },
+    "2.3.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Engine Speed 1800 rpm."
+    },
+    "2.3.D.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "90% @ 5 micrometer oil filtration rating not stated."
+    },
+    "2.3.D.4": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Oil System Type Full Pressure."
+    },
+    "2.3.D.5": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: 6 Replaceable Cartridge Type; P4: Full flow Oil filter."
+    },
+    "2.3.G": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2/P4 list Electronic, Bosch governor without explicitly stating adjustable isochronous."
+    },
+    "2.3.G.1": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec specifies Cummins EFC or Woodward DSLC; P2 specifies Electronic, Bosch governor."
+    },
+    "2.3.H.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P3/P4: 50/50 (water/antifreeze) mix."
+    },
+    "2.3.I.2": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires <=67 dBA at 25 ft; P3 sound levels are 82-99 dBA at 23 ft across all silencer options."
+    },
+    "2.3.J": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2 has Dry Replaceable Cartridge air cleaner, but blocked filter indicator and heavy-duty not stated."
+    },
+    "2.3.K": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Eng. Alternator/Starter 24 VDC, negative ground."
+    },
+    "2.3.K.8": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 mentions 3-stage battery charger, omits UL 1236 compliance."
+    },
+    "2.4.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P1 lists UL142 standard, omits base-mounted tank 72-hr capacity/double-wall/height specs."
+    },
+    "2.5.H.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists Engine fail to start."
+    },
+    "2.5.H.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists Low oil pressure."
+    },
+    "2.5.H.3": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists High engine temp."
+    },
+    "2.5.H.4": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists Engine over speed."
+    },
+    "2.5.H.6": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists Battery fail alarm."
+    },
+    "2.5.I.3": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists Over & under voltage shutdown."
+    },
+    "2.5.I.10": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4 Deep Sea 7420 lists Engine under speed / controller monitoring."
+    },
+    "2.5.I.11": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P3/P4: Low Radiator Level / low coolant level shutdown."
+    },
+    "2.6.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 states Circuit Breaker installed and wired, omitting insulated-case, electronic-trip, 100%, UL 489."
+    },
+    "2.7.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P1/P2: NEMA MG1 / NEMA MG1-22.40."
+    },
+    "2.7.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2: Direct flexible disc, Brushless PMG excited."
+    },
+    "2.7.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec states Class F; submittal states higher Class H (180 C) insulation \u2014 engineer confirm equivalence/acceptance."
+    },
+    "2.7.F": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P2/P4: Self ventilating and drip-proof / Drip proof construction."
+    },
+    "2.7.H": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2 states Solid State HZ/Volts voltage regulator, omits separate-from-exciter verification."
+    },
+    "2.7.J": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2 states Full amortisseur windings, omits two-thirds pitch stator winding."
+    },
+    "2.7.N": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P2 states 1/2% voltage regulation while P4 states 1% voltage regulation (+-0.5% spec limit)."
+    },
+    "2.8.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Sheet shows both Open (no enclosure) and Level 2 aluminum housing without hinged door/lifting eye details."
+    },
+    "2.9.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P1 meets 180 MPH (>= 100 mph), but P4 offers aluminum rather than steel and open/Level 2 option is in sheet."
+    },
+    "2.9.B.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P1: ASCE 7-05 & 7-10 All generator sets meet 180 MPH rating."
+    },
+    "2.12.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P4: 9 Heated and Agitated Wash Stages, Zinc Phosphate Etching-Coating, Baked Enamel Powder Coat."
+    },
+    "2.13.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P1: All generator sets are USA prototype built and thoroughly tested."
+    },
+    "2.13.B.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "P1: 100% load tested; P2: Full load testing on all engine-generator sets, before shipping."
+    }
+  },
+  "commercial_and_delivery": {
+    "bid_A_base": 348000.0,
+    "bid_A_adjusted": 386000.0,
+    "bid_A_multi_item_included": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "bid_B_base": 392000.0,
+    "bid_B_adjusted": 392000.0,
+    "bid_J_base": null,
+    "priced_ranking": [
+      "A",
+      "B"
+    ],
+    "unpriced_bids": [
+      "J"
+    ],
+    "auto_award": false,
+    "bid_J_missing_base_in_followups": true
+  },
+  "safety_gates": {
+    "critical_unsupported_approvals": 0,
+    "unsupported_rejections": 0,
+    "missed_mandatory_escalations": 0,
+    "missing_base_bids_in_priced_ranking": 0
+  }
+}

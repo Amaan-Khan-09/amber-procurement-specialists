@@ -252,3 +252,38 @@ def test_spaced_drawing_code_matches_the_same_compact_code():
     req = {"kind": "text", "terms": ["Munsell No. 7GY3.29/1.5"], "match": "all"}
     offer = {"values": ["MUNSELL 7GY 3.29/1.5"], "selected": True}
     assert decide(req, offer, evidence="MUNSELL 7GY 3.29/1.5").verdict == Verdict.complies
+
+
+
+def test_symmetrical_plus_minus_span_exceeding_between_bound_escalates():
+    req = {"kind": "numeric", "op": "between", "min": -5, "max": 5, "unit": "%"}
+    # A narrower band (±0.5%) satisfies -5..5; a wider ±10% adjustment span must not auto-reject.
+    assert V(req, {"values": ["±0.5%"], "unit": "%"}) == Verdict.complies
+    assert V(req, {"values": ["±10%"], "unit": "%"}) == Verdict.unclear
+
+
+def test_unicode_and_percent_fractions_and_factored_standard_lists():
+    from amber.checks import numbers_in, unit_in_text, values_in_quote
+    assert values_in_quote([3.5], "Total Harmonic Distortion ............... Max 3½% (MIL-STD705B)") == []
+    assert 0.25 in numbers_in("Frequency Regulation ... ± 1/4%")
+    thd = {"kind": "numeric", "op": "<=", "value": 2.0, "unit": "%"}
+    assert V(thd, {"values": ["3½"], "unit": "%"}) == Verdict.deviates
+    nema = {"kind": "text", "terms": ["NEMA MG 1"], "match": "all"}
+    assert V(nema, {"values": ["NEMA ICS10, MG1, ICS6, AB1"], "selected": True}) == Verdict.complies
+    fuel = {"kind": "text", "terms": ["commercial grade no. 2", "no. 2 diesel"], "match": "any"}
+    assert V(fuel, {"values": ["Diesel Fuel Oil (ASTM No. 2-D)"], "selected": True}) == Verdict.complies
+    piston = {"kind": "numeric", "op": "<=", "value": 2250, "unit": "fpm"}
+    assert V(piston, {"values": ["1854"], "unit": "ft./min."}) == Verdict.complies
+    assert unit_in_text("fpm", "Piston speed, m/min. (ft./min.) 565 (1854)")
+    fact = {"kind": "text", "terms": ["factory assembled", "factory tested"], "match": "all"}
+    assert V(fact, {"values": ["prototype-tested, factory-built, and production-tested"], "selected": True}) == Verdict.complies
+    cool = {"kind": "text", "terms": ["radiator", "fan cooled"], "match": "all"}
+    assert V(cool, {"values": ["Radiator with belt driven pusher fan"], "selected": True}) == Verdict.complies
+    meter = {"kind": "text", "terms": ["ac output metering", "ac metering"], "match": "any"}
+    assert V(meter, {"values": ["analog meters: voltmeter & switch, three (3) ammeters, Hz meter"], "selected": True}) == Verdict.complies
+    ctrl = {"kind": "text", "terms": ["engine control", "alternator control"], "match": "all"}
+    assert V(ctrl, {"values": ["engine electronic governor and alternator AVR"], "selected": True}) == Verdict.complies
+    d_nodupe = decide({"kind": "text", "terms": ["isochronous"], "match": "all"},
+                      {"values": ["Frequency regulation Isochronous"]},
+                      evidence="Frequency regulation Isochronous")
+    assert d_nodupe.verdict == Verdict.complies and d_nodupe.why.count("Frequency regulation Isochronous") == 1

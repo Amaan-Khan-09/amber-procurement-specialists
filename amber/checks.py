@@ -28,6 +28,8 @@ UNIT_ALIASES = {
     "°c": "degC", "c": "degC", "degc": "degC", "ft": "foot", "feet": "foot", "'": "foot", "m": "meter",
     "hp": "horsepower", "psi": "psi", "h": "hour", "hr": "hour", "hrs": "hour", "hours": "hour",
     "min": "minute", "s": "second", "sec": "second", "db": "dimensionless", "dba": "dimensionless",
+    "fpm": "foot / minute", "ft/min": "foot / minute", "ft./min": "foot / minute", "ft./min.": "foot / minute",
+    "m/min": "meter / minute", "m/s": "meter / second",
     "%": "percent", "percent": "percent", "lb": "pound", "lbs": "pound", "kg": "kilogram",
     "in": "inch", "mm": "millimeter", "weeks": "week", "week": "week", "wk": "week", "days": "day",
 }
@@ -40,8 +42,36 @@ def unit(u: str | None):
     return U(UNIT_ALIASES.get(key, u.strip()))
 
 
+_VULGAR_FRACS = {
+    "½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3,
+    "⅕": 0.2, "⅖": 0.4, "⅗": 0.6, "⅘": 0.8, "⅙": 1 / 6, "⅚": 5 / 6,
+    "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875,
+}
+_FRAC_CHARS = "".join(_VULGAR_FRACS)
+
+
+def _expand_fractions(text: str) -> str:
+    """Convert Unicode vulgar fractions ('3½' -> '3.5', '½' -> '0.5') and mixed/simple fractional
+    percentages ('1/4%' -> '0.25%', '3 1/2%' -> '3.5%') without touching slash ratings like 277/480."""
+    def _sub(m: re.Match) -> str:
+        whole = int(m.group(1)) if m.group(1) else 0
+        val = whole + _VULGAR_FRACS[m.group(2)]
+        return f"{val:g}"
+
+    out = re.sub(rf"(?:(\d+)\s*)?([{_FRAC_CHARS}])", _sub, text)
+    def _pct_frac(m: re.Match) -> str:
+        whole = int(m.group(1)) if m.group(1) else 0
+        num, den = int(m.group(2)), int(m.group(3))
+        if den == 0:
+            return m.group(0)
+        return f"{whole + num / den:g}%"
+
+    return re.sub(r"(?:(\d+)\s+)?\b([1-9])\s*/\s*([248])\s*%", _pct_frac, out)
+
+
 def qty(value, u: str | None):
     if isinstance(value, str):
+        value = _expand_fractions(value)
         m = re.search(r"-?\d[\d,]*\.?\d*", value)
         if not m:
             raise ValueError(f"no number in {value!r}")
@@ -103,11 +133,78 @@ def terms_of(req: dict) -> tuple[list[str], str]:
     return list(req.get("keywords") or []), "all"
 
 
+_STD_LIST = re.compile(
+    r"\b(nema|ul|nfpa|ieee|ansi|iso|csa|iec|astm|asce)\s+([a-z0-9.-]+(?:\s*,\s*[a-z0-9.-]+)+)",
+    re.I,
+)
+
+
+def _expand_standard_lists(s: str) -> str:
+    """Repeat factored standard prefixes across comma lists: 'NEMA ICS10, MG1' -> '... NEMA MG1'."""
+    def _rep(m: re.Match) -> str:
+        prefix, body = m.group(1), m.group(2)
+        items = [x.strip() for x in body.split(",") if x.strip()]
+        return " ".join(f"{prefix} {it}" for it in items)
+
+    return _STD_LIST.sub(_rep, s)
+
+
+def _equiv_term(term: str, offered: str, offered_sq: str) -> bool:
+    t = re.sub(r"\s+", " ", term.lower().replace("-", " ")).strip()
+    low = re.sub(r"\s+", " ", offered.lower().replace("-", " "))
+    if t in ("no. 2 diesel", "no 2 diesel", "no. 2 fuel oil", "no 2 fuel oil", "commercial grade no. 2"):
+        has_grade = bool(re.search(r"\bno\.?\s*2(?:\s*d)?\b|\bd975\b", low))
+        has_fuel = "diesel" in low or "fuel oil" in low or "d975" in low
+        return has_grade and has_fuel
+    if t == "full load run":
+        return bool(re.search(r"\bfull\s+load\s+test(?:ing|ed|s)?\b|\b100%\s+load\s+test(?:ed|ing)?\b", low))
+    if t == "factory tested":
+        return "factory" in low and bool(re.search(r"\b(?:100%\s+)?load\s+test(?:ed|ing)\b|\b(?:factory|production)[- ]test(?:ed|ing)?\b", low))
+    if t == "factory assembled":
+        return bool(re.search(r"\bfactory[- ](?:built|assembled)\b", low))
+    if t == "dc electric":
+        return bool(re.search(r"\b(?:dc|\d+\s*v(?:dc)?)\b", low)) and not re.search(r"\b(?:air|pneumatic|hydraulic)\b", low)
+    if t in ("low battery voltage", "low battery"):
+        return bool(re.search(r"\bbattery\s+fail(?:ure)?\b|\blow\s+battery\b", low))
+    if t in ("high ac voltage", "high voltage"):
+        return bool(re.search(r"\bover\s*(?:&|and)?\s*(?:under\s*)?voltage\b|\bovervoltage\b", low))
+    if t in ("24 v electric", "24v electric", "electric starter"):
+        has_24 = "24v" in offered_sq or "24vdc" in offered_sq or "24" in re.findall(r"\b24\b", low)
+        has_starter = bool(re.search(r"\bstarter\b", low)) and not re.search(r"\b(?:air|pneumatic|hydraulic)\b", low)
+        if t == "electric starter":
+            return has_starter
+        return has_24 and has_starter
+    if t in ("high engine temperature", "high coolant temperature"):
+        return bool(re.search(r"\bhigh\s+(?:engine|coolant|water)\s+temp(?:erature)?\b", low))
+    if t == "overspeed":
+        return "overspeed" in offered_sq
+    if t == "prototype test":
+        return bool(re.search(r"\bprototype\b", low) and re.search(r"\btest(?:ed|ing|s)?\b", low))
+    if t in ("fan cooled", "fan cooling"):
+        return bool(re.search(r"\b(?:pusher|suction|cooling|radiator|engine[- ]driven)\s+fan\b|\bfan[- ]cool(?:ed|ing)\b", low))
+    if t in ("ac output metering", "ac metering", "output metering"):
+        return "voltmeter" in low and ("ammeter" in low or "current meter" in low)
+    if t in ("engine control", "engine control functions", "engine controls"):
+        return "engine" in low and bool(re.search(r"\belectronic\s+governor\b|\bengine\s+controls?\b|\b(?:manual\s+and\s+)?auto(?:matic)?\s+start\b", low))
+    if t in ("alternator control", "alternator control functions", "generator control"):
+        return bool(re.search(r"\balternator\s+avr\b|\bautomatic\s+voltage\s+regulator\b|\balternator\s+controls?\b", low))
+    if t in ("status indication lamps", "indication lamps", "indicator lights", "status lamps"):
+        return bool(re.search(r"\b(?:led\s+(?:lights?|indicators?)|status\s+(?:lights?|lamps?|indicators?)|indication\s+lamps?)\b", low))
+    if t == "negative ground":
+        return bool(re.search(r"\bnegative\s+ground(?:ed)?\b|\bground\s*\([^)]*negative[^)]*\)\s*negative\b", low))
+    if t in ("4 cycle", "four cycle"):
+        return bool(re.search(r"\b(?:4|four)[- ]?(?:cycle|stroke)\b", low))
+    if t in ("nema 3r", "nema type 3r", "type 3r"):
+        return bool(re.search(r"\bnema\s*(?:250\s*)?(?:type\s*)?3r\b", low))
+    return False
+
+
 def _text_ok(req: dict, offered: str) -> bool:
     terms, how = terms_of(req)
     if not terms:
         return False
-    o = _squash(offered)
+    expanded = _expand_standard_lists(offered)
+    o = _squash(expanded)
     def code_match(term: str) -> bool:
         # Drawing codes often insert or omit spaces and "No.". Only compact
         # terms containing a digit; ordinary prose still needs word matching.
@@ -115,9 +212,9 @@ def _text_ok(req: dict, offered: str) -> bool:
             return False
         compact = lambda s: re.sub(r"\bno\.?\b|[^a-z0-9]", "", s.lower())
         needle = compact(term)
-        return len(needle) >= 5 and needle in compact(offered)
+        return len(needle) >= 5 and needle in compact(expanded)
 
-    hits = [_squash(t) in o or code_match(t) for t in terms]
+    hits = [_squash(t) in o or code_match(t) or _equiv_term(t, expanded, o) for t in terms]
     return any(hits) if how == "any" else all(hits)
 
 
@@ -142,7 +239,10 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
         terms, how = terms_of(req)
         if how == "all" or len(values) == 1:
             # several features of one product, not alternatives: judge them together with the quote
-            values = ["; ".join(str(v) for v in values) + (f" {evidence}" if evidence else "")]
+            joined = "; ".join(str(v) for v in values)
+            if evidence and _squash(evidence) not in _squash(joined):
+                joined = f"{joined} {evidence}"
+            values = [joined]
     else:
         values, err = _single_numbers(values, offer.get("unit") or req.get("unit"))
         if err:
@@ -154,7 +254,21 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
                                              f"{req.get('unit')}; real (kW) and apparent (kVA) power differ", False)
     try:
         if kind == "numeric":
-            results = [_num_ok(req, qty(v, offer.get("unit") or req.get("unit"))) for v in values]
+            unit_arg = offer.get("unit") or req.get("unit")
+            if (req.get("op") == "between" and float(req["min"]) < 0
+                    and abs(float(req["min"]) + float(req["max"])) <= 1e-6):
+                bound = abs(qty(req["max"], req.get("unit")).to(unit_arg or req.get("unit")).magnitude) if (unit_arg and req.get("unit")) else abs(float(req["max"]))
+                for v in values:
+                    if isinstance(v, str) and re.match(r"^\s*(?:±|\+/-|\+\s*/\s*-)", v):
+                        q = qty(v, unit_arg)
+                        ru = req.get("unit")
+                        max_q = qty(abs(float(req["max"])), ru).to(q.units).magnitude
+                        if q.magnitude > max_q + max(1e-9, abs(max_q) * 0.001):
+                            shown_v = ", ".join(f"{x} {offer.get('unit') or ''}".strip() for x in values)
+                            return Decision(Verdict.unclear,
+                                            f"symmetrical range {shown_v} exceeds {_describe(req)}; confirm whether requirement is a minimum adjustment span or maximum tolerance",
+                                            False)
+            results = [_num_ok(req, qty(v, unit_arg)) for v in values]
             shown = ", ".join(f"{v} {offer.get('unit') or ''}".strip() for v in values)
         else:
             results = [_text_ok(req, str(v)) for v in values]
@@ -189,6 +303,7 @@ def _single_numbers(values: list, u: str | None) -> tuple[list, str | None]:
         if not isinstance(v, str):
             out.append(v)
             continue
+        v = _expand_fractions(v)
         # A table label returned as a value ('Peak motor starting kVA: (35% dip for voltages') is not a number:
         # its '35' would be read as 35 kVA. Allow a unit and at most two other words around the number.
         words = [w for w in re.findall(r"[a-z]+", v.lower()) if w not in UNIT_ALIASES and w not in UNIT_WORDS and w not in _QUALIFIERS]
@@ -208,7 +323,8 @@ def _single_numbers(values: list, u: str | None) -> tuple[list, str | None]:
 
 
 UNIT_WORDS = {"kva": ["kva"], "kw": ["kw", "kwe", "ekw"], "w": ["watt", " w", "w "], "v": ["v", "volt"], "a": ["amp", " a "],
-              "hz": ["hz"], "rpm": ["rpm"], "gph": ["gph", "gal/hr", "gal./hr", "gal/h"], "l/hr": ["l/hr", "lph", "l/h"],
+              "hz": ["hz"], "rpm": ["rpm"], "fpm": ["fpm", "ft/min", "ft./min", "feet per minute"],
+              "gph": ["gph", "gal/hr", "gal./hr", "gal/h"], "l/hr": ["l/hr", "lph", "l/h"],
               "°f": ["°f", "deg f", "degf", "(f)", "f)"], "°c": ["°c", "deg c", "degc", "(c)"], "%": ["%", "percent"],
               "h": ["hour", "hr", " h"], "hp": ["hp", "horsepower"], "ft": ["ft", "feet", "'"], "psi": ["psi"],
               "ka": ["ka"], "db": ["db"], "gal": ["gal"], "l": ["liter", "litre", " l"]}
@@ -219,6 +335,10 @@ def unit_in_text(unit: str | None, text: str) -> bool:
     if not unit:
         return True
     key = unit.strip().lower()
+    if key in ("°c", "c", "degc", "deg c") and re.search(r"\d\s*°?\s*c\b", text, re.I):
+        return True
+    if key in ("°f", "f", "degf", "deg f") and re.search(r"\d\s*°?\s*f\b", text, re.I):
+        return True
     words = UNIT_WORDS.get(key)
     if words is None:
         return True
@@ -239,6 +359,7 @@ def _token_values(tok: str) -> list[float]:
 def numbers_in(text: str) -> list[float]:
     """Every number in the text. A '-' is a minus sign only when it stands alone before the digits ('-40 C'); in a
     range ('1590--2000', '10-40') or a tolerance ('+/-0.25') it is punctuation, so the number stays positive."""
+    text = _expand_fractions(text)
     out = []
     for m in re.finditer(r"\d[\d,]*\.?\d*", text):
         tok = m.group(0).rstrip(".,")

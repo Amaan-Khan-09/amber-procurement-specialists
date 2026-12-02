@@ -1,0 +1,14 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+# Project: Campus Critical Plant Upgrade (Fresh Package GEN-F)
+# Spec basis: UMB Section 26 32 13 Engine Generators (2025-01-22)
+
+Package: Standby Diesel Engine-Generator Set Package (Tag GEN-F / GEN-1)
+Quantity: 1
+Currency: USD
+
+Scope Items:
+- S1 | 1000 kW / 1250 kVA, 480Y/277 V, 3-phase, 60 Hz stationary diesel engine-generator set | allowance: $320,000
+- S2 | Weatherproof sound-attenuated outdoor enclosure with critical exhaust silencer | allowance: $32,000
+- S3 | Coolant jacket heater, starting batteries, battery rack, and float/equalize charger | allowance: $11,000
+- S4 | Sub-base double-wall UL 142 fuel storage tank (72-hour capacity) | allowance: $28,500
+- S5 | Factory prototype/production full-load tests, site start-up, and owner training | allowance: $9,500

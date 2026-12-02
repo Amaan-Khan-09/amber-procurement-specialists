@@ -1,0 +1,15 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Bidder: Bidder J (Magnolia Standby Systems)
+Quote Reference: MS-PRELIM-45 (SIMULATED UNPRICED BID)
+Equipment Offered: Generac SG045 Natural Gas Standby Generator Set
+
+Base Price: To Be Confirmed pending natural gas utility inlet pressure confirmation; no lump-sum base price is quoted at this time.
+
+Scope & Notes:
+S1 Packaged 45 kW natural gas generator set: technical data only, pricing to be confirmed.
+S2 Critical-grade exhaust silencer and thimble: offered, pricing not itemized.
+S3 225 A automatic transfer switch: excluded, to be coordinated under Section 26 36 00.
+S4 5-year extended warranty: clarify duration and pricing prior to award.
+S5 Site start-up and commissioning: excluded.
+
+Lead time: 10-12 weeks ARO (expedited factory build slot claimed).

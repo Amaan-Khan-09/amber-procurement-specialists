@@ -1,0 +1,17 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Bidder: Bidder A (Piedmont Power Systems)
+Quote Reference: PPS-2026-1000 (SIMULATED COMMERCIAL WRAPPER)
+Equipment Offered: Gillette Model SPMI-1M-3-4 (1000 kW / 1250 kVA, 277/480 V, 3-phase, 60 Hz, Level 2 enclosure)
+
+Base Lump Sum Price: $348,000 USD
+
+Scope & Pricing Schedule:
+Scope items S1 1000 kW / 1250 kVA diesel engine-generator set (Gillette SPMI-1M-3-4) and S2 Weatherproof sound-attenuated aluminum enclosure (Level 2 housed gen-set with critical silencer) are included in our base lump sum; S3 Coolant jacket heater, battery trays, cables, and 3-stage battery charger are included in base.
+S4 Sub-base double-wall UL 142 fuel storage tank (72-hour capacity): optional add $28,500 USD.
+S5 Factory full-load test, site start-up, and owner training: excluded from base lump sum (estimated $9,500 owner allowance).
+
+Commercial Terms & Delivery:
+Submittal attached: spmi_1MW_ULS_data_sheet.pdf (Model SPMI-1M-3-4 selected at 277/480 V, Level 2 housed configuration).
+Lead time: 36-44 weeks after receipt of approved submittals.
+Pricing validity: 60 days from proposal date.
+Payment terms: Net 30 days after shipment.

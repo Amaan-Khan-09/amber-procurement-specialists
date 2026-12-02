@@ -1,0 +1,2 @@
+tag,item,qty,spec_section,standby_kw,standby_kva,power_factor,voltage,phases,wires,frequency_hz,ups_kva,bus_amps,short_circuit_ka,transformer_kva,primary_kv,need_on_site,notes
+GEN-1,Diesel engine-generator set,1,26 32 13,1500,1875,0.8,480Y/277,3,4,60,,,,,,2027-10-04,Fresh held-out package GEN-1; outdoor sound-attenuated enclosure

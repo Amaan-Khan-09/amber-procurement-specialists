@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_run",
+  "frozen_at": "2026-12-01T08:23:10.667901+00:00",
+  "label_status": "provisional (awaiting independent human reviewer)",
+  "spec": {
+    "path": "data/eval_fresh/amwater_263213.pdf",
+    "source_url": "https://amwater.com/corp/resource-files/pdf/military-services/26-32-13.13-emergency-generator.pdf",
+    "sha256": "0f6f18952fadf87a04e1527f889ef57ebd72b39e8bcef22154ba7828e7881bea",
+    "pages": 9,
+    "part2_clauses": 65
+  },
+  "submittal": {
+    "path": "data/eval_fresh/hrmw580_ds.pdf",
+    "source_url": "https://www.wpowerproducts.com/wp-content/uploads/2018/06/DS-HRMW-580-T6-HIPOWER-Spec-Sheet.pdf",
+    "sha256": "d9a1e739d6156bdc9117c9579cc9290f514badc75aa5d2dafd1029737bc20971",
+    "pages": 4
+  },
+  "commercial_and_schedule": [
+    "data/eval_fresh/equipment_schedule.csv",
+    "data/eval_fresh/po_status.csv",
+    "data/eval_fresh/bid_form.txt",
+    "data/eval_fresh/bid_A.txt",
+    "data/eval_fresh/bid_B.txt",
+    "data/eval_fresh/bid_J.txt",
+    "data/leadtime_sources/leadtime_evidence.csv"
+  ]
+}

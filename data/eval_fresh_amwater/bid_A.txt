@@ -1,0 +1,8 @@
+SIMULATED VENDOR BID A (NOT A REAL COMMERCIAL QUOTE)
+Bidder: Bidder A (Piedmont Critical Power Supply)
+Offered Equipment: HIPOWER Model HRMW 580 T6 (MTU 10V1600G20S / Mecc Alte ECO40-2L/4), 509 kW / 636 kVA standby, 277/480V 3-phase.
+Base lump sum price: $188,000 USD.
+Lead time: 28 weeks ARO.
+Commercial Scope Matrix:
+Scope items S1 500 kW / 625 kVA standby diesel generator set (HIPOWER HRMW 580 T6) and S2 weatherproof sound-attenuated 11-gauge steel enclosure with subbase fuel tank are included in our base lump sum; S3 UL 1236-BBHH 10A battery charger is excluded from base (add $14,500 if required).
+S4 Factory load-bank test and certified test report: included in our base lump sum.

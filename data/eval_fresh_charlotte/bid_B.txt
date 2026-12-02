@@ -1,0 +1,10 @@
+SIMULATED VENDOR BID B (NOT A REAL COMMERCIAL QUOTE)
+Bidder: Bidder B (Blue Ridge Power Systems)
+Offered Equipment: Caterpillar 3512C 1500 kW / 1875 kVA, 480V 3-phase.
+Base lump sum price: $448,000 USD.
+Lead time: 44 weeks ARO.
+Commercial Scope Matrix:
+S1 1500 kW / 1875 kVA diesel generator set: included.
+S2 Weatherproof enclosure & subbase tank: included.
+S3 Starting batteries, rack, cables, and battery charger: included.
+S4 Factory load-bank test and certified report: excluded (add $9,500 allowance).

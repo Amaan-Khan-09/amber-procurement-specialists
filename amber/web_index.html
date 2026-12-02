@@ -874,11 +874,37 @@ function findingsBlock(fs) {
   const human = fs.filter(f => f.needs_human), counts = {};
   fs.forEach(f => counts[f.status] = (counts[f.status] || 0) + 1);
   const contested = fs.filter(isContested);
-  const chips = [["human", `For you to review (${human.length})`], ...(contested.length ? [["contested", `Contested by the independent reader (${contested.length})`]] : []), ["all", `All (${fs.length})`], ...Object.entries(counts).map(([k, v]) => [k, `${k} (${v})`])];
+  const blockers = fs.filter(f => f.status === "deviates" || f.status === "missing");
+  const isSupplier = f => /^Supplier/i.test((f.data || {}).next_action || "");
+  const sup = human.filter(isSupplier), eng = human.filter(f => !isSupplier(f)), auto = fs.filter(f => !f.needs_human);
+  const chips = [
+    ["human", `For you to review (${human.length})`],
+    ...(blockers.length ? [["blockers", `Deviates & missing (${blockers.length})`]] : []),
+    ...(sup.length ? [["supplier", `Supplier action (${sup.length})`]] : []),
+    ...(eng.length ? [["engineer", `Engineer review (${eng.length})`]] : []),
+    ...(contested.length ? [["contested", `Contested by the independent reader (${contested.length})`]] : []),
+    ...(auto.length ? [["auto", `Agent decided (${auto.length})`]] : []),
+    ["all", `All (${fs.length})`],
+    ...Object.entries(counts).map(([k, v]) => [k, `${k} (${v})`])
+  ];
   const s = search.toLowerCase();
-  const shown = fs.filter(f => (filter === "all" || (filter === "human" ? f.needs_human : filter === "contested" ? isContested(f) : f.status === filter))
-    && (!s || (f.claim + " " + f.why + " " + f.citations.map(c => c.quote).join(" ")).toLowerCase().includes(s)));
-  return `<h2>Findings</h2><div class="toolbar"><div class="chips" role="group" aria-label="Filter findings">${chips.map(([k, t]) => `<button class="chip" data-filter="${k}" aria-pressed="${filter === k}">${esc(t)}</button>`).join("")}</div>
+  const PRIO = {deviates: 0, missing: 1, unclear: 2, complies: 3};
+  let shown = fs.filter(f => (
+    filter === "all" || (
+      filter === "human" ? f.needs_human
+      : filter === "blockers" ? (f.status === "deviates" || f.status === "missing")
+      : filter === "supplier" ? (f.needs_human && isSupplier(f))
+      : filter === "engineer" ? (f.needs_human && !isSupplier(f))
+      : filter === "auto" ? !f.needs_human
+      : filter === "contested" ? isContested(f)
+      : f.status === filter
+    )
+  ) && (!s || (f.claim + " " + f.why + " " + ((f.data || {}).next_action || "") + " " + f.citations.map(c => c.quote).join(" ")).toLowerCase().includes(s)));
+  if (filter === "human") {
+    shown = shown.slice().sort((a, b) => (isContested(b) - isContested(a)) || ((PRIO[a.status] ?? 9) - (PRIO[b.status] ?? 9)));
+  }
+  const triageLine = fs.length ? `<div class="small" style="margin:-4px 0 8px"><b>Triage:</b> ${auto.length} decided autonomously · ${sup.length} supplier action${sup.length === 1 ? "" : "s"} · ${eng.length} engineer review${eng.length === 1 ? "" : "s"}${blockers.length ? ` · <b>${blockers.length} blocker${blockers.length === 1 ? "" : "s"}</b>` : ""}</div>` : "";
+  return `<h2>Findings</h2>${triageLine}<div class="toolbar"><div class="chips" role="group" aria-label="Filter findings">${chips.map(([k, t]) => `<button class="chip" data-filter="${k}" aria-pressed="${filter === k}">${esc(t)}</button>`).join("")}</div>
     <div class="grow"></div><input type="search" id="fsearch" placeholder="Search findings and quotes" aria-label="Search findings" value="${esc(search)}">${fs.some(f => f.needs_human && !current.reviews[f.id]) ? `<button class="btn sm primary" id="startrev">Review ${fs.filter(f => f.needs_human && !current.reviews[f.id]).length} items one by one</button>` : ""}<button class="btn sm" id="export">Export decisions (CSV)</button></div>
     <div id="flist">${shown.length ? shown.map(findingCard).join("") : `<p class="muted">Nothing here.</p>`}</div>`;
 }
@@ -904,6 +930,10 @@ function crossCardHtml(C) {
     It also never overrules us: where the pipeline said "unclear" and the reader gave a concrete verdict (complies or deviates), the reader was right only ${p(C.unclear_with_concrete_reader)}; where it said "missing" it was right ${p(C.unclear_with_reader_missing)}.
     A cheaper version that only showed the second model the quoted evidence did <b>not</b> work (its agreement did not predict a right answer, 70 % versus 83 %), so it is not used.</p></div>`;
 }
+function dedupWhy(s) {
+  const seen = new Set();
+  return String(s || "").split("; ").map(x => x.trim()).filter(x => x && !seen.has(x) && seen.add(x)).join("; ");
+}
 function findingCard(f) {
   const r = current.reviews[f.id];
   const cites = f.citations.map(c => `<div class="cite"><b>${esc(c.doc_id)}</b> p.${c.page} ${esc(c.locator || "")}${c.ocr ? " (scanned page, read by OCR)" : ""}${c.match && c.match !== "exact" ? ` <span class="b mute">${esc(c.match)} match</span>` : ""}
@@ -922,7 +952,7 @@ function findingCard(f) {
     : f.id.startsWith("delivery/") ? "delivery" : "";
   return `<div class="f ${f.needs_human ? "human" : ""} ${r ? "done" : ""}"><div class="fhead">${part ? `<span class="b info">${esc(part)}</span>` : ""}<span class="b ${STATUS[f.status] || "mute"}">${esc(f.status)}</span>${xBadge(f)}<div class="claim">${esc(f.claim)}${(f.data || {}).locator ? ` <span class="small">${esc(f.data.locator)}</span>` : ""}</div>
     <span class="small nw" title="confidence">${f.confidence.toFixed(2)} <span class="conf"><i style="width:${Math.round(f.confidence * 100)}%"></i></span></span></div>
-    <div class="small" style="margin-top:4px">${esc(f.why)}</div>${f.data && f.data.next_action ? `<div class="small" style="margin-top:5px"><b>Next action:</b> ${esc(f.data.next_action)}</div>` : ""}${quick ? `<div class="small" style="margin-top:4px">Sources: ${quick}${cmpBtn}</div>` : ""}${f.citations.length ? `<details><summary>${f.citations.length} quoted source${f.citations.length > 1 ? "s" : ""}</summary>${cites}</details>` : ""}${rev}</div>`;
+    <div class="small" style="margin-top:4px">${esc(dedupWhy(f.why))}</div>${f.data && f.data.next_action ? `<div class="small" style="margin-top:5px"><b>Next action:</b> ${esc(f.data.next_action)}</div>` : ""}${quick ? `<div class="small" style="margin-top:4px">Sources: ${quick}${cmpBtn}</div>` : ""}${f.citations.length ? `<details><summary>${f.citations.length} quoted source${f.citations.length > 1 ? "s" : ""}</summary>${cites}</details>` : ""}${rev}</div>`;
 }
 function wireFindings() {
   document.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => { filter = b.dataset.filter; renderResult(); });
@@ -940,9 +970,14 @@ function wireFindings() {
 }
 function exportCsv() {
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const lines = [["finding", "claim", "agent_status", "confidence", "needs_person", "your_decision", "your_note", "decided_at", "sources"].join(",")];
+  const lines = [["finding", "claim", "agent_status", "confidence", "needs_person", "next_action", "your_decision", "your_note", "decided_at", "sources", "cited_quotes"].join(",")];
   current.result.findings.forEach(f => { const r = current.reviews[f.id] || {};
-    lines.push([f.id, f.claim, f.status, f.confidence, f.needs_human, r.decision || "", r.note || "", r.at || "", f.citations.map(c => `${c.doc_id} p.${c.page}`).join("; ")].map(q).join(",")); });
+    lines.push([
+      f.id, f.claim, f.status, f.confidence, f.needs_human, (f.data || {}).next_action || "",
+      r.decision || "", r.note || "", r.at || "",
+      f.citations.map(c => `${c.doc_id} p.${c.page}`).join("; "),
+      f.citations.map(c => c.quote).join(" | ")
+    ].map(q).join(",")); });
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
   a.download = `review_${current.id.replace(/[^A-Za-z0-9_-]+/g, "_")}.csv`; a.click(); URL.revokeObjectURL(a.href);
 }

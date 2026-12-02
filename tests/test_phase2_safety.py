@@ -287,3 +287,229 @@ FILLED WITH MINERAL OIL
 
     assert decision.verdict != Verdict.deviates
     assert not citation or "MINERAL OIL" not in citation.quote
+
+
+def test_bom_part_number_does_not_autonomously_reject_unconfirmed_attributes():
+    from amber.schema import Finding, RunInfo, ToolResult
+    doc = Document("offer", "offer.pdf", pages=[Page(1, "01  PRV  (QUALITROL 201-020-01)  W/ 0.25  NPT\n" * 2)])
+    cond = {"cid": "R25a", "kind": "text", "attribute": "pressure_relief_device",
+            "terms": ["self-sealing", "indicator"], "match": "all",
+            "requirement": "Install a self-sealing pressure relief device with an indicator"}
+    offer = {"cid": "R25a", "stated": True, "values": ["QUALITROL 201-020-01"],
+             "quote": "01  PRV  (QUALITROL 201-020-01)  W/ 0.25  NPT", "page": 1, "selected": True, "meets": "no"}
+    d, cite, conf = _decide_condition(cond, offer, doc)
+    assert cite is not None
+    assert d.verdict == Verdict.unclear and conf < 0.70
+    res = ToolResult(tool="check_submittal", findings=[
+        Finding(id="F-R25", claim=cond["requirement"], status=d.verdict, confidence=conf, citations=[cite], why=d.why)
+    ], run=RunInfo()).finalize()
+    assert res.findings[0].needs_human is True
+
+
+def test_fuse_and_gauge_aliases_and_drawing_only_guard_prevent_missed_escalations():
+    doc = Document("offer", "offer.pdf", pages=[
+        Page(1, "APPROVED SUBMITTAL\nPurchase Order 4500681596\nDRAWING NUMBER NP688905.001"),
+        Page(2, "39 FLAPPER VALVE BAYONET W/ ISOLATION LINK CP 4000361C99FV\n41 TEMPERATURE GAUGE\n42 LIQUID LEVEL GAUGE"),
+    ])
+    fuse_cond = {"cid": "R09a", "kind": "numeric", "attribute": "assembly_voltage", "op": "==", "value": 150, "unit": "kV",
+                 "requirement": "Primary fuse assembly shall be a 150-kV assembly with current-limiting fuses"}
+    gage_cond = {"cid": "R29a", "kind": "text", "attribute": "alarm_contacts", "terms": ["alarm", "contacts", "gages"],
+                 "match": "all", "requirement": "Provide alarm contacts for gages and thermometer as listed"}
+    seismic_cond = {"cid": "R49a", "kind": "text", "attribute": "force_resistance", "terms": ["seismic", "anchorage"],
+                    "match": "all", "requirement": "Design and fabricate transformers and anchorage devices to withstand static and seismic forces"}
+    for cond in (fuse_cond, gage_cond, seismic_cond):
+        d, _, conf = _decide_condition(cond, {"cid": cond["cid"], "stated": False}, doc)
+        assert d.verdict == Verdict.unclear and conf < 0.70, (cond["cid"], d.verdict, conf)
+
+
+def test_deviates_next_action_and_deduplicated_why():
+    doc = Document("offer", "offer.pdf", pages=[Page(1, "Insulation system: 180 C.\nOverload: <125% for <=10 minutes.")])
+    reqs = [
+        {"req_id": "R01", "locator": "2.4", "requirement": "Insulation >= 220 C",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.4", "quote": "Insulation >= 220 C"},
+         "conditions": [{"cid": "R01a", "kind": "numeric", "attribute": "insulation", "op": ">=", "value": 220, "unit": "°C"}]},
+        {"req_id": "R02", "locator": "2.3", "requirement": "Overload >= 125% for 10 min",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.3", "quote": "Overload >= 125% for 10 min"},
+         "conditions": [
+             {"cid": "R02a", "kind": "numeric", "attribute": "overload_pct", "op": ">=", "value": 125, "unit": "%"},
+             {"cid": "R02b", "kind": "numeric", "attribute": "overload_min", "op": ">=", "value": 10, "unit": "min"},
+         ]},
+    ]
+    offers = {
+        "R01a": {"cid": "R01a", "stated": True, "values": [180], "unit": "°C", "quote": "Insulation system: 180 C.", "page": 1, "meets": "no"},
+        "R02a": {"cid": "R02a", "stated": True, "values": ["<125%"], "unit": "%", "quote": "Overload: <125% for <=10 minutes.", "page": 1, "meets": "yes"},
+        "R02b": {"cid": "R02b", "stated": True, "values": ["<=10"], "unit": "min", "quote": "Overload: <125% for <=10 minutes.", "page": 1, "meets": "yes"},
+    }
+    findings, _ = decide_all(reqs, offers, doc)
+    assert findings[0].status == Verdict.deviates
+    assert "No action needed" not in findings[0].data["next_action"]
+    assert "resolve deviation" in findings[0].data["next_action"]
+    assert findings[1].why.count("is an upper bound") == 1
+
+
+def test_leader_dots_same_attr_sharing_and_conflicting_doc_numeric_escalation():
+    from amber.verify import match_level, reads_as_one
+    row = "Exciter ..................................................... Brushless, PMG excited"
+    doc = Document("offer", "offer.pdf", pages=[
+        Page(1, f"{row}\nEngine Speed .......... 1800 rpm\nVoltage Regulation .......... ½%, No load to full load\n",
+             raw=f"{row}\nEngine Speed .......... 1800 rpm\nVoltage Regulation .......... ½%, No load to full load\n"),
+        Page(2, "CONTROL PANEL\n1% Voltage regulation\nFrequency Regulation ........ ± 1/4%",
+             raw="CONTROL PANEL\n1% Voltage regulation\nFrequency Regulation ........ ± 1/4%"),
+    ])
+    assert match_level(row, doc.page(1).text) == "exact"
+    from amber.verify import verify
+    c = verify(doc, row, 1)
+    assert c and reads_as_one(doc, c) is True
+    # Verbatim omitted "..." not on page must remain segments & not read as one
+    stitched = verify(doc, "Exciter ... PMG excited", 1)
+    assert stitched and stitched.match == "segments" and reads_as_one(doc, stitched) is False
+
+    # Same-attribute requirements share cleanly; conflicting P2 0.5% vs P2/P4 1% escalates <=0.5%
+    reqs = [
+        {"req_id": "R22", "locator": "2.2.C.7", "requirement": "Speed <= 1800 rpm",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.2.C.7", "quote": "Speed <= 1800 rpm"},
+         "conditions": [{"cid": "R22a", "kind": "numeric", "attribute": "engine_speed", "op": "<=", "value": 1800, "unit": "rpm"}]},
+        {"req_id": "R56", "locator": "2.3.B", "requirement": "Rated speed <= 1800 rpm",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.3.B", "quote": "Rated speed <= 1800 rpm"},
+         "conditions": [{"cid": "R56a", "kind": "numeric", "attribute": "rated_engine_speed", "op": "<=", "value": 1800, "unit": "rpm"}]},
+        {"req_id": "R30", "locator": "2.2.D.1", "requirement": "Voltage bandwidth <= 3%",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.2.D.1", "quote": "Voltage bandwidth <= 3%"},
+         "conditions": [{"cid": "R30a", "kind": "numeric", "attribute": "steady_state_voltage_operational_bandwidth", "op": "<=", "value": 3, "unit": "%"}]},
+        {"req_id": "R222", "locator": "2.7.N", "requirement": "Voltage regulation <= 0.5%",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.7.N", "quote": "Voltage regulation <= 0.5%"},
+         "conditions": [{"cid": "R222a", "kind": "numeric", "attribute": "steady_state_voltage_regulation", "op": "<=", "value": 0.5, "unit": "%"}]},
+    ]
+    offers = {
+        "R22a": {"cid": "R22a", "stated": True, "values": [1800], "unit": "rpm", "quote": "Engine Speed .......... 1800 rpm", "page": 1, "meets": "yes"},
+        "R56a": {"cid": "R56a", "stated": True, "values": [1800], "unit": "rpm", "quote": "Engine Speed .......... 1800 rpm", "page": 1, "meets": "yes"},
+        "R30a": {"cid": "R30a", "stated": True, "values": [0.5], "unit": "%", "quote": "Voltage Regulation .......... ½%, No load to full load", "page": 1, "meets": "yes"},
+        "R222a": {"cid": "R222a", "stated": True, "values": [0.5], "unit": "%", "quote": "Voltage Regulation .......... ½%, No load to full load", "page": 1, "meets": "yes"},
+    }
+    from amber.submittal import _flag_shared_evidence
+    _flag_shared_evidence(reqs, offers)
+    findings, _ = decide_all(reqs, offers, doc)
+    by_id = {f.id: f for f in findings}
+    assert by_id["F-R22"].status == Verdict.complies and by_id["F-R22"].confidence >= 0.70
+    assert by_id["F-R56"].status == Verdict.complies and by_id["F-R56"].confidence >= 0.70
+    assert by_id["F-R30"].status == Verdict.complies and by_id["F-R30"].confidence >= 0.70
+    assert by_id["F-R222"].status == Verdict.unclear and by_id["F-R222"].confidence < 0.70
+
+
+def test_closed_approved_manufacturer_conflict_and_multi_cond_deviation():
+    doc = Document("offer", "offer.pdf", pages=[
+        Page(1, "Manufacturer ........ MITSUBISHI\nTotal Harmonic Distortion ........ Max 3½% (MIL-STD705B)\nTIF ........ Max 50"),
+    ])
+    reqs = [
+        {"req_id": "R02", "locator": "2.1.A", "requirement": "Approved manufacturers: Caterpillar, Kohler, Cummins, MTU",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.1.A",
+                           "quote": "Approved manufacturers: Caterpillar, Kohler, Cummins, or MTU"},
+         "conditions": [{"cid": "R02a", "kind": "text", "attribute": "approved_manufacturers",
+                         "terms": ["Caterpillar", "Kohler", "Cummins", "MTU"], "match": "any"}]},
+        {"req_id": "R45", "locator": "2.2.E.6", "requirement": "THD <= 2% and TIF <= 50%",
+         "spec_citation": {"doc_id": "spec", "page": 1, "locator": "2.2.E.6", "quote": "THD <= 2% and TIF <= 50%"},
+         "conditions": [
+             {"cid": "R45a", "kind": "numeric", "attribute": "line_to_neutral_thd", "op": "<=", "value": 2.0, "unit": "%"},
+             {"cid": "R45b", "kind": "numeric", "attribute": "tif", "op": "<=", "value": 50.0, "unit": "%"},
+         ]},
+    ]
+    offers = {
+        "R02a": {"cid": "R02a", "stated": True, "values": [], "quote": "Manufacturer ........ MITSUBISHI", "page": 1, "meets": "no"},
+        "R45a": {"cid": "R45a", "stated": True, "values": [3.5], "unit": "%", "quote": "Total Harmonic Distortion ........ Max 3½% (MIL-STD705B)", "page": 1, "meets": "no"},
+        "R45b": {"cid": "R45b", "stated": True, "values": [50.0], "unit": "%", "quote": "TIF ........ Max 50", "page": 1, "meets": "yes"},
+    }
+    findings, _ = decide_all(reqs, offers, doc)
+    assert findings[0].status == Verdict.deviates and findings[0].confidence >= 0.70
+    assert findings[1].status == Verdict.deviates and findings[1].confidence >= 0.70
+
+
+def test_dedicated_available_options_page_and_metering_alias_and_up_to_short_circuit():
+    doc = Document("offer", "offer.pdf", pages=[
+        Page(1, "Controllers\nAPM802 Controller: output metering and display\nSustained short-circuit current of up to 300% for up to 10 seconds.",
+             raw="Controllers\nAPM802 Controller: output metering and display\nSustained short-circuit current of up to 300% for up to 10 seconds."),
+        Page(2, "Available Options\nExhaust Silencer, Critical (kits: PA-361625 qty. 2)\nBattery Charger",
+             raw="Available Options\nExhaust Silencer, Critical (kits: PA-361625 qty. 2)\nBattery Charger"),
+    ])
+    sil_cond = {"cid": "R46a", "kind": "text", "attribute": "exhaust_silencer", "terms": ["critical", "silencer"], "match": "all"}
+    sil_off = {"cid": "R46a", "stated": True, "values": ["Exhaust Silencer, Critical"],
+               "quote": "Exhaust Silencer, Critical (kits: PA-361625 qty. 2)", "page": 2, "meets": "yes"}
+    d1, _, conf1 = _decide_condition(sil_cond, sil_off, doc)
+    assert d1.verdict == Verdict.unclear and conf1 < 0.70 and "choice" in d1.why
+
+    sc_cond = {"cid": "R22a", "kind": "numeric", "attribute": "sustained_short_circuit_current", "op": ">=", "value": 300, "unit": "%"}
+    sc_off = {"cid": "R22a", "stated": True, "values": [300], "unit": "%",
+              "quote": "Sustained short-circuit current of up to 300% for up to 10 seconds.", "page": 1, "meets": "yes"}
+    d2, _, conf2 = _decide_condition(sc_cond, sc_off, doc)
+    assert d2.verdict == Verdict.unclear and conf2 < 0.70 and "up to" in d2.why
+
+    vm_cond = {"cid": "R76a", "kind": "text", "attribute": "ac_voltmeter", "terms": ["ac voltmeter"], "match": "all"}
+    d3, _, conf3 = _decide_condition(vm_cond, {"cid": "R76a", "stated": False}, doc)
+    assert d3.verdict == Verdict.unclear and conf3 < 0.70 and "page(s) [1]" in d3.why
+
+
+def test_prose_rescue_preserves_exact_determinism_and_guards_object_and_tif():
+    doc = Document("offer", "offer.pdf", pages=[
+        Page(1, "Prime rating (Max. load factor = 80%) A 10% overload capacity is available.\n"
+                "Alternator with engine electronic governor and alternator AVR.",
+             raw="Prime rating (Max. load factor = 80%) A 10% overload capacity is available.\n"
+                 "Alternator with engine electronic governor and alternator AVR."),
+        Page(2, "TIF < 50\nCovered panel NEMA 3R/IP67rated weather proof assembly\n"
+                "Main line ABB UL listed circuit breaker for overload protection",
+             raw="TIF < 50\nCovered panel NEMA 3R/IP67rated weather proof assembly\n"
+                 "Main line ABB UL listed circuit breaker for overload protection"),
+    ])
+    # Empty values=[] on deterministic prose must keep exact 0.95 confidence (not overwrite with 0.65)
+    eng_cond = {"cid": "R60a", "kind": "text", "attribute": "engine_control_functions", "terms": ["engine control"], "match": "all"}
+    d_eng, _, conf_eng = _decide_condition(eng_cond, {"cid": "R60a", "stated": True, "values": [], "meets": "yes",
+                                                       "quote": "Alternator with engine electronic governor and alternator AVR.", "page": 1}, doc)
+    assert d_eng.verdict == Verdict.complies and conf_eng >= 0.70
+
+    # Whole-doc NEMA 3R rescue succeeds when panel object word matches, but does not cross-approve fuel tank UL listed
+    nema_cond = {"cid": "R54a", "kind": "text", "attribute": "outdoor_control_panel_enclosure_rating",
+                 "terms": ["NEMA 3R", "Type 3R"], "match": "any"}
+    d_nema, _, conf_nema = _decide_condition(nema_cond, {"cid": "R54a", "stated": False}, doc)
+    assert d_nema.verdict == Verdict.complies and conf_nema >= 0.70
+
+    tank_cond = {"cid": "R41a", "kind": "text", "attribute": "fuel_tank_listing", "terms": ["UL listed"], "match": "all"}
+    d_tank, _, _ = _decide_condition(tank_cond, {"cid": "R41a", "stated": False}, doc)
+    assert d_tank.verdict == Verdict.missing
+
+    # quote_only extraneous number on text attribute without contradiction escalates as unclear (not false deviates)
+    mnt_cond = {"cid": "R65b", "kind": "text", "attribute": "circuit_breaker_mounting", "terms": ["mounted"], "match": "all"}
+    d_mnt, _, conf_mnt = _decide_condition(mnt_cond, {"cid": "R65b", "stated": True, "values": [800], "unit": "A", "meets": "unknown",
+                                                      "quote": "Main line ABB UL listed circuit breaker for overload protection", "page": 2}, doc)
+    assert d_mnt.verdict == Verdict.unclear and conf_mnt < 0.70
+
+    # TIF factor does not collide with 'load factor = 80% / 10% overload'
+    tif_cond = {"cid": "R12c", "kind": "numeric", "attribute": "telephone_influence_factor", "op": "<=", "value": 40, "unit": "%"}
+    d_tif, _, _ = _decide_condition(tif_cond, {"cid": "R12c", "stated": True, "values": [50], "quote": "TIF < 50", "page": 2, "meets": "no"}, doc)
+    assert d_tif.verdict == Verdict.deviates and "overload" not in d_tif.why.lower()
+
+
+def test_options_colon_list_after_standard_features_and_fuel_and_12v_conflicts():
+    doc = Document("offer", "offer.pdf", pages=[
+        Page(1, "Standard Features:\nHeavy Duty Steel Base\n\nOpen Unit\nOptions:\n• Radiator Duct Flange\n• Critical Silencer",
+             raw="Standard Features:\nHeavy Duty Steel Base\n\nOpen Unit\nOptions:\n• Radiator Duct Flange\n• Critical Silencer"),
+        Page(2, "Engine Data\nRecommended Fuel  Low Sulfur Diesel\nElectric Volts: DC  24\n"
+                "Alternator Data\nVoltage Regulation  1.0%  0.50%\nVoltage Regulation  0.25%  0.25%",
+             raw="Engine Data\nRecommended Fuel  Low Sulfur Diesel\nElectric Volts: DC  24\n"
+                 "Alternator Data\nVoltage Regulation  1.0%  0.50%\nVoltage Regulation  0.25%  0.25%"),
+    ])
+    sil_cond = {"cid": "R48a", "kind": "text", "attribute": "muffler_type", "terms": ["critical silencer"], "match": "all"}
+    d_sil, _, conf_sil = _decide_condition(sil_cond, {"cid": "R48a", "stated": True, "values": ["Critical Silencer"],
+                                                      "quote": "• Critical Silencer", "page": 1, "meets": "yes"}, doc)
+    assert d_sil.verdict == Verdict.unclear and conf_sil < 0.70
+
+    fuel_cond = {"cid": "R25a", "kind": "text", "attribute": "fuel_type", "terms": ["natural gas"], "match": "all"}
+    d_fuel, _, conf_fuel = _decide_condition(fuel_cond, {"cid": "R25a", "stated": True, "values": ["Low Sulfur Diesel"],
+                                                         "quote": "Recommended Fuel Low Sulfur Diesel", "page": 2, "meets": "no"}, doc)
+    assert d_fuel.verdict == Verdict.deviates and conf_fuel >= 0.70
+
+    st_cond = {"cid": "R52a", "kind": "text", "attribute": "starting_system", "terms": ["12-V", "electric", "negative ground"], "match": "all"}
+    d_st, _, conf_st = _decide_condition(st_cond, {"cid": "R52a", "stated": True, "values": ["24", "DC"],
+                                                     "quote": "Electric Volts: DC 24", "page": 2, "meets": "no"}, doc)
+    assert d_st.verdict == Verdict.deviates and conf_st >= 0.70
+
+    vr_cond = {"cid": "R16a", "kind": "numeric", "attribute": "steady_state_voltage_regulation", "op": "<=", "value": 3, "unit": "%"}
+    d_vr, _, conf_vr = _decide_condition(vr_cond, {"cid": "R16a", "stated": True, "values": [0.25, 0.5, 1.0], "unit": "%",
+                                                     "quote": "Voltage Regulation 0.25% 0.25%", "page": 2, "meets": "yes"}, doc)
+    assert d_vr.verdict == Verdict.complies and conf_vr >= 0.70

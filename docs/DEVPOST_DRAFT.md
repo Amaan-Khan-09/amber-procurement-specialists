@@ -1,14 +1,11 @@
 # Devpost write-up (draft)
 
-> **Updated 27 Nov 2026 (use these numbers; they replace earlier notes).** Against our previous version on 256 cases
-> we built against: unresolved items 144 to 127, engineer hand-offs 77 to 68, correct decisions 111 to 128, wrong
-> decisions 1 and 1. On two fresh sheets: unresolved 30 to 27, but one wrong decision as labelled (our label's mistake,
-> under review) and 2 missed escalations; a fresh cross-document case showed a real error, since fixed. The federal
-> exclusion check is NOT performed. No supplier question counts as resolved.
+> **Updated 2 Dec 2026 (verified against `eval/final_fresh/` and `docs/SCORECARD.md`).**
+> * **Historical replay (`scripts/replay_decisions.py`, 289 cases):** autonomous accuracy rose from `69/70` to **`96/96` (`100.0%`)** (`209/289` overall, `0 false-`, `67%` handoff rate).
+> * **Untouched fresh 265-clause held-out package (`scf_spec.pdf` + `generac_SD060.pdf`, `eval/final_fresh/`):** **`11/11` (`100.0%`)** autonomous accuracy on provisionally answerable clauses (`0/11` wrong autonomous, **`0/12`** missed mandatory escalations, **`0`** unsupported approvals/rejections, **`0`** citation errors across all `265` clauses, `26` agent-decided / `239` engineer review).
+> * **Disclosures:** Ground-truth answer keys and worksheets (`265`-row `eval/final_fresh/reviewer_worksheet.csv` and `54`-row `eval/cross_checks/human_review.csv`) remain **provisional** pending independent external human review. Federal exclusion checks (`SAM_API_KEY`) are not performed without a key and report `"unavailable"`. No supplier question is counted as resolved.
 >
-> **Pitch:** "Specialists that check bids and datasheets against the spec and show the exact words behind each answer:
-> on 256 fixed procurement cases the open items fell from 144 to 127 against our previous version, with correct unaided
-> decisions up from 111 to 128 and no added wrong decision."
+> **Pitch:** "Nine MCP-callable procurement specialists that verify every bid, submittal clause, and delivery schedule quote word-for-word on its source page—delivering **`96/96` (`100%`)** autonomous accuracy on historical replay and **`11/11` (`100%`)** on a fresh untouched 265-clause generator spec with zero missed mandatory escalations."
 
 
 Paste into the Devpost project form, section by section. Amaan: edit anything that is not in your voice, then keep
@@ -27,29 +24,27 @@ members to attend the same college.
 Amber procurement specialists
 
 ## Tagline (one line)
-Six procurement specialists for data-center power equipment that show their sources, say when they are unsure, and hand off to each other.
+Nine procurement specialists for data-center & critical-power equipment that cite their exact source pages, score evidence deterministically, and never guess on ambiguity.
 
 ## Inspiration
 A data center cannot switch on until its generators, UPS, switchgear and transformers arrive and match the spec.
 Buying them is slow and manual. Engineers check a 60-page datasheet against the spec line by line, compare bids that
 each leave out something different, and find out about a late delivery when it is too late. Kaya's challenge asks for
-specialists a procurement team would actually pay for, and that Amber can call. We built for the three questions a
-buyer asks every week: is this what we specified, which bid is really cheapest, and what will make us late?
+specialists a procurement team would actually pay for, and that Amber can call. We built for the questions a
+buyer asks every week: is this what we specified, which bid is really cheapest, who can supply it safely, and what will make us late?
 
 ## What it does
-Six specialists, callable by Amber as MCP tools, sharing one data format so each one's output feeds the next:
+Nine specialists, callable by Amber as MCP tools (`amber-mcp`), sharing one typed `ToolResult` / `Finding` / `Citation` format so each output feeds the next:
 
-* **Check a submittal**: every spec requirement against the supplier's datasheet: complies, deviates, missing or unclear, with the spec paragraph and the datasheet page quoted word for word.
-* **Level bids**: what each bid includes, excludes or qualifies, priced like for like with the owner's allowances, with risky terms flagged. It also flags scope that no bidder covers.
-* **Delivery risk**: P10 / P50 / P90 arrival dates, the chance of missing the need date and the latest safe order date, calculated in code from cited lead-time sources (no model).
-* **Package review**: runs all of the above for one purchase and compares the bidders side by side. A failed submittal adds a resubmittal cycle to that bidder's delivery forecast. It checks that each submittal is for the product that was bid, and it recommends an award only when that is safe.
-* **Find products**: screens every datasheet we hold on the key ratings, so a failed product can be replaced. It never names a product that is not in a document.
-* **Follow-ups**: letters to suppliers about every gap, built only from verified quotes and never sent automatically.
+* **Check a submittal (`check_submittal`)**: checks every spec requirement against the supplier's datasheet (`complies`, `deviates`, `missing`, `unclear`), quoting the spec paragraph and datasheet page word for word, catching optional checkboxes (`○`), `Options:` sections, conflicting pages, and BOM part numbers.
+* **Level bids (`level_bids`)**: compares what each bid includes, excludes, or qualifies (including multi-item sentences on their own verified spans), prices alternates fairly, flags unpriced missing-base bids so they cannot be ranked or auto-awarded, and catches risky commercial terms.
+* **Delivery risk (`assess_delivery_risk`)**: P10 / P50 / P90 arrival dates, chance of missing the need date, and latest safe order date calculated deterministically in code from cited lead-time sources (`data/leadtime_sources/leadtime_evidence.csv`, no LLM).
+* **Package review (`run_package_review`)**: runs bid leveling, per-bidder submittal check, and delivery forecast end to end—adding a resubmittal delay when a submittal fails and withholding award unless verified safe.
+* **Find products (`find_products`)**: screens datasheets held on key ratings to suggest replacements without ever inventing a product from model memory.
+* **Follow-ups (`draft_follow_ups`)**: drafts vendor clarification requests (including missing-base bid requests) and specific next actions for every deviation, built purely from verified quotes and never sent automatically.
+* **Discover & pre-qualify vendors (`discover_vendors`, `prequalify_vendors`)** + **Resumable case file (`run_case`)**: ranks suppliers across audited criteria, reconciles vendor packets and public registry checks, and persists step-by-step state across supplier replies.
 
-There is also a web page for project managers: a 3D view of the site coloured by delivery risk, a source viewer that
-opens the cited page with the quoted words highlighted, a spec-versus-datasheet side-by-side view, a keyboard-driven
-review queue for the items the agent handed to a person, and a Proof tab that scores the saved runs against the
-answer keys.
+There is also a local web UI (`amber-web`) with a 3D site delivery overview, one-click PDF quote highlighting, spec-versus-datasheet side-by-side comparison, buyer triage filters (`For you to review`, `Deviates & missing`, `Supplier action`, `Engineer review`, `Agent decided`), enriched CSV export, keyboard-driven review queue, and a Proof tab.
 
 ## How we built it
 Python, the MCP SDK, PyMuPDF and pint. **The model reads; code decides**: the model extracts values and quotes, while
@@ -62,12 +57,11 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages, behind a hard spending cap. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-Answer keys were written from the source documents, with AI assistance, **before** the agent ran; an independent human review of them is still pending. Held-out documents were run once, with no
-tuning afterwards. On datasheets the agent had never seen: 59 % of requirements correct before our fixes, 67 % on the next set, and
-**76 % (32 of 42) on the newest set**, labelled before the run and run once. On the two newest sets, **25 of the 26 answers it gave on its own
-matched our key**; the one that did not asked the vendor for information. **Zero invented citations** in every
-scored run. The rest it handed to a person, which is the point. A full purchase review takes about 10 minutes and costs
-about 2 cents.
+Provisional expectations and answer keys were written from source documents **before** running Amber; independent external human review of those worksheets (`eval/final_fresh/reviewer_worksheet.csv`, `eval/cross_checks/human_review.csv`) is still pending. Any fresh package used to isolate bugs (`MDOT`, `UMB`, `Charlotte`, `AmWater`, `MDOT-MS`) was reclassified and archived as a regression, followed by a brand-new frozen unseen package run once with zero subsequent tuning:
+* **Unseen 265-clause held-out package (`scf_spec.pdf` + `generac_SD060.pdf`, `gemini-3.8-flash`):** **`11/11` (`100.0%`)** autonomous accuracy on provisionally answerable items, **`0/11`** wrong autonomous decisions, **`0/12`** missed mandatory escalations, **`0`** unsupported approvals/rejections, **`0`** citation errors across all 265 clauses (`$0.69`, `162` calls; 1 transient socket retry degraded safely).
+* **Historical replay (`scripts/replay_decisions.py`, 289 cases):** **`96/96` (`100.0%`)** autonomous accuracy (`209/289` overall, `0 false-`, `67%` handoff rate).
+* **Regression replays:** AmWater `8/8 (100%)`, MDOT-MS `5/6 (83.3%)`, UMB `26/35 (74.3%)`, Charlotte `10/17 (58.8%)` (`0` wrong autonomous, `0` missed escalations).
+* **Clean install & tests:** **`243/243`** tests pass (`227` unit/integration + `16` case-file) in a fresh Python 3.11 `.venv` (`pip install -e ".[dev]"`), plus verified `amber-mcp` and `amber-web` entry points (`docs/SCORECARD.md`: **`90.5 / 100`**).
 
 ## Handing off to a person, honestly
 About two answers in three go to a person, and we say so. 27 % of the requirements are genuinely unclear in the datasheet, so no

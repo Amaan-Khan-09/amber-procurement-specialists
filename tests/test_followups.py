@@ -72,3 +72,25 @@ def test_bid_draft_covers_exclusions_silence_and_risky_terms():
 def test_rejects_unknown_input():
     with pytest.raises(ValueError):
         draft_follow_ups({"tool": "something_else"})
+
+
+def test_bid_draft_includes_missing_base_price_request():
+    res_in = {
+        "tool": "level_bids",
+        "result": {"package": "Transformer", "scope": [{"id": "S2", "item": "Freight"}],
+                   "products": {"J": "Maddox MIT-PAD-101"}, "terms": {"J": []}},
+        "findings": [
+            {"id": "F-J-base", "claim": "J has no verified base price", "status": "unclear", "confidence": 0.3,
+             "citations": [], "data": {"bid": "J"}},
+            {"id": "F-J-S2", "claim": "J S2: alternate", "status": "deviates", "confidence": 0.9,
+             "citations": [cite("bid-j", 1, "Freight is $3,500 as an alternate.")],
+             "data": {"bid": "J", "scope_id": "S2", "scope_status": "alternate"}},
+        ],
+    }
+    res = draft_follow_ups(res_in, project="CSP Sacramento")
+    assert len(res.findings) == 1
+    draft = res.findings[0].data
+    assert draft["to"] == "Bidder J"
+    assert "1. Base price:" in draft["body"]
+    assert "verified base price" in draft["body"]
+    assert draft["items"] == 2

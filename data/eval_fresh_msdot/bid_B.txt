@@ -1,0 +1,9 @@
+BIDDER B — DELTA CRITICAL POWER
+SIMULATED COMMERCIAL BID DOCUMENT
+Equipment offered: 600 kW / 750 kVA Standby Generator Set Package.
+Base lump sum price: $228,000 USD.
+S1: Included in base price.
+S2: Included in base price.
+S3: Included in base price.
+S4: Factory load-bank test and certified test report is excluded (add $8,000 option).
+Lead time: 36 weeks ARO.

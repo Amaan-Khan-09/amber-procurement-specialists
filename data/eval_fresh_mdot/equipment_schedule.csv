@@ -1,0 +1,2 @@
+tag,item,qty,spec_section,standby_kw,standby_kva,power_factor,voltage,phases,wires,frequency_hz,ups_kva,bus_amps,short_circuit_ka,transformer_kva,primary_kv,need_on_site,notes
+GEN-1,Natural gas engine-generator set with 225A ATS,1,26 32 13,45,56,0.8,480Y/277,3,4,60,,,,,,2027-05-15,SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION; Standby natural gas genset and ATS

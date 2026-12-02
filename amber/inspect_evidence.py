@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import re
 
-from . import docs
+from . import checks, docs
 from .schema import Citation
 from .verify import listed_as_choice, verify
 
@@ -34,10 +34,11 @@ UNITS = {
 _NUM = r"(\d{1,3}(?:,\d{3})+|\d+(?:[.,]\d+)?)"
 _LESS = re.compile(r"(<|≤|<=|max(?:imum)?|up to|not (?:more|greater) than|±|\+/-|\+/−)\s*$", re.I)
 _MORE = re.compile(r"(>|≥|>=|min(?:imum)?|at least|not less than)\s*$", re.I)
-GENERIC = {"rating", "type", "system", "load", "full", "standby", "maximum", "minimum", "value", "count", "and", "the"}
+GENERIC = {"rating", "type", "system", "load", "full", "standby", "maximum", "minimum", "value", "count", "and", "the",
+           "factor", "level", "rate", "ratio", "number", "index"}
 
 # notations that mean the same thing in datasheets
-EQUIV = [(r"\btwo[- ]thirds?\b", "2/3"), (r"\bfour[- ]cycle\b", "4 cycle"), (r"\b(\d+)[- ](pole|cycle|wire|phase)\b", r"\1 \2"),
+EQUIV = [(r"\btwo[- ]thirds?\b", "2/3"), (r"\bfour[- ]cycle\b|\bfour[- ]stroke\b", "4 cycle"), (r"\b(\d+)[- ](pole|cycle|wire|phase)\b", r"\1 \2"),
          (r"\bthree[- ]phase\b", "3 phase"), (r"\bsingle[- ]phase\b", "1 phase"), (r"\bfour[- ]wire\b", "4 wire"),
          (r"\bpermanent[- ]magnet\b", "permanent magnet"),
          (r"\bon[- ]line\b", "online"),
@@ -108,6 +109,8 @@ _QUANTITY = {  # word in the attribute -> (must appear, must not appear in the q
     "regulation": (r"regulat", r""),
     "distortion": (r"harmonic|distortion|\bthd", r""),
     "thd": (r"harmonic|distortion|\bthd", r""),
+    "tif": (r"\btif\b|telephone\s+influence", r""),
+    "influence": (r"\btif\b|telephone\s+influence", r""),
     "speed": (r"speed|rpm", r"fan speed|piston speed"),
     "altitude": (r"altitude|elevation", r""),
 }
@@ -128,6 +131,10 @@ def same_quantity(c: dict, quote: str, context: str = "") -> bool:
             if not re.search(need, about) or (never and re.search(never, q)):
                 return False
     if "voltage_regulation" in attr and re.search(r"frequency regulat", q):
+        return False
+    if "frequency" in attr and ("regulat" in attr or "bandwidth" in attr) and re.search(r"voltage regulat", q):
+        return False
+    if "voltage" in attr and ("regulat" in attr or "bandwidth" in attr) and re.search(r"frequency regulat", q):
         return False
     return True
 
@@ -189,8 +196,14 @@ def compute_text(c: dict, quote: str, context: str = "") -> dict | None:
     if c.get("kind") != "text" or not quote:
         return None
     q = norm(quote)
-    terms = [norm(t) for t in c.get("terms") or []]
+    raw_terms = [str(t) for t in c.get("terms") or [] if str(t).strip()]
+    terms = [norm(t) for t in raw_terms]
     hit = [t for t in terms if t and re.search(rf"(?<![\w/]){re.escape(t)}(?![\w/])", q)]
+    if not _CONTRADICTS.search(quote):
+        q_sq = checks._squash(quote)
+        for raw_t, nt in zip(raw_terms, terms):
+            if nt and nt not in hit and checks._equiv_term(raw_t, quote, q_sq):
+                hit.append(nt)
     if "start" in str(c.get("attribute", "")).lower():
         hit += [t for t in terms if t in _starting(quote, context) and t not in hit]
     need_all = c.get("match", "all") == "all"
@@ -228,7 +241,10 @@ def find_terms(doc: docs.Document, c: dict, terms: list[str], others: tuple = ()
                 lines = p.text.splitlines()
                 for i, ln in enumerate(lines):
                     n = norm(ln)
-                    if not re.search(rf"(?<![\w/]){re.escape(term)}(?![\w/])", n):
+                    matched = bool(re.search(rf"(?<![\w/]){re.escape(term)}(?![\w/])", n)) or checks._equiv_term(
+                        term, ln, checks._squash(ln)
+                    )
+                    if not matched:
                         continue
                     if ln.strip()[:1] in EMPTY + FULL or re.search(r"\b(not|optional|options?|available|excluded)\b", n):
                         continue
@@ -280,20 +296,25 @@ def unit_from_heading(doc: docs.Document, c: dict, quote: str, page: int | None,
                 if cite:
                     return {"line": ln.strip(), "citation": cite.model_dump(mode="json")}
     words = _attr_words(c)
-    lines = [ln.strip() for ln in (pg.raw or pg.text).splitlines()]
     head = re.sub(r"\s+", " ", quote).strip()[:14]
-    at = next((i for i, ln in enumerate(lines) if head and head in re.sub(r"\s+", " ", ln)), None)
-    if at is None:
-        return None
-    window = " ".join(lines[max(0, at - up - 2): at]).lower()
-    if words and not any(w[:6] in window for w in words):
-        return None  # the headings above are about something else
-    for ln in reversed(lines[max(0, at - up): at]):
-        low = ln.lower()
-        if re.search(rf"(?:\(|\b|\d){u}", low, re.I) and len(ln) < 90:
-            cite = verify(doc, ln[:120], page)
-            if cite:
-                return {"line": ln, "citation": cite.model_dump(mode="json")}
+    sources = [pg.raw.splitlines()] if pg.raw else []
+    if pg.text:
+        sources.append(pg.text.splitlines())
+    for raw_lines in sources:
+        lines = [ln.strip() for ln in raw_lines]
+        at = next((i for i, ln in enumerate(lines) if head and head in re.sub(r"\s+", " ", ln)), None)
+        if at is None:
+            continue
+        window = " ".join(lines[max(0, at - up - 2): at]).lower()
+        if words and not any(w[:6] in window for w in words):
+            continue  # the headings above are about something else
+        for ln in reversed(lines[max(0, at - up): at]):
+            clean_ln = re.sub(r"\s+", " ", ln).strip()
+            low = clean_ln.lower()
+            if re.search(rf"(?:\(|\b|/|\d){u}", low, re.I) and len(clean_ln) < 120:
+                cite = verify(doc, clean_ln[:120], page)
+                if cite:
+                    return {"line": clean_ln, "citation": cite.model_dump(mode="json")}
     return None
 
 

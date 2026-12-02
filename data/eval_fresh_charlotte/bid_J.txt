@@ -1,0 +1,10 @@
+SIMULATED VENDOR BID J (NOT A REAL COMMERCIAL QUOTE)
+Bidder: Bidder J (Carolina Standby Co.)
+Offered Equipment: Kohler KD1500 (GMKD1500), 1500 kW / 1875 kVA.
+Price: Base lump sum pricing to be confirmed after engineering coordination.
+Lead time: 40 weeks ARO.
+Commercial Scope Matrix:
+S1 Generator set: included.
+S2 Enclosure & tank: qualified (requires final wind-load approval).
+S3 Batteries & charger: excluded.
+S4 Factory load-bank test: included.

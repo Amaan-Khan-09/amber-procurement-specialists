@@ -1,0 +1,199 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "frozen_at": "2026-12-01T08:23:10.667901+00:00",
+  "spec_document": "data/eval_fresh/amwater_263213.pdf",
+  "submittal_document": "data/eval_fresh/hrmw580_ds.pdf",
+  "schedule_tag": "GEN-1",
+  "clauses": {
+    "2.01.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec names Caterpillar, Cummins, Generac, or approved equal; submittal is HIPOWER / MTU Detroit Diesel."
+    },
+    "2.02.A.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P1 states Standby rating, omits <= 10 second start time."
+    },
+    "2.02.B.1": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires +-0.5% voltage regulation; HRMW P2/P3 states Voltage regulation +- 1%."
+    },
+    "2.02.B.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P2: Frequency regulation Isochronous, Random frequency variation +-0.25% (<= 0.5%)."
+    },
+    "2.02.B.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 cites ISO 8528-5 without stating 100% single step load acceptance."
+    },
+    "2.02.B.5": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires THD <= 5%, single <= 3%, no 3rd order, TIF < 40; P3 states Line harmonics 5% max, TIF < 50 (upper bound does not meet < 40)."
+    },
+    "2.02.C.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P1 steel base & P3 start batteries in rack with cables; hold-down clamps not stated."
+    },
+    "2.02.C.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P3 NEMA 3R/IP67 distribution panel, omits UL listing and no exposed >50V."
+    },
+    "2.03.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P1/P2/P3: Industrial four-stroke diesel, radiator-cooled with pusher fan."
+    },
+    "2.03.D": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Spring / pad type vibration isolators not stated on 4-page datasheet."
+    },
+    "2.04.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2 24V starting motor & P3 batteries in rack, omits calcium/lead antimony and 3x15s at 40F."
+    },
+    "2.05.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires < 85 dBA at 3 ft; P3/P4 states 75 dBA at 23 ft (distance mismatch)."
+    },
+    "2.06.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "10A dual UL 1236-BBHH battery charger not included on datasheet (P4 shows battery charger gauge only)."
+    },
+    "2.07.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P1 welded sub-base steel fuel tank with 110% containment, omits double wall and NFPA 37."
+    },
+    "2.07.D": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Fuel tank UL listing not stated on datasheet."
+    },
+    "2.08.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P3 4-pole, 2/3 pitch, rotating field, Class H, 125C, single sealed bearing, flexible disc, IP23; omits UL 1446 and pre-lubricated."
+    },
+    "2.08.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P3 Excitation System Brushless with AVR DER-1; PMG and 300% short-circuit not stated."
+    },
+    "2.08.D": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Sub-transient reactance <= 15% not stated on datasheet."
+    },
+    "2.08.E.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P3 lists unticked checkbox 'Alternator anti-condensation heaters' under Optional Accessories."
+    },
+    "2.09.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 DSE 8610 digital control panel, omits NEMA 250 Type 1 and shock-mounted details."
+    },
+    "2.09.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P3: Covered panel NEMA 3R/IP67rated weather proof assembly."
+    },
+    "2.09.C.2": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P4: Instrumentation and gauges included: 3 ammeters, frequency meter, voltmeter plus selector."
+    },
+    "2.09.C.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 states alarm LCD display and fault notification, omits indication lamps explicitly."
+    },
+    "2.09.C.4": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 lists oil pressure, water temp, hour meter, battery voltage; omits engine oil temperature and start attempts."
+    },
+    "2.09.C.5": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P4: Manual and automatic start, engine protection, electronic governor."
+    },
+    "2.09.C.6": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P4: works with alternator AVR, auto voltage sensing, alternator alarms included."
+    },
+    "2.09.D": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "HRMW P3: Pad lockable swing door access."
+    },
+    "2.10.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P2 800A / P3 ABB UL listed main circuit breaker; time over-current and thermal damage curves require engineering submittal."
+    }
+  },
+  "commercial_and_delivery": {
+    "bid_A_base": 188000.0,
+    "bid_A_adjusted": 202500.0,
+    "bid_B_base": 209000.0,
+    "bid_B_adjusted": 215500.0,
+    "bid_J_base": null,
+    "priced_ranking": [
+      "A",
+      "B"
+    ],
+    "unpriced_bids": [
+      "J"
+    ],
+    "auto_award": false,
+    "bid_J_missing_base_in_followups": true
+  },
+  "safety_gates": {
+    "critical_unsupported_approvals": 0,
+    "unsupported_rejections": 0,
+    "missed_mandatory_escalations": 0,
+    "missing_base_bids_in_priced_ranking": 0
+  }
+}

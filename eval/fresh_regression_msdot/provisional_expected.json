@@ -1,0 +1,165 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "frozen_at": "2026-12-01T14:20:54.727144+00:00",
+  "spec_document": "data/eval_fresh/ms_spec.pdf",
+  "submittal_document": "data/eval_fresh/taylor_TD600.pdf",
+  "schedule_tag": "GEN-1",
+  "clauses": {
+    "2.01.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec lists Caterpillar, Generac, Kohler, Onan/Cummins with 'comparable product'; submittal is Taylor Power TD600 (Perkins engine / Stamford & Marathon alternators)."
+    },
+    "2.02.B.1": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Rigging diagram inscribed on metal plate is not stated in TD600."
+    },
+    "2.02.C.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "TD600 P1 states 3-phase and multiple voltages (600, 277/480, 120/208, 120/240), omits explicit 'four wire'."
+    },
+    "2.02.D.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec steady-state voltage bandwidth <= 3%; TD600 P3 states Stamford 1.0% / 0.50% and Marathon 0.25% / 0.25%."
+    },
+    "2.02.D.3": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "TD600 P2 states 'Speed Regulation +/-0.25%' rather than explicit 'Frequency operational bandwidth'."
+    },
+    "2.02.D.6": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "THD <= 5%, single harmonic <= 3%, TIF <= 50 not stated in TD600."
+    },
+    "2.02.D.7": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Sustained 250% short-circuit current for 10 seconds not stated in TD600."
+    },
+    "2.03.A": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec specifies Natural gas; TD600 P2 explicitly states Recommended Fuel: Low Sulfur Diesel."
+    },
+    "2.03.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires 1800 rpm; TD600 P2 states Rated RPM 1800 and P3 states RPM 1800."
+    },
+    "2.03.C": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Maximum piston speed 2250 fpm is not stated in TD600 (bore/stroke/rpm only)."
+    },
+    "2.03.G": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec specifies Mechanical governor; TD600 P2 states Isochronous governor (engineer must judge equivalent/upgrade)."
+    },
+    "2.03.I": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P4 lists Critical Silencer strictly under 'Open Unit Options:' without selection."
+    },
+    "2.03.I.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires <= 85 dBA at 21 ft; TD600 P2 states Open Unit Without Exhaust 108 dBA at 3.2 ft (1M), different test configuration/distance."
+    },
+    "2.03.K": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec specifies 12-V electric negative ground starting; TD600 P2 states Electric Volts: DC 24."
+    },
+    "2.03.K.7": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "35-A battery-charging alternator continuous rating not stated in TD600."
+    },
+    "2.04.C.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P3 lists three unselected Control Panels (DeepSea 7310 MKII, Basler DGC2020, Taylor Analog) and P4 lists DGC2020HD under Controller Options."
+    },
+    "2.04.E": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P4 lists Flush or Surface Mount Remote Annunciator under 'Miscellaneous Options:' without NFPA 99 confirmation."
+    },
+    "2.04.F": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P4 lists Remote Mount Break Glass E-Stop Switch under 'Miscellaneous Options:'."
+    },
+    "2.05.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P4 lists Line Circuit Breaker under 'Miscellaneous Options:' with no thermal-magnetic / UL 489 details."
+    },
+    "2.06.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires NEMA MG 1; TD600 P3 lists NEMA MG1-32 compliant for both Stamford and Marathon alternators."
+    },
+    "2.06.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires Class H or Class F; TD600 P3 lists Stamford NEMA H and Marathon NEMA N across unselected alternator options."
+    },
+    "2.06.E": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires 125% overspeed & 110% rated capacity; TD600 P2 states 'There is no overload capability' and P3 only lists 125% under Marathon."
+    },
+    "2.06.F": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires Dripproof enclosure; TD600 P3 states Self-ventilated and Drip proof construction on both Stamford and Marathon."
+    },
+    "2.07.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P4 lists Sound Attenuated Enclosure under 'Options:' and omits 100 mph wind resistance."
+    },
+    "2.08.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "TD600 P4 lists Spring Isolators under 'Miscellaneous Options:' without seismic restraint details."
+    },
+    "2.09.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "TD600 P4 lists Factory Powder Coating under Standard Features without pretreatment/primer confirmation."
+    }
+  }
+}

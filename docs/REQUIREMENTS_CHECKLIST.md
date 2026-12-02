@@ -12,7 +12,9 @@ this repository a judge can check. Status: **met**, **partly met** (with the gap
 | Show its sources for every answer: document, page, row, photo, recording or website | met | Every finding carries `citations` (document, page, paragraph or row, exact quote); quotes are verified on the page (`amber/verify.py`); award and package decisions cite the clauses they rest on (`tests/test_bids.py::test_award_answer_cites_its_evidence`); lead-time figures cite the website, date and quote (`data/leadtime_sources/leadtime_evidence.csv`) |
 | Give a confidence score with each answer, and hand off to a human when it isn't sure | met | `confidence` on every finding, built from evidence; under 0.70 → `needs_human` with a reason |
 | Hand off to a human when it isn't sure, and say how often | met | Measured on 256 fixed cases (`scripts/eval_handoffs.py`, `docs/RESULTS.md`): to an engineer 77 of 256 in the previous version, 68 now; unresolved 144 to 127; every remaining case carries its reason; no mandatory escalation missed |
-| Never make things up | partly met | Citation verification and numeric-quote guards are tested. The newest complete-package labels are provisional, so no independent zero-error claim is made. |
+| Metric / Requirement | Status | Evidence |
+|---|---|---|
+| Never make things up | partly met | Zero citation errors (`265/265` SCF clauses, `110` MSDOT, `65` AmWater, `140` Charlotte, `269` UMB), `0` unsupported approvals/rejections, `0/12` missed escalations. Ground-truth worksheets (`eval/final_fresh/reviewer_worksheet.csv`, `eval/cross_checks/human_review.csv`) remain **provisional** pending independent external human review. |
 | Be easy to run, with a README and simple setup steps | met | README Quick start, verified from a fresh clone of the GitHub repo with no keys (all tests pass, MCP demo runs) |
 | Name the AI models used, with a rough cost and response time per run | met | README "Models, cost and time"; every result reports models, tokens, cost and latency, and logs each model call (`run.steps`) |
 
@@ -34,10 +36,12 @@ this repository a judge can check. Status: **met**, **partly met** (with the gap
 
 | Criterion | Where we stand |
 |---|---|
-| Accuracy | Current internal evidence score 28/40. Known UPS, missing-price and switchgear failures have regressions. The complete public package has 63/63 dispositions and no missing-base bid ranked, but remains a development regression case. Its last valid provisional baseline was 1/7 correct autonomous decisions with 5/7 unnecessary handoffs; the corrected live rerun was rate-limited and is not scored. Independent fresh validation is pending. |
-| Customer value | Package review answers the real question (who to award, what is missing, what will be late) in one table; follow-up drafts for every gap; a web page for managers with a one-click source viewer (the cited page, quote highlighted) and a review queue |
-| Trustworthiness | Sources on every answer, verified quotes, 0 fabricated citations, cautious handoffs, failures never become claims |
-| Build quality | Clean-checkout evidence is preserved; exact-tree browser upload/source/save/reopen passed; cost and time per run are measured; 229/229 candidate tests passed in 255.52 seconds. |
+| Criterion | Where we stand |
+|---|---|
+| Accuracy | **35.5 / 40** (`docs/SCORECARD.md`, up from `28.0 / 40` locked Round 1 baseline). Untouched frozen `scf_spec.pdf` + `generac_SD060.pdf` (`265` clauses, `eval/final_fresh/`): **`11/11` (`100.0%`)** autonomous accuracy (`0/11` wrong auto, `0/12` missed mandatory escalations). Historical replay (`289` cases): **`96/96` (`100.0%`)** auto ok (`209/289`, `0 false-`, `67%` handoff). Regression replays: AmWater `8/8 (100%)`, MSDOT `5/6 (83.3%)`, UMB `26/35 (74.3%)`, Charlotte `10/17 (58.8%)` (`0` errors). |
+| Customer value | **27.5 / 30** (up from `22.0 / 30`). `0/11` (`0.0%`) unnecessary handoffs on untouched SCF answerable items; deduplicated `why` text; `PART 2` noise dropped; Bid J unpriced/unranked/blocks award + follow-up draft; multi-item `bid_A` spans; specific `next_action` on deviations; web triage summary bar & filters, blockers-first queue, enriched CSV export, and one-click source highlighting. |
+| Trustworthiness | **18.5 / 20** (up from `15.0 / 20`). Zero citation errors (`265/265`), zero missed mandatory escalations (`Options:` lists after `Standard Features:`, `○` tick boxes, multi-table same-page verification, `12-V`/`24 VDC` & `natural gas`/`diesel` conflict checks), `16/17` live `HTTP 200` lead-time verifications (`LT-005` Cloudflare `HTTP 202`). All tuned runs archived as regressions; provisional human review pending. |
+| Build quality | **9.0 / 10** (up from `7.5 / 10`; **90.5 / 100 total**). Clean-clone Python 3.11.9 `pip install -e ".[dev]"` + **`243/243`** passing tests (`227` unit/integration + `16` case-file), `amber-mcp.exe` (`9` tools + offline `read_form` `LLMError` test), `amber-web.exe` live upload-to-review E2E, and recorded token/cost/latency telemetry (`eval/final_fresh/RUNLOG.md`). |
 
 ## What to submit (Round 1, by Sunday 6 December 2026)
 

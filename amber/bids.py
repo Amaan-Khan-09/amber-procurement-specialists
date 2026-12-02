@@ -48,7 +48,7 @@ How to decide:
   is "alternate" (even if the exclusions list also mentions it), with that price.
 - "excluded" is for items the bid says are not provided / by others, with no price offered.
 Rules:
-- "quote": copy 4-25 words EXACTLY from the bid that support the status (omit only for silent).
+- "quote": copy 4-40 words EXACTLY from the Bid text (NEVER copy words from Scope items) that support the status (omit only for silent). When one sentence covers multiple scope items (e.g. "The base total includes A, B, and C"), use "..." to join the commitment phrase with that item's exact words in the bid, e.g. "The base total includes ... five-year transformer warranty".
 - For alternate: give "alt_amount" and "alt_basis" ("per_unit" or "total") as written in the bid.
 - "base_total": the bid's total base price (number) with its quote.
 - If no base total is explicitly quoted, return null for base_total and base_quote. Never use zero for a missing price.
@@ -104,6 +104,74 @@ def _basis(basis, quote="") -> str:
     return "lump_sum"
 
 
+_STATUS_NOISE = STOP | {"included", "include", "includes", "excluded", "exclude", "excludes", "base", "price", "total", "others"}
+_INC_VERB = re.compile(r"\b(?:base\s+(?:total|price|bid)\s+includes?|includes?|included|furnish(?:es|ed)?|provid(?:es?|ed)|covered)\b", re.I)
+_EXC_VERB = re.compile(r"\b(?:exclud(?:e|es|ed)|not\s+included|by\s+others|does\s+not\s+include)\b", re.I)
+_MIXED_RISK = re.compile(r"\b(?:optional|alternate|add(?:itional)?\s+price)\b", re.I)
+
+
+def _resolve_multi_item_quote(bid: docs.Document, scope_item: str, raw_quote: str | None, status: str) -> dict | None:
+    """When one bid sentence lists several scope items ('The base total includes A, B, and C'), match each
+    item to its own exact span and verify '<commitment prefix> ... <item span>' on the page."""
+    if status not in ("included", "excluded"):
+        return None
+    want_tokens = {w for w in re.findall(r"[a-z0-9]+", f"{scope_item} {raw_quote or ''}".lower())
+                   if w not in _STATUS_NOISE and len(w) >= 3}
+    scope_tokens = {w for w in re.findall(r"[a-z0-9]+", scope_item.lower())
+                    if w not in _STATUS_NOISE and len(w) >= 3}
+    if not scope_tokens:
+        return None
+    for pg in bid.pages:
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", pg.text):
+            s = sent.strip()
+            if len(s) < 12 or _MIXED_RISK.search(s):
+                continue
+            has_inc, has_exc = bool(_INC_VERB.search(s)), bool(_EXC_VERB.search(s))
+            if has_inc and has_exc:
+                continue  # mixed-polarity sentence: never guess which clause governs
+            m_verb = _INC_VERB.search(s) if status == "included" and has_inc else (_EXC_VERB.search(s) if status == "excluded" and has_exc else None)
+            if not m_verb:
+                continue
+            prefix = s[:m_verb.end()].strip()
+            rest = s[m_verb.end():].strip(" .:")
+            clauses = [c.strip(" .;") for c in re.split(r"\s*,\s*(?:and\s+)?|\s+\band\b\s+", rest) if c.strip(" .;")]
+            if not clauses:
+                continue
+            # Also allow adjacent merged phrases like "field installation, termination, commissioning"
+            scored = []
+            for idx, cl in enumerate(clauses):
+                cl_toks = {w for w in re.findall(r"[a-z0-9]+", cl.lower()) if w not in _STATUS_NOISE and len(w) >= 3}
+                hits = len(scope_tokens & cl_toks)
+                if hits:
+                    scored.append((hits, idx, cl))
+            if not scored:
+                continue
+            scored.sort(key=lambda x: (-x[0], x[1]))
+            best_hits, best_idx, best_span = scored[0]
+            # Merge contiguous clauses that all belong to the same multi-part scope item (e.g. "field installation, termination, commissioning")
+            lo = hi = best_idx
+            while hi + 1 < len(clauses):
+                nxt_toks = {w for w in re.findall(r"[a-z0-9]+", clauses[hi + 1].lower()) if w not in _STATUS_NOISE and len(w) >= 3}
+                if len(scope_tokens & nxt_toks) >= 1 and len(want_tokens & nxt_toks) >= 1:
+                    hi += 1
+                else:
+                    break
+            if hi > lo:
+                start_pos = rest.find(clauses[lo])
+                end_pos = rest.find(clauses[hi], start_pos) + len(clauses[hi])
+                best_span = rest[start_pos:end_pos].strip(" .,;")
+                merged_toks = {w for w in re.findall(r"[a-z0-9]+", best_span.lower()) if w not in _STATUS_NOISE and len(w) >= 3}
+                best_hits = len(scope_tokens & merged_toks)
+            min_need = 2 if len(scope_tokens) >= 2 else 1
+            if best_hits < min_need:
+                continue
+            cand = f"{prefix} {best_span}" if lo == 0 and s[m_verb.end():].lstrip().startswith(best_span) else f"{prefix} ... {best_span}"
+            cite = verify(bid, cand, pg.number)
+            if cite:
+                return cite.model_dump()
+    return None
+
+
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
@@ -127,6 +195,8 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
         i = items.setdefault(s["id"], {"scope_id": s["id"], "status": "silent"})
         i["status"] = str(i.get("status", "silent")).lower()
         i["citation"] = _cite(bid, i.get("quote")) if i["status"] != "silent" else None
+        if i["status"] != "silent" and i["citation"] is None:
+            i["citation"] = _resolve_multi_item_quote(bid, s["item"], i.get("quote"), i["status"])
         if i["status"] != "silent" and i["citation"] is None:
             i["status_reported"], i["status"] = i["status"], "unclear"
             i["why"] = "the quote given for this status is not in the bid"
@@ -313,7 +383,13 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
             except (ValueError, KeyError, OSError):
                 pass
     steps_before = len(llm.meter.steps)
-    form = read_form(llm, form_doc)
+    try:
+        form = read_form(llm, form_doc)
+    except LLMError as e:
+        raise LLMError(
+            f"Could not read bid form {form_doc.doc_id}: {e}. "
+            "Check your API key, network access, or provider quota and retry."
+        ) from e
     bids, unread = {}, {}
     for k, d in bid_docs.items():
         try:

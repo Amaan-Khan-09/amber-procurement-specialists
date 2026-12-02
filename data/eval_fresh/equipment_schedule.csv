@@ -1,0 +1,2 @@
+tag,item,qty,spec_section,standby_kw,standby_kva,power_factor,voltage,phases,wires,frequency_hz,ups_kva,bus_amps,short_circuit_ka,transformer_kva,primary_kv,need_on_site,notes
+GEN-1,Standby diesel generator set 900 kW,1,26 32 00,900,1125,0.8,480Y/277,3,4,60,,,,,,2027-07-01,Southcentral Foundation Section 26 32 00 fresh eval

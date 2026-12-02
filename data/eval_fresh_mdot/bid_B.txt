@@ -1,0 +1,18 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Bidder: Bidder B (Delta Power Equipment)
+Quote Reference: Q-2026-45NG (SIMULATED BID)
+Equipment Offered: Cummins C45 N6 Natural Gas Generator Set & OTEC 225 A ATS
+
+Base Lump Sum Price: $43,800 USD
+
+Scope & Pricing Schedule:
+S1 Packaged 45 kW natural gas standby generator set is included in base bid.
+S2 Critical-grade exhaust silencer, flex exhaust connector, and insulated wall thimble are included in base bid.
+S3 225 A automatic transfer switch is included in base bid.
+S4 5-year extended manufacturer warranty is included in base bid.
+S5 Factory production test, site start-up, commissioning, and owner training: included in base bid.
+
+Commercial Terms & Delivery:
+Lead time: 26-32 weeks ARO.
+Pricing validity: 45 days.
+Payment terms: 30% deposit at PO, 70% prior to shipment.

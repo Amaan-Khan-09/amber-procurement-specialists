@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_run",
+  "frozen_at": "2026-12-01T14:38:01.011303+00:00",
+  "label_status": "provisional (awaiting independent human reviewer)",
+  "spec": {
+    "path": "data/eval_fresh/scf_spec.pdf",
+    "source_url": "https://www.southcentralfoundation.com/wp-content/uploads/2024/09/ITB24-1135-VNPCC-26-32-00-PACKAGED-ENGINE-GENERATOR-SYSTEMS.pdf",
+    "sha256": "303de9f27e4439bb15b19f7993bd262ce6d3ccbcb7e3fae17670159a53f825d7",
+    "pages": 16,
+    "part2_clauses": 265
+  },
+  "submittal": {
+    "path": "data/eval_fresh/generac_SD060.pdf",
+    "source_url": "https://www.generac.com/globalassets/products/business/stationary-generators/diesel-industrial-generators/sd060-4.5l-60kw-diesel-generator-spec-sheet.pdf",
+    "sha256": "5ddae58a61d197c15f37b7d4eb11e708b02cedb3f8d1a8a12726a98998789cb3",
+    "pages": 6
+  },
+  "commercial_and_schedule": [
+    "data/eval_fresh/equipment_schedule.csv",
+    "data/eval_fresh/po_status.csv",
+    "data/eval_fresh/bid_form.txt",
+    "data/eval_fresh/bid_A.txt",
+    "data/eval_fresh/bid_B.txt",
+    "data/eval_fresh/bid_J.txt",
+    "data/leadtime_sources/leadtime_evidence.csv"
+  ]
+}

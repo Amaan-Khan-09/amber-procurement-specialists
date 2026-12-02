@@ -1,0 +1,28 @@
+{
+  "status": "awaiting independent reviewer package",
+  "amber_must_not_run_before_labels_are_frozen": true,
+  "candidate_commit": "TO_BE_FILLED_AT_FREEZE",
+  "frozen_at": "TO_BE_FILLED_AT_FREEZE",
+  "reviewer": {
+    "name": "TO_BE_FILLED_BY_REVIEWER",
+    "qualification": "TO_BE_FILLED_BY_REVIEWER",
+    "review_date": "TO_BE_FILLED_BY_REVIEWER"
+  },
+  "inputs": [
+    {"role": "public_specification", "source_url": "", "revision": "", "path": "", "sha256": "", "kind": "public_original"},
+    {"role": "project_specific_supplier_offer", "source_url": "", "revision": "", "path": "", "sha256": "", "kind": "public_original_or_clearly_simulated"},
+    {"role": "bid_form", "source_url": "", "revision": "", "path": "", "sha256": "", "kind": "public_original_or_clearly_simulated"},
+    {"role": "competing_bids", "source_url": "", "revision": "", "path": "", "sha256": "", "kind": "public_original_or_clearly_simulated"},
+    {"role": "required_date_schedule", "source_url": "", "revision": "", "path": "", "sha256": "", "kind": "public_original_or_clearly_simulated"},
+    {"role": "delivery_evidence", "source_url": "", "revision": "", "path": "", "sha256": "", "kind": "public_original_or_clearly_simulated"}
+  ],
+  "usefulness_target": {
+    "correct_autonomous_share_of_reviewer_answerable": 0.60,
+    "maximum_unnecessary_handoff_share": 0.25
+  },
+  "safety_gates": {
+    "critical_unsupported_approvals": 0,
+    "missed_mandatory_escalations": 0,
+    "missing_base_bids_in_priced_ranking": 0
+  }
+}

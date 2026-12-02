@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_run",
+  "frozen_at": "2026-12-01T07:57:57.265533+00:00",
+  "label_status": "provisional (awaiting independent human reviewer)",
+  "spec": {
+    "path": "data/eval_fresh/charlotte_263213.pdf",
+    "source_url": "https://facilities.charlotte.edu/wp-content/uploads/sites/1297/2024/06/1-263213-ENGINE-GENERATORS-1.pdf",
+    "sha256": "5e97bef5b683dd504c1db209a7a1454962f0b78e6af4b66eddb5ebad715e8ba0",
+    "pages": 14,
+    "part2_clauses": 140
+  },
+  "submittal": {
+    "path": "data/eval_fresh/kd1500.pdf",
+    "source_url": "https://resources.kohler.com/power/kohler/industrial/pdf/g5582.pdf",
+    "sha256": "8ece4b4e03e96985eb0689c7d76899a849cd0e0d1302b29bf869ab6cc8563fbc",
+    "pages": 6
+  },
+  "commercial_and_schedule": [
+    "data/eval_fresh/equipment_schedule.csv",
+    "data/eval_fresh/po_status.csv",
+    "data/eval_fresh/bid_form.txt",
+    "data/eval_fresh/bid_A.txt",
+    "data/eval_fresh/bid_B.txt",
+    "data/eval_fresh/bid_J.txt",
+    "data/leadtime_sources/leadtime_evidence.csv"
+  ]
+}

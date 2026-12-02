@@ -19,7 +19,7 @@ import re
 import time
 from pathlib import Path
 
-from . import checks, docs, retrieve, spec
+from . import checks, docs, inspect_evidence, retrieve, spec
 from .llm import LLM, LLMError
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 from .verify import MATCH_TRUST, listed_as_choice, reads_as_one, verify
@@ -38,7 +38,7 @@ Rules:
 - "quote": copy 6-30 consecutive words EXACTLY from the clause text (same spelling and punctuation). Never put schedule values into the quote.
 - Split each requirement into "conditions", each checking ONE attribute:
   - numeric: {"cid","attribute","kind":"numeric","op":">=|<=|==|between","value"|"min"+"max","unit","source":"clause|schedule","schedule_field":"<column if source is schedule>"}
-    units like kW, kVA, V, A, Hz, rpm, gph, °F, °C, %, h, hp, ft, W.
+    units like kW, kVA, V, A, Hz, rpm, gph, °F, °C, %, h, hp, ft, W (use "" for dimensionless factors such as power factor, TIF, pH).
   - text: {"cid","attribute","kind":"text","terms":[...],"match":"any|all"} where terms are 1-3 short words a supplier would print (e.g. "brushless", "electronic", "class h"). Use "any" for alternatives (e.g. ["8 cylinder","12 cylinder","16 cylinder"] or ["class f","class h"] for "Class F or better").
 - Direction of op: capabilities and ratings the product must reach (kW, kVA, motor-starting kVA, max ambient it can run in, tank hours, short-circuit rating) use ">="; limits it must stay under (fuel consumption, THD, voltage dip, regulation band, rpm, noise) use "<=". Fixed characteristics (voltage, phases, Hz, pole count) use "==" or text terms.
 - Where the clause says "as scheduled"/"scheduled on the drawings", take the value from the schedule row and set source "schedule".
@@ -52,7 +52,7 @@ Rules:
 - Report only what the excerpts state. If a condition is not addressed, set "stated": false.
 - "quote": copy 3-20 consecutive words EXACTLY from one excerpt (same spelling, numbers and units), containing the value.
 - "page": the page number of the excerpt the quote is from.
-- "values": every option the submittal offers for that attribute, as printed (e.g. several voltages or radiator ratings).
+- "values": every option the submittal offers for that attribute, as printed (e.g. several voltages, radiator ratings, or key matching phrases like "Brushless", "Isochronous", "Class H").
 - "unit": the unit of the values as printed. Each value is ONE number in that unit. If the submittal prints two units side by side (e.g. "L/hr (gph): 528.3 (139.6)"), report the number in the condition's unit (139.6 with unit "gph").
 - Checkbox lists (❑, ☐) mark OPTIONAL accessories: an unticked option is not "stated" as supplied; say so in "note".
 - "selected": true only if the submittal clearly marks which option is supplied for this project, otherwise null.
@@ -94,7 +94,7 @@ def _schedule_citation(cond: dict, row: dict, schedule_id: str) -> Citation | No
 
 
 REQ_CACHE = Path(os.getenv("AMBER_REQ_CACHE", Path(__file__).resolve().parents[1] / "data" / "requirements"))
-REQ_SCHEMA_VERSION = 2
+REQ_SCHEMA_VERSION = 3
 
 
 def _req_cache_file(spec_doc: docs.Document, row: dict, checklist) -> Path:
@@ -255,10 +255,12 @@ def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
         if not wanted.search(quote):
             return f"the quote does not establish the required operating condition at {value}{unit} {noun}".strip()
     if op in (">=", ">", "==") and re.search(r"\bup to\s*\d", quote, re.I) and re.search(
-            r"efficien|power.factor|runtime|duration|autonomy|backup", attr):
+            r"efficien|power.factor|runtime|duration|autonomy|backup|short[._ -]?circuit", attr):
         return "'up to' states a best case, not a guaranteed minimum at the required operating condition"
-    if re.search(r"(?:at_(?:100|full)pct(?:_load)?|(?:at_)?full_load)", attr) and not re.search(r"100\s*%|full[ -]load", quote, re.I):
-        return "the quoted value does not identify the required full-load operating condition"
+    if re.search(r"(?:at_(?:100|full)pct(?:_load)?|(?:at_)?full_load)", attr):
+        full_pat = r"100\s*%|full[ -]load|no[ -]load\s+to\s+full[ -]load|steady[- ]state" if re.search(r"regulat|bandwidth", attr) else r"100\s*%|full[ -]load"
+        if not re.search(full_pat, quote, re.I):
+            return "the quoted value does not identify the required full-load operating condition"
     return None
 
 
@@ -528,18 +530,21 @@ def _grounded(values: list, quote: str) -> bool:
 
 
 _GENERIC = {"the", "and", "for", "with", "load", "full", "rated", "rating", "voltage", "type", "value", "set", "sets",
-             "generator", "engine", "system", "standby", "max", "min", "maximum", "minimum", "shall", "must", "per", "from"}
+             "generator", "engine", "system", "standby", "max", "min", "maximum", "minimum", "shall", "must", "per", "from",
+             "steady", "state", "operational", "nominal", "limit", "band", "total", "line", "neutral", "output"}
 
 
 def _attr_words(c: dict) -> set[str]:
-    words = re.findall(r"[a-z]{3,}", str(c.get("attribute", "")).lower().replace("_", " "))
-    return {w for w in words if w not in _GENERIC}
+    words = set(re.findall(r"[a-z]{3,}", str(c.get("attribute", "")).lower().replace("_", " "))) - _GENERIC
+    if "bandwidth" in words:
+        words.add("regulation")
+    return words
 
 
 def _flag_shared_evidence(reqs: list[dict], offers: dict[str, dict]) -> None:
     """One line of a datasheet cannot be the evidence for two different requirements with the same value
     (seen: 'Voltage regulation ... +/-0.25%' offered both as voltage regulation and as THD). When that happens, the
-    condition whose own attribute words appear in the quote keeps it; the others are marked for a person."""
+    condition(s) whose own attribute words appear in the quote keep it; unrelated attributes go to a person."""
     owner = {c["cid"]: (r["req_id"], c) for r in reqs for c in r["conditions"]}
     groups: dict[tuple, list[str]] = {}
     for cid, o in offers.items():
@@ -554,27 +559,39 @@ def _flag_shared_evidence(reqs: list[dict], offers: dict[str, dict]) -> None:
         score = {c: sum(w in quote for w in _attr_words(owner[c][1])) for c in cids}
         best = max(score.values())
         winners = [c for c in cids if score[c] == best] if best > 0 else []
-        keep = winners[0] if len(winners) == 1 else None
+        keep_set: set[str] = set()
+        if len(winners) == 1:
+            keep_set = {winners[0]}
+        elif len(winners) > 1:
+            # Two spec clauses asking for the same physical attribute/unit (e.g. engine_speed in rpm)
+            # legitimately share the same datasheet spec line.
+            first_c = owner[winners[0]][1]
+            first_kind = first_c.get("kind", "numeric")
+            first_unit = (first_c.get("unit") or "").strip().lower()
+            first_words = _attr_words(first_c)
+            if all(owner[c][1].get("kind", "numeric") == first_kind
+                   and (owner[c][1].get("unit") or "").strip().lower() == first_unit
+                   and bool(_attr_words(owner[c][1]) & first_words)
+                   for c in winners):
+                keep_set = set(winners)
         for c in cids:
-            if c != keep:
+            if c not in keep_set:
                 others = ", ".join(owner[x][0] for x in cids if x != c)
                 offers[c] = dict(offers[c], shared_with=others)
 
 
 def _mentioned(doc: docs.Document, c: dict) -> dict | None:
-    """Pages where the condition's distinctive words (4+ letters, not generic) occur. Used to double-check a
+    """Pages where the condition's distinctive words or domain aliases occur. Used to double-check a
     'not stated' answer against the whole document instead of the few passages the model read."""
-    words = set(_attr_words(c))
-    for t in c.get("terms") or []:
-        words |= {w for w in re.findall(r"[a-z]{4,}", str(t).lower()) if w not in _GENERIC}
-    words = {w for w in words if len(w) >= 4}
+    words = _condition_words(c)
     if not words:
         return None
     hits: dict[str, list[int]] = {}
     for p in doc.pages:
         low = p.text.lower()
         for w in words:
-            if re.search(rf"\b{re.escape(w)}", low):
+            pat = rf"\b{re.escape(w)}\b" if len(w) <= 3 else rf"\b{re.escape(w)}"
+            if re.search(pat, low):
                 hits.setdefault(w, []).append(p.number)
     if not hits:
         return None
@@ -595,11 +612,189 @@ def _partial_terms(c: dict, evidence: str) -> tuple[list[str], list[str]] | None
     return (got, [t for t in terms if t not in got]) if 0 < len(got) < len(terms) else None
 
 
+_MENTION_STOP = _GENERIC | {
+    "shall", "must", "will", "should", "provide", "furnish", "install", "comply", "complying", "meet", "exceed",
+    "within", "above", "below", "each", "both", "more", "less", "than", "with", "into", "onto", "that", "this",
+    "these", "those", "have", "been", "such", "only", "when", "where", "other", "others", "applicable", "required",
+    "requirement", "requirements", "minimum", "maximum", "operating", "operation", "normal", "standard", "standards",
+    "manufacturer", "transformer", "transformers", "equipment", "device", "devices", "assembly", "design", "fabricate",
+    "withstand", "direction", "static", "listed", "including", "included", "include", "using", "used", "arranged",
+    "following", "follows", "equal", "approved", "complete", "continuous", "rated", "type", "class",
+}
+_MENTION_ALIASES = {
+    "fuse": ("fuse", "fuses", "bayonet", "isolation"),
+    "fuses": ("fuse", "fuses", "bayonet", "isolation"),
+    "gage": ("gage", "gages", "gauge", "gauges"),
+    "gages": ("gage", "gages", "gauge", "gauges"),
+    "gauge": ("gage", "gages", "gauge", "gauges"),
+    "gauges": ("gage", "gages", "gauge", "gauges"),
+    "thermometer": ("thermometer", "temperature"),
+    "prv": ("prv", "relief"),
+    "relief": ("relief", "prv"),
+    "anchorage": ("anchorage", "anchor", "anchors", "mounting"),
+    "voltmeter": ("voltmeter", "metering", "meter", "controller", "display"),
+    "ammeter": ("ammeter", "metering", "meter", "controller", "display"),
+    "meter": ("meter", "metering", "controller", "display"),
+    "tachometer": ("tachometer", "metering", "controller", "display"),
+}
+_STANDARD_CODES = {"IEEE", "ANSI", "NEMA", "NFPA", "ASTM", "ASCE", "OSHA", "ISO", "CSA", "IBC", "EPA", "UL", "CULUS", "MUNSELL"}
+_PART_CODE_TOKEN = re.compile(r"\b(?:[A-Z]{1,10}#\S+|[A-Z0-9]{2,}-\d{2,}(?:-[A-Z0-9]+)*|[A-Z]{1,4}\d[A-Z0-9]{3,}\d[A-Z0-9]*|\d{3,}-\d{2,}(?:-\d+)?)\b")
+_ENGINEERING_REQ = re.compile(
+    r"\b(?:seismic|anchorage|structural|factory\s+tests?|routine\s+tests?|design\s+tests?|field\s+tests?|"
+    r"certified\s+tests?|test\s+reports?|calculations?|witness(?:ed)?|warranty|commissioning|"
+    r"coordination\s+study|short[- ]circuit\s+study|fault\s+study)\b", re.I
+)
+_EXPLICIT_NEG_WORD = re.compile(r"\b(?:none|not\s+(?:included|provided|supplied|available|furnished|offered)|excluded|without)\b", re.I)
+
+
+def _has_part_code(quote: str) -> bool:
+    """True when the quote identifies a component by catalog/part number (e.g. 'QUALITROL 201-020-01', 'CMC#70343660')."""
+    for m in _PART_CODE_TOKEN.finditer(quote or ""):
+        tok = m.group(0).strip(".,;:)(")
+        head = re.split(r"[-#0-9]", tok, 1)[0].upper()
+        if head in _STANDARD_CODES:
+            continue
+        if re.fullmatch(r"\d+(?:v|kv|kva|kw|hz|a|amp|amps|rpm|npt)", tok, re.I):
+            continue
+        return True
+    return False
+
+
+def _is_drawing_only(doc: docs.Document) -> bool:
+    """True for short project drawings/BOMs that cannot prove absence of structural, test, or subcomponent specs."""
+    return bool(_config_pages(doc)) and len(doc.pages) <= 4
+
+
+def _requires_engineering_submittal(c: dict) -> bool:
+    text = " ".join(str(c.get(k) or "") for k in ("attribute", "requirement", "_spec_quote")).replace("_", " ")
+    return bool(_ENGINEERING_REQ.search(text))
+
+
+def _explicit_text_conflict(c: dict, quote: str) -> bool:
+    """True only when code can verify that the quote states a conflicting alternative or explicit negation."""
+    q = re.sub(r"\s+", " ", re.sub(r"[-‐‑–—]+", " ", (quote or "").lower()))
+    wanted = " ".join(str(x) for x in (c.get("terms") or [])) + " " + str(c.get("attribute") or "").replace("_", " ") + " " + str(c.get("requirement") or "") + " " + str(c.get("_spec_quote") or "")
+    wanted = re.sub(r"\s+", " ", re.sub(r"[-‐‑–—]+", " ", wanted.lower()))
+    if _EXPLICIT_NEG_WORD.search(quote or ""):
+        return True
+    for required, alternatives in _CONFIG_CONFLICTS:
+        if any(t in wanted for t in required) and any(alt in q for alt in alternatives):
+            return True
+    # Conflicting standard number (e.g. spec requires UL 2085, quote states UL 142 or UL 2200)
+    for fam in ("ul", "tier", "nema", "ansi", "ieee", "nfpa"):
+        req_nums = set(re.findall(rf"\b{fam}\s*([0-9]+[a-z0-9.-]*)\b", wanted))
+        q_nums = set(re.findall(rf"\b{fam}\s*([0-9]+[a-z0-9.-]*)\b", q))
+        if req_nums and q_nums and not (req_nums & q_nums):
+            return True
+    # Conflicting cylinder / phase / wire / pole counts or incompatible enclosure/tank/exciter types
+    for unit in ("cylinder", "phase", "wire", "pole"):
+        req_n = set(re.findall(rf"\b(\d+)\s*{unit}s?\b", wanted))
+        q_n = set(re.findall(rf"\b(\d+)\s*{unit}s?\b", q))
+        if req_n and q_n and not (req_n & q_n):
+            return True
+    req_v = set(re.findall(r"\b(\d{3,5}(?:/\d{3,5})?)\s*v(?:ac|dc|olts?)?\b", wanted))
+    q_v = set(re.findall(r"\b(\d{3,5}(?:/\d{3,5})?)\s*v(?:ac|dc|olts?)?\b", q))
+    if req_v and q_v and not (req_v & q_v):
+        # allow 480 vs 480Y/277 or 277/480
+        norm_v = lambda vs: {checks._squash(v) for v in vs} | {x for v in vs for x in v.split("/")}
+        if not (norm_v(req_v) & norm_v(q_v)):
+            return True
+    if re.search(r"\b(?:start\w*|crank\w*|batter\w*|dc)\b", wanted) and re.search(
+            r"\b(?:start\w*|crank\w*|batter\w*|electric\w*|dc|volts?)\b", q):
+        lv_rx = r"(?:\b(12|24|36|48)\s*v(?:dc|olts?)?(?![a-z0-9])|\bvolts?\s*[:=]?\s*(?:dc\s*)?(12|24|36|48)\b)"
+        req_lv = {a or b for a, b in re.findall(lv_rx, wanted)}
+        q_lv = {a or b for a, b in re.findall(lv_rx, q)}
+        if req_lv and q_lv and not (req_lv & q_lv):
+            return True
+    pairs = (
+        (("double wall", "ul 2085"), ("single wall",)),
+        (("brushless",), ("brush type", "brushed")),
+        (("electronic",), ("hydraulic", "mechanical governor")),
+        (("outdoor", "weatherproof"), ("indoor only", "open skid")),
+        (("natural gas", "lp gas", "lpg", "propane"), ("diesel", "no. 2 diesel", "fuel oil", "ulsd")),
+        (("diesel", "no. 2 diesel", "fuel oil"), ("natural gas", "lp gas", "propane", "gaseous")),
+    )
+    for req_t, bad_t in pairs:
+        if any(t in wanted for t in req_t) and any(b in q for b in bad_t):
+            return True
+    # Closed approved-manufacturer or named-model lists (no "or equal" / "equivalent"):
+    # an explicit Manufacturer / Governor line naming an unlisted brand is a concrete conflict.
+    attr_low = str(c.get("attribute") or "").lower()
+    spec_low = str(c.get("_spec_quote") or "").lower()
+    terms, how = checks.terms_of(c)
+    if (how == "any" and len(terms) >= 2 and not _has_part_code(quote)
+            and "or equal" not in spec_low and "equivalent" not in spec_low
+            and not checks._text_ok(c, quote)):
+        if ("manufacturer" in attr_low or "approved manufacturer" in spec_low or "acceptable manufacturer" in spec_low) \
+                and re.search(r"\bmanufacturer\b", q):
+            return True
+        if "governor" in attr_low and re.search(r"\bgovernor\b", q) and re.search(
+                r"\b(?:bosch|woodward|cummins|cat(?:erpillar)?|kohler|mtu|delphi|denso|stanadyne)\b", q):
+            return True
+    return False
+
+
+def _conflicting_doc_numeric(doc: docs.Document, c: dict, verdict: Verdict) -> tuple[Citation, str] | None:
+    """Escalate when another verified non-optional line on the datasheet gives a conflicting numeric
+    value for the same attribute whose pass/fail disagrees (e.g. P2 0.5% vs P4 1% voltage regulation)."""
+    if c.get("kind", "numeric") != "numeric" or verdict not in (Verdict.complies, Verdict.deviates):
+        return None
+    unit = str(c.get("unit") or "").strip()
+    attr_low = str(c.get("attribute") or "").lower()
+    if any(k in attr_low for k in ("tif", "telephone_influence")) and unit in ("%", "percent"):
+        return None
+    if unit.lower() not in ("%", "percent", "hz", "rpm") and not any(
+            k in attr_low for k in ("regulation", "distortion", "thd", "efficiency", "ambient")):
+        return None
+    words = inspect_evidence._attr_words(c)
+    if "bandwidth" in attr_low:
+        words.add("regulation")
+    if not words:
+        return None
+    expected_ok = verdict == Verdict.complies
+    for p in doc.pages:
+        for raw_ln in (p.text or "").splitlines():
+            ln = raw_ln.strip()
+            if not ln or ln[:1] in inspect_evidence.EMPTY + inspect_evidence.FULL:
+                continue
+            if re.search(r"\b(optional|options?|available|voltage\s+dip)\b", ln, re.I):
+                continue
+            if not any(re.search(rf"\b{re.escape(w)}s?\b" if len(w) <= 6 else rf"\b{re.escape(w[:6])}", ln, re.I) for w in words):
+                continue
+            if "bandwidth" in attr_low and not re.search(r"regulat", ln, re.I):
+                continue
+            if "frequency" in attr_low and "frequency" not in ln.lower():
+                continue
+            if "voltage" in attr_low and "voltage" not in ln.lower():
+                continue
+            if not inspect_evidence.same_quantity(c, ln):
+                continue
+            expanded = checks._expand_fractions(ln)
+            vals = inspect_evidence.values_in(expanded, unit)
+            for v2, _ in vals:
+                try:
+                    ok2 = checks._num_ok(c, checks.qty(v2, unit))
+                except Exception:
+                    continue
+                if ok2 != expected_ok:
+                    other_cite = verify(doc, ln[:120], p.number)
+                    if other_cite and not listed_as_choice(doc, other_cite):
+                        return other_cite, (f"conflicting values across document: page {other_cite.page} states "
+                                            f"{other_cite.quote[:80]!r}, disagreeing with {verdict.value}; engineer must confirm")
+    return None
+
+
 def _condition_words(c: dict) -> set[str]:
     words = set(_attr_words(c))
     for t in c.get("terms") or []:
-        words |= {w for w in re.findall(r"[a-z]{4,}", str(t).lower()) if w not in _GENERIC}
-    return {w for w in words if len(w) >= 4}
+        words |= {w for w in re.findall(r"[a-z]{4,}", str(t).lower()) if w not in _MENTION_STOP}
+    req_text = f"{c.get('requirement') or ''} {c.get('_spec_quote') or ''}".lower()
+    words |= {w for w in re.findall(r"[a-z]{4,}", req_text) if w not in _MENTION_STOP}
+    expanded = set(words)
+    for w in words:
+        if w in _MENTION_ALIASES:
+            expanded.update(_MENTION_ALIASES[w])
+    return {w for w in expanded if len(w) >= 3}
 
 
 def _mention_passages(doc: docs.Document, c: dict, pages: list[int], window: int = 280, limit: int = 3200,
@@ -692,12 +887,45 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         selected = _selected_configuration_fallback(c, sub_doc)
         if selected:
             return selected
+        if c.get("kind") == "text" and not sub_doc.scanned_pages and not _unselected_family_catalog(sub_doc):
+            terms, how = checks.terms_of(c)
+            norm_terms = [inspect_evidence.norm(t) for t in terms if str(t).strip()]
+            attr_words = inspect_evidence._attr_words(c)
+            hits = None
+            if norm_terms:
+                cand = inspect_evidence.find_terms(sub_doc, c, norm_terms) if how == "all" else None
+                if cand is None and how == "any":
+                    for nt in norm_terms:
+                        if inspect_evidence._distinctive(nt) or re.search(r"\d", nt):
+                            found = inspect_evidence.find_terms(sub_doc, c, [nt])
+                            if found:
+                                cand = found
+                                break
+                if cand and all(
+                    not _NEGATION.search(h["line"])
+                    and not _explicit_text_conflict(c, h["line"])
+                    and (not attr_words or any(w[:5] in h["line"].lower() for w in attr_words))
+                    for h in cand
+                ):
+                    hits = cand
+            if hits:
+                cite0 = Citation(**hits[0]["citation"])
+                if not listed_as_choice(sub_doc, cite0):
+                    why = "verified in document: " + "; ".join(
+                        f"{h['term']} on p.{h['page']} ({h['line'][:60]!r})" for h in hits
+                    )
+                    return checks.Decision(Verdict.complies, why, True), cite0, 0.95 * MATCH_TRUST.get(cite0.match, 0.9)
         # "Not stated" is a claim about the whole document, made after reading a few passages: verify it. If the
         # condition's distinctive words appear anywhere, it is mentioned (partly, as an option...) -> a person reads it.
         seen = _mentioned(sub_doc, c)
         if seen:
             return (checks.Decision(Verdict.unclear, f"no value found, but the submittal mentions "
                                                      f"{', '.join(seen['words'][:3])} on page(s) {seen['pages'][:6]}", False),
+                    None, 0.5)
+        if _is_drawing_only(sub_doc) or _requires_engineering_submittal(c):
+            return (checks.Decision(Verdict.unclear,
+                                    "not shown in this drawing/submittal; engineer or supplier must confirm or provide supporting design/test evidence",
+                                    False),
                     None, 0.5)
         d = checks.decide(c, None)
         return d, None, (0.8 if not sub_doc.scanned_pages else 0.55)
@@ -722,6 +950,28 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
                                             "the supplied configuration", False), opposed, 0.5)
     if c.get("kind", "numeric") == "numeric":
         unsupported = checks.values_in_quote([v for v in (o.get("values") or []) if v not in (None, "")], cite.quote)
+        if unsupported and not cite.ocr:
+            pg = sub_doc.page(cite.page)
+            if pg:
+                aw = inspect_evidence._attr_words(c)
+                extra_lines = []
+                for uv in unsupported:
+                    u_nums = checks.numbers_in(str(uv))
+                    if not u_nums:
+                        continue
+                    for ln in (pg.text or "").splitlines():
+                        s_ln = ln.strip()
+                        if not s_ln or not inspect_evidence.same_quantity(c, s_ln):
+                            continue
+                        if aw and not any(w[:6] in s_ln.lower() for w in aw):
+                            continue
+                        if any(abs(u_nums[0] - h) <= 1e-9 + abs(h) * 1e-6 for h in checks.numbers_in(s_ln)):
+                            lc = verify(sub_doc, s_ln[:120], cite.page)
+                            if lc and not listed_as_choice(sub_doc, lc):
+                                extra_lines.append(lc.quote)
+                                break
+                if len(extra_lines) == len(unsupported):
+                    unsupported = []
         if unsupported:  # the quote is real but does not contain what was claimed: no source, no claim
             return (checks.Decision(Verdict.unclear, f"reported value(s) {unsupported} do not appear in the quote "
                                                      f"{cite.quote!r}; discarded", False), cite, 0.4)
@@ -760,46 +1010,95 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         # but never confidently (it goes to a person)
         d = checks.Decision(d.verdict, d.why + "; the reported value is not in the quote, judged on the quote text only", False)
     partial_hit = False
-    if c.get("kind") == "text" and d.verdict == Verdict.deviates and str(o.get("meets", "")).lower() != "yes":
+    if (c.get("kind") == "text" and d.verdict == Verdict.deviates and not cite.ocr
+            and not listed_as_choice(sub_doc, cite) and not o.get("negated")
+            and not _explicit_text_conflict(c, cite.quote)):
+        got_comp = inspect_evidence.compute_text(c, cite.quote)
+        if got_comp and got_comp.get("verdict") == "complies":
+            d = checks.Decision(Verdict.complies, got_comp["why"], True)
+        elif got_comp and got_comp.get("verdict") == "partial" and got_comp.get("missing"):
+            found = inspect_evidence.find_terms(sub_doc, c, got_comp["missing"])
+            if found is not None:
+                extra = "; ".join(f"{x['term']} on p.{x['page']} ({x['line'][:60]!r})" for x in found)
+                d = checks.Decision(Verdict.complies, f"{got_comp['why']}; stated elsewhere: {extra}", True)
+    if c.get("kind") == "text" and d.verdict == Verdict.deviates and str(o.get("meets", "")).lower() != "yes" and not _explicit_text_conflict(c, cite.quote):
         part = _partial_terms(c, " | ".join(str(v) for v in (o.get("values") or [])) + " | " + cite.quote)
         if part:  # some required words are there, others are not written: that is not the same as contradicting them
-            d = checks.Decision(Verdict.unclear, f"the evidence shows {', '.join(part[0])} but does not mention "
-                                                 f"{', '.join(part[1])}; nothing contradicts it, a person decides", False)
-            partial_hit = True
+            norm_miss = [inspect_evidence.norm(t) for t in part[1]]
+            found = inspect_evidence.find_terms(sub_doc, c, norm_miss) if not cite.ocr and not listed_as_choice(sub_doc, cite) and not o.get("negated") else None
+            if found is not None:
+                extra = "; ".join(f"{x['term']} on p.{x['page']} ({x['line'][:60]!r})" for x in found)
+                d = checks.Decision(Verdict.complies, f"evidence states {', '.join(part[0])} and document confirms {extra}", True)
+            else:
+                d = checks.Decision(Verdict.unclear, f"the evidence shows {', '.join(part[0])} but does not mention "
+                                                     f"{', '.join(part[1])}; nothing contradicts it, a person decides", False)
+                partial_hit = True
     exact = d.exact
     unit_shown = c.get("kind", "numeric") != "numeric" or checks.unit_in_text(o.get("unit") or c.get("unit"), cite.quote)
     meets = str(o.get("meets", "")).lower()
     values = [v for v in (o.get("values") or []) if v not in (None, "")]
     judged = bool(o.get("quote_only")) or partial_hit or bool(o.get("third_look"))  # capped below the handoff line
-    if not values and meets in ("yes", "no") and cite.match in ("exact", "normalized", "compact"):
+    model_judged = False
+    need_model_fallback = d.verdict == Verdict.missing or not d.exact or (
+        c.get("kind") == "text" and d.verdict == Verdict.deviates and not _explicit_text_conflict(c, cite.quote)
+    )
+    if not values and need_model_fallback and meets in ("yes", "no") and cite.match in ("exact", "normalized", "compact"):
         # Nothing to compare in code (e.g. a derate sentence), but the model read a quote that is really on the
         # page. Its verdict is used, flagged as judgement and capped so a person always confirms it.
         v = Verdict.complies if meets == "yes" else Verdict.deviates
-        d, exact, judged = checks.Decision(v, f"model judgement on verified quote: {cite.quote!r}", False), False, True
+        d, exact, judged, model_judged = checks.Decision(v, f"model judgement on verified quote: {cite.quote!r}", False), False, True, True
     elif c.get("kind") == "text" and d.verdict == Verdict.deviates and meets == "yes" and _grounded(values, cite.quote):
         # the wording differs from the expected terms but the verified quote may still satisfy it
         d = checks.Decision(Verdict.complies, f"model judgement on verified quote: {cite.quote!r}", False)
-        exact, judged = False, True
+        exact, judged, model_judged = False, True, True
     if not judged and meets in ("yes", "no") and d.verdict in (Verdict.complies, Verdict.deviates):
         model_says = Verdict.complies if meets == "yes" else Verdict.deviates
         if model_says != d.verdict:  # two independent readings disagree: neither is asserted
             d = checks.Decision(Verdict.unclear, f"model reading ({model_says.value}) and code check ({d.verdict.value}) "
                                                  f"disagree: {d.why}", False)
+            exact, judged, model_judged = False, True, True
+    if not model_judged and not partial_hit and c.get("kind") == "text" and d.verdict == Verdict.deviates:
+        if _has_part_code(cite.quote) and not _explicit_text_conflict(c, cite.quote):
+            d = checks.Decision(
+                Verdict.unclear,
+                d.why + "; submittal identifies a component/part number without confirming all required attributes; engineer or supplier must confirm",
+                False,
+            )
             exact, judged = False, True
-    if not judged and c.get("kind") == "text" and d.verdict == Verdict.deviates and meets != "no":
-        # a quote that lacks the expected words is not the same as a quote that states something different
-        d = checks.Decision(Verdict.unclear, d.why + "; the expected words are missing from the quote but nothing "
-                                                     "contradicts the requirement", False)
-        exact, judged = False, True
+        elif not _explicit_text_conflict(c, cite.quote):
+            # a quote that lacks the expected words is not the same as a quote that states something different
+            d = checks.Decision(
+                Verdict.unclear,
+                d.why + ("; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm"
+                         if meets == "no" else "; the expected words are missing from the quote but nothing contradicts the requirement"),
+                False,
+            )
+            exact, judged = False, True
     conf = (0.95 if exact else 0.74) * MATCH_TRUST.get(cite.match, 0.8)
     if o.get("third_look"):
         d = checks.Decision(d.verdict, d.why + "; found on a targeted re-read of the pages that mention it, confirm", d.exact)
     if judged:
         conf = min(conf, JUDGEMENT_CAP)
     if not unit_shown and d.verdict in (Verdict.complies, Verdict.deviates):
-        # a number whose unit is not written in its own quote may belong to a different row or column
-        conf = min(conf, JUDGEMENT_CAP)
-        d = checks.Decision(d.verdict, d.why + f"; unit {o.get('unit') or c.get('unit')} is not shown in the quote, confirm", d.exact)
+        unit_confirmed = None
+        if not cite.ocr and not listed_as_choice(sub_doc, cite):
+            hd = inspect_evidence.unit_from_heading(sub_doc, c, cite.quote, cite.page)
+            if hd:
+                unit_confirmed = f"unit {o.get('unit') or c.get('unit')} shown in table heading {hd['line'][:60]!r}"
+            elif d.verdict == Verdict.complies and len(values) == 1:
+                try:
+                    st = inspect_evidence.unit_stated_elsewhere(sub_doc, c, float(values[0]))
+                except (TypeError, ValueError):
+                    st = None
+                if st:
+                    unit_confirmed = f"unit {o.get('unit') or c.get('unit')} confirmed elsewhere as {st['line'][:60]!r}"
+        if unit_confirmed:
+            conf = min(conf, 0.82)
+            d = checks.Decision(d.verdict, f"{d.why}; {unit_confirmed}", d.exact)
+        else:
+            # a number whose unit is not written in its own quote may belong to a different row or column
+            conf = min(conf, JUDGEMENT_CAP)
+            d = checks.Decision(d.verdict, d.why + f"; unit {o.get('unit') or c.get('unit')} is not shown in the quote, confirm", d.exact)
     if d.verdict in (Verdict.complies, Verdict.deviates) and not reads_as_one(sub_doc, cite):
         if d.verdict == Verdict.deviates:
             # seen: a motor-starting label picked up the battery's cranking amps from the next column, and a product
@@ -807,7 +1106,7 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
             d = checks.Decision(Verdict.unclear, f"{d.why}; but the quoted words and numbers may come from different "
                                                  f"columns of page {cite.page}, so this is not enough to reject", False)
             conf = min(conf, 0.5)
-        elif "..." in cite.quote or chr(0x2026) in cite.quote:  # a stitched quote never passes on its own
+        elif cite.match == "segments":  # a stitched quote never passes on its own
             conf = min(conf, JUDGEMENT_CAP)
             d = checks.Decision(d.verdict, d.why + "; the quote was shortened, confirm on the page", d.exact)
     if d.verdict == Verdict.missing:
@@ -820,6 +1119,22 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         d = checks.Decision(Verdict.unclear, f"{d.why}; but this is listed as a choice (a tick box or a list of what is "
                                              f"available), not marked as supplied", False)
         conf = min(conf, 0.5)
+    if d.verdict == Verdict.complies and not cite.ocr and c.get("kind", "numeric") == "numeric":
+        opt = inspect_evidence.option_state(
+            sub_doc, c, inspect_evidence._tokens_for(c, {"cite": cite.model_dump(mode="json"), "why": d.why})
+        )
+        if opt and opt["state"] in ("unselected", "listed", "ambiguous"):
+            msg = {"unselected": "not marked", "listed": "available, with no mark of what is supplied",
+                   "ambiguous": "marked twice with different values"}[opt["state"]]
+            d = checks.Decision(Verdict.unclear, f"{d.why}; but the document offers it as an option that is {msg} "
+                                                 f"(p{opt['page']}: {opt['line']!r})", False)
+            conf = min(conf, 0.5)
+    if not cite.ocr and c.get("kind", "numeric") == "numeric" and d.verdict in (Verdict.complies, Verdict.deviates):
+        conflict = _conflicting_doc_numeric(sub_doc, c, d.verdict)
+        if conflict:
+            _, conflict_why = conflict
+            d = checks.Decision(Verdict.unclear, conflict_why, False)
+            conf = min(conf, 0.5)
     if cite.ocr:
         # vision OCR can misread digits and model numbers (seen: KD1000 read as KD2000), so evidence from
         # a scanned page is a candidate for a person to confirm, never an automatic pass or fail
@@ -836,9 +1151,10 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
 def _combine(parts: list[tuple]) -> tuple[Verdict, str, float]:
     verdicts = [d.verdict for d, _, _ in parts]
     conf = min(c for _, _, c in parts)
-    why = "; ".join(f"{d.why}" for d, _, _ in parts)
+    why = "; ".join(dict.fromkeys(f"{d.why}" for d, _, _ in parts if d.why))
     if Verdict.deviates in verdicts:
-        return Verdict.deviates, why, conf
+        dev_conf = max(c for (d, _, c) in parts if d.verdict == Verdict.deviates)
+        return Verdict.deviates, why, dev_conf
     if Verdict.unclear in verdicts:
         return Verdict.unclear, why, conf
     if all(v == Verdict.missing for v in verdicts):
@@ -917,6 +1233,11 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
             action = "Supplier: provide the missing specification evidence or confirm the omission"
         elif "no verified schedule value" in why:
             action = "Reviewer: provide the equipment schedule value and rerun this requirement"
+        elif verdict == Verdict.deviates:
+            if "permits an equal" in why or "equivalence" in why:
+                action = "Engineer: assess equivalence of the proposed alternative or reject for non-compliance"
+            else:
+                action = "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
         elif verdict == Verdict.unclear or conf < 0.70:
             action = "Engineer: compare the cited words and resolve this requirement before approval"
         else:
@@ -990,6 +1311,17 @@ def check_submittal(spec_path: str, submittal_path: str, tag: str, schedule_path
                      run=RunInfo(models=llm.meter.models(), latency_ms=int((time.time() - t0) * 1000),
                                  steps=list(llm.meter.steps)))
     res = res.finalize()
+    res.result["triage"] = {
+        "agent_decided": sum(1 for f in res.findings if not f.needs_human),
+        "supplier_action": sum(
+            1 for f in res.findings
+            if f.needs_human and str((f.data or {}).get("next_action") or "").startswith("Supplier")
+        ),
+        "engineer_review": sum(
+            1 for f in res.findings
+            if f.needs_human and not str((f.data or {}).get("next_action") or "").startswith("Supplier")
+        ),
+    }
     # keep a clean check (no failed model call, no switch of provider) so the same check is not paid for twice
     if cache_file is not None and not llm.switched and all(st.get("ok", True) for st in llm.meter.steps[steps_before:]):
         try:

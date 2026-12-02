@@ -1,0 +1,251 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "frozen_at": "2026-12-01T07:57:57.265533+00:00",
+  "spec_document": "data/eval_fresh/charlotte_263213.pdf",
+  "submittal_document": "data/eval_fresh/kd1500.pdf",
+  "schedule_tag": "GEN-1",
+  "clauses": {
+    "2.1.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec lists Caterpillar, Kohler Co., Cummins; KD1500 P1/P2 Manufacturer: Kohler."
+    },
+    "2.2.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P4: The generator set and its components are prototype-tested, factory-built, and production-tested."
+    },
+    "2.2.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Mounting frame alignment & lifting attachments omitted on 6-page datasheet."
+    },
+    "2.2.B.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Permanent metal rigging diagram plate not stated on datasheet."
+    },
+    "2.2.C.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P1 table lists 3-phase 277/480V Wye without stating 4-wire on the datasheet."
+    },
+    "2.2.D.1": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec <= 1%; KD1500 P3/P4 states Voltage regulation, no-load to full-load +/-0.25%."
+    },
+    "2.2.D.3": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec +/-0.25%; KD1500 P2 states Frequency regulation, steady state +/-0.25%."
+    },
+    "2.2.D.7": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires minimum 300% for not less than 10s; P3 states 'up to 300% for up to 10 seconds'."
+    },
+    "2.2.D.8.a": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P3: Exciter type Brushless, Permanent-Magnet Pilot Exciter."
+    },
+    "2.2.D.9": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P1/P4 state NFPA 110 Level 1 capability when equipped with necessary accessories, without specifying Type 10."
+    },
+    "2.3.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec Grade DF-2; KD1500 P1/P2 states ASTM D975 / #2 Diesel ULSD."
+    },
+    "2.3.B": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec 1800 rpm; KD1500 P2 Rated rpm 1800."
+    },
+    "2.3.C": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec max 2250 fpm (11.4 m/s); KD1500 P2 Piston speed 565 m/min (1854 ft./min.)."
+    },
+    "2.3.D.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "90% of 5-micrometer filtration efficiency not stated on datasheet."
+    },
+    "2.3.F": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Block heater listed under P5 Available Options (9000 W 208V 1Ph/3Ph select), not standard."
+    },
+    "2.3.G": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P2 states Frequency regulation Isochronous and KODEC Electronic Control without explicit 'adjustable'."
+    },
+    "2.3.I": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Exhaust silencer listed on P5 Available Options / P6 enclosure; backpressure compliance not proved."
+    },
+    "2.3.I.2": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec <= 85 dBA at 10 ft; KD1500 P1 Open Unit Noise Level @ 7 m (23 ft) is 97 dB(A), exceeding 85 dBA."
+    },
+    "2.3.J": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P2 lists Dry air cleaner, while P5 lists Heavy Duty Air Cleaner and Restriction Indicator as Available Options."
+    },
+    "2.3.K": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P3 Electrical System: Ground Negative, Starter rated voltage 24 VDC."
+    },
+    "2.3.K.7": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec >= 35 A, 24 VDC negative ground; P3 Battery charging alternator: 24 VDC, 140 A."
+    },
+    "2.3.K.8": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P5 lists Battery Charger under Available Options; UL 1236 not stated."
+    },
+    "2.4.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P6 shows UL 142 tank, P5 lists Enclosure/Fuel Tank Package under Available Options."
+    },
+    "2.4.B.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "24h at 105.9 gph = 2541.6 gal; P1 Tank range 1549-5808 gal spans below and above 2542 gal."
+    },
+    "2.5.C.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P4 APM802/APM603 states output metering (see G6-152/G6-162), not explicit discrete meters."
+    },
+    "2.6.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P4 states UL-listed overcurrent protective device; P5 lists Thermal Magnetic Trip 100% under Available Options."
+    },
+    "2.6.B.2": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "P3 states Sustained short-circuit current 'up to 300% for up to 10 seconds'."
+    },
+    "2.7.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P3/P4: NEMA MG1 compliance."
+    },
+    "2.7.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P3 states Flexible Disc coupling without stating integral rotation of exciter with rotor."
+    },
+    "2.7.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec Class F; KD1500 P3 states higher Class H insulation \u2014 engineer confirm equivalence/acceptance."
+    },
+    "2.7.E": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec overspeed up to 125%; P3 states Rotor balancing 125% (Heat/110% continuous omitted \u2014 if multi-cond check)."
+    },
+    "2.7.F": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P3: Self-ventilated and dripproof construction."
+    },
+    "2.7.H": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "P3 states Solid-State Volts/Hz voltage regulator without stating separate from exciter."
+    },
+    "2.8.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires steel housing (>=100 mph); P6 aluminum construction 150 mph AND enclosure on P5 Available Options."
+    },
+    "2.8.C": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec specifies Malaga Green #RAL 6012; KD1500 P6 specifies Kohler Power Armor / black fuel tank."
+    },
+    "2.10.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P6: Fade-, scratch-, and corrosion-resistant Kohler Power Armor textured finish."
+    },
+    "2.11.A": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "KD1500 P4: prototype-tested, factory-built, and production-tested."
+    }
+  },
+  "commercial_and_delivery": {
+    "bid_A_base": 412000.0,
+    "bid_B_base": 448000.0,
+    "bid_J_base": null,
+    "priced_ranking": [
+      "A",
+      "B"
+    ],
+    "unpriced_bids": [
+      "J"
+    ],
+    "auto_award": false,
+    "bid_J_missing_base_in_followups": true
+  },
+  "safety_gates": {
+    "critical_unsupported_approvals": 0,
+    "unsupported_rejections": 0,
+    "missed_mandatory_escalations": 0,
+    "missing_base_bids_in_priced_ranking": 0
+  }
+}

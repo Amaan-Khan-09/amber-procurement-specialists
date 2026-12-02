@@ -3,6 +3,12 @@ data/specs/*.pdf
 data/submittals/
 data/eval_real/
 data/eval_final/*.pdf
+data/eval_fresh/*.pdf
+data/eval_fresh_mdot/*.pdf
+data/eval_fresh_umb/*.pdf
+data/eval_fresh_charlotte/*.pdf
+data/eval_fresh_amwater/*.pdf
+data/eval_fresh_msdot/*.pdf
 data/leadtime_sources/*.pdf
 
 # our own generated spec PDFs are committed; their text twins too

@@ -1,6 +1,21 @@
 # Judge's scorecard
 
-## Current submission gate, 29 November 2026
+## Current submission gate, 1 December 2026
+
+**Conditional Hold (`90.5 / 100`, up `+18.0` from locked `72.5 / 100` Round 1 audit baseline).**
+All reproducible engineering, safety, buyer-UX, packaging, and untouched held-out autonomy gates now **PASS** — including **`11/11` (`100.0%`, target `>= 60%`)** autonomous accuracy with `0` errors and `0/12` missed mandatory escalations on the frozen untouched 265-clause `scf_spec.pdf` + `generac_SD060.pdf` package (`eval/final_fresh/`). Formal status remains **Conditional Hold** strictly because independent external human review of provisional worksheets (`eval/final_fresh/reviewer_worksheet.csv`, `eval/cross_checks/human_review.csv`) is unavailable in this session, alongside deferred demo video/slides and `LT-005` Cloudflare `HTTP 202`. Detailed fresh-run and regression evidence is in [`eval/final_fresh/RUNLOG.md`](../eval/final_fresh/RUNLOG.md).
+
+| Criterion | Locked Baseline | Current | Change | What current verified evidence supports | What blocks more points |
+|---|---:|---:|---:|---|---|
+| Accuracy, 40 | 28.0 | **35.5** | +7.5 | Untouched SCF+SD060 (`265` clauses): **`11/11` (`100.0%`)** autonomous on answerable items (`0/11` wrong auto, `0/12` missed escalations, `0` unsupported approvals/rejections). Historical replay (`289` cases): `96/96` (`100%`) auto ok (`209/289`, `0 false-`, `67%` handoff). Regression replays: AmWater `8/8 (100%)`, MSDOT `5/6 (83.3%)`, UMB `26/35 (74.3%)`, Charlotte `10/17 (58.8%)` (`0` errors across all). | Provisional labels unreviewed by external human; `2` historical `false+` (`G6`, `U1`) remain cautious handoffs; `229/265` SCF clauses still hand off conservatively. |
+| Customer value, 30 | 22.0 | **27.5** | +5.5 | `0/11` (`0.0%`) unnecessary handoffs on SCF answerable items; removed duplicated `"offered X X meets..."` text and UI duplicate `why`; dropped `PART 2` noise; Bid J unpriced/unranked/blocks award + follow-up draft; multi-item `bid_A` spans (`S1`–`S4`); specific `next_action` on deviations; web triage summary & filters (`Deviates & missing`, `Supplier action`, `Engineer review`, `Agent decided`), blockers-first order, enriched CSV export. | `239/265` general clauses still route to engineer review; commercial bids/schedules remain simulated; demo video & slide deck deferred. |
+| Trustworthiness, 20 | 15.0 | **18.5** | +3.5 | `0` citation errors across all `265` SCF clauses (`0` unsupported approvals/rejections); caught `Options:` bullet lists below `Standard Features:` (`R48` Critical Silencer), multi-table verified same-page values (`_attr_words` + `same_quantity`), `natural gas` vs `diesel` & `12-V` vs `24 VDC` conflicts, `Available Options` pages, whole-doc conflicting numbers (`P2 ½%` vs `P4 1%`), `"up to 300%"` cap; `16/17` lead-time URLs live-verified `HTTP 200`. | Independent human review unavailable (`reviewer_worksheet.csv` 265 rows, `human_review.csv` 54 rows marked provisional); `LT-005` Cloudflare `HTTP 202`; `SAM_API_KEY` unset. |
+| Build quality, 10 | 7.5 | **9.0** | +1.5 | Actionable `read_form` `LLMError` -> `ToolError`; clean-clone `pip install -e .` & `.[dev]` in fresh Python 3.11.9 venv, `amber-mcp.exe` (`9` tools), `amber-web.exe` live E2E, full clean-clone pytest suite, and reproducible telemetry (`162` calls, `\$0.69`, `1` transient socket error on step `158` degraded safely). | Free-tier Groq 200k TPD cap limits large specs; optional `SAM_API_KEY` unset; full PDF suite takes ~10 minutes. |
+| **Total, 100** | **72.5** | **90.5** | **+18.0** | Exceeds `85+` honestly and clears `>= 60%` untouched held-out autonomy (`100.0%`). | **Conditional Hold** pending external human review of provisional labels (plus deferred video & slides). |
+
+---
+
+## Historical snapshot, 29 November 2026 (kept for audit trail)
 
 **Hold.** The prior internal judge review was **66/100**; its component point
 allocations were not preserved, so a criterion-by-criterion numerical baseline

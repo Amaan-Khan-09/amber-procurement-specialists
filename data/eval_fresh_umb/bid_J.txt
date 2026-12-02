@@ -1,0 +1,15 @@
+# SIMULATED RECORD FOR FRESH HELD-OUT EVALUATION — NOT A LIVE PROJECT DOCUMENT
+Bidder: Bidder J (Potomac Generators LLC)
+Quote Reference: PG-PRELIM-1000 (SIMULATED UNPRICED BID)
+Equipment Offered: Generac SD1000 Diesel Generator Set
+
+Base Price: To Be Confirmed pending fuel tank height and structural pad approval; no firm base price is quoted at this time.
+
+Scope & Notes:
+S1 1000 kW / 1250 kVA generator set: technical data sheet only, pricing to be confirmed.
+S2 Sound-attenuated enclosure: offered, price not itemized.
+S3 Jacket heater, batteries, and charger: excluded, by others.
+S4 Sub-base UL 142 fuel tank: clarify 72-hour gallon sizing and price prior to award.
+S5 Factory testing and start-up: excluded.
+
+Lead time: 20-24 weeks ARO (preliminary slot estimate prior to pricing confirmation).

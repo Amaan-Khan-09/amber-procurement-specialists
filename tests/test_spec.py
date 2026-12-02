@@ -53,3 +53,11 @@ def test_works_on_an_unedited_third_party_spec():
     clauses = spec.parse(docs.load(UH_RAW))
     titles = {c.title for c in spec.products(clauses)}
     assert {"System Capacity", "Governor"} <= titles
+
+
+def test_products_skips_bare_part2_heading_while_keeping_clauses_beneath_it():
+    doc = docs.Document("spec", "spec.pdf", pages=[docs.Page(1, "PART 2 - PRODUCTS\n2.1 Continuous rating >= 500 kVA\n2.2 Voltage 480 V")])
+    prods = spec.products(spec.parse(doc))
+    assert [c.locator for c in prods] == ["2.1", "2.2"]
+    inline = docs.Document("spec2", "spec2.pdf", pages=[docs.Page(1, "PART 2 - PRODUCTS Transformer shall be 500 kVA")])
+    assert len(spec.products(spec.parse(inline))) == 1

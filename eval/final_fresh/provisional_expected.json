@@ -1,0 +1,189 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "frozen_at": "2026-12-01T14:38:01.011303+00:00",
+  "spec_document": "data/eval_fresh/scf_spec.pdf",
+  "submittal_document": "data/eval_fresh/generac_SD060.pdf",
+  "schedule_tag": "GEN-1",
+  "clauses": {
+    "2.01.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec states Kohler (Basis of Design) with Division 01 substitutions (2.01.B); submittal is Generac SD060."
+    },
+    "2.02.C": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P4 Fuel Type: Ultra Low Sulfur Diesel Fuel #2 (spec: #2 fuel oil)."
+    },
+    "2.02.D": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P5 Engine: Rated Engine Speed RPM 1,800 (spec: 1800 rpm)."
+    },
+    "2.02.I.4": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Welded steel plate expansion tank with sight glass not stated in SD060."
+    },
+    "2.02.J.7": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 states Oil Drain Extension under Standard Features, omits Aeroquip fittings / quarter-turn ball valve."
+    },
+    "2.03.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P3 lists Permanent Magnet Excitation under CONFIGURABLE OPTIONS with empty checkbox (\u25cb)."
+    },
+    "2.03.B": {
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "Spec requires 900 kW / 1,125 kVA; SD060 P1/P5 is 60 kW / 75 kVA."
+    },
+    "2.03.C": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P4 states Insulation Class H without stating 130 C temperature rise or NEMA MG 1 class limit."
+    },
+    "2.03.D": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Open drip proof alternator enclosure not stated in SD060."
+    },
+    "2.03.I": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P4 states Total Harmonic Distortion <5% without identifying full linear load or <=3% single harmonic."
+    },
+    "2.03.J": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "300% sustained short-circuit current for 8 seconds not stated in SD060."
+    },
+    "2.03.L": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P3 lists Main Line Circuit Breaker under CONFIGURABLE OPTIONS with empty checkbox (\u25cb)."
+    },
+    "2.04.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Walk-in enclosure is outside SD060; SD060 P2 notes ENCLOSURE (If Selected) and P3 lists Weather/Sound Enclosures as empty options (\u25cb)."
+    },
+    "2.05.A": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P2 states FUEL TANKS (If Selected) UL 142 and P3/P6 list tank capacities as selectable options."
+    },
+    "2.05.A.1": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires 2,330 gallons; SD060 P6 max tank is 589 gal under selectable enclosure tank tables."
+    },
+    "2.05.B": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P3 lists Critical Grade Silencer / Industrial Silencer under CONFIGURABLE OPTIONS with empty checkbox (\u25cb)."
+    },
+    "2.05.E": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "Spec requires Kohler 20A UL1236 BBHH charger; SD060 P3 lists 10A UL Listed Battery Charger with empty checkbox (\u25cb)."
+    },
+    "2.05.F": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P3 lists Main Line Circuit Breaker under CONFIGURABLE OPTIONS with empty checkbox (\u25cb)."
+    },
+    "2.05.G.6.b": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P2 has E-Stop (Red Mushroom-Type) standard, P3 lists Remote E-Stop under CONFIGURABLE OPTIONS (\u25cb)."
+    },
+    "2.05.G.6.l": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Digital H Control Panel Standard Features: Password Parameter Adjustment Protection (\u2022)."
+    },
+    "2.05.G.7.a": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Full System Status Display: Coolant Temperature (\u2022)."
+    },
+    "2.05.G.7.b": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Full System Status Display: Battery Voltage (\u2022)."
+    },
+    "2.05.G.7.d": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Full System Status Display: Engine Speed (\u2022)."
+    },
+    "2.05.G.7.e": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Full System Status Display: Oil Pressure (\u2022)."
+    },
+    "2.05.G.7.k": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Full System Status Display: Coolant Level (\u2022)."
+    },
+    "2.05.G.8.e": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Controller serial number and firmware version display not stated in SD060."
+    },
+    "2.05.G.11.a": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Control System Standard Features: Not in Auto (Flashing Light) (\u2022)."
+    },
+    "2.05.G.11.h": {
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "evidence": "SD060 P2 Alarms and Warnings: Engine Overspeed (\u2022)."
+    },
+    "2.05.H": {
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "evidence": "SD060 P3 lists NFPA 110 Compliant 21-Light Remote Annunciator under CONFIGURABLE OPTIONS (\u25cb)."
+    },
+    "2.05.L.1": {
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "evidence": "Simplex MARS 900 resistive load bank is not stated in SD060."
+    }
+  }
+}

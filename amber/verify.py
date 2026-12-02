@@ -49,6 +49,13 @@ _ELLIPSIS = re.compile(r"\s*(?:\.{3,}|\u2026)\s*")
 def match_level(quote: str, page_text: str) -> str | None:
     if not quote.strip():
         return None
+    if collapse(quote) in collapse(page_text):
+        return "exact"
+    if normalize(quote) in normalize(page_text):
+        return "normalized"
+    cq = compact(quote)
+    if len(cq) >= 4 and cq in compact(page_text):
+        return "compact"
     if _ELLIPSIS.search(quote):
         # A quote shortened with "..." is accepted only if every piece is really on the page, in the same order.
         segs = [s.strip(" .,;:") for s in _ELLIPSIS.split(quote)]
@@ -65,13 +72,6 @@ def match_level(quote: str, page_text: str) -> str | None:
                     return None  # the pieces are on the page, but not in this order
             return "segments"
         return None
-    if collapse(quote) in collapse(page_text):
-        return "exact"
-    if normalize(quote) in normalize(page_text):
-        return "normalized"
-    cq = compact(quote)
-    if len(cq) >= 4 and cq in compact(page_text):
-        return "compact"
     q = normalize(quote)
     if len(q) >= FUZZY_MIN_LEN and not _has_number(q):
         if fuzz.partial_ratio(q, normalize(page_text)) >= FUZZY_MIN_SCORE:
@@ -126,7 +126,7 @@ def reads_as_one(doc: Document, cite: Citation) -> bool:
     neighbouring column's number. Such a quote is "on the page", and so is a quote stitched together with "...", but
     neither shows that its words and numbers belong to each other.
     """
-    if _ELLIPSIS.search(cite.quote):
+    if cite.match == "segments":
         return False
     pg = doc.page(cite.page)
     if pg is None or not pg.raw or pg.ocr:  # nothing to compare with (a text file, or a scan, capped elsewhere)
@@ -150,6 +150,7 @@ def _best_level(quote: str, pg) -> str | None:
 
 _TICK_BOXES = chr(0x2751) + chr(0x2752) + chr(0x2610) + chr(0x25A1) + chr(0x274F)  # empty boxes datasheets print
 _CHOICES = re.compile(r"available\s+(?:voltages|options)|options\s+and\s+accessories|optional\s+equipment"
+                      r"|optional\s+accessories|(?:^|[\W_])(?:[a-z]+\s+){0,2}options\s*:"
                       r"|\bchoices?\s*(?::|include\b)", re.I)
 
 
@@ -168,34 +169,42 @@ def under_optional_heading(doc: Document, cite: Citation, lookback: int = 25) ->
     pg = doc.page(cite.page)
     if pg is None or not (pg.raw or pg.text):
         return False
-    lines = (pg.raw or pg.text).splitlines()
+    is_commitment = bool(getattr(doc, "commitment", False))
+    source_text = (pg.raw or pg.text) if is_commitment else (pg.text or pg.raw)
+    lines = source_text.splitlines()
     head = compact(cite.quote)[:12]
     if not head:
         return False
     at = next((i for i, ln in enumerate(lines) if head in compact(ln)), None)
+    if at is None and not is_commitment and pg.raw:
+        lines = pg.raw.splitlines()
+        at = next((i for i, ln in enumerate(lines) if head in compact(ln)), None)
     if at is None:
         return False
-    for ln in reversed(lines[max(0, at - lookback): at + 1]):
+    max_back = lookback if is_commitment else max(lookback, 70)
+    for ln in reversed(lines[max(0, at - max_back): at + 1]):
         s = ln.strip()
         if _BASE_HEAD.search(s):
             return False
         if _OPTIONAL_HEAD.search(s) and len(s) < 60:
-            return True
+            if is_commitment:
+                return True
+            # On datasheets, require an explicit options section heading (never bare "Optional" column headers).
+            if ":" in s or _CHOICES.search(s):
+                return True
     return False
 
 
 def listed_as_choice(doc: Document, cite: Citation) -> bool:
     """Is the evidence an item the buyer may choose, not something the datasheet says is supplied? True when the quote
     carries an empty tick box, sits right after one in the PDF's own text order, is headed as a list of choices, or (in a
-    supplier's own bid or reply) sits in a section headed as options, alternates or exclusions."""
+    supplier's own bid or reply, or a dedicated Available Options page) sits in a section headed as options."""
     if any(ch in cite.quote for ch in _TICK_BOXES) or _CHOICES.search(cite.quote):
         return True
     pg = doc.page(cite.page)
     if pg is None:
         return False
-    # Headings govern rows only in prose the supplier writes to us (a bid, a reply). On a datasheet the text order runs
-    # across table columns, so a column header ('Optional') or a cell ('Not included 600-1200 kW') is not a heading.
-    if getattr(doc, "commitment", False) and under_optional_heading(doc, cite):
+    if under_optional_heading(doc, cite):
         return True
     if not pg.raw:
         return False

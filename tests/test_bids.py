@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from amber.bids import award, level
+from amber.bids import award, level, read_bid
 
 KEY = json.loads((Path(__file__).resolve().parents[1] / "eval/answer_keys/bids_genset.json").read_text(encoding="utf-8"))
 
@@ -83,3 +83,64 @@ def test_a_qualified_call_that_decides_the_price_order_is_named_for_a_person():
     d = award(table, bids)
     assert d["auto_award"] is False
     assert any("price order is not settled" in b and "B3" in b and "S9" in b for b in d["blockers"])
+
+
+def test_read_bid_resolves_multi_item_sentence_to_each_scope_item_quote():
+    from amber.docs import Document, Page
+    bid_text = (
+        "Offered product: Maddox MIT-PAD-101.\nBase total: $96,500.\n"
+        "The base total includes one configured transformer, freight to Represa, factory routine test reports, "
+        "field installation, termination, commissioning, and a five-year transformer warranty."
+    )
+    form = {"scope": [
+        {"id": "S1", "item": "One 225 kVA configured transformer MIT-PAD-101."},
+        {"id": "S2", "item": "Freight to Represa, California, included in the base price."},
+        {"id": "S3", "item": "Factory routine test reports included."},
+        {"id": "S4", "item": "Field installation, termination, and commissioning included."},
+        {"id": "S5", "item": "Five-year transformer warranty included."},
+    ]}
+
+    class Reader:
+        def json(self, *_args, **kwargs):
+            if "second check" in kwargs.get("purpose", ""):
+                return {"checks": [{"scope_id": f"S{k}", "answer": "yes"} for k in range(1, 6)]}
+            return {
+                "bidder": "Bid A", "offered_product": "Maddox MIT-PAD-101", "base_total": 96500, "base_quote": "Base total: $96,500.",
+                "items": [
+                    {"scope_id": "S1", "status": "included", "quote": "one configured transformer"},
+                    {"scope_id": "S2", "status": "included", "quote": "freight to Represa, California, included in the base price"},
+                    {"scope_id": "S3", "status": "included", "quote": "factory routine test reports included"},
+                    {"scope_id": "S4", "status": "included", "quote": "field installation, termination, commissioning, included"},
+                    {"scope_id": "S5", "status": "included", "quote": "five-year transformer warranty included"},
+                ],
+                "lead_time": {}, "terms": [],
+            }
+
+    b = read_bid(Reader(), Document("bid-a", "bid_A.txt", pages=[Page(1, bid_text)]), form)
+    for sid, expected_part in [("S1", "one configured transformer"), ("S2", "freight to Represa"),
+                               ("S3", "factory routine test reports"), ("S4", "commissioning"),
+                               ("S5", "five-year transformer warranty")]:
+        assert b["items"][sid]["status"] == "included"
+        assert expected_part in b["items"][sid]["citation"]["quote"]
+
+
+def test_read_form_llm_error_raises_clear_actionable_error(tmp_path, monkeypatch):
+    import pytest
+    from amber import bids
+    from amber.llm import LLMError
+    monkeypatch.setenv("AMBER_RESULT_CACHE", "off")
+    form = tmp_path / "form.txt"
+    form.write_text("Package: Test\nS1 Item", encoding="utf-8")
+    b1 = tmp_path / "b1.txt"
+    b1.write_text("Base total: $100", encoding="utf-8")
+
+    class BrokenLLM:
+        provider, model, switched = "groq", "m", []
+        def __init__(self):
+            from amber.llm import Meter
+            self.meter = Meter()
+        def json(self, *_a, **_k):
+            raise LLMError("groq HTTP 429: limit reached")
+
+    with pytest.raises(LLMError, match="Could not read bid form.*Check your API key"):
+        bids.level_bids(str(form), {"A": str(b1)}, llm=BrokenLLM())

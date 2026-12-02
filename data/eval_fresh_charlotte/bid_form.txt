@@ -1,0 +1,6 @@
+SIMULATED BID FORM FOR TESTING - PROJECT ALPHA FRESH EVAL
+Scope schedule for Standby Generator Package (GEN-1, 1500 kW / 1875 kVA, 480Y/277V, 3-phase, 60 Hz):
+S1: Furnish 1500 kW / 1875 kVA standby diesel generator set (Kohler KD1500 / GMKD1500).
+S2: Furnish weatherproof sound-attenuated aluminum enclosure (Level 2) and UL 142 subbase tank.
+S3: Furnish starting batteries (4 x AGM 12V), battery rack, cables, and UL 1236 10A battery charger.
+S4: Perform shop factory load-bank test and certified test report.

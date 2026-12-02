@@ -1,0 +1,5 @@
+BID FORM — PACKAGE GEN-FINAL (SECTION 26 32 00 GENERATOR SYSTEM)
+S1: Packaged diesel engine-generator set, 480Y/277V 3-phase 60Hz (Spec 26 32 00)
+S2: Digital engine-generator control panel, batteries, and standard engine accessories
+S3: NFPA 110 20-light LED remote annunciator panel and sub-base fuel tank accessories
+S4: Factory load-bank test and certified test report prior to shipment

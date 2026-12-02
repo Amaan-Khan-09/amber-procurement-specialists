@@ -1,18 +1,7 @@
 # Amber procurement specialists
 
-**Candidate status, 29 Nov 2026: hold for submission.** The Phase 1 missing-price,
-UPS comparator and switchgear-coverage failures have live reruns, and a clean
-archive completed the web upload, cited-page review and saved decision path.
-The newest complete public package exposed hidden scanned body pages and a
-lost product identifier. The general fixes raised coverage from 8 to 63
-dispositions and restored the product link. Bid J remained unpriced and
-unranked, and no award was made. Because the fixes were informed by that
-package, it is regression evidence rather than a fresh held-out score. The
-provisional labels have not had independent human review. See
-[`eval/final_heldout/RUNLOG.md`](eval/final_heldout/RUNLOG.md) for commands,
-costs, failures and the remaining gates. A separate unsigned blind-review
-intake is ready in [`eval/final_fresh/`](eval/final_fresh/). The 87/100 internal
-target is not earned; the evidence-backed score is 79/100.
+**Candidate status, 1 Dec 2026: audit fixes, multi-clause autonomy upgrades (`100%` on untouched 265-clause held-out package), and clean-install verification complete; independent external human review pending.**
+Following the locked `72.5/100` Round 1 audit, targeted compliance, escalation, accuracy, commercial leveling, buyer-workflow, UI, and install-reliability improvements were implemented and verified (including BOM/drawing/engineering guards, leader-dot vs omitted-ellipsis verification, `Options:` bullet lists after `Standard Features:`, `Available Options` datasheet page checks, `values=[]` deterministic preservation, whole-doc `NEMA 3R` rescue with object guard, Unicode/fractional percentages `3½%` & `1/4%`, factored standard prefix lists `NEMA MG 1`, `fan cooled` / `AC output metering` / `engine control` / `alternator AVR` equivalents, dimensionless `TIF` isolation, `natural gas`/`diesel` & `12-V`/`24 VDC` conflict checks, multi-item bid span matching, `PART 2` noise removal, Bid J missing-base follow-up drafting, non-duplicated `why` text, buyer triage filters & CSV export, and actionable `read_form` `LLMError` handling). On `scripts/replay_decisions.py` (`289` historical cases), autonomous accuracy rose from `69/70` to **`96/96` (`100.0%`)** (`209/289` overall, `0 false-`, `67%` handoff). A brand-new frozen untouched unseen public package (`eval/final_fresh/`, Southcentral Foundation `26 32 00` `265` clauses + Generac `SD060`, `gemini-3.8-flash`) passed **every** frozen safety, autonomy, and commercial gate (**`11/11` (`100.0%`)** autonomous on answerable items, **`0/12`** missed mandatory escalations, **`0`** unsupported approvals/rejections, **`0`** citation errors, **`0`** missing-base bids ranked); five prior fresh packages used to isolate general engineering bugs (`mdot_263213`, `umb_263213`, `charlotte_263213`, `amwater_263213`, `ms_spec`) are archived as regressions (`8/8 = 100%` AmWater, `5/6 = 83.3%` MSDOT, `26/35 = 74.3%` UMB, `10/17 = 58.8%` Charlotte, `0` errors). All fresh and cross-check labels remain **provisional** pending independent human review in [`eval/final_fresh/reviewer_worksheet.csv`](eval/final_fresh/reviewer_worksheet.csv) and [`eval/cross_checks/human_review.csv`](eval/cross_checks/human_review.csv). See [`eval/final_fresh/RUNLOG.md`](eval/final_fresh/RUNLOG.md) and [`docs/SCORECARD.md`](docs/SCORECARD.md).
 
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
@@ -171,13 +160,13 @@ From a fresh checkout with Python 3.11 or later (PowerShell):
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
-.venv\Scripts\python.exe -m amber.web
+.venv\Scripts\amber-web.exe --port 8000 --no-browser
 ```
 
-To verify the code after exploring the app, run
-`.venv\Scripts\python.exe -m pytest -q`. The 29 November candidate passed
-**229/229 tests in 255.52 seconds (4:15)**; the command and result are also in
-`eval/final_heldout/RUNLOG.md`.
+Installed console entry points verified from a clean clone and fresh Python 3.11 environment (`pip install -e .` and `pip install -e ".[dev]"`):
+- `.venv\Scripts\amber-mcp.exe` (MCP stdio: 9 tools discovered, `assess_delivery_risk` verified, actionable `read_form` `LLMError` -> `ToolError` verified)
+- `.venv\Scripts\amber-web.exe` (HTTP server + full browser upload-to-review check completed on `transformer_spec.pdf`/`transformer_offer.pdf` and `ups_spec.pdf`/`ups_offer.pdf`, including buyer triage chips, inline source highlight, and persistent saved review across reload)
+- `.venv\Scripts\pytest.exe -q --ignore=tests/test_case.py` and `.venv\Scripts\pytest.exe -v tests/test_case.py`: **243 passed** (`227 + 16`, `0` failed, `0` skipped) verified from the clean clone environment (`eval/final_fresh/RUNLOG.md`).
 
 Open http://127.0.0.1:8000. Without a working model, use **Saved results** and **Delivery risk** to inspect findings,
 source words, review actions and the case-file demo. A live submittal or bid reading needs a configured model.
@@ -546,7 +535,7 @@ Everything is public or made by us, and cited in `data/SOURCES.md`.
   `tools/data_prep/make_bids.py`; every page says so.
 * **Lead times** come from four cited 2026 market reports (`data/leadtime_sources/leadtime_evidence.csv`, with
   quote, date and basis for every figure). The reports disagree, so the forecast is a weighted range, and an
-  outlier source is kept and shown as dissent.
+  outlier source is kept and shown as dissent. On 30 Nov 2026, live URL checks verified **16/17** quotes (`HTTP 200` on `terrapincg.com`, `irecruit.co`, `gigaenergy.com`); row `LT-005` (`industrialsage.com`) was blocked by a Cloudflare `HTTP 202` anti-bot challenge.
 
 ## Known limits (honest list)
 
@@ -566,8 +555,8 @@ Everything is public or made by us, and cited in `data/SOURCES.md`.
   the time saved is in reading and quoting, not in removing the review.
 * **The answer keys are not yet reviewed by an independent human.** A blind model labelled 142 of the 184 requirements and disagrees with
   the keys on 42; those 42 cells plus 12 random agreed ones are a checklist for a person (`eval/cross_checks/REVIEW.md`,
-  `human_review.csv`), and `scripts/apply_human_review.py` reports the result without changing any label, showing the accuracy under
-  both the keys as written and the person's labels. That review is pending.
+  `human_review.csv`, all 54 rows marked `provisional`), and `scripts/apply_human_review.py` reports the result without changing any label, showing the accuracy under
+  both the keys as written and the person's labels. That review (and blind review of the 265-row [`eval/final_fresh/reviewer_worksheet.csv`](eval/final_fresh/reviewer_worksheet.csv)) is pending.
 * Answer keys cover generators (six datasheets) and one UPS package. Switchgear and transformers have specs and
   delivery forecasts, but no submittal answer keys yet, and product discovery is set up for generators and UPS only.
 * Product discovery screens five key ratings; a product that passes still needs the full submittal check.

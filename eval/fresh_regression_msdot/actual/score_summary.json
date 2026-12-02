@@ -1,0 +1,982 @@
+{
+  "label_status": "provisional (unreviewed by independent human reviewer)",
+  "run_info": {
+    "models": [
+      {
+        "name": "gemini-3.8-flash",
+        "provider": "gemini",
+        "tokens_in": 141407,
+        "tokens_out": 30609,
+        "cost_usd": 0.220839,
+        "calls": 58
+      }
+    ],
+    "latency_ms": 339322,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1070,
+        "tokens_out": 120,
+        "ms": 4860,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "retry omitted spec clauses R01, R03, R04",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 749,
+        "tokens_out": 331,
+        "ms": 3417,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "retry omitted spec clauses R05, R06, R07",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 756,
+        "tokens_out": 234,
+        "ms": 3751,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1137,
+        "tokens_out": 836,
+        "ms": 9085,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "retry omitted spec clauses R11",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 674,
+        "tokens_out": 81,
+        "ms": 4927,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1267,
+        "tokens_out": 1165,
+        "ms": 11360,
+        "ok": true
+      },
+      {
+        "step": 7,
+        "purpose": "retry omitted spec clauses R15",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 673,
+        "tokens_out": 80,
+        "ms": 2273,
+        "ok": true
+      },
+      {
+        "step": 8,
+        "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1161,
+        "tokens_out": 838,
+        "ms": 6875,
+        "ok": true
+      },
+      {
+        "step": 9,
+        "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1161,
+        "tokens_out": 828,
+        "ms": 6051,
+        "ok": true
+      },
+      {
+        "step": 10,
+        "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1191,
+        "tokens_out": 1331,
+        "ms": 9982,
+        "ok": true
+      },
+      {
+        "step": 11,
+        "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1211,
+        "tokens_out": 1063,
+        "ms": 8845,
+        "ok": true
+      },
+      {
+        "step": 12,
+        "purpose": "structure spec requirements R50, R51, R52, R53, R54, R55, R56",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1193,
+        "tokens_out": 936,
+        "ms": 8112,
+        "ok": true
+      },
+      {
+        "step": 13,
+        "purpose": "structure spec requirements R57, R58, R59, R60, R61, R62, R63",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1309,
+        "tokens_out": 1187,
+        "ms": 9352,
+        "ok": true
+      },
+      {
+        "step": 14,
+        "purpose": "structure spec requirements R64, R65, R66, R67, R68, R69, R70",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1247,
+        "tokens_out": 1158,
+        "ms": 7662,
+        "ok": true
+      },
+      {
+        "step": 15,
+        "purpose": "structure spec requirements R71, R72, R73, R74, R75, R76, R77",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1056,
+        "tokens_out": 673,
+        "ms": 7696,
+        "ok": true
+      },
+      {
+        "step": 16,
+        "purpose": "structure spec requirements R78, R79, R80, R81, R82, R83, R84",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1243,
+        "tokens_out": 1158,
+        "ms": 11580,
+        "ok": true
+      },
+      {
+        "step": 17,
+        "purpose": "retry omitted spec clauses R82",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 672,
+        "tokens_out": 58,
+        "ms": 2106,
+        "ok": true
+      },
+      {
+        "step": 18,
+        "purpose": "structure spec requirements R85, R86, R87, R88, R89, R90, R91",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1140,
+        "tokens_out": 1047,
+        "ms": 10178,
+        "ok": true
+      },
+      {
+        "step": 19,
+        "purpose": "retry omitted spec clauses R89",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 676,
+        "tokens_out": 59,
+        "ms": 4317,
+        "ok": true
+      },
+      {
+        "step": 20,
+        "purpose": "structure spec requirements R92, R93, R94, R95, R96, R97, R98",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1142,
+        "tokens_out": 775,
+        "ms": 7310,
+        "ok": true
+      },
+      {
+        "step": 21,
+        "purpose": "retry omitted spec clauses R98",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 674,
+        "tokens_out": 58,
+        "ms": 3767,
+        "ok": true
+      },
+      {
+        "step": 22,
+        "purpose": "structure spec requirements R99, R100, R101, R102, R103, R104, R105",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1278,
+        "tokens_out": 1116,
+        "ms": 9635,
+        "ok": true
+      },
+      {
+        "step": 23,
+        "purpose": "structure spec requirements R106, R107, R108, R109, R110",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 1038,
+        "tokens_out": 523,
+        "ms": 5854,
+        "ok": true
+      },
+      {
+        "step": 24,
+        "purpose": "retry omitted spec clauses R109",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 669,
+        "tokens_out": 73,
+        "ms": 3370,
+        "ok": true
+      },
+      {
+        "step": 25,
+        "purpose": "read submittal: R02a, R03a, R04a, R05a, R06a, R08a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3247,
+        "tokens_out": 458,
+        "ms": 4455,
+        "ok": true
+      },
+      {
+        "step": 26,
+        "purpose": "read submittal: R09a, R09b, R10a, R10b, R12a, R12b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2813,
+        "tokens_out": 425,
+        "ms": 5320,
+        "ok": true
+      },
+      {
+        "step": 27,
+        "purpose": "read submittal: R13a, R14a, R16a, R17a, R17b, R18a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3334,
+        "tokens_out": 434,
+        "ms": 4572,
+        "ok": true
+      },
+      {
+        "step": 28,
+        "purpose": "read submittal: R19a, R20a, R20b, R21a, R21b, R21c",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2793,
+        "tokens_out": 377,
+        "ms": 4343,
+        "ok": true
+      },
+      {
+        "step": 29,
+        "purpose": "read submittal: R22a, R22b, R23a, R24a, R25a, R26a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3196,
+        "tokens_out": 424,
+        "ms": 4133,
+        "ok": true
+      },
+      {
+        "step": 30,
+        "purpose": "read submittal: R27a, R28a, R29a, R30a, R30b, R31a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3564,
+        "tokens_out": 453,
+        "ms": 4460,
+        "ok": true
+      },
+      {
+        "step": 31,
+        "purpose": "read submittal: R32a, R33a, R34a, R35a, R36a, R37a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2682,
+        "tokens_out": 366,
+        "ms": 5415,
+        "ok": true
+      },
+      {
+        "step": 32,
+        "purpose": "read submittal: R38a, R38b, R39a, R40a, R40b, R41a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2967,
+        "tokens_out": 654,
+        "ms": 5366,
+        "ok": true
+      },
+      {
+        "step": 33,
+        "purpose": "read submittal: R42a, R43a, R43b, R44a, R45a, R45b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2637,
+        "tokens_out": 438,
+        "ms": 3615,
+        "ok": true
+      },
+      {
+        "step": 34,
+        "purpose": "read submittal: R46a, R46b, R47a, R48a, R49a, R50a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2800,
+        "tokens_out": 366,
+        "ms": 3480,
+        "ok": true
+      },
+      {
+        "step": 35,
+        "purpose": "read submittal: R51a, R51b, R51c, R52a, R53a, R54a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3841,
+        "tokens_out": 457,
+        "ms": 6247,
+        "ok": true
+      },
+      {
+        "step": 36,
+        "purpose": "read submittal: R55a, R56a, R57a, R58a, R58b, R58c",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3345,
+        "tokens_out": 393,
+        "ms": 4594,
+        "ok": true
+      },
+      {
+        "step": 37,
+        "purpose": "read submittal: R59a, R59b, R60a, R60b, R61a, R61b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2724,
+        "tokens_out": 403,
+        "ms": 5062,
+        "ok": true
+      },
+      {
+        "step": 38,
+        "purpose": "read submittal: R62a, R63a, R64a, R64b, R65a, R66a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3504,
+        "tokens_out": 393,
+        "ms": 6224,
+        "ok": true
+      },
+      {
+        "step": 39,
+        "purpose": "read submittal: R67a, R68a, R69a, R70a, R71a, R72a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3076,
+        "tokens_out": 456,
+        "ms": 4415,
+        "ok": true
+      },
+      {
+        "step": 40,
+        "purpose": "read submittal: R73a, R74a, R75a, R76a, R77a, R78a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2613,
+        "tokens_out": 373,
+        "ms": 4100,
+        "ok": true
+      },
+      {
+        "step": 41,
+        "purpose": "read submittal: R79a, R80a, R80b, R81a, R83a, R83b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3150,
+        "tokens_out": 427,
+        "ms": 4307,
+        "ok": true
+      },
+      {
+        "step": 42,
+        "purpose": "read submittal: R83c, R84a, R85a, R86a, R87a, R88a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2874,
+        "tokens_out": 371,
+        "ms": 3962,
+        "ok": true
+      },
+      {
+        "step": 43,
+        "purpose": "read submittal: R88b, R90a, R91a, R91b, R92a, R93a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2476,
+        "tokens_out": 386,
+        "ms": 4720,
+        "ok": true
+      },
+      {
+        "step": 44,
+        "purpose": "read submittal: R94a, R94b, R95a, R96a, R97a, R97b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2686,
+        "tokens_out": 353,
+        "ms": 4183,
+        "ok": true
+      },
+      {
+        "step": 45,
+        "purpose": "read submittal: R99a, R99b, R99c, R100a, R100b, R101a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3150,
+        "tokens_out": 422,
+        "ms": 4213,
+        "ok": true
+      },
+      {
+        "step": 46,
+        "purpose": "read submittal: R102a, R103a, R104a, R104b, R105a, R106a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2833,
+        "tokens_out": 366,
+        "ms": 3828,
+        "ok": true
+      },
+      {
+        "step": 47,
+        "purpose": "read submittal: R107a, R108a, R110a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 2885,
+        "tokens_out": 213,
+        "ms": 3043,
+        "ok": true
+      },
+      {
+        "step": 48,
+        "purpose": "second look for not stated: R09a, R09b, R10a, R10b, R14a, R17a, R17b, R18a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4514,
+        "tokens_out": 515,
+        "ms": 5752,
+        "ok": true
+      },
+      {
+        "step": 49,
+        "purpose": "second look for not stated: R19a, R20a, R20b, R21a, R21b, R21c, R22a, R22b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4616,
+        "tokens_out": 531,
+        "ms": 5303,
+        "ok": true
+      },
+      {
+        "step": 50,
+        "purpose": "second look for not stated: R28a, R29a, R30a, R30b, R31a, R34a, R35a, R36a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3837,
+        "tokens_out": 546,
+        "ms": 4527,
+        "ok": true
+      },
+      {
+        "step": 51,
+        "purpose": "second look for not stated: R37a, R38b, R40a, R41a, R42a, R43a, R43b, R44a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 3925,
+        "tokens_out": 422,
+        "ms": 5732,
+        "ok": true
+      },
+      {
+        "step": 52,
+        "purpose": "second look for not stated: R45a, R45b, R46a, R46b, R47a, R49a, R50a, R51a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4528,
+        "tokens_out": 498,
+        "ms": 5791,
+        "ok": true
+      },
+      {
+        "step": 53,
+        "purpose": "second look for not stated: R51c, R53a, R54a, R56a, R57a, R58a, R58b, R58c",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4491,
+        "tokens_out": 566,
+        "ms": 5396,
+        "ok": true
+      },
+      {
+        "step": 54,
+        "purpose": "second look for not stated: R59a, R59b, R60b, R61a, R61b, R62a, R63a, R64a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4516,
+        "tokens_out": 539,
+        "ms": 4772,
+        "ok": true
+      },
+      {
+        "step": 55,
+        "purpose": "second look for not stated: R64b, R65a, R68a, R71a, R77a, R78a, R79a, R80a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4467,
+        "tokens_out": 653,
+        "ms": 5472,
+        "ok": true
+      },
+      {
+        "step": 56,
+        "purpose": "second look for not stated: R83b, R83c, R84a, R85a, R86a, R87a, R88a, R88b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4450,
+        "tokens_out": 395,
+        "ms": 4812,
+        "ok": true
+      },
+      {
+        "step": 57,
+        "purpose": "second look for not stated: R91a, R91b, R93a, R96a, R97a, R97b, R99a, R99b",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4475,
+        "tokens_out": 414,
+        "ms": 3987,
+        "ok": true
+      },
+      {
+        "step": 58,
+        "purpose": "second look for not stated: R99c, R101a, R104a, R104b, R105a, R106a, R107a, R108a",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokens_in": 4011,
+        "tokens_out": 394,
+        "ms": 5606,
+        "ok": true
+      }
+    ]
+  },
+  "coverage": {
+    "parsed_product_clauses": 110,
+    "dispositions": 110,
+    "not_checkable": [
+      "R01",
+      "R07",
+      "R11",
+      "R15",
+      "R82",
+      "R89",
+      "R98",
+      "R109"
+    ],
+    "scope": "product section"
+  },
+  "triage": {
+    "agent_decided": 10,
+    "supplier_action": 1,
+    "engineer_review": 99
+  },
+  "counts": {
+    "total_extracted_requirements": 110,
+    "matched_provisional_clauses": 26,
+    "answerable_provisional": 6,
+    "correct_autonomous_on_answerable": 3,
+    "unnecessary_handoffs_on_answerable": 3,
+    "wrong_autonomous_on_answerable": 0,
+    "mandatory_escalation_items": 12,
+    "missed_mandatory_escalations": 1,
+    "unsupported_approvals": 1,
+    "unsupported_rejections": 0,
+    "total_abstentions_unclear": 91,
+    "total_autonomous_complies": 8,
+    "total_autonomous_deviates": 0,
+    "total_autonomous_missing": 2,
+    "citation_errors": 0,
+    "autonomous_share_of_answerable": 0.5,
+    "unnecessary_handoff_share": 0.5
+  },
+  "citation_errors": [],
+  "commercial": {
+    "A_base": 212000.0,
+    "A_adjusted": 228500.0,
+    "B_base": 228000.0,
+    "B_adjusted": 236000.0,
+    "J_base": null,
+    "priced_ranking": [
+      "A",
+      "B"
+    ],
+    "unpriced": [
+      "J"
+    ],
+    "auto_award": false,
+    "bid_A_matrix": {
+      "S1": "included",
+      "S2": "included",
+      "S3": "alternate",
+      "S4": "included"
+    },
+    "bid_A_quotes": {},
+    "bid_J_followup_asks_base_price": true
+  },
+  "deviation_next_actions": [
+    {
+      "id": "submittal:A/F-R100",
+      "status": "deviates",
+      "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+    }
+  ],
+  "matched_rows": [
+    {
+      "req_id": "R02",
+      "matched_locator": "2.01.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "why": "the same quote and value ('www.taylorpower.com') are also the evidence for R03, R04, R05, R06: probably a different attribute",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R10",
+      "matched_locator": "2.02.B.1",
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "no value found, but the submittal mentions capacity on page(s) [2]; no value found, but the submittal mentions capacity, center on page(s) [2, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R13",
+      "matched_locator": "2.02.C.2",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "the evidence shows 277/480 but does not mention 3 phase, 4 wire; nothing contradicts it, a person decides",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R16",
+      "matched_locator": "2.02.D.1",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "why": "reported value(s) [0.5, 1.0] do not appear in the quote 'Voltage Regulation 0.25% 0.25%'; discarded",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R18",
+      "matched_locator": "2.02.D.3",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "the quoted value does not identify the required full-load operating condition; ask for a rating at the specified condition",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R21",
+      "matched_locator": "2.02.D.6",
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "no value found, but the submittal mentions single, factor, percent on page(s) [2, 3, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R22",
+      "matched_locator": "2.02.D.7",
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "no value found, but the submittal mentions percent, circuit on page(s) [3, 4]; no value found, but the submittal mentions duration, percent, circuit on page(s) [2, 3, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R25",
+      "matched_locator": "2.03.A",
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "offered Low Sulfur Diesel Recommended Fuel Low Sulfur Diesel does not meet all of: natural gas; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R26",
+      "matched_locator": "2.03.B",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.95,
+      "why": "offered 1800.0 rpm meets <= 1800.0 rpm",
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R27",
+      "matched_locator": "2.03.C",
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.4,
+      "why": "reported value(s) [2163.0] do not appear in the quote 'Stroke: mm (in.) 183.00 (7.21)'; discarded",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R39",
+      "matched_locator": "2.03.G",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "offered Isochronous Governor Isochronous Filters and Quantity Speed Regulation \u00b10.25% does not meet one of: mechanical; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R48",
+      "matched_locator": "2.03.I",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.95,
+      "why": "offered Critical Silencer Open Unit Options: \u2022 Radiator Duct Flange \u2022 Flex Exhaust \u2022 Critical Silencer meets all of: critical",
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R50",
+      "matched_locator": "2.03.I.2",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "no value found, but the submittal mentions installation, exhaust, level on page(s) [2, 3, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R52",
+      "matched_locator": "2.03.K",
+      "expected": "deviates",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "the evidence shows electric but does not mention 12-V, negative ground; nothing contradicts it, a person decides",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R59",
+      "matched_locator": "2.03.K.7",
+      "expected": "missing",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "no value found, but the submittal mentions alternator, regulation, factory on page(s) [1, 2, 3, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R70",
+      "matched_locator": "2.04.C.1",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "model judgement on verified quote: 'AC Voltage, Frequency, Percent of Load, and Run-Time Metering'",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R80",
+      "matched_locator": "2.04.E",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "offered Flush or Surface Mount Remote Annunciator does not meet all of: NFPA 99; the expected words are missing from the quote but nothing contradicts the requirement; offered Flush or Surface Mount Flush or Surface Mount Remote Annunciator does not meet all of: LED, audible signal, silencing switch; the expected words are missing from the quote but nothing contradicts the requirement",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R81",
+      "matched_locator": "2.04.F",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "offered Remote Mount Break Glass E-Stop Switch does not meet all of: emergency stop, flush, wall mounted; the expected words are missing from the quote but nothing contradicts the requirement",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R83",
+      "matched_locator": "2.05.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "offered Line Circuit Breaker does not meet all of: molded case, thermal magnetic; the expected words are missing from the quote but nothing contradicts the requirement; no value found, but the submittal mentions percent, nema, breaker on page(s) [3, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R90",
+      "matched_locator": "2.06.A",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.95,
+      "why": "offered NEMA MG1-32 BS EN 60034, BS5000, VDE 0530, NEMA MG1-32, IEC34, CSA C22.2-100, and AS1359 complaint meets all of: NEMA MG 1",
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R92",
+      "matched_locator": "2.06.C",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "complies",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "model judgement on verified quote: 'Insulation Class NEMA H'",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R94",
+      "matched_locator": "2.06.E",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "offered 125.0 % meets >= 125.0 %; conflicting values across document: page 3 states '\u2022 Designed to withstand overspeeds of up to 125%', disagreeing with deviates; engineer must confirm",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R95",
+      "matched_locator": "2.06.F",
+      "expected": "complies",
+      "answerable": true,
+      "mandatory_escalation": false,
+      "got_status": "complies",
+      "got_needs_human": false,
+      "got_conf": 0.95,
+      "why": "all offered options (Drip proof construction; drip proof construction) meet one of: dripproof",
+      "next_action": "No action needed for this requirement"
+    },
+    {
+      "req_id": "R99",
+      "matched_locator": "2.07.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.5,
+      "why": "no value found, but the submittal mentions enclosure, wind, panels on page(s) [3, 4]; no value found, but the submittal mentions wind, panels, steel on page(s) [3, 4]",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R103",
+      "matched_locator": "2.08.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": true,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "offered Spring Isolators Spring Isolators Battery Heater Blanket does not meet all of: freestanding, steel, open-spring, seismic restraint; the expected words are missing from the quote but nothing contradicts the requirement",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    },
+    {
+      "req_id": "R110",
+      "matched_locator": "2.09.A",
+      "expected": "unclear",
+      "answerable": false,
+      "mandatory_escalation": false,
+      "got_status": "unclear",
+      "got_needs_human": true,
+      "got_conf": 0.65,
+      "why": "offered Factory Powder Coating does not meet all of: corrosion-resistant pretreatment, primer; the expected words are missing from the quote but nothing contradicts the requirement",
+      "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+    }
+  ]
+}

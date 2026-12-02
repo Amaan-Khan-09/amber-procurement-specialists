@@ -1,0 +1,10 @@
+SIMULATED VENDOR BID B (NOT A REAL COMMERCIAL QUOTE)
+Bidder: Bidder B (Blue Ridge Power Systems)
+Offered Equipment: Cummins C500D6R 500 kW / 625 kVA, 480V 3-phase.
+Base lump sum price: $209,000 USD.
+Lead time: 38 weeks ARO.
+Commercial Scope Matrix:
+S1 500 kW / 625 kVA standby diesel generator set: included.
+S2 Weatherproof enclosure & subbase tank: included.
+S3 UL 1236-BBHH 10A battery charger & batteries: included.
+S4 Factory load-bank test: excluded (add $6,500 allowance).
