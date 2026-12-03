@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from . import applies, checks, docs, inspect_evidence, retrieve, spec
-from .llm import LLM, LLMError
+from .llm import LLM, LLMError, unavailable
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 from .verify import MATCH_TRUST, listed_as_choice, only_if_selected, reads_as_one, verify
 
@@ -160,6 +160,7 @@ _CAP_WORDS = re.compile(r"\b(?:not (?:to )?exceed|no more than|limit(?:ed)?|less
 # '1 inch with sampling device': the part after 'with' is asked for too, even when the model wrote no condition for it
 _ALSO_WITH = re.compile(r"(?<!comply )(?<!complying )(?<!accordance )(?<!compliance )(?<!use )(?<!compatible )(?<!provided )(?<!conform )"
                         r"\b(?:with|including)\s+(?:an?\s+|the\s+|integral\s+)?([a-z][a-z-]+(?:\s+[a-z][a-z-]+){0,2})", re.I)
+_HOW_MANY = re.compile(r"\b(one|two|three|four|six|[1-6])\s+(?:\(\d\)\s*)?\d+(?:\.\d+)?\s*(?:%|percent)\s+(?:[a-z]+\s+){0,3}(?:taps?|steps?)\b", re.I)
 _PER_EACH = re.compile(r"\b(?:one|two|three|four|\d+)\s*(?:\(\d+\)\s*)?(?:for|per|on|at|in)\s+each\b|\b(?:one|two|\d+)\s+per\s+[a-z]+", re.I)
 _LITTLE = {"with", "and", "the", "for", "from", "that", "than", "each", "all", "not", "less", "more", "maximum", "minimum", "requirements", "following", "least"}
 
@@ -174,6 +175,15 @@ def unchecked_parts(clause: str, conds: list[dict]) -> list[str]:
         if words and not any(w[:6] in seen for w in words):
             out.append(m.group(1).strip())
     return out
+
+
+def how_many(clause: str, conds: list[dict]) -> int | None:
+    """'Two 2.5% taps above' -> 2 when no condition holds that number: the size of a step does not say how many there are."""
+    m = _HOW_MANY.search(clause)
+    if not m:
+        return None
+    n = int(checks._WORD_NUMBERS.get(m.group(1).lower(), m.group(1)))
+    return None if any(str(c.get("value")).removesuffix(".0") == str(n) for c in conds) else n
 
 
 _COMPANY = re.compile(r"(?:,?\s+(?:corporation|corp|incorporated|inc|company|co|llc|ltd|limited)\.?)+\s*$", re.I)
@@ -287,7 +297,7 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
                         break
                 out.append({"req_id": p["req_id"], "locator": p["locator"], "requirement": p.get("focus") or p["clause"][:120],
                             "conditions": [], "spec_citation": cite.model_dump() if cite else None,
-                            "error": f"model unavailable: {str(e)[:100]}"})
+                            "error": unavailable(e)})
             continue
         returned = {r.get("req_id"): r for r in _items(reply.get("requirements", reply), "req_id")
                     if r.get("req_id") in src}
@@ -616,7 +626,7 @@ def extract_offers(llm: LLM, sub_doc: docs.Document, reqs: list[dict]) -> dict[s
                              schema=OFFER_SCHEMA, purpose="read submittal: " + ", ".join(c["cid"] for c in batch))
         except LLMError as e:
             for c in batch:
-                offers[c["cid"]] = {"cid": c["cid"], "not_checked": f"model unavailable: {str(e)[:100]}"}
+                offers[c["cid"]] = {"cid": c["cid"], "not_checked": unavailable(e)}
             continue
         for o in _items(reply.get("offers", reply), "cid"):
             offers[o.get("cid")] = o
@@ -916,7 +926,24 @@ _EXCLUSIVE = (
      "aluminum": r"\balumini?um\s+(?:bus|winding|conductor|coil)|\b(?:bus(?:\s*bars?)?|windings?|conductors?|coils?)(?:\s+material)?\s*:?\s+(?:is\s+|are\s+)?alumini?um"},
     {"dry": r"\bdry\s+type\b", "liquid": r"\b(?:liquid|oil)\s+(?:filled|immersed)\b"},
     {"fixed": r"\bfixed\s+mount|\bfixed,", "drawout": r"\bdraw\s*out\b"},
+    {"direct": r"\bdirect\s+driv", "belt": r"\bbelt\s+driv"},
 )
+
+
+def _other_kind_shown(c: dict, quote: str) -> str | None:
+    """'Belt drives are not permitted' and the product says 'Direct drive': naming the one other kind shows the banned kind
+    is not used. Only for alternatives of which a product is exactly one, and only when the quote names no other."""
+    norm = lambda s: re.sub(r"\s+", " ", re.sub(r"[-‐‑–—_]+", " ", str(s).lower()))
+    q = norm(quote)
+    if _NEGATION.search(quote):
+        return None
+    attr = norm(c.get("attribute") or "").replace(" type", "")
+    for family in _EXCLUSIVE:
+        banned = {k for t in checks.terms_of(c)[0] for k, rx in family.items() if re.search(rx, norm(t)) or re.search(rx, f"{norm(t)} {attr}")}
+        have = {k for k, rx in family.items() if re.search(rx, q)}
+        if len(banned) == 1 and len(have) == 1 and banned != have:
+            return next(iter(have))
+    return None
 
 
 def _exclusive_alternative(wanted: str, quote: str) -> bool:
@@ -1282,6 +1309,10 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         return (checks.Decision(Verdict.unclear, f"the required temperature reads as {c.get('value')} {c.get('unit')}, which is not "
                                                  "plausible: the degree sign may have been read as a 0; check the specification", False), cite, 0.4)
     d = checks.decide(c, o, evidence=cite.quote)
+    if c.get("prohibited") and d.verdict == Verdict.unclear:
+        other = _other_kind_shown(c, cite.quote)
+        if other:
+            d = checks.Decision(Verdict.complies, f"the quote says {cite.quote[:60]!r}: it is the {other} kind, so {', '.join(checks.terms_of(c)[0])} is not used", True)
     if d.verdict == Verdict.deviates and _exceeds_rating(c, o):
         return (checks.Decision(Verdict.unclear, f"{d.why}; the offer is larger than the stated rating, which may be "
                                                  "acceptable: a person decides", False), cite, 0.6)
@@ -1537,6 +1568,10 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
             if extra:
                 conf = min(conf, JUDGEMENT_CAP)
                 why += f"; the clause also asks for {', '.join(repr(x) for x in extra[:3])}, which the quoted words do not show"
+            n = how_many(spec_cite.quote if spec_cite else "", r["conditions"])
+            if n and not re.search(rf"(?<![\d.]){n}(?![\d.%])|\b{next(w for w, k in checks._WORD_NUMBERS.items() if k == n)}\b", shown):
+                conf = min(conf, JUDGEMENT_CAP)
+                why += f"; the clause asks for {n} of them, which the quoted words do not show"
             if r.get("per_each"):
                 conf = min(conf, JUDGEMENT_CAP)
                 why += "; the clause asks for a number of them, which the quoted words do not show"
@@ -1569,6 +1604,8 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
             why = why.replace(LIKELY, "")
         if "product family and optional features" in why:
             action = "Supplier: provide the selected model, option schedule, and project submittal before approval"
+        elif (parts and any("not checked (model unavailable" in d.why for d, _, _ in parts)) or (not parts and "model unavailable" in str(r.get("error") or "")):
+            action = "Reviewer: run this review again when the model is available; nothing was decided here"
         elif not parts:
             action = "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
         elif "selected option is not marked" in why or "listed as a choice" in why:

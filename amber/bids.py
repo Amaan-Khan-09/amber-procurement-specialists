@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from . import docs
-from .llm import LLM, LLMError
+from .llm import LLM, LLMError, unavailable
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 from .verify import MATCH_TRUST, verify
 
@@ -413,7 +413,7 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
         try:
             bids[k] = read_bid(llm, d, form)
         except LLMError as e:  # one unreadable bid must not stop the comparison; it is reported, not ranked
-            unread[k] = f"model unavailable: {str(e)[:100]}"
+            unread[k] = unavailable(e)
     if not bids:
         raise LLMError("no bid could be read: " + "; ".join(unread.values()))
     table = level(form, bids)

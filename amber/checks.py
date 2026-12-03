@@ -17,6 +17,7 @@ U = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 U.define("volt_ampere_reactive = volt * ampere = var = VAR")
 U.define("gph = gallon / hour")
 U.define("lph = liter / hour")
+U.define("sone = [loudness]")
 
 UNIT_ALIASES = {
     "kw": "kilowatt", "kwe": "kilowatt", "ekw": "kilowatt", "kwm": "kilowatt", "mw": "megawatt", "w": "watt",
@@ -88,6 +89,34 @@ class Decision:
     verdict: Verdict
     why: str
     exact: bool  # decided by a numeric/keyword rule (True) or left to judgement (False)
+
+
+def _same_unknown_unit(a: str | None, b: str | None) -> bool:
+    """'NC 35' against 'NC 40': a unit this program has no definition for can still be compared with itself."""
+    name = lambda s: re.sub(r"[^a-z0-9%/]", "", str(s or "").lower()).rstrip("s")
+    if not name(a) or name(a) != name(b):
+        return False
+    try:
+        unit(a)
+        return False
+    except Exception:  # pint raises several kinds for text it cannot read
+        return True
+
+
+def _only_rounding(req: dict, value, u: str | None) -> str | None:
+    """'82 C' against a minimum of 180 F is 179.6 F: short by less than the rounding of the offered number itself.
+    Only where a different unit was converted; a person decides, it is neither passed nor rejected."""
+    if req.get("op") not in (">=", "<=", "==") or not u or not req.get("unit"):
+        return None
+    target, q = qty(req["value"], req["unit"]), qty(value, u)
+    if q.units == target.units:
+        return None
+    m = re.search(r"\d[\d,]*(?:\.(\d+))?", str(value))
+    half = 0.5 * 10 ** -len((m.group(1) or "") if m else "")
+    lo, hi = (U.Quantity(q.magnitude + s * half, q.units).to(target.units).magnitude for s in (-1, 1))
+    if not lo <= target.magnitude <= hi:
+        return None
+    return f"{value} {u} is {q.to(target.units).magnitude:.4g} {req['unit']}, within rounding of {req['value']} {req['unit']}; a person decides"
 
 
 def _num_ok(req: dict, q) -> bool:
@@ -302,6 +331,10 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     try:
         if kind == "numeric":
             unit_arg = offer.get("unit") or req.get("unit")
+            if _same_unknown_unit(req.get("unit"), unit_arg):
+                need_said = _describe(req)
+                d = decide({**req, "unit": None}, {**offer, "unit": None})
+                return Decision(d.verdict, d.why.replace(_describe({**req, "unit": None}), need_said), d.exact)
             if (req.get("op") == "between" and float(req["min"]) < 0
                     and abs(float(req["min"]) + float(req["max"])) <= 1e-6):
                 bound = abs(qty(req["max"], req.get("unit")).to(unit_arg or req.get("unit")).magnitude) if (unit_arg and req.get("unit")) else abs(float(req["max"]))
@@ -316,7 +349,11 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
                                             f"symmetrical range {shown_v} exceeds {_describe(req)}; confirm whether requirement is a minimum adjustment span or maximum tolerance",
                                             False)
             results = [_num_ok(req, qty(v, unit_arg)) for v in values]
-            shown = ", ".join(f"{v} {offer.get('unit') or ''}".strip() for v in values)
+            shown = ", ".join(str(v) if str(v).strip().endswith(str(offer.get("unit") or "\0")) else f"{v} {offer.get('unit') or ''}".strip() for v in values)
+            if len(values) == 1 and not results[0]:
+                near = _only_rounding(req, values[0], unit_arg)
+                if near:
+                    return Decision(Verdict.unclear, near, False)
         else:
             results = [_text_ok(req, str(v)) for v in values]
             shown = "; ".join(str(v) for v in values)

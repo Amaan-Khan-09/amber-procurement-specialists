@@ -75,6 +75,14 @@ class LLMError(RuntimeError):
         super().__init__(scrub(str(message)))
 
 
+def unavailable(e: Exception) -> str:
+    """Why a requirement was not checked, in words a buyer can act on."""
+    s = str(e)
+    if "HTTP 429" in s or "rate limit" in s.lower():
+        return "model unavailable: its usage allowance ran out (HTTP 429); run this review again later"
+    return f"model unavailable: {s[:100]}"
+
+
 @dataclass
 class Meter:
     usage: dict[str, ModelUsage] = field(default_factory=dict)
