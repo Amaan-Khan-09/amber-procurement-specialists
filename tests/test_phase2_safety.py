@@ -463,11 +463,12 @@ def test_prose_rescue_preserves_exact_determinism_and_guards_object_and_tif():
                                                        "quote": "Alternator with engine electronic governor and alternator AVR.", "page": 1}, doc)
     assert d_eng.verdict == Verdict.complies and conf_eng >= 0.70
 
-    # Whole-doc NEMA 3R rescue succeeds when panel object word matches, but does not cross-approve fuel tank UL listed
+    # Words found by code where the model found nothing are shown to a person, never approved (changed 3 Dec 2026: this
+    # path approved four wrong items on an unseen datasheet). It still does not cross-approve fuel tank UL listed.
     nema_cond = {"cid": "R54a", "kind": "text", "attribute": "outdoor_control_panel_enclosure_rating",
                  "terms": ["NEMA 3R", "Type 3R"], "match": "any"}
-    d_nema, _, conf_nema = _decide_condition(nema_cond, {"cid": "R54a", "stated": False}, doc)
-    assert d_nema.verdict == Verdict.complies and conf_nema >= 0.70
+    d_nema, cite_nema, conf_nema = _decide_condition(nema_cond, {"cid": "R54a", "stated": False}, doc)
+    assert d_nema.verdict == Verdict.unclear and conf_nema < 0.70 and cite_nema.page == 2
 
     tank_cond = {"cid": "R41a", "kind": "text", "attribute": "fuel_tank_listing", "terms": ["UL listed"], "match": "all"}
     d_tank, _, _ = _decide_condition(tank_cond, {"cid": "R41a", "stated": False}, doc)

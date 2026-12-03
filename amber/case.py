@@ -347,7 +347,8 @@ def reconcile_supplier(reqs: list[dict], d_doc: docs.Document, d_offers: dict, c
     metas = [evidence.doc_meta(cd, "reply" if "reply" in cd.doc_id else "bid") for cd in c_docs]
     parts_by_req, base_by_req, commit_by_req = {}, {}, {}
     for r in reqs:
-        dparts = [_part(c, d_offers.get(c["cid"]), d_doc) for c in r["conditions"]]
+        asked = {"_requirement": r.get("requirement", "")}  # the decision checks what the requirement asks for
+        dparts = [_part({**c, **asked}, d_offers.get(c["cid"]), d_doc) for c in r["conditions"]]
         base_by_req[r["req_id"]] = dparts
         if inspect:
             from .inspect_evidence import compute_text, soften_absence
@@ -360,7 +361,7 @@ def reconcile_supplier(reqs: list[dict], d_doc: docs.Document, d_offers: dict, c
                     dparts = dparts[:i] + [soften_absence(c, d)] + dparts[i + 1:]
         merged, kept = [], []
         for i, c in enumerate(r["conditions"]):
-            commits = [_part(c, o.get(c["cid"]), cd) for cd, o in zip(c_docs, c_offers)]
+            commits = [_part({**c, "_requirement": r.get("requirement", "")}, o.get(c["cid"]), cd) for cd, o in zip(c_docs, c_offers)]
             if inspect:  # a document that merely omits words does not contradict another that states them
                 from .inspect_evidence import soften_absence
                 commits = [soften_absence(c, p) for p in commits]

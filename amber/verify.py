@@ -148,7 +148,9 @@ def _best_level(quote: str, pg) -> str | None:
     return max(found, key=lambda x: MATCH_TRUST[x]) if found else None
 
 
-_TICK_BOXES = chr(0x2751) + chr(0x2752) + chr(0x2610) + chr(0x25A1) + chr(0x274F)  # empty boxes datasheets print
+# empty boxes and empty circles datasheets print before an item the buyer may choose (U+25CB: the usual mark under
+# "Configurable Options"; it was missing here, so an unselected option could be approved as supplied)
+_TICK_BOXES = "".join(map(chr, (0x2751, 0x2752, 0x2610, 0x25A1, 0x274F, 0x25CB, 0x25EF, 0x25FB)))
 _CHOICES = re.compile(r"available\s+(?:voltages|options)|options\s+and\s+accessories|optional\s+equipment"
                       r"|optional\s+accessories|(?:^|[\W_])(?:[a-z]+\s+){0,2}options\s*:"
                       r"|\bchoices?\s*(?::|include\b)", re.I)
@@ -159,6 +161,8 @@ _CHOICES = re.compile(r"available\s+(?:voltages|options)|options\s+and\s+accesso
 # the tank supplied). A heading of the base scope ends the search.
 _OPTIONAL_HEAD = re.compile(r"^\W*(?:options?\b|optional\b|alternates?\b|exclusions?\b|clarifications and exclusions|"
                             r"not included|add(?:itional)? options|available options|accessories\b)", re.I)
+# 'FUEL TANKS (If Selected)': everything under it is supplied only if the buyer picks it
+_CONDITIONAL_HEAD = re.compile(r"\(\s*(?:if|when)\s+(?:selected|ordered|specified|equipped)\s*\)", re.I)
 _BASE_HEAD = re.compile(r"^\W*(?:equipment offered|base (?:bid|offer)|pricing summary|line\s+description|scope of supply|"
                         r"standard features|each set includes|features\b|specifications\b|ratings\b|technical data)", re.I)
 
@@ -193,6 +197,32 @@ def under_optional_heading(doc: Document, cite: Citation, lookback: int = 25) ->
             if ":" in s or _CHOICES.search(s):
                 return True
     return False
+
+
+def only_if_selected(doc: Document, phrase: str, lookback: int = 30) -> bool:
+    """Is every place the document says `phrase` under a heading such as 'FUEL TANKS (If Selected)'? Read in the PDF's
+    own order, where a column's heading stays above its rows (the position-sorted text mixes the columns)."""
+    needle = normalize(phrase)
+    if len(needle) < 4:
+        return False
+    found = False
+    for pg in doc.pages:
+        lines = (pg.raw or pg.text or "").splitlines()
+        for i, ln in enumerate(lines):
+            if needle not in normalize(ln):
+                continue
+            for prev in reversed(lines[max(0, i - lookback): i + 1]):
+                s = prev.strip()
+                if _BASE_HEAD.search(s):
+                    return False  # stated as part of what is supplied
+                if _CONDITIONAL_HEAD.search(s) and len(s) < 80:
+                    found = True
+                    break
+                if 4 <= len(s) < 60 and s.isupper() and s[0].isalpha() and " " in s:
+                    return False  # another section's heading ('CONTROL SYSTEM') comes first
+            else:
+                return False
+    return found
 
 
 def listed_as_choice(doc: Document, cite: Citation) -> bool:

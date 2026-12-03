@@ -22,7 +22,7 @@ from pathlib import Path
 from . import checks, docs, inspect_evidence, retrieve, spec
 from .llm import LLM, LLMError
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
-from .verify import MATCH_TRUST, listed_as_choice, reads_as_one, verify
+from .verify import MATCH_TRUST, listed_as_choice, only_if_selected, reads_as_one, verify
 
 BATCH = 6  # conditions per extraction call
 PASSAGES_PER_COND = 3
@@ -647,6 +647,33 @@ _ENGINEERING_REQ = re.compile(
 _EXPLICIT_NEG_WORD = re.compile(r"\b(?:none|not\s+(?:included|provided|supplied|available|furnished|offered)|excluded|without)\b", re.I)
 
 
+# A requirement that the equipment DISPLAYS, MONITORS or RECORDS something is not met by words that merely name the thing
+# ('Maximum Operating Ambient Temperature' is a rating, not a display; 'Usable Run Time' is a fuel tank table).
+_FUNCTION_REQ = re.compile(r"\b(?:display(?:s|ed)?|indicat(?:e|es|ed|ion)|monitor(?:s|ed|ing)?|track(?:s|ed)?|"
+                           r"record(?:s|ed)?|log(?:s|ged)?)\b", re.I)
+_FUNCTION_SHOWN = re.compile(r"display|indicat|monitor|meter|gauge|gage|read[ -]?out|alarm|warning|shutdown|status|track|"
+                             r"record|logg|\blog\b|history|counter|\blamps?\b|\blights?\b|\bleds?\b|screen|annunciat", re.I)
+# how something WILL BE installed is not something a product datasheet can show
+_INSTALLATION = re.compile(r"\b(?:installed\s+in\s+accordance|field[- ]installed|installation\s+shall)\b", re.I)
+# 'transfers since last maintenance' is not met by a total count of transfers
+_SINCE = re.compile(r"\bsince\s+(?:the\s+)?(?:last\s+|previous\s+)?([a-z]{4,})", re.I)
+
+
+def _unshown(c: dict, quote: str) -> str | None:
+    """What the requirement asks beyond naming a thing, and the quote does not show. None when nothing is lacking."""
+    asked = " ".join(str(c.get(k) or "") for k in ("_requirement", "requirement", "_spec_quote"))
+    if _INSTALLATION.search(asked) and not re.search(r"install", quote, re.I):
+        return "the requirement is about how it is installed, which the quoted product data does not show"
+    since = _SINCE.search(asked)
+    if since and since.group(1).lower()[:6] not in quote.lower():
+        return f"the requirement counts {since.group(0).lower()!r} and the quote says nothing about that"
+    verb = _FUNCTION_REQ.search(asked)
+    if verb and c.get("kind", "numeric") != "numeric" and not _FUNCTION_SHOWN.search(quote):
+        return (f"the requirement is about the equipment showing or recording this ({verb.group(0).lower()!r}), and the "
+                "quote only names it")
+    return None
+
+
 def _has_part_code(quote: str) -> bool:
     """True when the quote identifies a component by catalog/part number (e.g. 'QUALITROL 201-020-01', 'CMC#70343660')."""
     for m in _PART_CODE_TOKEN.finditer(quote or ""):
@@ -911,10 +938,12 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
             if hits:
                 cite0 = Citation(**hits[0]["citation"])
                 if not listed_as_choice(sub_doc, cite0):
-                    why = "verified in document: " + "; ".join(
+                    # The reading found no statement and code only found the words: a disagreement, like any other
+                    # one between them, so neither is asserted. The lines are shown to the person who decides.
+                    why = "the model found no statement of this, but the words appear: " + "; ".join(
                         f"{h['term']} on p.{h['page']} ({h['line'][:60]!r})" for h in hits
-                    )
-                    return checks.Decision(Verdict.complies, why, True), cite0, 0.95 * MATCH_TRUST.get(cite0.match, 0.9)
+                    ) + "; matching words alone do not show the requirement is met, a person must read the line"
+                    return checks.Decision(Verdict.unclear, why, False), cite0, 0.5
         # "Not stated" is a claim about the whole document, made after reading a few passages: verify it. If the
         # condition's distinctive words appear anywhere, it is mentioned (partly, as an option...) -> a person reads it.
         seen = _mentioned(sub_doc, c)
@@ -1135,6 +1164,17 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
             _, conflict_why = conflict
             d = checks.Decision(Verdict.unclear, conflict_why, False)
             conf = min(conf, 0.5)
+    if d.verdict == Verdict.complies and c.get("kind") == "text":
+        optional = next((t for t in checks.terms_of(c)[0] if only_if_selected(sub_doc, str(t))), None)
+        if optional:
+            d = checks.Decision(Verdict.unclear, f"{d.why}; but the document lists {str(optional)!r} only under a heading "
+                                                 "marked '(If Selected)'; confirm that it is selected", False)
+            conf = min(conf, 0.5)
+    if d.verdict == Verdict.complies:
+        gap = _unshown(c, cite.quote)
+        if gap:
+            d = checks.Decision(Verdict.unclear, f"{d.why}; but {gap}; a person must confirm", False)
+            conf = min(conf, 0.5)
     if cite.ocr:
         # vision OCR can misread digits and model numbers (seen: KD1000 read as KD2000), so evidence from
         # a scanned page is a candidate for a person to confirm, never an automatic pass or fail
@@ -1193,7 +1233,8 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
     for r in reqs:
         rid = r["req_id"]
         spec_cite = Citation(**r["spec_citation"]) if r.get("spec_citation") else None
-        parts = [_decide_condition({**c, "_spec_quote": spec_cite.quote if spec_cite else ""},
+        parts = [_decide_condition({**c, "_spec_quote": spec_cite.quote if spec_cite else "",
+                                    "_requirement": r.get("requirement", "")},
                                    offers.get(c["cid"]), sub_doc) for c in r["conditions"]]
         if not parts:
             fallback = _selected_configuration_fallback(
