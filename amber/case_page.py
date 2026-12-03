@@ -298,6 +298,9 @@ def _front(rec2: dict, ev: dict | None) -> str:
                    + (num(f"{F['v4']['unresolved']}<span>of</span>{F['v4']['n']}", "still open on datasheets it had never seen",
                           "two new sheets, code frozen first; results and errors below") if F else "")
                    + "</div>")
+        out.append("<p class='small'>Measured on the 27 November version. Today's code (3 December) on the same "
+                   f"{L['v4']['n']} checks: 133 open, 121 correct decisions without a person, 1 missed escalation. "
+                   "Both new sheets have since been inspected.</p>")
     out.append("<div class='go'><a class='btn primary' href='#walk'>Follow one decision end to end</a>"
                "<a class='btn' href='#measured'>All results, including errors</a>"
                "<a class='btn' href='#public'>Real supplier records</a></div></section>")

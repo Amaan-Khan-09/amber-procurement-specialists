@@ -1,5 +1,50 @@
 # Results
 
+## Current code, 3 December 2026 (read this first)
+
+Everything below this section is dated history of earlier versions; those figures are not today's.
+
+**Same saved model readings, decided again by today's code** (`python scripts/eval_handoffs.py`; answer keys written
+with AI help, not independently reviewed):
+
+| 256 fixed cases (documents we built against) | 27 Nov version | today |
+|---|---|---|
+| sent to an engineer | 68 | **76** |
+| unresolved (engineer + any supplier question) | 127 | **133** |
+| correct decisions made alone | 128 | **121** |
+| wrong decisions, critical | 1 | 1 |
+| missed mandatory escalations | 0 | **1** (G5 R09: the answer matches the key; the set marks it for an engineer) |
+| right action on any route | 226 | **222** |
+
+The 42 cases of the two sheets that were new on 27 November (no longer unseen): to an engineer 15, unresolved 26,
+correct decisions 15, critical 1 (G13 R10, a label we believe is wrong), missed escalations 1.
+
+The movement from 27 November comes from changes made before 3 December. The 3 December fix changed no outcome in this
+set: running it with and without the fix gives the same result case by case.
+
+**What the 3 December fix changed.** On a public 265-clause generator specification checked against a public datasheet
+of a much smaller set (`eval/final_fresh/`), the saved run had 26 automatic decisions. Only 11 had labels. Reading the
+other 15 against the datasheet:
+
+| Clause | Approved on | Why it was wrong |
+|---|---|---|
+| oil temperature | an item behind an empty option circle | not marked as supplied |
+| fuel level monitoring | a list under "FUEL TANKS (If Selected)" | only with an optional tank |
+| ambient temperature display | "Maximum Operating Ambient Temperature" | a rating, not a display |
+| exhaust temperature display | the engine data table | not a display |
+| run hours since maintenance | "Usable Run Time" of fuel tanks | a different quantity |
+| installation to code | a list of code articles | a datasheet cannot show installation (unsupported) |
+| customizable interface | an unrelated line | quote does not support it |
+
+With the new rules applied to the saved decisions and quotes (not a new model run), automatic decisions fall to 18. One
+labelled correct approval (coolant level) is now also sent to a person. On the 289 saved requirement checks
+(`scripts/replay_decisions.py`) the same 209 stay correct and 96 of 96 automatic decisions match.
+
+A made-up transfer switch, with expected answers fixed before the first run, showed one wrong automatic approval
+("transfers since last maintenance" approved on a total count) and one clear failure (42 kA where 65 kA is required)
+sent to a person instead of marked as a deviation. After the fix the first goes to a person; the second is unchanged.
+No new unseen document has been run since the fix.
+
 ## Phase 2 candidate, 29 November 2026
 
 The latest candidate adds general selected-configuration handling without

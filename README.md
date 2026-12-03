@@ -1,8 +1,5 @@
 # Amber procurement specialists
 
-**Candidate status, 1 Dec 2026: audit fixes, multi-clause autonomy upgrades (`100%` on untouched 265-clause held-out package), and clean-install verification complete; independent external human review pending.**
-Following the locked `72.5/100` Round 1 audit, targeted compliance, escalation, accuracy, commercial leveling, buyer-workflow, UI, and install-reliability improvements were implemented and verified (including BOM/drawing/engineering guards, leader-dot vs omitted-ellipsis verification, `Options:` bullet lists after `Standard Features:`, `Available Options` datasheet page checks, `values=[]` deterministic preservation, whole-doc `NEMA 3R` rescue with object guard, Unicode/fractional percentages `3½%` & `1/4%`, factored standard prefix lists `NEMA MG 1`, `fan cooled` / `AC output metering` / `engine control` / `alternator AVR` equivalents, dimensionless `TIF` isolation, `natural gas`/`diesel` & `12-V`/`24 VDC` conflict checks, multi-item bid span matching, `PART 2` noise removal, Bid J missing-base follow-up drafting, non-duplicated `why` text, buyer triage filters & CSV export, and actionable `read_form` `LLMError` handling). On `scripts/replay_decisions.py` (`289` historical cases), autonomous accuracy rose from `69/70` to **`96/96` (`100.0%`)** (`209/289` overall, `0 false-`, `67%` handoff). A brand-new frozen untouched unseen public package (`eval/final_fresh/`, Southcentral Foundation `26 32 00` `265` clauses + Generac `SD060`, `gemini-3.8-flash`) passed **every** frozen safety, autonomy, and commercial gate (**`11/11` (`100.0%`)** autonomous on answerable items, **`0/12`** missed mandatory escalations, **`0`** unsupported approvals/rejections, **`0`** citation errors, **`0`** missing-base bids ranked); five prior fresh packages used to isolate general engineering bugs (`mdot_263213`, `umb_263213`, `charlotte_263213`, `amwater_263213`, `ms_spec`) are archived as regressions (`8/8 = 100%` AmWater, `5/6 = 83.3%` MSDOT, `26/35 = 74.3%` UMB, `10/17 = 58.8%` Charlotte, `0` errors). All fresh and cross-check labels remain **provisional** pending independent human review in [`eval/final_fresh/reviewer_worksheet.csv`](eval/final_fresh/reviewer_worksheet.csv) and [`eval/cross_checks/human_review.csv`](eval/cross_checks/human_review.csv). See [`eval/final_fresh/RUNLOG.md`](eval/final_fresh/RUNLOG.md) and [`docs/SCORECARD.md`](docs/SCORECARD.md).
-
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
 Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **K. Nithish**,
@@ -20,9 +17,29 @@ and share one data format, so one tool's output is the next tool's input.
 | `run_package_review` | All of the above for one package | one comparison table per bidder: leveled cost, scope gaps, submittal verdict, arrival range |
 | `find_products` | Which products could meet this spec (for example, to replace one that fails)? | candidates from the datasheets we hold, ranked likely fits / needs a closer look / does not fit, each key rating quoted from the datasheet; never a product from model memory, never an approval |
 | `draft_follow_ups` | What do we send the vendors now? | submittal review comments, bid clarification requests and expediting requests, built only from verified quotes; **no model calls**, never sent automatically |
-| `run_case` | Buy this equipment: where does the purchase stand, and who has to act? | a resumable case file: vendors found and pre-qualified, records linked, each supplier's bid and replies reconciled with its datasheet, cost and arrival ranges, every item routed (decided / ask the supplier / engineer), draft questions, award options with their blockers |
-| `discover_vendors` | Who could supply it? | vendors from the vendor master ranked on audited points (product fit with datasheet quotes, manufacturer named by the spec, bid and lead time, service distance, on-time history); those that cannot supply it set aside with the record that says why |
-| `prequalify_vendors` | May we buy from them? | meets / fails / needs verification for every criterion of the spec and the owner's policy, each with its quote; conflicting records and self-certifications flagged, never accepted |
+| `run_case` (worked example) | Buy this equipment: where does the purchase stand, and who has to act? | a resumable case file: vendors found and pre-qualified, records linked, each supplier's bid and replies reconciled with its datasheet, cost and arrival ranges, every item routed (decided / ask the supplier / engineer), draft questions, award options with their blockers |
+| `discover_vendors` (worked example) | Who could supply it? | vendors from the vendor master ranked on audited points (product fit with datasheet quotes, manufacturer named by the spec, bid and lead time, service distance, on-time history); those that cannot supply it set aside with the record that says why |
+| `prequalify_vendors` (worked example) | May we buy from them? | meets / fails / needs verification for every criterion of the spec and the owner's policy, each with its quote; conflicting records and self-certifications flagged, never accepted |
+
+**What takes your own documents.** `check_submittal`, `level_bids`, `assess_delivery_risk`, `run_package_review`,
+`find_products` and `draft_follow_ups` run on files you supply (under the server's data folder).
+**`run_case`, `discover_vendors` and `prequalify_vendors` do not yet:** they run one worked example, the fictional
+Project Alpha generator purchase (`case="GEN"`), with a fictional vendor master and supplier packets.
+
+## Where this stands (3 December 2026)
+
+* **Most clauses of an unfamiliar specification go to a person.** On a 265-clause public generator specification checked
+  against a public datasheet of a much smaller set, more than 90 % of clauses are left for review.
+* **We found wrong automatic approvals on that run and fixed their causes.** Of its 26 automatic decisions only 11 had
+  a label (all 11 matched). Reading the other 15 against the datasheet showed 5 wrong approvals (an unselected option,
+  an item of an optional fuel tank, and three cases of matching words taken as a function) and 2 resting on quotes that
+  did not support them. Applying the new rules to the saved run leaves 18 automatic decisions. That package is no
+  longer unseen, and no new unseen package has been run since the fix.
+* **No person independent of the project has reviewed our answer keys.** They were written with AI help.
+* A quote shown with a finding is verified to be on that page. That alone does not prove it supports the finding:
+  read it before acting on an approval.
+
+Details: [`docs/RESULTS.md`](docs/RESULTS.md) and [`docs/SCORECARD.md`](docs/SCORECARD.md).
 
 A **web page for project managers** (`python -m amber.web`) runs the same specialists from a browser: see below.
 
@@ -44,7 +61,7 @@ The judging criteria weigh trust heavily, so every rule below is enforced in cod
 5. **Silence is double-checked.** "The bid does not mention X" is re-checked in code against the bid's own text.
 6. **A failed model call is never a claim.** It degrades to "not checked" with zero confidence, never to "missing".
 7. **Nothing is invented.** Products, vendors and lead times come only from documents under `data/`, each cited.
-   There are no built-in answers: the agent works on documents it has never seen.
+   The check, bid and delivery tools hold no answers for particular documents. They do use a hand-written list of equivalent wordings (`amber/checks.py`), some added after test documents showed them.
 
 ## One purchase, end to end: the case file (26 Nov 2026)
 
@@ -81,6 +98,9 @@ What it adds, with what a judge can check:
   and missing inputs listed.
 
 ### Round three (27 Nov 2026): fewer open items, measured on fresh sheets
+
+**These are the 27 November figures.** Today's code on the same 256 cases: 76 sent to an engineer, 133 unresolved,
+121 correct decisions, 1 critical, 1 missed escalation (see the top of `docs/RESULTS.md`).
 
 Tables and every changed case: **`docs/RESULTS.md`**. Criteria map: `docs/SCORECARD.md`.
 
@@ -163,10 +183,8 @@ py -3.11 -m venv .venv
 .venv\Scripts\amber-web.exe --port 8000 --no-browser
 ```
 
-Installed console entry points verified from a clean clone and fresh Python 3.11 environment (`pip install -e .` and `pip install -e ".[dev]"`):
-- `.venv\Scripts\amber-mcp.exe` (MCP stdio: 9 tools discovered, `assess_delivery_risk` verified, actionable `read_form` `LLMError` -> `ToolError` verified)
-- `.venv\Scripts\amber-web.exe` (HTTP server + full browser upload-to-review check completed on `transformer_spec.pdf`/`transformer_offer.pdf` and `ups_spec.pdf`/`ups_offer.pdf`, including buyer triage chips, inline source highlight, and persistent saved review across reload)
-- `.venv\Scripts\pytest.exe -q --ignore=tests/test_case.py` and `.venv\Scripts\pytest.exe -v tests/test_case.py`: **243 passed** (`227 + 16`, `0` failed, `0` skipped) verified from the clean clone environment (`eval/final_fresh/RUNLOG.md`).
+Run the tests with `.venv\Scripts\python.exe -m pytest -q`. Some tests need public manufacturer PDFs that are not
+committed (see below); on a fresh clone those are reported as skipped.
 
 Open http://127.0.0.1:8000. Without a working model, use **Saved results** and **Delivery risk** to inspect findings,
 source words, review actions and the case-file demo. A live submittal or bid reading needs a configured model.

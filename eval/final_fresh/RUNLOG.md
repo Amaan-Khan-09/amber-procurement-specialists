@@ -1,3 +1,8 @@
+> **Correction, 3 December 2026.** The "0 unsupported approvals/rejections" below covers only the 30 labelled clauses.
+> The run made 26 automatic decisions and 15 of them had no label; among those, 5 were wrong approvals and 2 rested on
+> quotes that did not support them (see the top of `docs/RESULTS.md`). The labels were also not committed before the run,
+> so the freeze cannot be checked from the repository history. This package is no longer unseen.
+
 # Fresh Unseen Held-Out Evaluation (`eval/final_fresh/`) — Provisional Results Pending Independent Human Review
 
 - **Status:** Frozen before run (`manifest.json`, `provisional_expected.json`, `reviewer_worksheet.csv`); **completely untouched after freeze (zero code tuning before or after this run)**. All ground-truth labels remain **provisional** pending independent electrical/procurement human review (`reviewer_worksheet.csv` and `eval/cross_checks/human_review.csv`).

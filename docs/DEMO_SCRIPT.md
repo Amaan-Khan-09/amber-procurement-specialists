@@ -24,11 +24,7 @@ Cal Poly/Eaton run as a completed purchase or as independent validation.
 | 2:05–2:35 | Add reviewer note, agree with handoff, reopen Saved results | “The reviewer’s action is saved with the finding. The reopened case shows the note and the outstanding queue.” |
 | 2:35–3:35 | Project Alpha case: bid, submittal and delivery chain | “For this fictional purchase, bid scope and price, product fit and arrival risk feed one award view. The apparent low price is not a safe award if the base is missing. A supplier reply can update the evidence, and the case resumes.” |
 | 3:35–4:15 | Missing-price result and switchgear/UPS known-failure evidence | “A missing bid base stays unpriced and blocks award. The UPS peak-efficiency and overload quotes now go to review. The switchgear maker restriction is visible with a source, rather than disappearing from the checklist.” |
-| 4:15–5:00 | Results and honest limits | “Across 243 tests, 96/96 replay autonomous decisions, and an untouched 265-clause SCF + Generac SD060 held-out package (11/11 autonomous decisions, zero unsupported approvals, exact $485k/$524k/unpriced-J totals), Amber scores 90.5/100 internally—while transparently flagging that human review of `provisional_expected.json` remains open.” |
+| 4:15–5:00 | Results and honest limits | “On requirements from documents the project already knows, every decision it made alone matches our labels, and about two in three go to a person. On an unfamiliar 265-clause specification more than nine in ten do. We found approvals there that rested only on matching words, and now those go to a person too. No independent engineer has reviewed our answer keys yet.” |
 
-Clean-install browser verification (Dec 2) completed fresh `.exe` startup,
-Transformer (`6` findings: `3` agent decided, `3` engineer review) and UPS (`5`
-findings) uploads, side-by-side citations, and saved review reload persistence.
-
-**Before submitting the video:** show the clean-install web app live on a worked
-upload + Project Alpha case, and keep the provisional disclosure accurate.
+**Before submitting the video:** show the web app live on a worked upload and the Project Alpha case. Say on screen
+that Project Alpha, its bids and its vendors are fictional.

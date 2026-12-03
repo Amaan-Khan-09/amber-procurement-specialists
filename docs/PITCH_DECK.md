@@ -1,8 +1,7 @@
 # Amber Procure — nine-slide submission deck
 
 This is the repository copy for the nine-slide submission deck. Add the final
-video link before submission. Do not turn provisional or regression results
-into an independent-validation claim.
+video link before submission.
 
 ## Slide 1 — Amber Procure
 
@@ -33,11 +32,9 @@ an award. Visual: four inputs converging on one decision card.
 3. Open the cited page with the exact words highlighted.
 4. Save a reviewer action and reopen the case.
 
-Measured Dec 2026 clean-install verification: 243/243 automated tests pass,
-live web upload on Transformer yields 6 findings (`3` Agent decided, `3` Engineer
-review) with cited page opening and persisted reviewer actions, and UPS
-completes with 5 findings and zero duplicate evidence lines. Visual: upload,
-triage bar, and saved-result screenshots.
+Examples to use are committed in `examples/judge_own_data/`. A live reading needs a free model key.
+
+Visual: upload, triage bar and saved-result screenshots.
 
 ## Slide 4 — The standout moment: evidence changes the action
 
@@ -59,46 +56,42 @@ small evidence card passed between steps.
 
 ## Slide 6 — Missing price never becomes zero
 
-In the complete-package regression, bid J has `null` base and adjusted prices.
-It remains outside the priced ranking even though its delivery forecast is the
+In one of our test packages (fictional bids), bid J has `null` base and adjusted prices.
+It stays outside the priced ranking even though its delivery forecast is the
 only one before the required date. Amber withholds award and asks for complete
 pricing. An explicitly quoted zero is preserved as a real value.
 
 Visual: A/B priced ranking; J in an “unpriced—action required” lane.
 
-## Slide 7 — Unfamiliar documents improved the product
+## Slide 7 — A quote on the page is not yet proof
 
-Three fresh document benchmarks turned real edge cases into general engineering fixes:
+Testing on a datasheet the tool had not seen, we found approvals that rested on matching words:
 
-- **Cal Poly/Eaton** (regression): fixed repeated headers hiding scanned pages and garbled model suffixes (**8 → 63 clauses**);
-- **AmWater / Charlotte / UMB / MSDOT** (held-out regressions): fixed multi-requirement prose clause merging, equipment-tag stripping, and false-negative escalation phrasing (**100% on AmWater `8/8`**, **`26/35` UMB**, **`10/17` Charlotte**, **`5/6` MSDOT**);
-- **SCF + Generac SD060** (untouched 265-clause held-out package): **`11/11` (100%)** autonomous accuracy, **`0`** wrong auto-decisions, **`0`** missed mandatory escalations, **`0`** unsupported approvals/rejections, and exact base/adjusted bid totals (`$485,000`/`$513,500`, `$524,000`/`$535,000`, `J: null` unpriced).
+- an item behind an empty option circle, and one under "Fuel tanks (if selected)";
+- "Maximum Operating Ambient Temperature" read as a panel that displays temperature;
+- a fuel tank's run-time table read as run hours since maintenance.
 
-Visual: held-out progression bar and zero-bad-decision safety gates.
+Each now goes to a person, with the reason shown. Visual: one wrong approval, before and after.
 
-## Slide 8 — Measured safety, honest limits
+## Slide 8 — What is measured, and what is not
 
 | Measure | Result |
 |---|---:|
-| Untouched SCF+SD060 autonomous accuracy (provisional labels) | **11/11 (100.0%)** |
-| Unsupported approvals / missed mandatory escalations | **0 / 0** |
-| Missing-base bids in priced ranking | **0** |
-| Regression suite replay autonomous accuracy | **96/96 (100.0%)** |
-| Clean-clone automated tests | **243/243 passed** |
-| Independent human sign-off on provisional worksheet | pending (`reviewer_worksheet.csv`) |
+| Automated tests | 254 pass |
+| 289 requirements on documents already seen: decisions made alone that match the label | 96 of 96 |
+| Same set: sent to a person | about 2 in 3 |
+| 265-clause unfamiliar specification: left to a person | more than 9 in 10 |
+| New unseen package since the latest fix | not yet run |
+| Review of answer keys by someone independent | not done |
 
-Provisional labels (`provisional_expected.json`) were authored before inspecting `SCF+SD060` outputs; external reviewer sign-off remains openly flagged. Visual: safety gates and triage queue breakdown.
+Cost and time: about $0.008 for a 21-requirement check on `gpt-oss-120b` (free tier, a few minutes); $0.69 and about
+31 minutes for the 265-clause run on `gemini-3.8-flash`.
 
-## Slide 9 — Submission status and links
+## Slide 9 — Next steps and links
 
-**Current honest score: 90.5/100 (target 85+ achieved). Recommendation: READY FOR SUBMISSION (pending demo video & exported slides).**
-
-Completed verification:
-
-1. **243/243** clean-clone tests, **9-tool** stdio MCP verification, and end-to-end clean `.exe` web UI checks;
-2. untouched **265-clause** held-out run (`11/11` autonomous, zero safety failures);
-3. **96/96** full regression replay and updated buyer triage UI (`Agent decided` / `Supplier action` / `Engineer review`);
-4. remaining deliverables: record final 5-minute demo video and export slide deck.
+- Independent review of the answer keys by a procurement or electrical engineer.
+- A new unseen package, run once, to measure the latest fix.
+- Vendor discovery, pre-qualification and the case file on any project's files (today: one worked example).
 
 Repository: https://github.com/Amaan-Khan-09/amber-procurement-specialists
 

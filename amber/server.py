@@ -188,6 +188,7 @@ async def draft_follow_ups(result: dict[str, Any], project: str = "Project Alpha
     name="run_case",
     title="Run a purchase case file end to end",
     description=(
+        "WORKED EXAMPLE ONLY: accepts case='GEN', the fictional Project Alpha purchase; it does not take new documents. "
         "Run (or resume) one purchase as a case file: vendor discovery, record linking, datasheet checks, the bid "
         "comparison, each bid read as the supplier's commitment and reconciled with its datasheet condition by condition, "
         "pre-qualification, cost and arrival ranges, routing of every item (decided / ask the supplier / engineer), draft "
@@ -207,6 +208,7 @@ async def run_case(case: str = "GEN", replies: bool = False, live: bool = False)
     name="discover_vendors",
     title="Find and rank vendors for a requirement",
     description=(
+        "WORKED EXAMPLE ONLY: accepts case='GEN', the fictional Project Alpha purchase; it does not take new documents. "
         "Which vendors could supply this equipment? Candidates come only from the vendor master and the datasheets we "
         "hold (never from model memory). Vendors that cannot supply it are set aside with the record that says why; the "
         "rest are ranked on points a buyer can audit: product fit on five key ratings (datasheet quotes), manufacturer "
@@ -222,6 +224,7 @@ async def discover_vendors(case: str = "GEN") -> ToolResult:
     name="prequalify_vendors",
     title="Pre-qualify vendors against explicit criteria",
     description=(
+        "WORKED EXAMPLE ONLY: accepts case='GEN', the fictional Project Alpha purchase; it does not take new documents. "
         "Check each bidder against the spec's supplier criteria and the owner's pre-qualification policy: meets, fails or "
         "needs verification for every criterion, each with the quote it rests on. The model reads the supplier's packet; "
         "code verifies the words on the page and decides. Conflicting records (the packet and the vendor master disagree) "
