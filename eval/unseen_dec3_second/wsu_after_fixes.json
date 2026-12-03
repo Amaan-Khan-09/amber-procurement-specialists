@@ -1,0 +1,784 @@
+{
+ "tool": "t",
+ "version": "1.0",
+ "result": {},
+ "findings": [
+  {
+   "id": "F-R01",
+   "claim": "Manufacturer must be Eaton Electrical Inc. or Cutler-Hammer Products",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.01.A",
+     "quote": "A. Eaton Electrical Inc.; Cutler-Hammer Products",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "Buy America(n) Qualified Contact Manufacturer",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions manufacturer on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.01.A",
+    "conditions": [
+     {
+      "cid": "R01a",
+      "attribute": "manufacturer",
+      "condition": "one of: Eaton, Cutler-Hammer",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions manufacturer on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R02",
+   "claim": "Manufacturer must be General Electric Company",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.01.B",
+     "quote": "B. General Electric Company",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "By Acme Electric",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions general, electric, manufacturer on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.01.B",
+    "conditions": [
+     {
+      "cid": "R02a",
+      "attribute": "manufacturer",
+      "condition": "one of: General Electric",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions general, electric, manufacturer on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R03",
+   "claim": "Manufacturer must be Siemens Energy & Automation, Inc.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.01.C",
+     "quote": "C. Siemens Energy & Automation, Inc.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "Buy America(n) Qualified Contact Manufacturer",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions energy, manufacturer on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.01.C",
+    "conditions": [
+     {
+      "cid": "R03a",
+      "attribute": "manufacturer",
+      "condition": "one of: Siemens",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions energy, manufacturer on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R04",
+   "claim": "Manufacturer must be Square D or Schneider Electric",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.01.D",
+     "quote": "D. Square D; Schneider Electric",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "By Acme Electric",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions electric, manufacturer on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.01.D",
+    "conditions": [
+     {
+      "cid": "R04a",
+      "attribute": "manufacturer",
+      "condition": "one of: Square D, Schneider Electric",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions electric, manufacturer on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R05",
+   "claim": "Equipment shall comply with NEMA ST 20",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.A",
+     "quote": "A. Shall comply with NEMA ST 20.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "Quiet operation with sound levels below NEMA standards",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions nema, standard on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.02.A",
+    "conditions": [
+     {
+      "cid": "R05a",
+      "attribute": "standard",
+      "condition": "all of: NEMA ST 20",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions nema, standard on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R06",
+   "claim": "Transformer enclosure finish shall comply with NEMA 250",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.B (Transformer enclosure finish)",
+     "quote": "B. Transformer enclosure finish: Comply with NEMA 250.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "Quiet operation with sound levels below NEMA standards",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions nema, standard on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.02.B (Transformer enclosure finish)",
+    "conditions": [
+     {
+      "cid": "R06a",
+      "attribute": "enclosure_finish_standard",
+      "condition": "all of: NEMA 250",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions nema, standard on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R07",
+   "claim": "Transformer enclosure finish color shall be Gray",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.B.1 (Finish color)",
+     "quote": "1. Finish color: Gray.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.02.B.1 (Finish color)",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "enclosure_finish_color",
+      "condition": "all of: Gray",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R10",
+   "claim": "Transformer must provide two 2.5% taps above and two 2.5% taps below normal full capacity",
+   "status": "complies",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.E (Taps for transformers 25 kVA and Larger)",
+     "quote": "Taps for transformers 25 kVA and Larger: Two 2.5% taps above and two 2.5% taps below normal full capacity.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Taps % Steps 2.5%",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Taps % Steps 2.5%",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered 2.5% meets == 2.5 %; the clause asks for 2 of them, which the quoted words do not show",
+   "data": {
+    "req_id": "R10",
+    "locator": "2.02.E (Taps for transformers 25 kVA and Larger)",
+    "conditions": [
+     {
+      "cid": "R10a",
+      "attribute": "tap_percent_above",
+      "condition": "== 2.5 %",
+      "verdict": "complies",
+      "why": "offered 2.5% meets == 2.5 %",
+      "offered": {
+       "values": [
+        "2.5%"
+       ],
+       "unit": "%",
+       "selected": null,
+       "quote": "Taps % Steps  2.5%",
+       "page": 1,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R10b",
+      "attribute": "tap_percent_below",
+      "condition": "== 2.5 %",
+      "verdict": "complies",
+      "why": "offered 2.5% meets == 2.5 %",
+      "offered": {
+       "values": [
+        "2.5%"
+       ],
+       "unit": "%",
+       "selected": null,
+       "quote": "Taps % Steps  2.5%",
+       "page": 1,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R11",
+   "claim": "Insulation must be UL‑component‑recognized with a maximum temperature rise of 150 °C above 40 °C ambient",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.F (Insulation class)",
+     "quote": "Insulation class: 220 deg C, UL-component-recognized insulation system with a maximum of 150 deg C rise above 40 deg C ambient temperature.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+   "data": {
+    "req_id": "R11",
+    "locator": "2.02.F (Insulation class)",
+    "conditions": [
+     {
+      "cid": "R11a",
+      "attribute": "insulation_class",
+      "condition": "all of: 220°C, UL-component-recognized, 150°C, 40°C",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R12",
+   "claim": "Transformer must meet NEMA TP‑1 Class 1 efficiency levels",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.G.1",
+     "quote": "Complying with NEMA TP 1, Class 1 efficiency levels.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+   "data": {
+    "req_id": "R12",
+    "locator": "2.02.G.1",
+    "conditions": [
+     {
+      "cid": "R12a",
+      "attribute": "efficiency_standard",
+      "condition": "all of: NEMA TP 1, Class 1",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R13",
+   "claim": "Transformer must be tested according to NEMA TP‑2",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.G.2",
+     "quote": "Tested according to NEMA TP 2.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+   "data": {
+    "req_id": "R13",
+    "locator": "2.02.G.2",
+    "conditions": [
+     {
+      "cid": "R13a",
+      "attribute": "test_standard",
+      "condition": "all of: NEMA TP 2",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R14",
+   "claim": "Design Engineer shall specify K-factor transformers at locations where the majority of loads are non-sinusoidal.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.H (K-factor rating)",
+     "quote": "Design Engineer shall specify K-factor transformers at locations where the majority of loads are non-sinusoidal",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+   "data": {
+    "req_id": "R14",
+    "locator": "2.02.H (K-factor rating)",
+    "conditions": [
+     {
+      "cid": "R14a",
+      "attribute": "transformer_type",
+      "condition": "all of: k-factor",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R15",
+   "claim": "Transformer must be electrostatically shielded",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 2,
+     "locator": "2.02.I (Electrostatic shielding)",
+     "quote": "Specify electrostatically shielded transformers where solid-state devices or computers constitute a significant portion of the load",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+   "data": {
+    "req_id": "R15",
+    "locator": "2.02.I (Electrostatic shielding)",
+    "conditions": [
+     {
+      "cid": "R15a",
+      "attribute": "electrostatically_shielded",
+      "condition": "all of: electrostatically shielded",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R16",
+   "claim": "Transformer must be a self‑cooled, two‑winding dry‑type unit rated for continuous duty with autotransformer terminals and comply with NEMA ST 1",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "wsu-262200-transformers",
+     "page": 3,
+     "locator": "2.03.A (Description)",
+     "quote": "Self cooled, two winding dry type, rated for continuous duty and with wiring terminals suitable for connection as autotransformer",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+   "data": {
+    "req_id": "R16",
+    "locator": "2.03.A (Description)",
+    "conditions": [
+     {
+      "cid": "R16a",
+      "attribute": "type",
+      "condition": "all of: dry type",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R16b",
+      "attribute": "cooling",
+      "condition": "all of: self cooled",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R16c",
+      "attribute": "windings",
+      "condition": "all of: two winding",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R16d",
+      "attribute": "duty",
+      "condition": "all of: continuous duty",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R16e",
+      "attribute": "terminal",
+      "condition": "all of: autotransformer",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R16f",
+      "attribute": "standard",
+      "condition": "all of: NEMA ST 1",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-R01",
+   "reason": "no value found, but the submittal mentions manufacturer on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R02",
+   "reason": "no value found, but the submittal mentions general, electric, manufacturer on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R03",
+   "reason": "no value found, but the submittal mentions energy, manufacturer on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R04",
+   "reason": "no value found, but the submittal mentions electric, manufacturer on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R05",
+   "reason": "no value found, but the submittal mentions nema, standard on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R06",
+   "reason": "no value found, but the submittal mentions nema, standard on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R10",
+   "reason": "offered 2.5% meets == 2.5 %; the clause asks for 2 of them, which the quoted words do not show"
+  },
+  {
+   "finding_id": "F-R11",
+   "reason": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)"
+  },
+  {
+   "finding_id": "F-R12",
+   "reason": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)"
+  },
+  {
+   "finding_id": "F-R13",
+   "reason": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)"
+  },
+  {
+   "finding_id": "F-R14",
+   "reason": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)"
+  },
+  {
+   "finding_id": "F-R15",
+   "reason": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)"
+  },
+  {
+   "finding_id": "F-R16",
+   "reason": "not checked (model unavailable: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organizati)"
+  }
+ ],
+ "run": {
+  "models": [],
+  "latency_ms": 0,
+  "steps": []
+ }
+}

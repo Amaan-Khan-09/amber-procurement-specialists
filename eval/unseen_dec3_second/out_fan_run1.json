@@ -1,0 +1,1032 @@
+{
+ "tool": "check_submittal",
+ "version": "1.0",
+ "result": {
+  "tag": "EF-3",
+  "spec": "fan-spec",
+  "submittal": "fan-offer",
+  "summary": {
+   "complies": 6,
+   "deviates": 4,
+   "missing": 0,
+   "unclear": 5
+  },
+  "likely_deviations": 1,
+  "overall": "reject",
+  "coverage": {
+   "parsed_product_clauses": 15,
+   "dispositions": 15,
+   "not_checkable": [],
+   "scope": "product section"
+  },
+  "rows": [
+   {
+    "req_id": "R01",
+    "locator": "2.1.A (Provide fans by one of the following)",
+    "requirement": "Provide fans from an approved manufacturer",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R02",
+    "locator": "2.2.A (Airflow)",
+    "requirement": "Airflow must meet the specified minimum",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R03",
+    "locator": "2.2.B (Sound)",
+    "requirement": "Sound level must not exceed the limit",
+    "verdict": "unclear",
+    "confidence": 0.74
+   },
+   {
+    "req_id": "R04",
+    "locator": "2.2.C (Housing)",
+    "requirement": "Housing material must be spun aluminum",
+    "verdict": "deviates",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R05",
+    "locator": "2.2.D (Drive)",
+    "requirement": "Drive must be direct drive; belt drives are prohibited",
+    "verdict": "unclear",
+    "confidence": 0.74
+   },
+   {
+    "req_id": "R06",
+    "locator": "2.2.E (Motor)",
+    "requirement": "Motor must be electronically commutated, 208 V, 3‑phase",
+    "verdict": "complies",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R07",
+    "locator": "2.2.F (Bearings)",
+    "requirement": "Bearings must have an L10 life of at least 80,000 hours",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R08",
+    "locator": "2.2.G (Wheel)",
+    "requirement": "Wheel must be backward inclined and made of aluminum",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R09",
+    "locator": "2.2.H (Certification)",
+    "requirement": "Equipment must be AMCA 210 air performance certified and UL 705 listed",
+    "verdict": "unclear",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R10",
+    "locator": "2.2.I (Maximum operating temperature)",
+    "requirement": "I. Maximum operating temperature: 180 deg F.",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R11",
+    "locator": "2.2.J (Weight)",
+    "requirement": "Weight shall not be more than 310 lb",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R12",
+    "locator": "2.3.A",
+    "requirement": "Provide a bird screen",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R13",
+    "locator": "2.3.B",
+    "requirement": "Provide a motorized backdraft damper",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R14",
+    "locator": "2.3.C",
+    "requirement": "Provide a grease trough where indicated",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R15",
+    "locator": "2.3.D",
+    "requirement": "Factory disconnect switch must be NEMA 3R",
+    "verdict": "deviates",
+    "confidence": 0.95
+   }
+  ],
+  "unread_scanned_pages": [],
+  "provider_switches": [],
+  "triage": {
+   "agent_decided": 8,
+   "supplier_action": 2,
+   "engineer_review": 5
+  }
+ },
+ "findings": [
+  {
+   "id": "F-R01",
+   "claim": "Provide fans from an approved manufacturer",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.1.A (Provide fans by one of the following)",
+     "quote": "Provide fans by one of the following: 1. Galewind Fans, Inc. 2. Highmoor Air Company.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "GALEWIND FANS (FICTIONAL MANUFACTURER)",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered GALEWIND GALEWIND FANS (FICTIONAL MANUFACTURER) meets one of: Galewind, Highmoor",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.1.A (Provide fans by one of the following)",
+    "conditions": [
+     {
+      "cid": "R01a",
+      "attribute": "manufacturer",
+      "condition": "one of: Galewind, Highmoor",
+      "verdict": "complies",
+      "why": "offered GALEWIND GALEWIND FANS (FICTIONAL MANUFACTURER) meets one of: Galewind, Highmoor",
+      "offered": {
+       "values": [
+        "GALEWIND"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "GALEWIND FANS (FICTIONAL MANUFACTURER)",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R02",
+   "claim": "Airflow must meet the specified minimum",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.A (Airflow)",
+     "quote": "Airflow: 4,200 cfm at 1.25 in. w.g. external static pressure.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Air volume 4,250 cfm at 1.25 in. w.g.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 4250 cfm meets >= 4200 cfm",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.2.A (Airflow)",
+    "conditions": [
+     {
+      "cid": "R02a",
+      "attribute": "airflow_cfm",
+      "condition": ">= 4200 cfm",
+      "verdict": "complies",
+      "why": "offered 4250 cfm meets >= 4200 cfm",
+      "offered": {
+       "values": [
+        "4250"
+       ],
+       "unit": "cfm",
+       "selected": null,
+       "quote": "Air volume  4,250 cfm at 1.25 in. w.g.",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R03",
+   "claim": "Sound level must not exceed the limit",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.B (Sound)",
+     "quote": "Sound: not to exceed 14.5 sones at the duty point.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Sound 16.2 sones",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "could not compare units: 'sones' is not defined in the unit registry",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.2.B (Sound)",
+    "conditions": [
+     {
+      "cid": "R03a",
+      "attribute": "sound_sones",
+      "condition": "<= 14.5 sones",
+      "verdict": "unclear",
+      "why": "could not compare units: 'sones' is not defined in the unit registry",
+      "offered": {
+       "values": [
+        "16.2"
+       ],
+       "unit": "sones",
+       "selected": null,
+       "quote": "Sound  16.2 sones",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R04",
+   "claim": "Housing material must be spun aluminum",
+   "status": "deviates",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.C (Housing)",
+     "quote": "Housing: Spun aluminum.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Housing material Galvanized steel",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "likely deviation, a person must confirm: offered Galvanized steel Housing material Galvanized steel does not meet all of: spun, aluminum",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.2.C (Housing)",
+    "conditions": [
+     {
+      "cid": "R04a",
+      "attribute": "housing_material",
+      "condition": "all of: spun, aluminum",
+      "verdict": "deviates",
+      "why": "likely deviation, a person must confirm: offered Galvanized steel Housing material Galvanized steel does not meet all of: spun, aluminum",
+      "offered": {
+       "values": [
+        "Galvanized steel"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Housing material  Galvanized steel",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: confirm the likely deviation, then ask the supplier for a compliant alternative",
+    "likely_deviation": true
+   }
+  },
+  {
+   "id": "F-R05",
+   "claim": "Drive must be direct drive; belt drives are prohibited",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.D (Drive)",
+     "quote": "Drive: Direct drive. Belt drives are not permitted.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Drive arrangement Direct drive",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Drive arrangement Direct drive",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Direct drive Drive arrangement Direct drive meets all of: direct, drive; the specification does not permit belt; the quote does not say whether it is used",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.2.D (Drive)",
+    "conditions": [
+     {
+      "cid": "R05a",
+      "attribute": "drive_type",
+      "condition": "all of: direct, drive",
+      "verdict": "complies",
+      "why": "offered Direct drive Drive arrangement Direct drive meets all of: direct, drive",
+      "offered": {
+       "values": [
+        "Direct drive"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Drive arrangement  Direct drive",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R05b",
+      "attribute": "drive_type",
+      "condition": "not permitted: belt",
+      "verdict": "unclear",
+      "why": "the specification does not permit belt; the quote does not say whether it is used",
+      "offered": {
+       "values": [
+        "Direct drive"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Drive arrangement  Direct drive",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R06",
+   "claim": "Motor must be electronically commutated, 208 V, 3‑phase",
+   "status": "complies",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.E (Motor)",
+     "quote": "Motor: Electronically commutated, 208 V, 3 phase.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor type Electronically commutated",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "model judgement on verified quote: 'Motor type Electronically commutated'",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.2.E (Motor)",
+    "conditions": [
+     {
+      "cid": "R06a",
+      "attribute": "motor_spec",
+      "condition": "all of: 208V, 3phase, electronically commutated",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Motor type Electronically commutated'",
+      "offered": {
+       "values": [
+        "Electronically commutated",
+        "208 V",
+        "3 phase"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Motor type  Electronically commutated",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R07",
+   "claim": "Bearings must have an L10 life of at least 80,000 hours",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.F (Bearings)",
+     "quote": "Bearings: L10 life of at least 80,000 hours.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Bearing life (L10) 60,000 hours",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 60,000 h does not meet >= 80000 h",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.2.F (Bearings)",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "bearing_l10_life_hours",
+      "condition": ">= 80000 h",
+      "verdict": "deviates",
+      "why": "offered 60,000 h does not meet >= 80000 h",
+      "offered": {
+       "values": [
+        "60,000"
+       ],
+       "unit": "h",
+       "selected": null,
+       "quote": "Bearing life (L10)  60,000 hours",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R08",
+   "claim": "Wheel must be backward inclined and made of aluminum",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.G (Wheel)",
+     "quote": "Wheel: Backward inclined, aluminum.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Wheel Backward inclined, aluminum",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Backward inclined, aluminum Wheel Backward inclined, aluminum meets all of: backward, inclined, aluminum",
+   "data": {
+    "req_id": "R08",
+    "locator": "2.2.G (Wheel)",
+    "conditions": [
+     {
+      "cid": "R08a",
+      "attribute": "wheel_type",
+      "condition": "all of: backward, inclined, aluminum",
+      "verdict": "complies",
+      "why": "offered Backward inclined, aluminum Wheel Backward inclined, aluminum meets all of: backward, inclined, aluminum",
+      "offered": {
+       "values": [
+        "Backward inclined, aluminum"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Wheel  Backward inclined, aluminum",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R09",
+   "claim": "Equipment must be AMCA 210 air performance certified and UL 705 listed",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.H (Certification)",
+     "quote": "Certification: AMCA 210 air performance and UL 705 listed.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Listings UL 705",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "the evidence shows ul 705 but does not mention amca 210; nothing contradicts it, a person decides",
+   "data": {
+    "req_id": "R09",
+    "locator": "2.2.H (Certification)",
+    "conditions": [
+     {
+      "cid": "R09a",
+      "attribute": "certifications",
+      "condition": "all of: amca 210, ul 705",
+      "verdict": "unclear",
+      "why": "the evidence shows ul 705 but does not mention amca 210; nothing contradicts it, a person decides",
+      "offered": {
+       "values": [
+        "UL 705"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Listings  UL 705",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R10",
+   "claim": "I. Maximum operating temperature: 180 deg F.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.I (Maximum operating temperature)",
+     "quote": "Maximum operating temperature: 180 deg F.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Temperature limit 82 C",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 82 C does not meet >= 180 °F",
+   "data": {
+    "req_id": "R10",
+    "locator": "2.2.I (Maximum operating temperature)",
+    "conditions": [
+     {
+      "cid": "R10a",
+      "attribute": "max_operating_temperature",
+      "condition": ">= 180 °F",
+      "verdict": "deviates",
+      "why": "offered 82 C does not meet >= 180 °F",
+      "offered": {
+       "values": [
+        "82"
+       ],
+       "unit": "C",
+       "selected": null,
+       "quote": "Temperature limit  82 C",
+       "page": 1,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R11",
+   "claim": "Weight shall not be more than 310 lb",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.2.J (Weight)",
+     "quote": "Weight: not more than 310 lb.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shipping weight 298 lb",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 298 lb meets <= 310 lb",
+   "data": {
+    "req_id": "R11",
+    "locator": "2.2.J (Weight)",
+    "conditions": [
+     {
+      "cid": "R11a",
+      "attribute": "weight",
+      "condition": "<= 310 lb",
+      "verdict": "complies",
+      "why": "offered 298 lb meets <= 310 lb",
+      "offered": {
+       "values": [
+        "298"
+       ],
+       "unit": "lb",
+       "selected": null,
+       "quote": "Shipping weight  298 lb",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R12",
+   "claim": "Provide a bird screen",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.3.A",
+     "quote": "Bird screen.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "INCLUDED ACCESSORIES Bird screen",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Bird screen INCLUDED ACCESSORIES Bird screen meets all of: bird, screen",
+   "data": {
+    "req_id": "R12",
+    "locator": "2.3.A",
+    "conditions": [
+     {
+      "cid": "R12a",
+      "attribute": "bird_screen",
+      "condition": "all of: bird, screen",
+      "verdict": "complies",
+      "why": "offered Bird screen INCLUDED ACCESSORIES Bird screen meets all of: bird, screen",
+      "offered": {
+       "values": [
+        "Bird screen"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "INCLUDED ACCESSORIES Bird screen",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R13",
+   "claim": "Provide a motorized backdraft damper",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.3.B",
+     "quote": "Backdraft damper, motorized.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motorized backdraft damper",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "'Motorized backdraft damper' is listed as a choice (an option or a tick box), not marked as supplied",
+   "data": {
+    "req_id": "R13",
+    "locator": "2.3.B",
+    "conditions": [
+     {
+      "cid": "R13a",
+      "attribute": "backdraft_damper",
+      "condition": "all of: backdraft, damper, motorized",
+      "verdict": "unclear",
+      "why": "'Motorized backdraft damper' is listed as a choice (an option or a tick box), not marked as supplied",
+      "offered": {
+       "values": [
+        "Motorized backdraft damper"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Motorized backdraft damper",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "F-R14",
+   "claim": "Provide a grease trough where indicated",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.3.C",
+     "quote": "Where indicated, provide a grease trough.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Grease trough",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "'Grease trough' is listed as a choice (an option or a tick box), not marked as supplied",
+   "data": {
+    "req_id": "R14",
+    "locator": "2.3.C",
+    "conditions": [
+     {
+      "cid": "R14a",
+      "attribute": "grease_trough",
+      "condition": "all of: grease, trough",
+      "verdict": "unclear",
+      "why": "'Grease trough' is listed as a choice (an option or a tick box), not marked as supplied",
+      "offered": {
+       "values": [
+        "Grease trough"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Grease trough",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "F-R15",
+   "claim": "Factory disconnect switch must be NEMA 3R",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "fan-spec",
+     "page": 1,
+     "locator": "2.3.D",
+     "quote": "D. Factory disconnect switch, NEMA 3R.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "fan-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Disconnect switch, NEMA 1",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered NEMA 1 Disconnect switch, NEMA 1 does not meet all of: NEMA 3R",
+   "data": {
+    "req_id": "R15",
+    "locator": "2.3.D",
+    "conditions": [
+     {
+      "cid": "R15a",
+      "attribute": "switch_type",
+      "condition": "all of: NEMA 3R",
+      "verdict": "deviates",
+      "why": "offered NEMA 1 Disconnect switch, NEMA 1 does not meet all of: NEMA 3R",
+      "offered": {
+       "values": [
+        "NEMA 1"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Disconnect switch, NEMA 1",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-R03",
+   "reason": "could not compare units: 'sones' is not defined in the unit registry"
+  },
+  {
+   "finding_id": "F-R04",
+   "reason": "likely deviation, a person must confirm: offered Galvanized steel Housing material Galvanized steel does not meet all of: spun, aluminum"
+  },
+  {
+   "finding_id": "F-R05",
+   "reason": "offered Direct drive Drive arrangement Direct drive meets all of: direct, drive; the specification does not permit belt; the quote does not say whether it is used"
+  },
+  {
+   "finding_id": "F-R06",
+   "reason": "model judgement on verified quote: 'Motor type Electronically commutated'"
+  },
+  {
+   "finding_id": "F-R09",
+   "reason": "the evidence shows ul 705 but does not mention amca 210; nothing contradicts it, a person decides"
+  },
+  {
+   "finding_id": "F-R13",
+   "reason": "'Motorized backdraft damper' is listed as a choice (an option or a tick box), not marked as supplied"
+  },
+  {
+   "finding_id": "F-R14",
+   "reason": "'Grease trough' is listed as a choice (an option or a tick box), not marked as supplied"
+  }
+ ],
+ "run": {
+  "models": [
+   {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "tokens_in": 7226,
+    "tokens_out": 4102,
+    "cost_usd": 0.003545,
+    "calls": 7
+   }
+  ],
+  "latency_ms": 34945,
+  "steps": [
+   {
+    "step": 1,
+    "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1182,
+    "tokens_out": 952,
+    "ms": 2996,
+    "ok": true
+   },
+   {
+    "step": 2,
+    "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1117,
+    "tokens_out": 758,
+    "ms": 2107,
+    "ok": true
+   },
+   {
+    "step": 3,
+    "purpose": "structure spec requirements R15",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 872,
+    "tokens_out": 304,
+    "ms": 1070,
+    "ok": true
+   },
+   {
+    "step": 4,
+    "purpose": "read submittal: R01a, R02a, R03a, R04a, R05a, R05b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1080,
+    "tokens_out": 635,
+    "ms": 1979,
+    "ok": true
+   },
+   {
+    "step": 5,
+    "purpose": "read submittal: R06a, R07a, R08a, R09a, R10a, R11a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1136,
+    "tokens_out": 715,
+    "ms": 2044,
+    "ok": true
+   },
+   {
+    "step": 6,
+    "purpose": "read submittal: R12a, R13a, R14a, R15a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 979,
+    "tokens_out": 554,
+    "ms": 15121,
+    "ok": true
+   },
+   {
+    "step": 7,
+    "purpose": "second look for not stated: R05b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 860,
+    "tokens_out": 184,
+    "ms": 9147,
+    "ok": true
+   }
+  ]
+ }
+}

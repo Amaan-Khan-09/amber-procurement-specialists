@@ -52,7 +52,7 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages, behind a hard spending cap. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-* **Tests:** 341 automated tests.
+* **Tests:** 355 automated tests.
 * **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
   96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.
 * **A 265-clause public generator specification** against a public datasheet of a much smaller set. The first run made 26
@@ -62,6 +62,9 @@ pages, behind a hard spending cap. The same checks also run fully offline on a l
 * **A new unseen set after that fix** (a fictional pump package, and a real owner's transformer section against a real
   datasheet; labels fixed before the run): 20 of 23 decisions made alone were right, and 5 of 7 real failures were shown. The worst
   error came from a degree sign typed as a raised zero, which turned 115 °C into 1150 °C. The causes are fixed and tested.
+* **A second, smaller unseen set on the fixed code** (31 clauses, run once; 6 not checked because the free model allowance ran
+  out): 12 decisions made alone, 8 equal to the label and 10 counting second answers the labels allowed beforehand. No failing
+  product was approved, and 3 of 4 real failures were shown. Both wrong ones applied a rule for another size; fixed since.
 * **Answer keys** were written with AI help, and no person independent of the project has reviewed them.
 
 ## Handing off to a person, honestly

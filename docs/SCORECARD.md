@@ -4,7 +4,7 @@ This page maps each judging criterion to a demo step, a test and a file. It give
 
 **Current state (3 December 2026):** figures for today's code are at the top of [`RESULTS.md`](RESULTS.md). The table
 below is the 27 November record. Open gaps: answer keys not reviewed by anyone independent of the project; 3 wrong of 23
-automatic decisions on the newest unseen set (`eval/unseen_dec3/`), causes fixed; `run_case` runs one fictional worked example only; no photo, speech or video input; demo video not yet recorded.
+automatic decisions on one unseen set (`eval/unseen_dec3/`) and 2 to 4 of 12 on a second, smaller one (`eval/unseen_dec3_second/`), causes fixed; `run_case` runs one fictional worked example only; no photo, speech or video input; demo video not yet recorded.
 
 ## 27 November record (not today's code)
 

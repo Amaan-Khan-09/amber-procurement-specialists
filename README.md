@@ -45,6 +45,10 @@ To try a purchase the tool was not built around: [`examples/judge_own_data/pump_
   ([`eval/unseen_dec3/RUNLOG.md`](eval/unseen_dec3/RUNLOG.md)). One of the three wrong ones was serious: a degree sign typed as a
   raised zero turned 115 °C into 1150 °C and a product that fails was approved. All three causes are fixed with general rules and
   tests; the figures after the fix come from the same documents, so they are not an unseen score.
+* **A second, smaller unseen set, run once on the code after those fixes** ([`eval/unseen_dec3_second/RUNLOG.md`](eval/unseen_dec3_second/RUNLOG.md)):
+  12 decisions made alone. 8 equal the label, 10 counting the second answers the labels allowed beforehand. No failing product was
+  approved, and 3 of 4 real failures were shown. The two wrong ones rejected a 75 kVA unit on rules for smaller sizes. Six of its
+  31 clauses were not checked because the free model allowance ran out. The causes are fixed and tested since.
 * **The confidence score separates what to rely on from what to check.** On 289 labelled checks of documents already seen, 96 of 96
   answers at 0.70 or above match the label, 105 of 174 between 0.50 and 0.69, and 8 of 19 below 0.50. Everything under 0.70 goes to
   a person (`python scripts/calibration.py`).

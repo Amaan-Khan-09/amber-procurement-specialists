@@ -77,12 +77,14 @@ Each now goes to a person, with the reason shown. Visual: one wrong approval, be
 
 | Measure | Result |
 |---|---:|
-| Automated tests | 341 pass |
+| Automated tests | 355 pass |
 | 289 requirements on documents already seen: decisions made alone that match the label | 96 of 96 |
 | Same set: sent to a person | about 2 in 3 |
 | 265-clause unfamiliar specification: left to a person | more than 9 in 10 |
 | New unseen set (3 Dec, 69 clauses): decisions made alone that were right | 20 of 23 |
 | Same set: real product failures shown | 5 of 7 (causes of the misses since fixed) |
+| Second unseen set (3 Dec, 31 clauses, 6 not checked): decisions made alone that were right | 8 of 12; 10 of 12 with the second answers labels allowed beforehand |
+| Second set: failing products approved / real failures shown | 0 / 3 of 4 |
 | Review of answer keys by someone independent | not done |
 
 Cost and time: about $0.008 for a 21-requirement check on `gpt-oss-120b` (free tier, a few minutes); $0.69 and about
