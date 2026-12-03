@@ -259,17 +259,32 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
     <h1>Review a procurement package</h1>
     <p class="lead">Levels the bids, checks each bidder's product against the spec, forecasts delivery for each award option and drafts the vendor follow-ups. It recommends an award only when that is safe; otherwise it lays out the options for you.</p>
     <div class="card">
+      <label class="small" style="display:block;margin-bottom:10px"><input type="checkbox" id="p-own"> Use my own project: upload the documents below instead of the Project Alpha example</label>
+      <div class="own hidden" id="p-ownbox">
+        <div class="grid">
+          <div><label for="p-name">Project name</label><input type="text" id="p-name" maxlength="80" placeholder="Riverside Academy"></div>
+          <div><label for="p-otag">Item tag</label><input type="text" id="p-otag" maxlength="24" placeholder="MSB-1"></div>
+          <div><label for="p-oitem">What is being bought</label><input type="text" id="p-oitem" maxlength="80" placeholder="2000 A switchboard"></div>
+          <div><label for="p-osec">Spec section</label><input type="text" id="p-osec" maxlength="12" placeholder="26 24 13"></div>
+          <div><label for="p-oneed">Needed on site</label><input type="date" id="p-oneed"></div>
+          <div><label for="p-orat">Scheduled ratings (optional)</label><input type="text" id="p-orat" maxlength="300" placeholder="bus_amps=2000; voltage=480Y/277"></div>
+        </div>
+      </div>
       <div class="grid">
+        <div class="own hidden"><label for="p-form-up">Upload the bid form (PDF or .txt)</label><input type="file" id="p-form-up" accept=".pdf,.txt" data-kind="bids" data-target="p-form"></div>
+        <div class="own hidden"><label for="p-spec-up">Upload the specification (PDF or .txt)</label><input type="file" id="p-spec-up" accept=".pdf,.txt" data-kind="specs" data-target="p-spec"></div>
+        <div class="own hidden"><label for="p-bids-up">Upload the bids (several at once)</label><input type="file" id="p-bids-up" accept=".pdf,.txt" data-kind="bids" data-target="" multiple></div>
+        <div class="own hidden"><label for="p-subs-up">Upload product submittals (then pick one per bidder)</label><input type="file" id="p-subs-up" accept=".pdf,.txt" data-kind="submittals" data-target="" multiple></div>
         <div><label for="p-form">Bid form (scope and allowances)</label><select id="p-form" data-list="bids"></select></div>
         <div><label for="p-spec">Specification</label><select id="p-spec" data-list="specs"></select></div>
-        <div><label for="p-tag">Equipment tag</label><select id="p-tag" data-list="tags"></select></div>
+        <div class="alpha"><label for="p-tag">Equipment tag</label><select id="p-tag" data-list="tags"></select></div>
         <div><label for="p-asof">Forecast as of</label><input type="date" id="p-asof"></div>
       </div>
       <h3 style="margin-top:16px">Bidders</h3>
       <p class="small" style="margin:0 0 8px">For each bidder: their bid, and (if you have it) their product submittal to check against the spec.</p>
       <div id="p-bids"></div>
       <div class="row" style="margin-top:6px"><button class="btn sm" id="p-add">+ Add bidder</button></div>
-      <div class="row" style="margin-top:16px"><button class="btn primary" id="p-run">Run package review</button><span class="small">About 40-60 model calls on the free tier; a few minutes.</span></div>
+      <div class="row" style="margin-top:16px"><button class="btn primary" id="p-run">Run package review</button><span class="small">About 15-60 model calls on the free tier; two to ten minutes.</span></div>
     </div>
   </section>
 
@@ -322,7 +337,18 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
   <section id="tab-delivery" class="tab hidden">
     <h1>Delivery risk for long-lead equipment</h1>
     <p class="lead">For every item group in the equipment schedule: likely arrival dates (P10 / P50 / P90), the chance of missing the need date, the latest order date for an 80% on-time chance, and what to do. Calculated in code from cited lead-time sources, so no model calls and no tokens.</p>
-    <div class="card"><div class="grid"><div><label for="d-asof">As of</label><input type="date" id="d-asof"></div></div>
+    <div class="card">
+      <label class="small" style="display:block;margin-bottom:10px"><input type="checkbox" id="d-own"> Forecast an item of my own project instead of the Project Alpha example</label>
+      <div class="own hidden" id="d-ownbox">
+        <div class="grid">
+          <div><label for="d-name">Project name</label><input type="text" id="d-name" maxlength="80" placeholder="Riverside Academy"></div>
+          <div><label for="d-otag">Item tag</label><input type="text" id="d-otag" maxlength="24" placeholder="MSB-1"></div>
+          <div><label for="d-oitem">What is being bought</label><input type="text" id="d-oitem" maxlength="80" placeholder="2000 A switchboard"></div>
+          <div><label for="d-osec">Spec section</label><input type="text" id="d-osec" maxlength="12" placeholder="26 24 13"></div>
+          <div><label for="d-oneed">Needed on site</label><input type="date" id="d-oneed"></div>
+        </div>
+      </div>
+      <div class="grid"><div><label for="d-asof">As of</label><input type="date" id="d-asof"></div></div>
       <div class="row" style="margin-top:16px"><button class="btn primary" id="d-run">Forecast delivery</button><span class="small">Instant. No model calls.</span></div></div>
   </section>
 
@@ -643,13 +669,31 @@ $("#p-tag").onchange = e => { const s = specFor(e.target.value); if (s) $("#p-sp
 $("#d2-tag").onchange = e => { const s = specFor(e.target.value); if (s) $("#d2-spec").value = s; };
 $("#p-add").onclick = () => { const n = $("#p-bids").children.length; if (n < 6) bidRow($("#p-bids"), "B" + (n + 1), null, "", true); };
 $("#b-add").onclick = () => { const n = $("#b-bids").children.length; if (n < 6) bidRow($("#b-bids"), "B" + (n + 1), null, null, false); };
+// Own project: hide the example's own choices, show the fields and uploads, and start with no example bidders.
+function setOwn(p, on) {
+  document.querySelectorAll(`#tab-${p === "p" ? "package" : "delivery"} .own`).forEach(e => e.classList.toggle("hidden", !on));
+  document.querySelectorAll(`#tab-${p === "p" ? "package" : "delivery"} .alpha`).forEach(e => e.classList.toggle("hidden", on));
+  const today = new Date().toISOString().slice(0, 10);
+  $(`#${p}-asof`).value = on ? today : S.preset.as_of;
+  if (p === "p") { $("#p-bids").innerHTML = "";
+    if (!on) Object.entries(S.preset.bids).forEach(([k, v]) => bidRow($("#p-bids"), k, v, S.preset.submittals[k], true)); }
+}
+["p", "d"].forEach(p => $(`#${p}-own`).onchange = e => setOwn(p, e.target.checked));
+const ownArgs = p => $(`#${p}-own`).checked ? {own_project: {name: $(`#${p}-name`).value, tag: $(`#${p}-otag`).value.trim(), item: $(`#${p}-oitem`).value,
+  spec_section: $(`#${p}-osec`).value, need_on_site: $(`#${p}-oneed`).value, ratings: p === "p" ? $("#p-orat").value : ""}} : {};
 document.querySelectorAll("input[type=file]").forEach(inp => inp.onchange = async () => {
   if (!inp.files.length) return;
-  const fd = new FormData(); fd.append("kind", inp.dataset.kind); fd.append("file", inp.files[0]);
-  try { const r = await api("/api/upload", {method: "POST", body: fd}); await loadState(false);
+  try { let r;
+    for (const file of inp.files) {
+      const fd = new FormData(); fd.append("kind", inp.dataset.kind); fd.append("file", file);
+      r = await api("/api/upload", {method: "POST", body: fd}); await loadState(false);
+      if (inp.id === "p-bids-up" && $("#p-bids").children.length < 6) {
+        const m = file.name.match(/bid[_ -]?([A-Za-z0-9]{1,4})(?![A-Za-z0-9])/i);
+        bidRow($("#p-bids"), m ? m[1] : "B" + ($("#p-bids").children.length + 1), r.path, "", true); }
+    }
     if (inp.dataset.target) $("#" + inp.dataset.target).value = r.path;
     if (inp.id === "s-spec-up") $("#s-own").checked = true;
-    toast("Uploaded " + short(r.path)); }
+    toast("Uploaded " + (inp.files.length > 1 ? inp.files.length + " files" : short(r.path))); }
   catch (e) { toast(e.message); } finally { inp.value = ""; }
 });
 
@@ -742,11 +786,11 @@ async function poll(jid, tool) {
   }
 }
 $("#p-run").onclick = () => { const {bids, subs} = readBids($("#p-bids"));
-  run("run_package_review", {bid_form: $("#p-form").value, bids, submittals: subs, spec: $("#p-spec").value, tag: $("#p-tag").value, as_of: $("#p-asof").value}); };
+  run("run_package_review", {bid_form: $("#p-form").value, bids, submittals: subs, spec: $("#p-spec").value, tag: $("#p-tag").value, as_of: $("#p-asof").value, ...ownArgs("p")}); };
 $("#s-run").onclick = () => run("check_submittal", {spec: $("#s-spec").value, submittal: $("#s-sub").value,
   tag: $("#s-own").checked ? "User project" : $("#s-tag").value, own_project: $("#s-own").checked});
 $("#b-run").onclick = () => run("level_bids", {bid_form: $("#b-form").value, bids: readBids($("#b-bids")).bids});
-$("#d-run").onclick = () => run("assess_delivery_risk", {as_of: $("#d-asof").value});
+$("#d-run").onclick = () => run("assess_delivery_risk", {as_of: $("#d-asof").value, ...ownArgs("d")});
 $("#d2-run").onclick = () => run("find_products", {tag: $("#d2-tag").value, spec: $("#d2-spec").value});
 
 // ---------- results ----------

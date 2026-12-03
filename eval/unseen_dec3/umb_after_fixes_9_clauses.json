@@ -1,0 +1,724 @@
+{
+ "tool": "check_submittal",
+ "version": "1.0",
+ "result": {
+  "tag": "T-7A",
+  "spec": "umb-262200-transformers",
+  "submittal": "acme-t3075k0013b",
+  "summary": {
+   "complies": 0,
+   "deviates": 2,
+   "missing": 1,
+   "unclear": 6
+  },
+  "likely_deviations": 1,
+  "overall": "reject",
+  "coverage": {
+   "parsed_product_clauses": 9,
+   "dispositions": 9,
+   "not_checkable": [],
+   "scope": "product section"
+  },
+  "rows": [
+   {
+    "req_id": "R01",
+    "locator": "2.1.A (Manufacturers)",
+    "requirement": "Product must be supplied by one of the listed manufacturers",
+    "verdict": "unclear",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R02",
+    "locator": "2.2.A (Description)",
+    "requirement": "Unit must be factory‑assembled, air‑cooled and rated for 60‑Hz service",
+    "verdict": "unclear",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R03",
+    "locator": "2.2.C.2 (Coil Material)",
+    "requirement": "Coil material shall be copper",
+    "verdict": "deviates",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R04",
+    "locator": "2.3.A",
+    "requirement": "Product must comply with NEMA ST 20 and be listed under UL 1561",
+    "verdict": "unclear",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R05",
+    "locator": "2.3.C (Enclosure)",
+    "requirement": "Enclosure shall be ventilated NEMA 250, Type 2",
+    "verdict": "unclear",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R06",
+    "locator": "2.3.G (Taps for Transformers 25 kVA and Larger)",
+    "requirement": "Transformer must have two 2.5 % taps above and two 2.5 % taps below full capacity",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R07",
+    "locator": "2.3.H (Insulation Class)",
+    "requirement": "Insulation class shall be 220 °C with a maximum temperature rise of 115 °C above 40 °C ambient",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R08",
+    "locator": "2.3.J (K-Factor Rating)",
+    "requirement": "Transformers must be K‑factor rated and meet UL 1561 nonsinusoidal load current‑handling capability.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R09",
+    "locator": "2.3.L (Wall Brackets)",
+    "requirement": "Use manufacturer's standard wall brackets",
+    "verdict": "missing",
+    "confidence": 0.8
+   }
+  ],
+  "unread_scanned_pages": [],
+  "provider_switches": [],
+  "triage": {
+   "agent_decided": 2,
+   "supplier_action": 0,
+   "engineer_review": 7
+  }
+ },
+ "findings": [
+  {
+   "id": "F-R01",
+   "claim": "Product must be supplied by one of the listed manufacturers",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A (Manufacturers)",
+     "quote": "provide products by one (1) of the following: 1. ACME Electric Corporation; Power Distribution Products Division. 2. Challenger Electrical Equipment Corp.; a division of Eaton Corp. 3. Eaton Electrical Inc.; Cutler-Hammer Products. 4. Sola/Hevi-Duty. 5. Square D; Schneider Electric.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "By Acme Electric",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Acme Electric By Acme Electric does not meet one of: ACME Electric Corporation, Challenger Electrical Equipment Corp, Eaton Electrical Inc, Sola/Hevi-Duty, Square D; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.1.A (Manufacturers)",
+    "conditions": [
+     {
+      "cid": "R01a",
+      "attribute": "manufacturer",
+      "condition": "one of: ACME Electric Corporation, Challenger Electrical Equipment Corp, Eaton Electrical Inc, Sola/Hevi-Duty, Square D",
+      "verdict": "unclear",
+      "why": "offered Acme Electric By Acme Electric does not meet one of: ACME Electric Corporation, Challenger Electrical Equipment Corp, Eaton Electrical Inc, Sola/Hevi-Duty, Square D; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm",
+      "offered": {
+       "values": [
+        "Acme Electric"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "By Acme Electric",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R02",
+   "claim": "Unit must be factory‑assembled, air‑cooled and rated for 60‑Hz service",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.A (Description)",
+     "quote": "Factory-assembled and -tested, air-cooled units for 60-Hz service.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Frequency Rating 60 Hz",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Construction Ventilated",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered 60 Hz meets == 60 Hz; offered Ventilated Construction Ventilated does not meet one of: air‑cooled; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.2.A (Description)",
+    "conditions": [
+     {
+      "cid": "R02a",
+      "attribute": "frequency_hz",
+      "condition": "== 60 Hz",
+      "verdict": "complies",
+      "why": "offered 60 Hz meets == 60 Hz",
+      "offered": {
+       "values": [
+        "60"
+       ],
+       "unit": "Hz",
+       "selected": null,
+       "quote": "Frequency Rating 60 Hz",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R02b",
+      "attribute": "cooling_type",
+      "condition": "one of: air‑cooled",
+      "verdict": "unclear",
+      "why": "offered Ventilated Construction Ventilated does not meet one of: air‑cooled; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm",
+      "offered": {
+       "values": [
+        "Ventilated"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Construction  Ventilated",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R03",
+   "claim": "Coil material shall be copper",
+   "status": "deviates",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.C.2 (Coil Material)",
+     "quote": "2. Coil Material: Copper.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Winding Material AL",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "likely deviation, a person must confirm: offered AL Winding Material AL does not meet one of: copper",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.2.C.2 (Coil Material)",
+    "conditions": [
+     {
+      "cid": "R03a",
+      "attribute": "coil_material",
+      "condition": "one of: copper",
+      "verdict": "deviates",
+      "why": "likely deviation, a person must confirm: offered AL Winding Material AL does not meet one of: copper",
+      "offered": {
+       "values": [
+        "AL"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Winding Material  AL",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: confirm the likely deviation, then ask the supplier for a compliant alternative",
+    "likely_deviation": true
+   }
+  },
+  {
+   "id": "F-R04",
+   "claim": "Product must comply with NEMA ST 20 and be listed under UL 1561",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.A",
+     "quote": "Comply with NEMA ST 20, and list and label as complying with UL 1561.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "UL Standard UL 1561",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "the evidence shows UL 1561 but does not mention NEMA ST 20; nothing contradicts it, a person decides",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.3.A",
+    "conditions": [
+     {
+      "cid": "R04a",
+      "attribute": "standards",
+      "condition": "all of: NEMA ST 20, UL 1561",
+      "verdict": "unclear",
+      "why": "the evidence shows UL 1561 but does not mention NEMA ST 20; nothing contradicts it, a person decides",
+      "offered": {
+       "values": [
+        "UL 1561"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "UL Standard  UL 1561",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R05",
+   "claim": "Enclosure shall be ventilated NEMA 250, Type 2",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.C (Enclosure)",
+     "quote": "Enclosure: Ventilated NEMA 250, Type 2.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Construction Ventilated",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "the evidence shows ventilated but does not mention NEMA 250, Type 2; nothing contradicts it, a person decides",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.3.C (Enclosure)",
+    "conditions": [
+     {
+      "cid": "R05a",
+      "attribute": "enclosure",
+      "condition": "all of: ventilated, NEMA 250, Type 2",
+      "verdict": "unclear",
+      "why": "the evidence shows ventilated but does not mention NEMA 250, Type 2; nothing contradicts it, a person decides",
+      "offered": {
+       "values": [
+        "Ventilated",
+        "NEMA 3R"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Construction  Ventilated",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R06",
+   "claim": "Transformer must have two 2.5 % taps above and two 2.5 % taps below full capacity",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.G (Taps for Transformers 25 kVA and Larger)",
+     "quote": "Two (2) 2.5 % taps above and two (2) 2.5 % taps below normal full capacity.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Taps % Steps 2.5%",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions taps on page(s) [1]; no value found, but the submittal mentions taps, below on page(s) [1]; offered 2.5% % meets == 2.5 %",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.3.G (Taps for Transformers 25 kVA and Larger)",
+    "conditions": [
+     {
+      "cid": "R06a",
+      "attribute": "taps_above",
+      "condition": "== 2",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions taps on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R06b",
+      "attribute": "taps_below",
+      "condition": "== 2",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions taps, below on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R06c",
+      "attribute": "tap_increment_percent",
+      "condition": "== 2.5 %",
+      "verdict": "complies",
+      "why": "offered 2.5% % meets == 2.5 %",
+      "offered": {
+       "values": [
+        "2.5%"
+       ],
+       "unit": "%",
+       "selected": null,
+       "quote": "Taps % Steps  2.5%",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R07",
+   "claim": "Insulation class shall be 220 °C with a maximum temperature rise of 115 °C above 40 °C ambient",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.H (Insulation Class)",
+     "quote": "Insulation Class: 220°C, UL-component-recognized insulation system with a maximum of 115°C rise above 40°C ambient temperature.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "UL Insulation Class 220°C",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Max Temperature Rise 150 Degrees Celsius",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 220°C °C meets == 220 °C; offered 150 Degrees Celsius °C does not meet <= 115 °C",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.3.H (Insulation Class)",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "insulation_temperature",
+      "condition": "== 220 °C",
+      "verdict": "complies",
+      "why": "offered 220°C °C meets == 220 °C",
+      "offered": {
+       "values": [
+        "220°C"
+       ],
+       "unit": "°C",
+       "selected": null,
+       "quote": "UL Insulation Class  220°C",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R07b",
+      "attribute": "max_temp_rise",
+      "condition": "<= 115 °C",
+      "verdict": "deviates",
+      "why": "offered 150 Degrees Celsius °C does not meet <= 115 °C",
+      "offered": {
+       "values": [
+        "150 Degrees Celsius"
+       ],
+       "unit": "°C",
+       "selected": null,
+       "quote": "Max Temperature Rise  150 Degrees Celsius",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R08",
+   "claim": "Transformers must be K‑factor rated and meet UL 1561 nonsinusoidal load current‑handling capability.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.J (K-Factor Rating)",
+     "quote": "Transformers indicated to be K-factor rated shall comply with UL 1561 requirements for nonsinusoidal load current-handling capability",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions current on page(s) [1]",
+   "data": {
+    "req_id": "R08",
+    "locator": "2.3.J (K-Factor Rating)",
+    "conditions": [
+     {
+      "cid": "R08a",
+      "attribute": "k_factor_rating",
+      "condition": "all of: k-factor, ul 1561",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions current on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R09",
+   "claim": "Use manufacturer's standard wall brackets",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.L (Wall Brackets)",
+     "quote": "L. Wall Brackets: Manufacturer's standard brackets.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R09",
+    "locator": "2.3.L (Wall Brackets)",
+    "conditions": [
+     {
+      "cid": "R09a",
+      "attribute": "wall_bracket_type",
+      "condition": "all of: standard, brackets",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-R01",
+   "reason": "offered Acme Electric By Acme Electric does not meet one of: ACME Electric Corporation, Challenger Electrical Equipment Corp, Eaton Electrical Inc, Sola/Hevi-Duty, Square D; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm"
+  },
+  {
+   "finding_id": "F-R02",
+   "reason": "offered 60 Hz meets == 60 Hz; offered Ventilated Construction Ventilated does not meet one of: air‑cooled; the quote omits expected words and the model flagged a possible mismatch, but no explicit contradiction was verified; engineer must confirm"
+  },
+  {
+   "finding_id": "F-R03",
+   "reason": "likely deviation, a person must confirm: offered AL Winding Material AL does not meet one of: copper"
+  },
+  {
+   "finding_id": "F-R04",
+   "reason": "the evidence shows UL 1561 but does not mention NEMA ST 20; nothing contradicts it, a person decides"
+  },
+  {
+   "finding_id": "F-R05",
+   "reason": "the evidence shows ventilated but does not mention NEMA 250, Type 2; nothing contradicts it, a person decides"
+  },
+  {
+   "finding_id": "F-R06",
+   "reason": "no value found, but the submittal mentions taps on page(s) [1]; no value found, but the submittal mentions taps, below on page(s) [1]; offered 2.5% % meets == 2.5 %"
+  },
+  {
+   "finding_id": "F-R08",
+   "reason": "no value found, but the submittal mentions current on page(s) [1]"
+  }
+ ],
+ "run": {
+  "models": [
+   {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "tokens_in": 8723,
+    "tokens_out": 3554,
+    "cost_usd": 0.003441,
+    "calls": 7
+   }
+  ],
+  "latency_ms": 33034,
+  "steps": [
+   {
+    "step": 1,
+    "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1364,
+    "tokens_out": 1297,
+    "ms": 3810,
+    "ok": true
+   },
+   {
+    "step": 2,
+    "purpose": "structure spec requirements R08, R09",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1028,
+    "tokens_out": 197,
+    "ms": 719,
+    "ok": true
+   },
+   {
+    "step": 3,
+    "purpose": "retry omitted spec clauses R09",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 877,
+    "tokens_out": 277,
+    "ms": 869,
+    "ok": true
+   },
+   {
+    "step": 4,
+    "purpose": "read submittal: R01a, R02a, R02b, R03a, R04a, R05a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1452,
+    "tokens_out": 744,
+    "ms": 2028,
+    "ok": true
+   },
+   {
+    "step": 5,
+    "purpose": "read submittal: R06a, R06b, R06c, R07a, R07b, R08a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1503,
+    "tokens_out": 543,
+    "ms": 1801,
+    "ok": true
+   },
+   {
+    "step": 6,
+    "purpose": "read submittal: R09a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1139,
+    "tokens_out": 110,
+    "ms": 12044,
+    "ok": true
+   },
+   {
+    "step": 7,
+    "purpose": "second look for not stated: R06a, R06b, R08a, R09a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1360,
+    "tokens_out": 386,
+    "ms": 11543,
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+name,manufacturers,product_classes,max_size,sells_new,branch_miles_to_site,on_time_24mo
+Portside Mechanical Supply (fictional),Tideline,pump;valve,900,yes,35,0.91
+Quayside Pumps (fictional),Larkfield;Tideline,pump,400,yes,220,0.84
+Rivermouth Equipment (fictional),Larkfield,pump,250,yes,60,
+Estuary Rentals (fictional),Tideline,pump,900,no,12,0.95
+Breakwater Electric (fictional),Nordswitch,switchboard,4000,yes,20,0.90

@@ -53,6 +53,8 @@ PAGE = Path(__file__).with_name("web_index.html")
 MAX_UPLOAD = 40 * 1024 * 1024
 UPLOAD_EXT = {".pdf", ".txt"}
 UPLOAD_KINDS = {"submittals", "bids", "specs"}
+RATING_COLUMNS = ("standby_kw", "standby_kva", "power_factor", "voltage", "phases", "wires", "frequency_hz", "ups_kva", "bus_amps",
+                  "short_circuit_ka", "transformer_kva", "primary_kv")
 PROVIDERS = ("groq", "openrouter", "cerebras", "nvidia", "huggingface", "ollama")  # the paid provider is never offered on this page
 CHECKLISTS = {"26 32 13": "genset_requirements.json", "26 33 53": "ups_requirements.json"}
 RESULT_ID = re.compile(r"^(runs|web|example):[A-Za-z0-9_.\-]{1,80}$")
@@ -162,6 +164,47 @@ def _llm(provider: str | None) -> LLM:
     return LLM(provider=provider or None, meter=Meter())
 
 
+# ---------- a user's own project ----------
+
+def _own_files(own: dict) -> tuple[str, Path, Path]:
+    """What the user typed about one item -> (tag, schedule CSV, order-status CSV), written beside the uploads, so every
+    specialist reads (and cites) the user's own values the same way it reads a project schedule."""
+    import csv
+    import io
+    text = lambda k, n=80: re.sub(r"[\r\n]+", " ", str(own.get(k) or "")).strip()[:n]
+    tag, item, need = text("tag", 24), text("item"), _date(own.get("need_on_site"))
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.\-]{0,23}", tag):
+        raise BadRequest("give the item a tag using letters, digits and dashes, for example MSB-1")
+    if not item:
+        raise BadRequest("say what is being bought, for example: 2000 A switchboard")
+    row = {"tag": tag, "item": item, "qty": text("qty", 6) or "1", "spec_section": text("spec_section", 12), "need_on_site": need}
+    for part in filter(None, (x.strip() for x in re.split(r"[;\n,]", str(own.get("ratings") or "")))):
+        k, _, v = part.partition("=")
+        k, v = k.strip().lower(), v.strip()[:40]
+        if k not in RATING_COLUMNS or not v:
+            raise BadRequest(f"scheduled ratings are written name=value, using: {', '.join(RATING_COLUMNS)}")
+        row[k] = v
+    po = {"tag_group": tag, "tags": tag, "status": "not_placed", "po_date": "", "vendor": "", "submittal_approved": "",
+          "quoted_min_weeks": "", "quoted_max_weeks": "", "quote_basis": "", "quote_source": "", "quote_text": ""}
+
+    def write(kind: str, r: dict) -> Path:
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=list(r), lineterminator="\n")
+        w.writeheader()
+        w.writerow(r)
+        body = buf.getvalue().encode("utf-8")
+        f = UPLOADS / "schedules" / f"{tag}_{kind}_{hashlib.sha256(body).hexdigest()[:8]}.csv"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(body)
+        return f
+    return tag, write("schedule", row), write("orders", po)
+
+
+def _project(a: dict) -> str:
+    own = a.get("own_project")
+    return (str(own.get("name") or "").strip()[:80] or "User project") if isinstance(own, dict) else "Project Alpha"
+
+
 # ---------- tools ----------
 
 def _prepare(tool: str, a: dict) -> tuple[dict, list[Path]]:
@@ -201,6 +244,8 @@ def _prepare(tool: str, a: dict) -> tuple[dict, list[Path]]:
                     checklist=checklist), [spec, _data_path(SCHEDULE), *lib]
     if tool == "assess_delivery_risk":
         files = [_data_path(SCHEDULE), _data_path(PO_STATUS), _data_path(EVIDENCE)]
+        if isinstance(a.get("own_project"), dict):
+            files[:2] = _own_files(a["own_project"])[1:]
         as_of = _date(a.get("as_of"))
         return dict(schedule_path=str(files[0]), po_path=str(files[1]), evidence_path=str(files[2]), as_of=as_of), files
     if tool == "run_package_review":
@@ -214,13 +259,19 @@ def _prepare(tool: str, a: dict) -> tuple[dict, list[Path]]:
         if set(subs) - set(bids):
             raise BadRequest("a product submittal was given for a bidder with no bid")
         spec = _data_path(a.get("spec"))
-        tag = a.get("tag") or ""
-        if tag not in {r["tag"] for r in _schedule()}:
-            raise BadRequest(f"unknown equipment tag: {tag}")
-        fixed = [_data_path(SCHEDULE), _data_path(PO_STATUS), _data_path(EVIDENCE)]
+        if isinstance(a.get("own_project"), dict):
+            tag, *own = _own_files(a["own_project"])
+            fixed, group, checklist = [*own, _data_path(EVIDENCE)], tag, None
+        else:
+            tag = a.get("tag") or ""
+            if tag not in {r["tag"] for r in _schedule()}:
+                raise BadRequest(f"unknown equipment tag: {tag}")
+            fixed = [_data_path(SCHEDULE), _data_path(PO_STATUS), _data_path(EVIDENCE)]
+            group, checklist = _tag_group(tag), _checklist(tag)
         kw = dict(bid_form=str(form), bids={k: str(v) for k, v in bids.items()}, spec=str(spec), tag=tag,
-                  tag_group=_tag_group(tag), schedule=str(fixed[0]), po_status=str(fixed[1]), evidence=str(fixed[2]),
-                  as_of=_date(a.get("as_of")), submittals={k: str(v) for k, v in subs.items()}, checklist=_checklist(tag))
+                  tag_group=group, schedule=str(fixed[0]), po_status=str(fixed[1]), evidence=str(fixed[2]),
+                  as_of=_date(a.get("as_of")), submittals={k: str(v) for k, v in subs.items()}, checklist=checklist,
+                  project=_project(a))
         return kw, [form, *bids.values(), *subs.values(), spec, *fixed]
     raise BadRequest(f"unknown tool: {tool}")
 
@@ -257,10 +308,13 @@ def _label(tool: str, a: dict) -> str:
     if tool == "level_bids":
         return f"{len(a['bids'])} bids on {Path(a['bid_form']).stem}"
     if tool == "assess_delivery_risk":
-        return f"all long-lead items, as of {a['as_of']}"
+        own = a.get("own_project")
+        return f"{own.get('tag')}: {own.get('item')}, as of {a['as_of']}" if isinstance(own, dict) else \
+            f"all long-lead items, as of {a['as_of']}"
     if tool == "find_products":
         return f"products in the library for {a['tag']}"
-    return f"{a['tag']}: {len(a['bids'])} bids, {len(a.get('submittals') or {})} submittals"
+    tag = a["own_project"].get("tag") if isinstance(a.get("own_project"), dict) else a["tag"]
+    return f"{tag}: {len(a['bids'])} bids, {len(a.get('submittals') or {})} submittals"
 
 
 def _index() -> dict:
@@ -282,7 +336,7 @@ def _worker(job: dict, tool: str, kw: dict, llm: LLM | None, key: str, meta: dic
         res = _call(tool, kw, llm)
         out = res.model_dump(mode="json")
         if tool not in ("run_package_review", "find_products") and out.get("findings"):
-            project = kw.get("tag", "Project Alpha") if kw.get("schedule_path", "present") is None else "Project Alpha"
+            project = kw.get("tag", "Project Alpha") if kw.get("schedule_path", "present") is None else _project(meta["args"])
             out["result"]["follow_ups"] = [f.data for f in draft_follow_ups(out, project=project).findings]
         meta.update(finished=_now(), seconds=round(time.time() - job["t0"]), cost_usd=res.run.cost_usd,
                     needs_human=len(res.needs_human), findings=len(res.findings))
@@ -682,7 +736,8 @@ async def drafts(req: Request) -> JSONResponse:
     try:
         rid = req.path_params["rid"]
         res = _load(rid)
-        project = (await req.json()).get("project") or "Project Alpha"
+        mine = _index().get(rid.split(":", 1)[-1], {}).get("args") or {}
+        project = (await req.json()).get("project") or _project(mine)
         out = draft_follow_ups(res, project=str(project)[:80])
         return JSONResponse({"drafts": [f.data | {"citations": [c.model_dump() for c in f.citations]} for f in out.findings]})
     except (BadRequest, ValueError) as e:

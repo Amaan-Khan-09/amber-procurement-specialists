@@ -63,7 +63,7 @@ def same_product(product: str | None, submittal_path: str, bid_evidence: str | N
 def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str, tag_group: str,
                        schedule: str, po_status: str, evidence: str, as_of: str,
                        submittals: dict[str, str] | None = None, checklist: list[dict] | None = None,
-                       llm: LLM | None = None) -> ToolResult:
+                       llm: LLM | None = None, project: str = "Project Alpha") -> ToolResult:
     t0 = time.time()
     llm = llm or LLM()
     submittals = submittals or {}
@@ -103,6 +103,7 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             "base": lv.get("base"), "leveled_cost": lv.get("adjusted"), "scope_gaps": gaps,
             "submittal": (sr.result["overall"] if sr else "not supplied"),
             "submittal_summary": (sr.result["summary"] if sr else None),
+            "likely_deviations": (sr.result.get("likely_deviations") if sr else None),
             "same_product": (same[b]["status"] if b in same else None),
             "arrival_P50": fc.data["arrival"]["P50"] if fc else None,
             "arrival_P90": fc.data["arrival"]["P90"] if fc else None,
@@ -116,6 +117,9 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         if r["submittal"] == "reject":
             notes.append(f"{r['bid']}: product submittal deviates from the spec - not like-for-like; resolve "
                          "deviations before award or price them")
+        elif r["submittal"] == "review" and (r.get("likely_deviations") or 0):
+            notes.append(f"{r['bid']}: {r['likely_deviations']} likely deviation(s) from the spec for a person to confirm "
+                         "before relying on this bid")
         elif r["submittal"] == "not supplied":
             notes.append(f"{r['bid']}: no product submittal checked yet - request it before award")
         if r.get("same_product") == "absent":
@@ -165,5 +169,5 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
     res = res.finalize()
     # the next action: ready-to-send follow-ups for every gap found, built only from verified findings
     from .followups import draft_follow_ups
-    res.result["follow_ups"] = [f.data for f in draft_follow_ups(res.model_dump(mode="json")).findings]
+    res.result["follow_ups"] = [f.data for f in draft_follow_ups(res.model_dump(mode="json"), project=project).findings]
     return res

@@ -43,7 +43,10 @@ Rules:
 - Direction of op: capabilities and ratings the product must reach (kW, kVA, motor-starting kVA, max ambient it can run in, tank hours, short-circuit rating) use ">="; limits it must stay under (fuel consumption, THD, voltage dip, regulation band, rpm, noise) use "<=". Fixed characteristics (voltage, phases, Hz, pole count) use "==" or text terms.
 - Where the clause says "as scheduled"/"scheduled on the drawings", take the value from the schedule row and set source "schedule".
 - A qualifier or test condition of another attribute ("at 30% voltage dip", "at 0.8 power factor", "at standby rating", "at full load") is NOT its own condition: keep it inside that attribute's name (e.g. "motor_starting_kva_at_30pct_dip").
-- Keep one electrical system together: voltage, phases and wires are ONE text condition (terms like ["277/480","3 phase","4 wire"], match "all"); frequency may be its own numeric condition. Starting-system voltage and electric/motor type are one text condition.
+- When the CLAUSE ITSELF is about the electrical system, keep voltage, phases and wires as ONE text condition (terms like ["277/480","3 phase","4 wire"], match "all"); frequency may be its own numeric condition. Never add the system voltage to a clause about something else (metering, breakers, enclosure). Starting-system voltage and electric/motor type are one text condition.
+- "X is not permitted / not acceptable / prohibited": one text condition with "prohibited": true and X as its terms.
+- "For equipment rated N or more, provide Y" / "where Z applies, provide Y": N and Z only say when the clause applies. Check Y, not N or Z.
+- Keep a class or standard in one term: "type 3r", "ul 891", "class h"; never "type","3r".
 - Preserve explicitly named materials, insulating/cooling fluids, winding metals and manufacturers as text terms. Do not replace a named product or material with only its generic properties.
 Reply with JSON: {"requirements": [{"req_id","locator","requirement":"plain words","quote","conditions":[...]}]}"""
 
@@ -53,6 +56,7 @@ Rules:
 - "quote": copy 3-20 consecutive words EXACTLY from one excerpt (same spelling, numbers and units), containing the value.
 - "page": the page number of the excerpt the quote is from.
 - "values": every option the submittal offers for that attribute, as printed (e.g. several voltages, radiator ratings, or key matching phrases like "Brushless", "Isochronous", "Class H").
+- A DIFFERENT value is still "stated": if the condition asks for stainless steel and the submittal prints galvanized, or it asks for one enclosure type and another is printed, set "stated": true, quote that line and set "meets": "no". Suppliers use other words and abbreviations for the same attribute; read every line of a table.
 - "unit": the unit of the values as printed. Each value is ONE number in that unit. If the submittal prints two units side by side (e.g. "L/hr (gph): 528.3 (139.6)"), report the number in the condition's unit (139.6 with unit "gph").
 - Checkbox lists (❑, ☐) mark OPTIONAL accessories: an unticked option is not "stated" as supplied; say so in "note".
 - "selected": true only if the submittal clearly marks which option is supplied for this project, otherwise null.
@@ -94,7 +98,7 @@ def _schedule_citation(cond: dict, row: dict, schedule_id: str) -> Citation | No
 
 
 REQ_CACHE = Path(os.getenv("AMBER_REQ_CACHE", Path(__file__).resolve().parents[1] / "data" / "requirements"))
-REQ_SCHEMA_VERSION = 3
+REQ_SCHEMA_VERSION = 6  # 4: stray, inverted and applicability conditions are removed or corrected by code
 
 
 def _req_cache_file(spec_doc: docs.Document, row: dict, checklist) -> Path:
@@ -142,9 +146,109 @@ def _review_clauses(spec_doc: docs.Document) -> tuple[list[spec.Clause], str]:
              for p in spec_doc.pages if p.text.strip()], "document pages (no numbered clauses found)")
 
 
+_ELECTRICAL_TERM = re.compile(r"^\W*(?:\d{2,5}\s*y?\s*/\s*\d{2,5}\s*v?|\d{2,5}\s*v(?:ac|dc|olts?)?|\d\s*[- ]?\s*(?:phase|ph|wire|w|pole)s?|"
+                              r"(?:three|single|four)[ -](?:phase|wire))\W*$", re.I)
+_ELECTRICAL_CLAUSE = re.compile(r"volt|\d\s*k?v\b|phase|\bwire|schedul|indicated|drawings|electrical (?:system|characteristics)", re.I)
+_NOT_PERMITTED = re.compile(r"([^.;:]*?)\s*\b(?:(?:is|are|shall)\s+(?:not\s+(?:be\s+)?(?:permitted|acceptable|allowed|accepted|approved|used)|"
+                            r"prohibited|unacceptable))\b", re.I)
+# 'Transformers indicated to be K-factor rated shall ...', 'where indicated, provide ...': the project documents decide
+# whether the clause applies at all, so the product alone cannot settle it
+_IF_INDICATED = re.compile(r"\b(?:indicated|scheduled|specified|noted|shown) (?:to be|as being)\b|\b(?:where|when|if) (?:so )?(?:indicated|scheduled|specified|shown|noted)\b", re.I)
+_CAPABILITY_MAX = re.compile(r"\bmax(?:imum|\.)?\s+(?:operating|working|fluid|design|service|rated|allowable working)\s+"
+                             r"(?:[a-z]+\s+){0,2}(?:temperature|pressure)\b|\b(?:working|design) pressure\b", re.I)
+_CAP_WORDS = re.compile(r"\b(?:not (?:to )?exceed|no more than|limit(?:ed)?|less than|or less|rise)\b", re.I)
+# '1 inch with sampling device': the part after 'with' is asked for too, even when the model wrote no condition for it
+_ALSO_WITH = re.compile(r"(?<!comply )(?<!complying )(?<!accordance )(?<!compliance )(?<!use )(?<!compatible )(?<!provided )(?<!conform )"
+                        r"\b(?:with|including)\s+(?:an?\s+|the\s+|integral\s+)?([a-z][a-z-]+(?:\s+[a-z][a-z-]+){0,2})", re.I)
+_PER_EACH = re.compile(r"\b(?:one|two|three|four|\d+)\s*(?:\(\d+\)\s*)?(?:for|per|on|at|in)\s+each\b|\b(?:one|two|\d+)\s+per\s+[a-z]+", re.I)
+_LITTLE = {"with", "and", "the", "for", "from", "that", "than", "each", "all", "not", "less", "more", "maximum", "minimum", "requirements", "following", "least"}
+
+
+def unchecked_parts(clause: str, conds: list[dict]) -> list[str]:
+    """Things the clause asks for after 'with' / 'including' that no condition mentions."""
+    seen = checks._squash_keep_words(" ".join([str(c.get("attribute", "")).replace("_", " ") + " " + " ".join(map(str, checks.terms_of(c)[0] if c.get("kind") != "numeric" else []))
+                                               for c in conds])).lower()
+    out = []
+    for m in _ALSO_WITH.finditer(clause):
+        words = [w for w in re.findall(r"[a-z]{4,}", m.group(1).lower()) if w not in _LITTLE]
+        if words and not any(w[:6] in seen for w in words):
+            out.append(m.group(1).strip())
+    return out
+
+
+_COMPANY = re.compile(r"(?:,?\s+(?:corporation|corp|incorporated|inc|company|co|llc|ltd|limited)\.?)+\s*$", re.I)
+_APPLIES_WHEN = re.compile(r"^\W*(?:[A-Za-z0-9]{1,3}[.)]\s+)?(?:[^.:]{2,90}:\s*)?((?:for|where|when|if)\b[^,]{3,140}),", re.I)
+
+
+def clean_conditions(conds: list[dict], clause: str) -> tuple[list[dict], list[dict]]:
+    """Check the conditions a model wrote for a clause against the clause itself -> (kept, dropped with the reason).
+
+    Seen on unfamiliar specifications: the project's system voltage attached to clauses about metering and breakers;
+    'tapered bus is not permitted' turned into 'must be tapered'; 'for breakers rated 1200 A or higher, provide X' turned
+    into a minimum rating; 'suitable for operation up to 104 F' turned into a maximum, which would reject a better product.
+    """
+    kept, dropped = [], []
+    text = re.sub(r"\s+", " ", clause)
+    low = text.lower()
+    applies = _APPLIES_WHEN.match(text)
+    banned = " ; ".join(m.group(1).lower() for m in _NOT_PERMITTED.finditer(text))
+    allowed = _NOT_PERMITTED.sub(" ", text).lower()
+    for c in conds:
+        c = dict(c)
+        if c.get("source") == "schedule":
+            # the clause states the value itself: it is the source, the schedule only repeats it
+            stated = [str(t) for t in (c.get("terms") or [])]
+            try:
+                own = float(str(c.get("value")).replace(",", "")) in checks.numbers_in(text)
+            except ValueError:
+                own = False
+            if own or (stated and checks._text_ok({"terms": stated, "match": "all"}, text.replace("three phase", "3 phase").replace("four wire", "4 wire"))):
+                c["source"] = "clause"
+        if c.get("kind", "numeric") == "numeric":
+            value = c.get("value")
+            if applies and c.get("source") != "schedule" and value not in (None, ""):
+                head, rest = applies.group(1), text[applies.end():]
+                try:
+                    v = float(str(value).replace(",", ""))
+                    if v in checks.numbers_in(head) and v not in checks.numbers_in(rest):
+                        dropped.append({"attribute": c.get("attribute"), "why": "says when the clause applies, not what is required"})
+                        continue
+                except ValueError:
+                    pass
+            attr = str(c.get("attribute") or "").lower()
+            if (c.get("op") in ("<=", "<") and "ambient" in attr and "rise" not in attr
+                    and re.search(r"\boperat|\bsuitable|without derat|\bcapable|\brated (?:for|output)", low)):
+                c["op"] = ">="  # the ambient it must be able to run in: more is better
+            if (c.get("op") in ("<=", "<") and re.search(r"temp|pressure", attr) and "rise" not in attr
+                    and _CAPABILITY_MAX.search(text) and not _CAP_WORDS.search(text)):
+                # 'Maximum operating fluid temperature: 225 F' is what the product must withstand, not a cap on a better one
+                c["op"], c["read_as_capability"] = ">=", True
+        else:
+            terms = [str(t) for t in (c.get("terms") or []) if str(t).strip()]
+            if "manufacturer" in str(c.get("attribute") or "").lower():  # 'ACME Electric Corporation' is printed as 'Acme Electric'
+                c["terms"] = terms = [_COMPANY.sub("", t).strip() or t for t in terms]
+            if terms and all(_ELECTRICAL_TERM.match(t) for t in terms) and not _ELECTRICAL_CLAUSE.search(text):
+                dropped.append({"attribute": c.get("attribute"), "why": "the clause says nothing about the electrical system"})
+                continue
+            if terms and not c.get("options"):
+                c["terms"] = terms = checks.join_split_codes(terms, text)
+            if banned and terms:
+                in_ban = [t for t in terms if t.lower() in banned]
+                if in_ban and not any(t.lower() in allowed for t in in_ban):
+                    c.update(prohibited=True, terms=in_ban, match="any")
+                elif c.get("prohibited") and not in_ban:
+                    c.pop("prohibited")
+            elif c.get("prohibited"):
+                c.pop("prohibited")  # only the clause's own words make something prohibited
+        kept.append(c)
+    return kept, dropped
+
+
 def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedule_id: str,
                             checklist: list[dict] | None = None) -> list[dict]:
-    clauses, _ = _review_clauses(spec_doc)
+    clauses = [c for c in spec.parse(spec_doc) if c.part == 2] if checklist else _review_clauses(spec_doc)[0]
+    if not clauses:
+        clauses, _ = _review_clauses(spec_doc)
     unmatched = []
     if checklist:
         payload = []
@@ -187,7 +291,14 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
             continue
         returned = {r.get("req_id"): r for r in _items(reply.get("requirements", reply), "req_id")
                     if r.get("req_id") in src}
-        omitted = [p for p in part if p["req_id"] not in returned]
+        def unusable(p: dict) -> bool:
+            """Not answered, or every condition written for it turned out not to be about the clause: ask once more."""
+            r = returned.get(p["req_id"])
+            if r is None:
+                return True
+            given = [c for c in r.get("conditions") or [] if isinstance(c, dict)]
+            return bool(given) and not checklist and not clean_conditions(given, p["clause"])[0]
+        omitted = [p for p in part if unusable(p)]
         for j in range(0, len(omitted), 3):
             retry = omitted[j:j + 3]
             try:
@@ -221,14 +332,70 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
             r["locator"] = s.get("locator", r.get("locator"))
             r["spec_citation"] = cite.model_dump() if cite else None
             conds = [c for c in r.get("conditions", []) if isinstance(c, dict)]
+            if not checklist:
+                conds, dropped = clean_conditions(conds, s.get("clause", ""))
+                if any(c.get("read_as_capability") for c in conds):
+                    r["requirement"] = s.get("clause", "")[:300]  # the model's paraphrase had the direction wrong: use the clause's words
+                if dropped:
+                    r["dropped_conditions"] = dropped
+                    if not conds and not r.get("error"):
+                        r["error"] = "not checked: the model's conditions were not about this clause; engineer must review it"
             for j, c in enumerate(conds):
                 c["cid"] = f"{r['req_id']}{chr(97 + j)}"
                 if c.get("source") == "schedule":
                     sc = _schedule_citation(c, row, schedule_id)
                     c["schedule_citation"] = sc.model_dump() if sc else None
             r["conditions"] = conds
+            if not checklist and conds:
+                r["also_asks"] = unchecked_parts(s.get("clause", ""), conds)
+                r["per_each"] = bool(_PER_EACH.search(s.get("clause", ""))) and not any(c.get("kind", "numeric") == "numeric" for c in conds)
+            if not checklist and _IF_INDICATED.search(s.get("clause", "")):
+                r["if_indicated"] = True
             out.append(r)
     return out
+
+
+_AT_VOLTS = re.compile(r"\bat\s+(\d{3,5}(?:\s*y?\s*/\s*\d{2,5})?)\s*(k?)v(?:ac|dc|olts?)?\b", re.I)
+
+
+def _volts(m: re.Match) -> float:
+    return max(checks.numbers_in(m.group(1).lower().replace("y", "").replace("/", " "))) * (1000 if m.group(2) else 1)
+
+
+def _at_required_voltage(c: dict, o: dict, quote: str) -> tuple[dict, str | None]:
+    """'65 kA at 240 V; 50 kA at 480 V' against 'not less than 65 kA at 480 V': compare the 480 V figure only.
+    -> (the offer, narrowed when the quote settles it, or unchanged) and a caveat when the quote is for another voltage."""
+    if c.get("kind", "numeric") != "numeric" or not c.get("unit"):
+        return o, None
+    need = [_volts(m) for m in _AT_VOLTS.finditer(str(c.get("_spec_quote") or ""))]
+    if len(set(need)) != 1:
+        return o, None
+    unit_rx = re.escape(str(c["unit"]).strip())
+    pairs = []
+    for m in _AT_VOLTS.finditer(quote):
+        nums = re.findall(rf"(\d[\d,]*\.?\d*)\s*{unit_rx}\b[^;,\d]*$", quote[:m.start()], re.I)
+        if nums:
+            pairs.append((_volts(m), nums[-1].replace(",", "")))
+    if not pairs:
+        return o, None
+    at = sorted({v for volts, v in pairs if volts == need[0]})
+    if len(at) == 1:
+        # with several ratings in one line the model's yes/no may be about another voltage: the labelled number decides
+        return dict(o, values=at, unit=c["unit"], selected=True, **({"meets": None} if len(pairs) > 1 else {})), None
+    if not at:
+        return o, f"the quoted rating is for another voltage, not the required {need[0]:g} V"
+    return o, None
+
+
+def _temperature_in_quote(c: dict, o: dict, quote: str) -> dict:
+    """The model quoted '40 degrees C' but reported no value: read the one temperature in the verified quote."""
+    if o.get("values") or c.get("kind", "numeric") != "numeric" or str(c.get("unit") or "").strip().lower() not in (
+            "°f", "°c", "f", "c", "degf", "degc"):
+        return o
+    temps = re.findall(r"(-?\d+(?:\.\d+)?)\s*(?:°|deg(?:rees?)?\.?)?\s*([CF])(?:elsius|ahrenheit)?\b", quote)
+    if len(temps) != 1 or len(checks.numbers_in(quote)) != 1:
+        return o
+    return dict(o, values=[temps[0][0]], unit="°" + temps[0][1])
 
 
 def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
@@ -490,6 +657,7 @@ def extract_offers(llm: LLM, sub_doc: docs.Document, reqs: list[dict]) -> dict[s
 
 _NEGATION = re.compile(r"\bnot\s+(?:included|provided|supplied|available|furnished|offered)\b|\bexcluded\b|\bexclusions?\b"
                        r"|\bby others\b|\bfurnished by others\b|\boptional\b|\bn/?a\b|\bnone\b", re.I)
+_NEGATED_NEARBY = re.compile(r"\b(?:no|not|non|without|never|free of)\b", re.I)
 _DUAL = re.compile(r"(-?\d[\d,]*\.?\d*)\s*\(\s*(-?\d[\d,]*\.?\d*)\s*\)")
 _DUAL_HEADER = re.compile(r"([A-Za-z][A-Za-z./°³ ]{0,12}?)\s*\(\s*([A-Za-z][A-Za-z./°³ ]{0,12}?)\s*\)")
 
@@ -674,6 +842,48 @@ def _unshown(c: dict, quote: str) -> str | None:
     return None
 
 
+def _impossible_temperature(c: dict) -> bool:
+    """'1150 C rise' is 115 °C with its raised degree sign read as a zero (scans and text files, where raising is lost)."""
+    u = re.sub(r"[^cf]", "", str(c.get("unit") or "").lower().replace("celsius", "c").replace("fahrenheit", "f").replace("degrees", "").replace("deg", ""))
+    if u not in ("c", "f") or str(c.get("unit") or "").strip().lower() in ("cfm", "cf") or "exhaust" in str(c.get("attribute") or "").lower():
+        return False
+    try:
+        v = float(str(c.get("value")).replace(",", ""))
+    except ValueError:
+        return False
+    return v % 10 == 0 and v >= (400 if u == "c" else 1000)
+
+
+def _exceeds_rating(c: dict, o: dict) -> bool:
+    """'2000 A' in a specification usually means at least that: an offer of 2500 A is not a failure by itself."""
+    if c.get("kind", "numeric") != "numeric" or c.get("op") != "==" or str(c.get("unit") or "").strip().lower() not in (
+            "a", "ka", "kw", "kva", "mva", "amp", "amps", "h", "hour", "hours"):
+        return False
+    try:
+        need = checks.qty(c.get("value"), c.get("unit"))
+        return all(checks.qty(v, o.get("unit") or c.get("unit")).to(need.units).magnitude > need.magnitude for v in o.get("values") or [])
+    except Exception:  # units that cannot be compared are handled by the comparison itself
+        return False
+
+
+LIKELY = "likely deviation, a person must confirm: "
+
+
+def _states_other_value(c: dict, o: dict, quote: str) -> bool:
+    """Does the quote give a value for THIS attribute (so a different value means something), rather than merely lack the
+    expected words? The label or the attribute's own words must be in the quote, next to a value."""
+    words = {w for w in _attr_words(c) if len(w) >= 4}
+    low = quote.lower()
+    # 'Copper' against 'hard-drawn copper' is less specific, not different
+    plain = lambda s: set(re.findall(r"[a-z0-9]+", checks._squash_keep_words(str(s))))
+    asked = set().union(*[plain(t) for t in checks.terms_of(c)[0]] or [set()])
+    said = set().union(*[plain(v) for v in o.get("values") or []] or [set()])
+    if said and asked and said & asked - words:
+        return False
+    return bool(o.get("values")) and not o.get("quote_only") and any(w[:6] in low for w in words) and bool(
+        re.search(r":\s*\S", quote) or len(quote.split()) <= 8)
+
+
 def _has_part_code(quote: str) -> bool:
     """True when the quote identifies a component by catalog/part number (e.g. 'QUALITROL 201-020-01', 'CMC#70343660')."""
     for m in _PART_CODE_TOKEN.finditer(quote or ""):
@@ -695,6 +905,27 @@ def _is_drawing_only(doc: docs.Document) -> bool:
 def _requires_engineering_submittal(c: dict) -> bool:
     text = " ".join(str(c.get(k) or "") for k in ("attribute", "requirement", "_spec_quote")).replace("_", " ")
     return bool(_ENGINEERING_REQ.search(text))
+
+
+# Alternatives of which a product is exactly one. A conflict is asserted only when the requirement names exactly one of a
+# family and the quote names exactly one other: 'silver- or tin-plated' on either side settles nothing.
+_EXCLUSIVE = (
+    {"silver": r"\bsilver\s+plat", "tin": r"\btin(?:ned)?\s+plat", "nickel": r"\bnickel\s+plat"},
+    {"100": r"\b100\s*(?:%|percent)\s+(?:rated|of\s+(?:the\s+)?(?:continuous|frame|rated))", "80": r"\b80\s*(?:%|percent)\s+rated"},
+    {"copper": r"\bcopper\s+(?:bus|winding|conductor|coil)|\b(?:bus(?:\s*bars?)?|windings?|conductors?|coils?)(?:\s+material)?\s*:?\s+(?:is\s+|are\s+)?copper",
+     "aluminum": r"\balumini?um\s+(?:bus|winding|conductor|coil)|\b(?:bus(?:\s*bars?)?|windings?|conductors?|coils?)(?:\s+material)?\s*:?\s+(?:is\s+|are\s+)?alumini?um"},
+    {"dry": r"\bdry\s+type\b", "liquid": r"\b(?:liquid|oil)\s+(?:filled|immersed)\b"},
+    {"fixed": r"\bfixed\s+mount|\bfixed,", "drawout": r"\bdraw\s*out\b"},
+)
+
+
+def _exclusive_alternative(wanted: str, quote: str) -> bool:
+    for family in _EXCLUSIVE:
+        need = {k for k, rx in family.items() if re.search(rx, wanted)}
+        have = {k for k, rx in family.items() if re.search(rx, quote)}
+        if len(need) == 1 and len(have) == 1 and need != have:
+            return True
+    return False
 
 
 def _explicit_text_conflict(c: dict, quote: str) -> bool:
@@ -744,6 +975,8 @@ def _explicit_text_conflict(c: dict, quote: str) -> bool:
     for req_t, bad_t in pairs:
         if any(t in wanted for t in req_t) and any(b in q for b in bad_t):
             return True
+    if _exclusive_alternative(wanted, q):
+        return True
     # Closed approved-manufacturer or named-model lists (no "or equal" / "equivalent"):
     # an explicit Manufacturer / Governor line naming an unlisted brand is a concrete conflict.
     attr_low = str(c.get("attribute") or "").lower()
@@ -977,6 +1210,11 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
                                             f"conflicting excitation descriptions: {cite.quote!r} on page {cite.page} "
                                             f"and {opposed.quote!r} on page {opposed.page}; engineer must establish "
                                             "the supplied configuration", False), opposed, 0.5)
+    if not cite.ocr:
+        o = _temperature_in_quote(c, o, cite.quote)
+        o, other_voltage = _at_required_voltage(c, o, cite.quote)
+        if other_voltage:
+            return checks.Decision(Verdict.unclear, other_voltage + "; ask for the rating at that voltage", False), cite, 0.5
     if c.get("kind", "numeric") == "numeric":
         unsupported = checks.values_in_quote([v for v in (o.get("values") or []) if v not in (None, "")], cite.quote)
         if unsupported and not cite.ocr:
@@ -1017,7 +1255,13 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     caveat = _numeric_evidence_caveat(c, o, cite.quote)
     if caveat:
         return checks.Decision(Verdict.unclear, caveat + "; ask for a rating at the specified condition", False), cite, 0.5
+    if _impossible_temperature(c):
+        return (checks.Decision(Verdict.unclear, f"the required temperature reads as {c.get('value')} {c.get('unit')}, which is not "
+                                                 "plausible: the degree sign may have been read as a 0; check the specification", False), cite, 0.4)
     d = checks.decide(c, o, evidence=cite.quote)
+    if d.verdict == Verdict.deviates and _exceeds_rating(c, o):
+        return (checks.Decision(Verdict.unclear, f"{d.why}; the offer is larger than the stated rating, which may be "
+                                                 "acceptable: a person decides", False), cite, 0.6)
     attr_words = str(c.get("attribute") or "").lower().replace("_", " ")
     dimension = next((w for w in ("height", "depth", "width", "length", "clearance") if w in attr_words), None)
     if dimension and cite.page in _config_pages(sub_doc) and d.verdict in (Verdict.complies, Verdict.deviates):
@@ -1038,6 +1282,13 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         # none of the reported values is in the quote, so the quote may be about something else: judge it,
         # but never confidently (it goes to a person)
         d = checks.Decision(d.verdict, d.why + "; the reported value is not in the quote, judged on the quote text only", False)
+    if d.exact and not cite.ocr and not c.get("prohibited") and str(o.get("meets", "")).lower() == "no" and listed_as_choice(sub_doc, cite):
+        return (checks.Decision(Verdict.unclear, f"{cite.quote[:90]!r} is listed as a choice (an option or a tick box), not "
+                                                 "marked as supplied", False), cite, 0.5)
+    if c.get("prohibited") and d.verdict == Verdict.deviates and not cite.ocr:
+        if _NEGATED_NEARBY.search(cite.quote) or str(o.get("meets", "")).lower() != "no" or listed_as_choice(sub_doc, cite):
+            return (checks.Decision(Verdict.unclear, f"{d.why}; the wording needs a person to read it", False), cite, 0.5)
+        return d, cite, round(0.95 * MATCH_TRUST.get(cite.match, 0.8), 3)
     partial_hit = False
     if (c.get("kind") == "text" and d.verdict == Verdict.deviates and not cite.ocr
             and not listed_as_choice(sub_doc, cite) and not o.get("negated")
@@ -1093,6 +1344,11 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
                 d.why + "; submittal identifies a component/part number without confirming all required attributes; engineer or supplier must confirm",
                 False,
             )
+            exact, judged = False, True
+        elif not _explicit_text_conflict(c, cite.quote) and meets == "no" and _states_other_value(c, o, cite.quote):
+            # code and model both read 'does not meet' on words that are really on the page: say so, and let a person
+            # confirm, because different words are not yet a proven contradiction
+            d = checks.Decision(Verdict.deviates, LIKELY + d.why, False)
             exact, judged = False, True
         elif not _explicit_text_conflict(c, cite.quote):
             # a quote that lacks the expected words is not the same as a quote that states something different
@@ -1252,6 +1508,20 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
                 c.get("kind") == "text" for c in r["conditions"]):
             conf = min(conf, JUDGEMENT_CAP)
             why += "; the specification permits an equal: engineer must assess equivalence"
+        if verdict == Verdict.complies:
+            shown = " ".join(cite.quote for _, cite, _ in parts if cite).lower()
+            extra = [p for p in r.get("also_asks") or [] if not any(w[:6] in shown for w in re.findall(r"[a-z]{4,}", p.lower()) if w not in _LITTLE)]
+            if extra:
+                conf = min(conf, JUDGEMENT_CAP)
+                why += f"; the clause also asks for {', '.join(repr(x) for x in extra[:3])}, which the quoted words do not show"
+            if r.get("per_each"):
+                conf = min(conf, JUDGEMENT_CAP)
+                why += "; the clause asks for a number of them, which the quoted words do not show"
+        if r.get("if_indicated") and verdict in (Verdict.complies, Verdict.deviates):
+            conf = min(conf, JUDGEMENT_CAP)
+            why += "; the clause applies only where the project documents say so: a person confirms that it applies here"
+        if r.get("dropped_conditions"):
+            why += "; left out: " + ", ".join(f"{x['attribute']} ({x['why']})" for x in r["dropped_conditions"])
         if spec_cite is None:
             conf, why = min(conf, 0.5), why + "; spec quote not verified"
         if any(c.get("source") == "schedule" and not c.get("schedule_citation") for c in r["conditions"]):
@@ -1264,6 +1534,9 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
                    "verdict": d.verdict.value, "why": d.why,
                    "offered": {k: (offers.get(c["cid"]) or {}).get(k) for k in ("values", "unit", "selected", "quote", "page", "meets")}}
                   for c, (d, _, _) in zip(r["conditions"], parts)]
+        likely = verdict == Verdict.deviates and conf < 0.70
+        if not likely:
+            why = why.replace(LIKELY, "")
         if "product family and optional features" in why:
             action = "Supplier: provide the selected model, option schedule, and project submittal before approval"
         elif not parts:
@@ -1274,6 +1547,8 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
             action = "Supplier: provide the missing specification evidence or confirm the omission"
         elif "no verified schedule value" in why:
             action = "Reviewer: provide the equipment schedule value and rerun this requirement"
+        elif verdict == Verdict.deviates and conf < 0.70 and LIKELY in why:
+            action = "Engineer: confirm the likely deviation, then ask the supplier for a compliant alternative"
         elif verdict == Verdict.deviates:
             if "permits an equal" in why or "equivalence" in why:
                 action = "Engineer: assess equivalence of the proposed alternative or reject for non-compliance"
@@ -1285,7 +1560,8 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
             action = "No action needed for this requirement"
         findings.append(Finding(id=f"F-{rid}", claim=r.get("requirement", ""), status=verdict, confidence=round(conf, 3),
                                 citations=cites, why=why, data={"req_id": rid, "locator": r.get("locator"),
-                                                              "conditions": detail, "next_action": action}))
+                                                              "conditions": detail, "next_action": action,
+                                                              **({"likely_deviation": True} if likely else {})}))
         rows.append({"req_id": rid, "locator": r.get("locator"), "requirement": r.get("requirement"),
                      "verdict": verdict.value, "confidence": round(conf, 3)})
     return findings, rows
@@ -1342,8 +1618,10 @@ def check_submittal(spec_path: str, submittal_path: str, tag: str, schedule_path
     incomplete = [r["req_id"] for r in reqs if not r.get("conditions") or r.get("error")]
     res = ToolResult(tool="check_submittal", findings=findings,
                      result={"tag": tag, "spec": spec_doc.doc_id, "submittal": sub_doc.doc_id, "summary": counts,
-                             "overall": "reject" if counts["deviates"] else
-                                        ("review" if counts["unclear"] or counts["missing"] or incomplete or not reqs else "approve"),
+                             "likely_deviations": sum(1 for f in findings if f.data.get("likely_deviation")),
+                             "overall": "reject" if any(f.status == Verdict.deviates and not f.data.get("likely_deviation") for f in findings) else
+                                        ("review" if counts["deviates"] or counts["unclear"] or counts["missing"] or incomplete or not reqs
+                                         else "approve"),
                              "coverage": {"parsed_product_clauses": len(clauses),
                                           "dispositions": len(reqs), "not_checkable": incomplete,
                                           "scope": "checklist" if checklist else scope},

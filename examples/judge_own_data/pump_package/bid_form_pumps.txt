@@ -1,0 +1,4 @@
+BID FORM - PACKAGE P-23 HYDRONIC PUMPS (SECTION 23 21 23)
+S1: Two close-coupled end suction chilled water pumps with motors, CHWP-1 and CHWP-2
+S2: Suction diffusers with strainers, one per pump
+S3: Factory performance test with certified curves

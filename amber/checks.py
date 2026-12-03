@@ -28,6 +28,9 @@ UNIT_ALIASES = {
     "°c": "degC", "c": "degC", "degc": "degC", "ft": "foot", "feet": "foot", "'": "foot", "m": "meter",
     "hp": "horsepower", "psi": "psi", "h": "hour", "hr": "hour", "hrs": "hour", "hours": "hour",
     "min": "minute", "s": "second", "sec": "second", "db": "dimensionless", "dba": "dimensionless",
+    "gpm": "gallon / minute", "gal/min": "gallon / minute", "usgpm": "gallon / minute", "l/s": "liter / second",
+    "l/min": "liter / minute", "lpm": "liter / minute", "m3/h": "meter ** 3 / hour", "m³/h": "meter ** 3 / hour",
+    "cfm": "foot ** 3 / minute", "bar": "bar", "kpa": "kilopascal", "mpa": "megapascal",
     "fpm": "foot / minute", "ft/min": "foot / minute", "ft./min": "foot / minute", "ft./min.": "foot / minute",
     "m/min": "meter / minute", "m/s": "meter / second",
     "%": "percent", "percent": "percent", "lb": "pound", "lbs": "pound", "kg": "kilogram",
@@ -38,7 +41,8 @@ UNIT_ALIASES = {
 def unit(u: str | None):
     if not u:
         return U.dimensionless
-    key = u.strip().lower().replace(" ", "")
+    key = re.sub(r"^(?:°|deg(?:rees?)?\.?)(?=[cf])", "°", u.strip().lower().replace(" ", ""))
+    key = re.sub(r"^°(c|f)(?:elsius|ahrenheit)$", r"°\1", key)
     return U(UNIT_ALIASES.get(key, u.strip()))
 
 
@@ -133,6 +137,40 @@ def terms_of(req: dict) -> tuple[list[str], str]:
     return list(req.get("keywords") or []), "all"
 
 
+_CLASS_CODE = re.compile(r"\b(?:type|class|nema|grade)\s*\d+$", re.I)
+
+
+def _same_code(term: str, text: str) -> bool:
+    """A term that begins or ends in a digit must end there in the text too: 'Type 1' is not 'Type 12', 'UL 89' is not
+    'UL 891', and a class code is not its lettered variant ('Type 3' is not 'Type 3R'). Only called after the squashed
+    text was found, so it can reject a match but never create one."""
+    t = term.strip().lower()
+    if "/" in t or not (t[:1].isdigit() or t[-1:].isdigit()):
+        return True  # voltage pairs have their own normal form; words need no boundary
+    sep = r"[\s\-_.‐-―]*"
+    body = sep.join(re.escape(ch) for ch in re.sub(r"[\s\-_.‐-―]+", "", t))
+    before = r"(?<!\d)(?<!\d[.,])" if t[:1].isdigit() else ""
+    after = ""
+    if t[-1:].isdigit():
+        after = r"(?!\d)(?![.,]\d)" + (r"(?![a-z])" if _CLASS_CODE.search(t) else "")
+    low = text.lower()
+    # not literally there (matched through a normal form such as '480 volts' = '480 VAC'): nothing to reject
+    return re.search(body, low) is None or re.search(before + body + after, low) is not None
+
+
+def join_split_codes(terms: list[str], clause: str) -> list[str]:
+    """'NEMA', '250', 'Type', '1' taken one by one match 'NEMA 250 Type 12'. A bare number is joined to the word it follows
+    in the clause, so a class code is compared as one piece."""
+    out: list[str] = []
+    low = re.sub(r"\s+", " ", clause.lower())
+    for t in (str(x) for x in terms):
+        if out and re.fullmatch(r"\d{1,4}[a-zA-Z]?", t.strip()) and f"{out[-1]} {t}".lower() in low:
+            out[-1] = f"{out[-1]} {t}"
+        else:
+            out.append(t)
+    return out
+
+
 _STD_LIST = re.compile(
     r"\b(nema|ul|nfpa|ieee|ansi|iso|csa|iec|astm|asce)\s+([a-z0-9.-]+(?:\s*,\s*[a-z0-9.-]+)+)",
     re.I,
@@ -212,9 +250,18 @@ def _text_ok(req: dict, offered: str) -> bool:
             return False
         compact = lambda s: re.sub(r"\bno\.?\b|[^a-z0-9]", "", s.lower())
         needle = compact(term)
-        return len(needle) >= 5 and needle in compact(expanded)
+        hay = compact(expanded)
+        at = hay.find(needle) if len(needle) >= 5 else -1
+        while at >= 0:
+            tail = hay[at + len(needle):at + len(needle) + 1]
+            head = hay[at - 1:at] if at else ""
+            if not (needle[-1].isdigit() and tail.isdigit()) and not (needle[0].isdigit() and head.isdigit()):
+                return _same_code(term, expanded) if _CLASS_CODE.search(term.strip()) else True
+            at = hay.find(needle, at + 1)
+        return False
 
-    hits = [_squash(t) in o or code_match(t) or _equiv_term(t, expanded, o) for t in terms]
+    hits = [((_squash(t) in o and _same_code(t, expanded)) or code_match(t) or _equiv_term(t, expanded, o))
+            for t in terms]
     return any(hits) if how == "any" else all(hits)
 
 
@@ -277,6 +324,13 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
         return Decision(Verdict.unclear, f"could not compare units: {e}", False)
 
     need = _describe(req)
+    if kind != "numeric" and req.get("prohibited"):
+        said = set(re.findall(r"[a-z0-9]+", _squash_keep_words(" ".join(str(v) for v in values))))
+        if any(results) or any(set(re.findall(r"[a-z0-9]+", _squash_keep_words(str(t)))) <= said for t in terms_of(req)[0]):
+            return Decision(Verdict.deviates, f"offered {shown}, which the specification does not permit "
+                                              f"({', '.join(terms_of(req)[0])})", True)
+        return Decision(Verdict.unclear, f"the specification does not permit {', '.join(terms_of(req)[0])}; the quote does "
+                                         "not say whether it is used", False)
     if len(values) > 1 and offer.get("selected") is not True:
         if all(results):
             return Decision(Verdict.complies, f"all offered options ({shown}) meet {need}", True)
@@ -291,6 +345,18 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
 
 
 _NUM = re.compile(r"-?\d[\d,]*\.?\d*")
+_WORD_NUMBERS = {w: n for n, w in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+_WORD_NUMBER = re.compile(r"\b(" + "|".join(_WORD_NUMBERS) + r")\b", re.I)
+_RATED = re.compile(r"\b\d[\d,]*\.?\d*\s*(?:k?va|k?w|k?v(?:ac|dc)?|k?a|amps?|amperes?|volts?|hz|hp|rpm|mm|in(?:ch(?:es)?)?|ft|"
+                    r"gal|%)(?![a-z])", re.I)
+
+
+def _count_text(v: str) -> str:
+    """For a requirement that counts things ('minimum of 4 devices'): 'Two 400 A provisions' is 2, not 400."""
+    return _WORD_NUMBER.sub(lambda m: str(_WORD_NUMBERS[m.group(1).lower()]), _RATED.sub(" ", v))
+
+
 # words that qualify a number ("up to 8 units", "at least 10 min") without turning it into a label
 _QUALIFIERS = {"up", "to", "at", "least", "most", "over", "under", "than", "less", "more", "min", "max", "minimum", "maximum",
                "approx", "approximately", "about", "around", "nominal", "units", "unit"}
@@ -304,6 +370,12 @@ def _single_numbers(values: list, u: str | None) -> tuple[list, str | None]:
             out.append(v)
             continue
         v = _expand_fractions(v)
+        if not u and (_RATED.search(v) or _WORD_NUMBER.search(v)):
+            counts = _NUM.findall(_count_text(v))
+            if len(counts) != 1:
+                return [], f"reported value {v!r} does not state one count; not guessing"
+            out.append(counts[0])
+            continue
         # A table label returned as a value ('Peak motor starting kVA: (35% dip for voltages') is not a number:
         # its '35' would be read as 35 kVA. Allow a unit and at most two other words around the number.
         words = [w for w in re.findall(r"[a-z]+", v.lower()) if w not in UNIT_ALIASES and w not in UNIT_WORDS and w not in _QUALIFIERS]
@@ -335,9 +407,9 @@ def unit_in_text(unit: str | None, text: str) -> bool:
     if not unit:
         return True
     key = unit.strip().lower()
-    if key in ("°c", "c", "degc", "deg c") and re.search(r"\d\s*°?\s*c\b", text, re.I):
+    if key in ("°c", "c", "degc", "deg c") and re.search(r"\d\s*(?:°|deg(?:rees?)?\.?)?\s*c(?:elsius)?\b", text, re.I):
         return True
-    if key in ("°f", "f", "degf", "deg f") and re.search(r"\d\s*°?\s*f\b", text, re.I):
+    if key in ("°f", "f", "degf", "deg f") and re.search(r"\d\s*(?:°|deg(?:rees?)?\.?)?\s*f(?:ahrenheit)?\b", text, re.I):
         return True
     words = UNIT_WORDS.get(key)
     if words is None:
@@ -374,7 +446,7 @@ def numbers_in(text: str) -> list[float]:
 def values_in_quote(values: list, quote: str) -> list:
     """Reported numeric values that do NOT occur as numbers in the quote (a real quote can still not
     support the claim: 'Ambient design, F 104' does not support a reported 122)."""
-    have = numbers_in(quote)
+    have = numbers_in(quote) + [float(_WORD_NUMBERS[w.lower()]) for w in _WORD_NUMBER.findall(quote)]
     bad = []
     for v in values:
         nums = numbers_in(str(v))
@@ -401,4 +473,6 @@ def _describe(req: dict) -> str:
             return f"{req['min']}–{req['max']} {req.get('unit') or ''}".strip()
         return f"{req.get('op', '>=')} {req.get('value')} {req.get('unit') or ''}".strip()
     terms, how = terms_of(req)
+    if req.get("prohibited"):
+        return "not permitted: " + ", ".join(terms)
     return ("one of: " if how == "any" else "all of: ") + ", ".join(terms)

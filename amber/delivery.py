@@ -13,6 +13,7 @@ Honest ranges, not single guesses: the spread of the published evidence is the u
 from __future__ import annotations
 
 import csv
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -26,6 +27,33 @@ GRID = 0.25  # weeks
 
 CLASS_BY_SECTION = {"26 32 13": "diesel_genset", "26 33 53": "static_ups", "26 23 00": "lv_switchgear",
                     "26 12 19": "padmount_transformer"}
+# Other sections and free descriptions -> the class of published evidence that covers them. Read from the item's own words
+# first, so a '26 32 00' or an unnumbered item still finds its evidence; anything else is said to have none.
+CLASS_BY_WORDS = (
+    (re.compile(r"\b(?:generators?|genset|engine[- ]generators?)\b", re.I), "diesel_genset"),
+    (re.compile(r"\b(?:ups|uninterruptible)\b", re.I), "static_ups"),
+    (re.compile(r"\b(?:ats|(?:automatic )?transfer switch(?:es)?)\b", re.I), "ats"),
+    (re.compile(r"\bpad[- ]?mount(?:ed)?\b.*\btransformers?\b|\btransformers?\b.*\bpad[- ]?mount(?:ed)?\b", re.I), "padmount_transformer"),
+    (re.compile(r"\b(?:medium[- ]voltage|mv|metal[- ]enclosed|5\s*kv|15\s*kv)\b.*\bswitchgear\b", re.I), "mv_switchgear"),
+    (re.compile(r"\b(?:switchgear|switchboards?)\b", re.I), "lv_switchgear"),
+)
+CLASS_BY_PREFIX = (("26 32 13", "diesel_genset"), ("26 33 53", "static_ups"), ("26 36", "ats"), ("26 24 13", "lv_switchgear"),
+                   ("26 23", "lv_switchgear"), ("26 13", "mv_switchgear"), ("26 12 19", "padmount_transformer"))
+
+
+def equipment_class(row: dict) -> str:
+    """The class of lead-time evidence for a schedule row: its own 'equipment_class' column, its section, its words."""
+    if row.get("equipment_class"):
+        return str(row["equipment_class"]).strip()
+    digits = re.sub(r"\D", "", row.get("spec_section") or "")
+    section = " ".join(digits[i:i + 2] for i in range(0, len(digits), 2))
+    if section in CLASS_BY_SECTION:
+        return CLASS_BY_SECTION[section]
+    item = row.get("item") or ""
+    if re.search(r"\b(?:gas|natural gas|spark)\b", item, re.I) and re.search(r"generator", item, re.I):
+        return ""  # the published ranges are for diesel sets
+    hit = next((cls for rx, cls in CLASS_BY_WORDS if rx.search(item)), "")
+    return hit or next((cls for p, cls in CLASS_BY_PREFIX if section.startswith(p)), "")
 
 # How much a source kind is trusted (from the 'basis' column). Vendor quotes for this order: 2.0.
 BASIS_WEIGHT = [("contractor", 1.0), ("vendor blog", 0.6), ("trade press", 0.5), ("recruiting", 0.3)]
@@ -167,7 +195,7 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
     for po in pos:
         tags = po["tags"].split(";")
         row = sched[tags[0]]
-        cls = CLASS_BY_SECTION.get(row["spec_section"], "")
+        cls = equipment_class(row)
         size, unit = size_of(row, cls)
         need = _d(row["need_on_site"])
         market = load_evidence(evidence_path, cls, size)
@@ -180,7 +208,7 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
             ev = list(market)
             sub_weeks, notes = 0.0, [f"ordered {po['po_date']} from {po['vendor']}"]
             if quoted is not None:
-                vc = Citation(doc_id="po-status", page=1, locator=f"{po['tag_group']} / {po['quote_source']}",
+                vc = Citation(doc_id=Path(po_path).stem.replace("_", "-"), page=1, locator=f"{po['tag_group']} / {po['quote_source']}",
                               quote=po["quote_text"])
                 lo, hi, note = _span(quoted, _f(po["quoted_max_weeks"]), po.get("quote_text", ""))
                 ev.append(Evidence("VENDOR", lo, hi, 2.0, f"vendor quote ({po['quote_source']})", vc,
@@ -219,7 +247,11 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
         for name, (ev, start, sub_weeks, notes) in scenarios.items():
             if not ev:
                 findings.append(Finding(id=f"F-{po['tag_group']}-{name}", claim=f"{po['tag_group']}: no lead-time evidence",
-                                        status=Verdict.missing, confidence=0.3, why=f"no published lead times for {cls}"))
+                                        status=Verdict.missing, confidence=0.3,
+                                        why=f"the evidence file has no published lead time for {row.get('item') or po['tag_group']} "
+                                            f"(section {row.get('spec_section') or 'not given'}); use the bidders' quoted times "
+                                            "or add a cited row for this equipment",
+                                        data={"tag_group": po["tag_group"], "tags": tags, "scenario": name, "no_evidence": True}))
                 continue
             p10, p50, p80, p90 = _quantiles(ev, (0.1, 0.5, 0.8, 0.9))
             arrive = {k: start + timedelta(weeks=sub_weeks + w) for k, w in (("P10", p10), ("P50", p50), ("P90", p90))}

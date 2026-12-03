@@ -77,11 +77,12 @@ Each now goes to a person, with the reason shown. Visual: one wrong approval, be
 
 | Measure | Result |
 |---|---:|
-| Automated tests | 254 pass |
+| Automated tests | 317 pass |
 | 289 requirements on documents already seen: decisions made alone that match the label | 96 of 96 |
 | Same set: sent to a person | about 2 in 3 |
 | 265-clause unfamiliar specification: left to a person | more than 9 in 10 |
-| New unseen package since the latest fix | not yet run |
+| New unseen set (3 Dec, 69 clauses): decisions made alone that were right | 20 of 23 |
+| Same set: real product failures shown | 5 of 7 (causes of the misses since fixed) |
 | Review of answer keys by someone independent | not done |
 
 Cost and time: about $0.008 for a 21-requirement check on `gpt-oss-120b` (free tier, a few minutes); $0.69 and about
@@ -90,8 +91,7 @@ Cost and time: about $0.008 for a 21-requirement check on `gpt-oss-120b` (free t
 ## Slide 9 — Next steps and links
 
 - Independent review of the answer keys by a procurement or electrical engineer.
-- A new unseen package, run once, to measure the latest fix.
-- Vendor discovery, pre-qualification and the case file on any project's files (today: one worked example).
+- The case file on any project's files (today: one worked example).
 
 Repository: https://github.com/Amaan-Khan-09/amber-procurement-specialists
 

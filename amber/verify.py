@@ -159,12 +159,15 @@ _CHOICES = re.compile(r"available\s+(?:voltages|options)|options\s+and\s+accesso
 # Section headings that govern the rows beneath them. A row under "Options (not included in total)", "Alternates" or
 # "Exclusions" is not part of what is supplied, however compliant its words (seen: a bid's optional UL 2085 tank read as
 # the tank supplied). A heading of the base scope ends the search.
-_OPTIONAL_HEAD = re.compile(r"^\W*(?:options?\b|optional\b|alternates?\b|exclusions?\b|clarifications and exclusions|"
+_OPTIONAL_HEAD = re.compile(r"^(?:\W|\d)*(?:options?\b|optional\b|alternates?\b|exclusions?\b|clarifications and exclusions|"
                             r"not included|add(?:itional)? options|available options|accessories\b)", re.I)
 # 'FUEL TANKS (If Selected)': everything under it is supplied only if the buyer picks it
 _CONDITIONAL_HEAD = re.compile(r"\(\s*(?:if|when)\s+(?:selected|ordered|specified|equipped)\s*\)", re.I)
 _BASE_HEAD = re.compile(r"^\W*(?:equipment offered|base (?:bid|offer)|pricing summary|line\s+description|scope of supply|"
                         r"standard features|each set includes|features\b|specifications\b|ratings\b|technical data)", re.I)
+
+
+_NUMBERED_HEAD = re.compile(r"^\d{1,2}[.)]?\s+[A-Z][A-Z &/,()-]{5,60}$")
 
 
 def under_optional_heading(doc: Document, cite: Citation, lookback: int = 25) -> bool:
@@ -190,6 +193,8 @@ def under_optional_heading(doc: Document, cite: Citation, lookback: int = 25) ->
         s = ln.strip()
         if _BASE_HEAD.search(s):
             return False
+        if _NUMBERED_HEAD.match(s) and not _OPTIONAL_HEAD.search(s):
+            return False  # the next numbered section ('5. FUTURE PROVISIONS') ended the list of options
         if _OPTIONAL_HEAD.search(s) and len(s) < 60:
             if is_commitment:
                 return True

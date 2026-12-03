@@ -26,7 +26,7 @@ specialists a procurement team would actually pay for, and that Amber can call. 
 buyer asks every week: is this what we specified, which bid is really cheapest, who can supply it safely, and what will make us late?
 
 ## What it does
-Nine MCP tools (`amber-mcp`) sharing one typed `ToolResult` / `Finding` / `Citation` format. Six run on your own files; the last three (vendor discovery, pre-qualification, case file) currently run one fictional worked example, Project Alpha:
+Nine MCP tools (`amber-mcp`) sharing one typed `ToolResult` / `Finding` / `Citation` format. Eight run on your own files; the case file (`run_case`) runs one fictional worked example, Project Alpha:
 
 * **Check a submittal (`check_submittal`)**: checks every spec requirement against the supplier's datasheet (`complies`, `deviates`, `missing`, `unclear`), quoting the spec paragraph and datasheet page word for word, and treating items behind option marks (`○`), under `Options:` or `(If Selected)` headings as not yet supplied.
 * **Level bids (`level_bids`)**: compares what each bid includes, excludes, or qualifies (including multi-item sentences on their own verified spans), prices alternates fairly, flags unpriced missing-base bids so they cannot be ranked or auto-awarded, and catches risky commercial terms.
@@ -34,7 +34,8 @@ Nine MCP tools (`amber-mcp`) sharing one typed `ToolResult` / `Finding` / `Citat
 * **Package review (`run_package_review`)**: runs bid leveling, per-bidder submittal check, and delivery forecast end to end—adding a resubmittal delay when a submittal fails and withholding award unless verified safe.
 * **Find products (`find_products`)**: screens datasheets held on key ratings to suggest replacements without ever inventing a product from model memory.
 * **Follow-ups (`draft_follow_ups`)**: drafts vendor clarification requests (including missing-base bid requests) and specific next actions for every deviation, built purely from verified quotes and never sent automatically.
-* **Worked example only: vendor discovery and pre-qualification (`discover_vendors`, `prequalify_vendors`) and the resumable case file (`run_case`)**: ranks suppliers across audited criteria, reconciles vendor packets and public registry checks, and persists step-by-step state across supplier replies.
+* **Vendor discovery and pre-qualification (`discover_vendors`, `prequalify_vendors`)**: ranks the vendors in your own list on points you can check, and reads suppliers' documents against your own criteria. Anything it cannot settle from the words on the page is asked.
+* **Worked example only: the resumable case file (`run_case`)**: reconciles bids, vendor packets and replies, and keeps its state between steps.
 
 There is also a local web UI (`amber-web`) with a 3D site delivery overview, one-click PDF quote highlighting, spec-versus-datasheet side-by-side comparison, buyer triage filters (`For you to review`, `Deviates & missing`, `Supplier action`, `Engineer review`, `Agent decided`), enriched CSV export, keyboard-driven review queue, and a Proof tab.
 
@@ -49,13 +50,16 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages, behind a hard spending cap. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-* **Tests:** 254 automated tests.
+* **Tests:** 317 automated tests.
 * **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
   96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.
 * **A 265-clause public generator specification** against a public datasheet of a much smaller set. The first run made 26
   decisions on its own; the 11 that had labels matched. Reading the other 15 against the datasheet, we found 5 wrong
   approvals and 2 with quotes that did not support them. We fixed the causes; the same saved run now yields 18 automatic
-  decisions. We have not yet run a new unseen package since the fix.
+  decisions.
+* **A new unseen set after that fix** (a fictional pump package, and a real owner's transformer section against a real
+  datasheet; labels fixed before the run): 20 of 23 decisions made alone were right, and 5 of 7 real failures were shown. The worst
+  error came from a degree sign typed as a raised zero, which turned 115 °C into 1150 °C. The causes are fixed and tested.
 * **Answer keys** were written with AI help, and no person independent of the project has reviewed them.
 
 ## Handing off to a person, honestly
@@ -85,7 +89,7 @@ In procurement, being confidently wrong costs more than asking. Designing for "I
 mattered more than raw accuracy.
 
 ## What is next
-An independent review of the answer keys, vendor discovery and pre-qualification on any project's records, and fewer
+An independent review of the answer keys, the case file on any project's records, and fewer
 hand-offs as more labelled documents let us tune safely.
 
 ## Built with

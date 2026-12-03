@@ -1,0 +1,2 @@
+tag,item,qty,spec_section,standby_kw,voltage,phases,frequency_hz,transformer_kva,need_on_site
+T-7A,75 kVA dry-type distribution transformer,1,26 22 00,,480-208Y/120,3,60,75,2027-08-02

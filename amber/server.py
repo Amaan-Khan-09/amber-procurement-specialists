@@ -127,8 +127,9 @@ async def run_package_review(bid_form_path: str, bids: dict[str, str], spec_path
                              schedule_path: str = "schedules/equipment_schedule.csv",
                              po_status_path: str = "schedules/po_status.csv",
                              evidence_path: str = "leadtime_sources/leadtime_evidence.csv",
+                             project: str = "Project Alpha",
                              provider: str | None = None) -> ToolResult:
-    kw = dict(bid_form=_path(bid_form_path), bids={k: _path(v) for k, v in bids.items()}, spec=_path(spec_path),
+    kw = dict(project=project, bid_form=_path(bid_form_path), bids={k: _path(v) for k, v in bids.items()}, spec=_path(spec_path),
               tag=tag, tag_group=tag_group, schedule=_path(schedule_path), po_status=_path(po_status_path),
               evidence=_path(evidence_path), as_of=as_of,
               submittals={k: _path(v) for k, v in (submittals or {}).items()}, llm=LLM(provider=provider))
@@ -208,13 +209,23 @@ async def run_case(case: str = "GEN", replies: bool = False, live: bool = False)
     name="discover_vendors",
     title="Find and rank vendors for a requirement",
     description=(
-        "WORKED EXAMPLE ONLY: accepts case='GEN', the fictional Project Alpha purchase; it does not take new documents. "
         "Which vendors could supply this equipment? Candidates come only from the vendor master and the datasheets we "
         "hold (never from model memory). Vendors that cannot supply it are set aside with the record that says why; the "
         "rest are ranked on points a buyer can audit: product fit on five key ratings (datasheet quotes), manufacturer "
-        "named by the spec (quoted), bid received and lead time, service distance and on-time history. Code only."),
+        "named by the spec (quoted), bid received and lead time, service distance and on-time history. Code only. "
+        "For your own project pass directory_path (CSV with name, manufacturers, product_classes; optional max_size, "
+        "sells_new, branch_miles_to_site, on_time_24mo), equipment_class, and optionally size and spec_path. Without "
+        "directory_path it shows the worked example, the fictional Project Alpha purchase."),
 )
-async def discover_vendors(case: str = "GEN") -> ToolResult:
+async def discover_vendors(case: str = "GEN", directory_path: str | None = None, equipment_class: str = "",
+                           size: float | None = None, spec_path: str | None = None) -> ToolResult:
+    if directory_path:
+        from .own_vendors import discover
+        args = (_path(directory_path), equipment_class, size, _path(spec_path) if spec_path else None)
+        try:
+            return await anyio.to_thread.run_sync(lambda: discover(*args))
+        except ValueError as e:
+            raise ToolError(str(e)) from e
     from .case import as_tool_result, run_case as _run
     cf = await anyio.to_thread.run_sync(lambda: _run(case, until="discover"))
     return as_tool_result(cf, "discover")
@@ -224,13 +235,25 @@ async def discover_vendors(case: str = "GEN") -> ToolResult:
     name="prequalify_vendors",
     title="Pre-qualify vendors against explicit criteria",
     description=(
-        "WORKED EXAMPLE ONLY: accepts case='GEN', the fictional Project Alpha purchase; it does not take new documents. "
         "Check each bidder against the spec's supplier criteria and the owner's pre-qualification policy: meets, fails or "
         "needs verification for every criterion, each with the quote it rests on. The model reads the supplier's packet; "
         "code verifies the words on the page and decides. Conflicting records (the packet and the vendor master disagree) "
-        "and self-certifications are flagged, never accepted."),
+        "and self-certifications are flagged, never accepted. For your own project pass packets ({supplier: document path}), "
+        "criteria_path (CSV: id, text, kind numeric/date/attached/owner_check, op, value) and as_of (YYYY-MM-DD), and "
+        "need_on_site if a date criterion uses it. Without packets it shows the worked example (fictional Project Alpha)."),
 )
-async def prequalify_vendors(case: str = "GEN", live: bool = False) -> ToolResult:
+async def prequalify_vendors(case: str = "GEN", live: bool = False, packets: dict[str, str] | None = None,
+                             criteria_path: str | None = None, as_of: str | None = None, need_on_site: str | None = None,
+                             provider: str | None = None) -> ToolResult:
+    if packets or criteria_path:
+        if not (packets and criteria_path and as_of):
+            raise ToolError("for your own project give packets, criteria_path and as_of")
+        from .own_vendors import prequalify
+        files, crit, llm = {k: _path(v) for k, v in packets.items()}, _path(criteria_path), LLM(provider=provider)
+        try:
+            return await anyio.to_thread.run_sync(lambda: prequalify(files, crit, as_of, need_on_site, llm))
+        except (ValueError, LLMError) as e:
+            raise ToolError(str(e)) from e
     from .case import as_tool_result, run_case as _run
     cf = await anyio.to_thread.run_sync(lambda: _run(case, until="prequalify", live=live))
     return as_tool_result(cf, "prequalify")

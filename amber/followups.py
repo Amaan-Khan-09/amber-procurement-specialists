@@ -14,6 +14,8 @@ from collections import defaultdict
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 
 ASK_SUBMITTAL = {
+    "likely": "The submittal appears not to meet this requirement. Please confirm what will be supplied, or offer a compliant "
+              "alternative with any cost or schedule impact.",
     "deviates": "The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal "
                 "deviation request with the reason and any cost or schedule impact.",
     "missing": "We could not find this in the submittal. Please provide the data sheet section or a written confirmation.",
@@ -25,6 +27,7 @@ ASK_BID = {
     "silent": "Your bid does not mention this item. Please confirm whether it is included in your base price.",
     "unclear": "Your bid is not clear on this item. Please confirm whether it is included in your base price.",
     "alternate": "This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.",
+    "unpriced": "This item is offered as an option without a price. Please state its price, or confirm it is in your base price.",
 }
 
 
@@ -42,10 +45,16 @@ def _submittal_items(findings: list[dict], default_doc: str | None = None, spec_
     for f in findings:
         if f.get("status") not in ASK_SUBMITTAL or "req_id" not in (f.get("data") or {}):
             continue
+        conds = f["data"].get("conditions") or []
         is_spec = lambda c: c["doc_id"] == spec_id if spec_id else c["doc_id"].startswith(spec_prefix)
         spec = [c for c in f.get("citations", []) if is_spec(c)]
-        sub = [c for c in f.get("citations", []) if not is_spec(c)
-               and not c["doc_id"].startswith("equipment-schedule")]
+        # only the supplier's own document is 'your submittal'; the buyer's equipment schedule is cited too, whatever its name
+        is_sub = (lambda c: c["doc_id"] == default_doc) if default_doc else (
+            lambda c: not is_spec(c) and " / " not in str(c.get("locator") or ""))
+        sub = [c for c in f.get("citations", []) if is_sub(c)]
+        if f["status"] == "unclear" and not sub and (
+                not conds or all(str(c.get("why", "")).startswith("not checked") for c in conds)):
+            continue  # nothing was asked of the document yet: our own review item, not a question for the supplier
         doc = sub[0]["doc_id"] if sub else (default_doc or "the submittal")
         out[doc].append({"f": f, "spec": spec, "sub": sub})
     return out
@@ -64,7 +73,8 @@ def _submittal_draft(doc: str, items: list[dict], project: str, tag: str | None)
             lines.append(f"   Specification: {_cite_line(c)}")
         for c in it["sub"][:1]:
             lines.append(f"   Your submittal: {_cite_line(c)}")
-        lines.append(f"   Request: {ASK_SUBMITTAL[f['status']]}")
+        ask = "likely" if (f.get("data") or {}).get("likely_deviation") else f["status"]
+        lines.append(f"   Request: {ASK_SUBMITTAL[ask]}")
         lines.append("")
         cites += it["spec"][:1] + it["sub"][:1]
     lines += ["Thank you.", f"Procurement, {project}"]
@@ -77,16 +87,19 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
     uncovered = {u["id"] for u in lb.get("uncovered_scope") or []}
     by_bid: dict[str, list[dict]] = defaultdict(list)
     missing_base: dict[str, dict] = {}
+    no_lead: dict[str, dict] = {}
     for f in findings:
         d = f.get("data") or {}
         if d.get("scope_status") in ASK_BID and d.get("bid"):
             by_bid[d["bid"]].append(f)
+        elif d.get("no_lead_time"):
+            no_lead[d["bid"]] = f
         elif d.get("bid") and (str(f.get("id", "")).endswith("-base") or "no verified base price" in str(f.get("claim", "")).lower()):
             missing_base[d["bid"]] = f
     term_bids = {b for b, ts in (lb.get("terms") or {}).items()
                  if any(t.get("risk") in ("unquantified_cost", "short_validity", "not_firm") and t.get("citation") for t in (ts or []))}
     drafts = []
-    for bid in sorted(set(by_bid) | set(missing_base) | term_bids):
+    for bid in sorted(set(by_bid) | set(missing_base) | set(no_lead) | term_bids):
         fs = by_bid.get(bid, [])
         product = (lb.get("products") or {}).get(bid) or ""
         lines = ["Hello,", "", f"Thank you for your proposal for {lb.get('package') or 'this package'}"
@@ -103,9 +116,19 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
                 cites.append(c)
             lines.append("   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.")
             lines.append("")
+        if bid in no_lead:
+            n += 1
+            lines.append(f"{n}. Delivery time: no delivery time in weeks was offered.")
+            for c in no_lead[bid].get("citations", [])[:1]:
+                lines.append(f"   Your proposal: {_cite_line(c)}")
+                cites.append(c)
+            lines += ["   Request: Please give the delivery time in weeks and state whether it counts from the order or from "
+                      "submittal approval.", ""]
         for f in sorted(fs, key=lambda x: x["data"]["scope_id"]):
             n += 1
             sid, st = f["data"]["scope_id"], f["data"]["scope_status"]
+            if st == "alternate" and f["data"].get("adjustment") is None:
+                st = "unpriced"
             lines.append(f"{n}. {sid} {scope.get(sid, '')}")
             for c in f.get("citations", [])[:1]:
                 lines.append(f"   Your proposal: {_cite_line(c)}")

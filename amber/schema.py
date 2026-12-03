@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 SCHEMA_VERSION = "1.0"
 HANDOFF_BELOW = 0.70  # findings under this confidence go to a person
+OPEN_CAP = 0.65  # an answer that is still open ("unclear") is never shown with a confidence above the hand-off line
 
 
 class Verdict(str, Enum):
@@ -78,6 +79,8 @@ class ToolResult(BaseModel):
             if f.status != Verdict.missing and not f.citations:
                 f.needs_human = True
                 f.why = (f.why + " | no verified source").strip(" |")
+            if f.status == Verdict.unclear:
+                f.confidence = min(f.confidence, OPEN_CAP)
             if f.confidence < HANDOFF_BELOW or f.status == Verdict.unclear:
                 f.needs_human = True
             if f.needs_human:

@@ -55,8 +55,9 @@
       }
       if (path === "/api/run" && method === "POST") {
         const b = JSON.parse(init.body || "{}");
-        if (b.tool === "assess_delivery_risk" && (b.args || {}).as_of === CFG.delivery.as_of) return reply({result_id: CFG.delivery.result_id, cached: false});
-        return reply({error: b.tool === "assess_delivery_risk" ? `In the demo the forecast is available as of ${CFG.delivery.as_of}. ${NO_RUN}` : NO_RUN}, 400);
+        const own = !!(b.args || {}).own_project;  // never answer a visitor's own item with the saved example
+        if (!own && b.tool === "assess_delivery_risk" && (b.args || {}).as_of === CFG.delivery.as_of) return reply({result_id: CFG.delivery.result_id, cached: false});
+        return reply({error: !own && b.tool === "assess_delivery_risk" ? `In the demo the forecast is available as of ${CFG.delivery.as_of}. ${NO_RUN}` : NO_RUN}, 400);
       }
       if (path === "/api/upload") return reply({error: NO_RUN}, 400);
       return reply({error: "not available in the demo"}, 404);

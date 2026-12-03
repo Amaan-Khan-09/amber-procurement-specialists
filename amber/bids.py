@@ -172,6 +172,11 @@ def _resolve_multi_item_quote(bid: docs.Document, scope_item: str, raw_quote: st
     return None
 
 
+_CONDITIONAL = re.compile(r"\bt\.?b\.?[dac]\b\.?|\bto be (?:determined|advised|confirmed|finali[sz]ed|agreed)\b|\bprice pending\b|"
+                          r"\b(?:when|once|after|until|pending)\b[^.]{0,60}\b(?:finali[sz]ed|confirmed|review(?:ed)?|approved|agreed)\b|"
+                          r"\bsubject to (?:price|pricing|review|confirmation|factory)", re.I)
+
+
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
@@ -200,6 +205,10 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
         if i["status"] != "silent" and i["citation"] is None:
             i["status_reported"], i["status"] = i["status"], "unclear"
             i["why"] = "the quote given for this status is not in the bid"
+        if i["status"] == "included" and i.get("citation") and _CONDITIONAL.search(i["citation"]["quote"]):
+            # 'Included when base price is finalized', 'per specs (price TBD)': a promise with an open condition
+            i["status_reported"], i["status"] = "included", "unclear"
+            i["why"] = "the bid offers this only subject to something still open; not a firm inclusion"
         if i["status"] == "silent":
             hits = [k for k in _keywords(s["item"]) if k in text]
             if len(hits) >= 2:
@@ -228,6 +237,15 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
 def _cite(doc: docs.Document, quote) -> dict | None:
     c = verify(doc, quote or "") if quote else None
     return c.model_dump() if c else None
+
+
+def _lead_line(doc: docs.Document) -> dict | None:
+    """The bid's own line about delivery ('Lead time: To be advised'), if it has one."""
+    for p in doc.pages:
+        for ln in p.text.splitlines():
+            if re.search(r"\b(?:lead\s*time|delivery|ship(?:ment|ping)?)\b", ln, re.I) and len(ln.strip()) <= 160:
+                return _cite(doc, ln.strip())
+    return None
 
 
 QUALIFIED_CAP = 0.65  # always below the hand-off line
@@ -430,6 +448,16 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
                                     why="Ask the bidder for a complete base price; this bid cannot be ranked",
                                     citations=[Citation(**b["base_citation"])] if b.get("base_citation") else [],
                                     data={"bid": bid_id}))
+    for bid_id, b in bids.items():
+        lt = b.get("lead_time") or {}
+        if _num(lt.get("min_weeks")) is None:
+            # without a delivery time the bid cannot be put on the schedule: ask, and cite what the bid says about it
+            findings.append(Finding(id=f"F-{bid_id}-lead", claim=f"{bid_id} gives no delivery time", status=Verdict.unclear,
+                                    confidence=0.3, needs_human=True,
+                                    citations=[Citation(**lt["citation"])] if lt.get("citation") else
+                                              [Citation(**c) for c in [_lead_line(bid_docs[bid_id])] if c],
+                                    why="Ask the bidder for a delivery time in weeks and what it counts from",
+                                    data={"bid": bid_id, "no_lead_time": True}))
     uncovered = uncovered_scope(form, bids)
     for u in uncovered:
         cites = [Citation(**b["items"][u["id"]]["citation"]) for b in bids.values()

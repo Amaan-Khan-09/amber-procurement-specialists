@@ -1,0 +1,1284 @@
+{
+ "tool": "check_submittal",
+ "version": "1.0",
+ "result": {
+  "tag": "CHWP-1",
+  "spec": "pump-spec",
+  "submittal": "pump-offer",
+  "summary": {
+   "complies": 6,
+   "deviates": 6,
+   "missing": 0,
+   "unclear": 6
+  },
+  "likely_deviations": 1,
+  "overall": "reject",
+  "coverage": {
+   "parsed_product_clauses": 18,
+   "dispositions": 18,
+   "not_checkable": [],
+   "scope": "product section"
+  },
+  "rows": [
+   {
+    "req_id": "R01",
+    "locator": "2.1.A (Capacity)",
+    "requirement": "Pump must deliver at least 320 gpm at a total head of 75 ft.",
+    "verdict": "unclear",
+    "confidence": 0.74
+   },
+   {
+    "req_id": "R02",
+    "locator": "2.1.B (Pump efficiency at the duty point)",
+    "requirement": "Pump efficiency at the duty point shall be not less than 72 percent.",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R03",
+    "locator": "2.1.C (Working pressure)",
+    "requirement": "Working pressure shall be at least 175 psi.",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R04",
+    "locator": "2.1.D (Casing)",
+    "requirement": "Casing shall be cast iron, ASTM A48, with ANSI Class 125 flanges.",
+    "verdict": "complies",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R05",
+    "locator": "2.1.E (Impeller)",
+    "requirement": "Impeller material shall be bronze or stainless steel.",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R06",
+    "locator": "2.1.F (Shaft)",
+    "requirement": "Shaft shall be stainless steel.",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R07",
+    "locator": "2.1.G (Seal)",
+    "requirement": "Seal shall be a mechanical seal; packed stuffing boxes are not acceptable.",
+    "verdict": "unclear",
+    "confidence": 0.74
+   },
+   {
+    "req_id": "R08",
+    "locator": "2.1.H (Maximum operating fluid temperature)",
+    "requirement": "Maximum operating fluid temperature must not exceed 225 °F",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R09",
+    "locator": "2.2.A (Motor)",
+    "requirement": "Motor must be at least 10 hp, 1750 rpm, 460 V 3‑phase 60 Hz",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R10",
+    "locator": "2.2.B (Enclosure)",
+    "requirement": "Enclosure must be Totally Enclosed Fan Cooled (TEFC)",
+    "verdict": "deviates",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R11",
+    "locator": "2.2.C (Motor service factor)",
+    "requirement": "Motor service factor must be at least 1.15",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R12",
+    "locator": "2.2.D",
+    "requirement": "Motor shall be suitable for use with variable frequency drives",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R13",
+    "locator": "2.2.E",
+    "requirement": "Provide a shaft grounding ring for this motor (>=5 hp)",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R14",
+    "locator": "2.2.F (Insulation)",
+    "requirement": "Insulation class must be Class F",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R15",
+    "locator": "2.3.A",
+    "requirement": "Provide a coupling guard.",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R16",
+    "locator": "2.3.B",
+    "requirement": "Provide a minimum of 2 spare mechanical seals.",
+    "verdict": "deviates",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R17",
+    "locator": "2.3.C",
+    "requirement": "Suction diffuser with strainer.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R18",
+    "locator": "2.4.A",
+    "requirement": "Submit certified factory performance test curves.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   }
+  ],
+  "unread_scanned_pages": [],
+  "provider_switches": [],
+  "triage": {
+   "agent_decided": 10,
+   "supplier_action": 3,
+   "engineer_review": 5
+  }
+ },
+ "findings": [
+  {
+   "id": "F-R01",
+   "claim": "Pump must deliver at least 320 gpm at a total head of 75 ft.",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.A (Capacity)",
+     "quote": "A. Capacity: 320 gpm at 75 ft total head.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Rated flow 320 gpm",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Total head at rated flow 78 ft",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "could not compare units: 'gpm' is not defined in the unit registry; offered 78 ft meets >= 75 ft",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.1.A (Capacity)",
+    "conditions": [
+     {
+      "cid": "R01a",
+      "attribute": "capacity_gpm",
+      "condition": ">= 320 gpm",
+      "verdict": "unclear",
+      "why": "could not compare units: 'gpm' is not defined in the unit registry",
+      "offered": {
+       "values": [
+        "320"
+       ],
+       "unit": "gpm",
+       "selected": true,
+       "quote": "Rated flow  320 gpm",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R01b",
+      "attribute": "total_head_ft",
+      "condition": ">= 75 ft",
+      "verdict": "complies",
+      "why": "offered 78 ft meets >= 75 ft",
+      "offered": {
+       "values": [
+        "78"
+       ],
+       "unit": "ft",
+       "selected": true,
+       "quote": "Total head at rated flow  78 ft",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R02",
+   "claim": "Pump efficiency at the duty point shall be not less than 72 percent.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.B (Pump efficiency at the duty point)",
+     "quote": "B. Pump efficiency at the duty point: not less than 72 percent.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Efficiency at duty point 69 %",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 69 % does not meet >= 72 %",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.1.B (Pump efficiency at the duty point)",
+    "conditions": [
+     {
+      "cid": "R02a",
+      "attribute": "pump_efficiency_percent",
+      "condition": ">= 72 %",
+      "verdict": "deviates",
+      "why": "offered 69 % does not meet >= 72 %",
+      "offered": {
+       "values": [
+        "69"
+       ],
+       "unit": "%",
+       "selected": true,
+       "quote": "Efficiency at duty point  69 %",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R03",
+   "claim": "Working pressure shall be at least 175 psi.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.C (Working pressure)",
+     "quote": "C. Working pressure: 175 psi minimum.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Maximum working pressure 12 bar",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 12 bar does not meet >= 175 psi",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.1.C (Working pressure)",
+    "conditions": [
+     {
+      "cid": "R03a",
+      "attribute": "working_pressure_psi",
+      "condition": ">= 175 psi",
+      "verdict": "deviates",
+      "why": "offered 12 bar does not meet >= 175 psi",
+      "offered": {
+       "values": [
+        "12"
+       ],
+       "unit": "bar",
+       "selected": null,
+       "quote": "Maximum working pressure 12 bar",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R04",
+   "claim": "Casing shall be cast iron, ASTM A48, with ANSI Class 125 flanges.",
+   "status": "complies",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.D (Casing)",
+     "quote": "D. Casing: Cast iron, ASTM A48, with ANSI Class 125 flanges.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Casing Cast iron ASTM A48, Class 125 flanges",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "model judgement on verified quote: 'Casing Cast iron ASTM A48, Class 125 flanges'",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.1.D (Casing)",
+    "conditions": [
+     {
+      "cid": "R04a",
+      "attribute": "casing_material",
+      "condition": "all of: cast iron, ASTM A48, ANSI Class 125",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Casing Cast iron ASTM A48, Class 125 flanges'",
+      "offered": {
+       "values": [
+        "Cast iron ASTM A48, Class 125 flanges"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Casing  Cast iron ASTM A48, Class 125 flanges",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R05",
+   "claim": "Impeller material shall be bronze or stainless steel.",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.E (Impeller)",
+     "quote": "E. Impeller: Bronze or stainless steel.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Impeller Bronze",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Bronze Impeller Bronze meets one of: bronze, stainless steel",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.1.E (Impeller)",
+    "conditions": [
+     {
+      "cid": "R05a",
+      "attribute": "impeller_material",
+      "condition": "one of: bronze, stainless steel",
+      "verdict": "complies",
+      "why": "offered Bronze Impeller Bronze meets one of: bronze, stainless steel",
+      "offered": {
+       "values": [
+        "Bronze"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Impeller  Bronze",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R06",
+   "claim": "Shaft shall be stainless steel.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.F (Shaft)",
+     "quote": "F. Shaft: Stainless steel.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft Carbon steel with bronze sleeve",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Carbon steel with bronze sleeve Shaft Carbon steel with bronze sleeve does not meet all of: stainless steel",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.1.F (Shaft)",
+    "conditions": [
+     {
+      "cid": "R06a",
+      "attribute": "shaft_material",
+      "condition": "all of: stainless steel",
+      "verdict": "deviates",
+      "why": "offered Carbon steel with bronze sleeve Shaft Carbon steel with bronze sleeve does not meet all of: stainless steel",
+      "offered": {
+       "values": [
+        "Carbon steel with bronze sleeve"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Shaft  Carbon steel with bronze sleeve",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R07",
+   "claim": "Seal shall be a mechanical seal; packed stuffing boxes are not acceptable.",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.G (Seal)",
+     "quote": "G. Seal: Mechanical seal. Packed stuffing boxes are not acceptable.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft sealing Mechanical seal",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft sealing Mechanical seal",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Mechanical seal Shaft sealing Mechanical seal meets all of: mechanical seal; the specification does not permit packed stuffing boxes; the quote does not say whether it is used",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.1.G (Seal)",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "seal_type",
+      "condition": "all of: mechanical seal",
+      "verdict": "complies",
+      "why": "offered Mechanical seal Shaft sealing Mechanical seal meets all of: mechanical seal",
+      "offered": {
+       "values": [
+        "Mechanical seal"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Shaft sealing  Mechanical seal",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R07b",
+      "attribute": "seal_type",
+      "condition": "not permitted: packed stuffing boxes",
+      "verdict": "unclear",
+      "why": "the specification does not permit packed stuffing boxes; the quote does not say whether it is used",
+      "offered": {
+       "values": [
+        "Mechanical seal"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shaft sealing Mechanical seal",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R08",
+   "claim": "Maximum operating fluid temperature must not exceed 225 °F",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.H (Maximum operating fluid temperature)",
+     "quote": "Maximum operating fluid temperature: 225 degrees F.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Maximum fluid temperature 110 C",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 110 C C does not meet <= 225 °F",
+   "data": {
+    "req_id": "R08",
+    "locator": "2.1.H (Maximum operating fluid temperature)",
+    "conditions": [
+     {
+      "cid": "R08a",
+      "attribute": "max_operating_fluid_temp",
+      "condition": "<= 225 °F",
+      "verdict": "deviates",
+      "why": "offered 110 C C does not meet <= 225 °F",
+      "offered": {
+       "values": [
+        "110 C"
+       ],
+       "unit": "C",
+       "selected": true,
+       "quote": "Maximum fluid temperature  110 C",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R09",
+   "claim": "Motor must be at least 10 hp, 1750 rpm, 460 V 3‑phase 60 Hz",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.A (Motor)",
+     "quote": "Motor: 10 hp, 1750 rpm, 460 V, 3 phase, 60 Hz.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor rating 10 hp, 1750 rpm",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor rating 10 hp, 1750 rpm",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor rating 10 hp, 1750 rpm Electrical supply 460 V, 3 phase, 60 Hz",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 10 hp hp meets >= 10 hp; offered 1750 rpm rpm meets == 1750 rpm; offered 10 hp; 1750 rpm; 460 V; 3 phase; 60 Hz Motor rating 10 hp, 1750 rpm Electrical supply 460 V, 3 phase, 60 Hz meets all of: 460 V, 3 phase, 60 Hz",
+   "data": {
+    "req_id": "R09",
+    "locator": "2.2.A (Motor)",
+    "conditions": [
+     {
+      "cid": "R09a",
+      "attribute": "motor_hp",
+      "condition": ">= 10 hp",
+      "verdict": "complies",
+      "why": "offered 10 hp hp meets >= 10 hp",
+      "offered": {
+       "values": [
+        "10 hp"
+       ],
+       "unit": "hp",
+       "selected": true,
+       "quote": "Motor rating  10 hp, 1750 rpm",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R09b",
+      "attribute": "motor_rpm",
+      "condition": "== 1750 rpm",
+      "verdict": "complies",
+      "why": "offered 1750 rpm rpm meets == 1750 rpm",
+      "offered": {
+       "values": [
+        "1750 rpm"
+       ],
+       "unit": "rpm",
+       "selected": true,
+       "quote": "Motor rating  10 hp, 1750 rpm",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R09c",
+      "attribute": "motor_electrical",
+      "condition": "all of: 460 V, 3 phase, 60 Hz",
+      "verdict": "complies",
+      "why": "offered 10 hp; 1750 rpm; 460 V; 3 phase; 60 Hz Motor rating 10 hp, 1750 rpm Electrical supply 460 V, 3 phase, 60 Hz meets all of: 460 V, 3 phase, 60 Hz",
+      "offered": {
+       "values": [
+        "10 hp",
+        "1750 rpm",
+        "460 V",
+        "3 phase",
+        "60 Hz"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Motor rating  10 hp, 1750 rpm\nElectrical supply  460 V, 3 phase, 60 Hz",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R10",
+   "claim": "Enclosure must be Totally Enclosed Fan Cooled (TEFC)",
+   "status": "deviates",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.B (Enclosure)",
+     "quote": "Enclosure: Totally enclosed fan cooled (TEFC).",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor enclosure ODP",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "likely deviation, a person must confirm: offered ODP Motor enclosure ODP does not meet all of: tefc",
+   "data": {
+    "req_id": "R10",
+    "locator": "2.2.B (Enclosure)",
+    "conditions": [
+     {
+      "cid": "R10a",
+      "attribute": "enclosure_type",
+      "condition": "all of: tefc",
+      "verdict": "deviates",
+      "why": "likely deviation, a person must confirm: offered ODP Motor enclosure ODP does not meet all of: tefc",
+      "offered": {
+       "values": [
+        "ODP"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Motor enclosure  ODP",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: confirm the likely deviation, then ask the supplier for a compliant alternative",
+    "likely_deviation": true
+   }
+  },
+  {
+   "id": "F-R11",
+   "claim": "Motor service factor must be at least 1.15",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.C (Motor service factor)",
+     "quote": "Motor service factor: 1.15 minimum.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Service factor 1.15",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 1.15 meets >= 1.15",
+   "data": {
+    "req_id": "R11",
+    "locator": "2.2.C (Motor service factor)",
+    "conditions": [
+     {
+      "cid": "R11a",
+      "attribute": "motor_service_factor",
+      "condition": ">= 1.15",
+      "verdict": "complies",
+      "why": "offered 1.15 meets >= 1.15",
+      "offered": {
+       "values": [
+        "1.15"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Service factor  1.15",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R12",
+   "claim": "Motor shall be suitable for use with variable frequency drives",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.D",
+     "quote": "Motor shall be suitable for use with variable frequency drives.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Inverter duty motor",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "model judgement on verified quote: 'Inverter duty motor'; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+   "data": {
+    "req_id": "R12",
+    "locator": "2.2.D",
+    "conditions": [
+     {
+      "cid": "R12a",
+      "attribute": "vfd_compatible",
+      "condition": "all of: vfd",
+      "verdict": "unclear",
+      "why": "model judgement on verified quote: 'Inverter duty motor'; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "offered": {
+       "values": [
+        "Inverter duty motor"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Inverter duty motor",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "F-R13",
+   "claim": "Provide a shaft grounding ring for this motor (>=5 hp)",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.E",
+     "quote": "For motors 5 hp and larger, provide a shaft grounding ring.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft grounding ring",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Shaft grounding ring meets all of: shaft grounding ring; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+   "data": {
+    "req_id": "R13",
+    "locator": "2.2.E",
+    "conditions": [
+     {
+      "cid": "R13a",
+      "attribute": "shaft_grounding_ring",
+      "condition": "all of: shaft grounding ring",
+      "verdict": "unclear",
+      "why": "offered Shaft grounding ring meets all of: shaft grounding ring; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "offered": {
+       "values": [
+        "Shaft grounding ring"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shaft grounding ring",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "F-R14",
+   "claim": "Insulation class must be Class F",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.F (Insulation)",
+     "quote": "Insulation: Class F.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Insulation class Class F",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Class F Insulation class Class F meets all of: class f",
+   "data": {
+    "req_id": "R14",
+    "locator": "2.2.F (Insulation)",
+    "conditions": [
+     {
+      "cid": "R14a",
+      "attribute": "insulation_class",
+      "condition": "all of: class f",
+      "verdict": "complies",
+      "why": "offered Class F Insulation class Class F meets all of: class f",
+      "offered": {
+       "values": [
+        "Class F"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Insulation class  Class F",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R15",
+   "claim": "Provide a coupling guard.",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.3.A",
+     "quote": "Provide a coupling guard.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Coupling guard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Coupling guard meets all of: coupling guard",
+   "data": {
+    "req_id": "R15",
+    "locator": "2.3.A",
+    "conditions": [
+     {
+      "cid": "R15a",
+      "attribute": "coupling_guard",
+      "condition": "all of: coupling guard",
+      "verdict": "complies",
+      "why": "offered Coupling guard meets all of: coupling guard",
+      "offered": {
+       "values": [
+        "Coupling guard"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Coupling guard",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R16",
+   "claim": "Provide a minimum of 2 spare mechanical seals.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.3.B",
+     "quote": "Provide a minimum of 2 spare mechanical seals.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "One spare mechanical seal",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 1 does not meet >= 2",
+   "data": {
+    "req_id": "R16",
+    "locator": "2.3.B",
+    "conditions": [
+     {
+      "cid": "R16a",
+      "attribute": "spare_mechanical_seals",
+      "condition": ">= 2",
+      "verdict": "deviates",
+      "why": "offered 1 does not meet >= 2",
+      "offered": {
+       "values": [
+        "One spare mechanical seal"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "One spare mechanical seal",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "F-R17",
+   "claim": "Suction diffuser with strainer.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.3.C",
+     "quote": "Suction diffuser with strainer.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Suction diffuser with strainer",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Suction diffuser with strainer meets all of: suction diffuser, strainer; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+   "data": {
+    "req_id": "R17",
+    "locator": "2.3.C",
+    "conditions": [
+     {
+      "cid": "R17a",
+      "attribute": "suction_diffuser_strainer",
+      "condition": "all of: suction diffuser, strainer",
+      "verdict": "unclear",
+      "why": "offered Suction diffuser with strainer meets all of: suction diffuser, strainer; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "offered": {
+       "values": [
+        "Suction diffuser with strainer"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Suction diffuser with strainer",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "F-R18",
+   "claim": "Submit certified factory performance test curves.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.4.A",
+     "quote": "Submit certified factory performance test curves.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions submit on page(s) [1]",
+   "data": {
+    "req_id": "R18",
+    "locator": "2.4.A",
+    "conditions": [
+     {
+      "cid": "R18a",
+      "attribute": "factory_performance_test_curves",
+      "condition": "all of: certified, factory, performance, test, curves",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions submit on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-R01",
+   "reason": "could not compare units: 'gpm' is not defined in the unit registry; offered 78 ft meets >= 75 ft"
+  },
+  {
+   "finding_id": "F-R04",
+   "reason": "model judgement on verified quote: 'Casing Cast iron ASTM A48, Class 125 flanges'"
+  },
+  {
+   "finding_id": "F-R07",
+   "reason": "offered Mechanical seal Shaft sealing Mechanical seal meets all of: mechanical seal; the specification does not permit packed stuffing boxes; the quote does not say whether it is used"
+  },
+  {
+   "finding_id": "F-R10",
+   "reason": "likely deviation, a person must confirm: offered ODP Motor enclosure ODP does not meet all of: tefc"
+  },
+  {
+   "finding_id": "F-R12",
+   "reason": "model judgement on verified quote: 'Inverter duty motor'; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+  },
+  {
+   "finding_id": "F-R13",
+   "reason": "offered Shaft grounding ring meets all of: shaft grounding ring; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+  },
+  {
+   "finding_id": "F-R17",
+   "reason": "offered Suction diffuser with strainer meets all of: suction diffuser, strainer; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+  },
+  {
+   "finding_id": "F-R18",
+   "reason": "no value found, but the submittal mentions submit on page(s) [1]"
+  }
+ ],
+ "run": {
+  "models": [
+   {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "tokens_in": 8675,
+    "tokens_out": 5886,
+    "cost_usd": 0.004833,
+    "calls": 8
+   }
+  ],
+  "latency_ms": 38036,
+  "steps": [
+   {
+    "step": 1,
+    "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1150,
+    "tokens_out": 1353,
+    "ms": 5284,
+    "ok": true
+   },
+   {
+    "step": 2,
+    "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1151,
+    "tokens_out": 984,
+    "ms": 2890,
+    "ok": true
+   },
+   {
+    "step": 3,
+    "purpose": "structure spec requirements R15, R16, R17, R18",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 985,
+    "tokens_out": 478,
+    "ms": 1533,
+    "ok": true
+   },
+   {
+    "step": 4,
+    "purpose": "read submittal: R01a, R01b, R02a, R03a, R04a, R05a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1128,
+    "tokens_out": 605,
+    "ms": 1942,
+    "ok": true
+   },
+   {
+    "step": 5,
+    "purpose": "read submittal: R06a, R07a, R07b, R08a, R09a, R09b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1112,
+    "tokens_out": 614,
+    "ms": 3680,
+    "ok": true
+   },
+   {
+    "step": 6,
+    "purpose": "read submittal: R09c, R10a, R11a, R12a, R13a, R14a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1081,
+    "tokens_out": 678,
+    "ms": 5739,
+    "ok": true
+   },
+   {
+    "step": 7,
+    "purpose": "read submittal: R15a, R16a, R17a, R18a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 965,
+    "tokens_out": 480,
+    "ms": 9261,
+    "ok": true
+   },
+   {
+    "step": 8,
+    "purpose": "second look for not stated: R03a, R07b, R12a, R13a, R17a, R18a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1103,
+    "tokens_out": 694,
+    "ms": 7434,
+    "ok": true
+   }
+  ]
+ }
+}

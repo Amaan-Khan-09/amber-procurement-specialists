@@ -122,6 +122,49 @@ def parse(doc: Document) -> list[Clause]:
 _HEADING_ONLY = re.compile(r"^\s*PART\s+\d+\s*(?:[-–—:.]+\s*)?(?:GENERAL|PRODUCTS?|EXECUTION)?\s*$", re.I)
 
 
+_REQUIRES = re.compile(r"\b(?:shall|must|provide|furnish|include|comply|not|minimum|maximum|or\s+equal)\b|\d|[:;]", re.I)
+
+
+def is_title(c: Clause, nxt: Clause | None) -> bool:
+    """'2.01 MANUFACTURERS' is a title: a few words, nothing required, and its own clauses follow right under it.
+    A title with no clause beneath it is kept, so no requirement can disappear this way."""
+    body = re.sub(r"^\S+\s+", "", c.text).strip()
+    words = re.findall(r"[A-Za-z][A-Za-z&/,'-]*", body)
+    if nxt is None or not nxt.locator.startswith(c.locator + ".") or not 1 <= len(words) <= 8 or _REQUIRES.search(body):
+        return False
+    article = re.fullmatch(r"\d\.\d{1,2}", c.locator) is not None
+    return body.isupper() or (article and not body.endswith("."))
+
+
+_ONE_OF = re.compile(r"\b(?:one\s+(?:\(\d\)\s+)?of\s+the\s+following|any\s+(?:one\s+)?of\s+the\s+following|the\s+following\s+manufacturers?|"
+                     r"following\s+(?:acceptable\s+|approved\s+)?manufacturers?)\b[^.]*[:.]?\s*$", re.I)
+_LEAD_IN = re.compile(r"^\S+\s+[^:.;]{2,90}:\s*$")
+
+
+def _children(c: Clause, all_: list[Clause]) -> list[Clause]:
+    return [x for x in all_ if x.locator.startswith(c.locator + ".")]
+
+
+def fold_lists(clauses: list[Clause]) -> list[Clause]:
+    """'Provide products by one of the following:' and the names under it are ONE requirement, not six: the names are joined
+    to it. A lead-in that ends in a colon and states nothing itself ('Energy Efficiency for Units 15 kVA and Larger:') is
+    left out, because every clause beneath it is checked. Each clause beneath keeps the lead-in as its context."""
+    out, skip = [], set()
+    for c in clauses:
+        if id(c) in skip:
+            continue
+        kids = [k for k in _children(c, clauses) if id(k) not in skip]
+        if kids and _ONE_OF.search(c.text) and len(kids) <= 20 and all(len(k.text) <= 160 for k in kids):
+            skip.update(id(k) for k in kids)
+            out.append(Clause(c.locator, c.title, " ".join([c.text] + [k.text for k in kids]), c.page, c.part))
+        elif kids and _LEAD_IN.match(c.text) and not re.search(r"\b(?:shall|must|provide|furnish|comply)\b", c.text, re.I):
+            continue
+        else:
+            out.append(c)
+    return out
+
+
 def products(clauses: list[Clause]) -> list[Clause]:
-    """PART 2 clauses: the ones a submittal is checked against (skipping bare PART 2 section headings)."""
-    return [c for c in clauses if c.part == 2 and not (c.locator == "PART 2" and _HEADING_ONLY.match(c.text))]
+    """PART 2 clauses: the ones a submittal is checked against (skipping the PART 2 line and bare article titles)."""
+    part2 = [c for c in clauses if c.part == 2 and not (c.locator == "PART 2" and _HEADING_ONLY.match(c.text))]
+    return fold_lists([c for c, nxt in zip(part2, part2[1:] + [None]) if not is_title(c, nxt)])

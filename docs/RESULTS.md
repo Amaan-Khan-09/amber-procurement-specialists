@@ -43,7 +43,17 @@ labelled correct approval (coolant level) is now also sent to a person. On the 2
 A made-up transfer switch, with expected answers fixed before the first run, showed one wrong automatic approval
 ("transfers since last maintenance" approved on a total count) and one clear failure (42 kA where 65 kA is required)
 sent to a person instead of marked as a deviation. After the fix the first goes to a person; the second is unchanged.
-No new unseen document has been run since the fix.
+
+**A new unseen set after that fix** ([`eval/unseen_dec3/RUNLOG.md`](../eval/unseen_dec3/RUNLOG.md); labels written by an AI before
+the run, not reviewed by a person): 69 clauses, 23 decided alone, 20 right, 5 of 7 real failures shown. The three wrong
+decisions and their causes are listed there. After general fixes the same documents, now development material, give no wrong
+automatic decision on the clauses run again. On the 289 saved checks the figures are unchanged (209, and 96 of 96).
+
+Also fixed the same day, from a hands-on audit with a made-up switchboard package: NEMA Type 12 was approved where Type 1 is
+required (codes are now compared whole); the buyer's schedule could be quoted to a supplier as "your submittal"; switchboards
+had no market forecast; article titles and name lists became findings; an open answer could show 0.95 confidence; "price TBD"
+counted as included, and a missing delivery time was not asked for. Likely failures that code cannot prove are now marked
+"likely deviation" and always go to a person.
 
 ## Phase 2 candidate, 29 November 2026
 

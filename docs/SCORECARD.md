@@ -3,9 +3,8 @@
 This page maps each judging criterion to a demo step, a test and a file. It gives no score: that is for the judges.
 
 **Current state (3 December 2026):** figures for today's code are at the top of [`RESULTS.md`](RESULTS.md). The table
-below is the 27 November record. Open gaps: answer keys not reviewed by anyone independent of the project; no new
-unseen document since the latest fix; `run_case`, `discover_vendors` and `prequalify_vendors` run one fictional worked
-example only; no photo, speech or video input; demo video not yet recorded.
+below is the 27 November record. Open gaps: answer keys not reviewed by anyone independent of the project; 3 wrong of 23
+automatic decisions on the newest unseen set (`eval/unseen_dec3/`), causes fixed; `run_case` runs one fictional worked example only; no photo, speech or video input; demo video not yet recorded.
 
 ## 27 November record (not today's code)
 
@@ -28,7 +27,7 @@ Half of the fixed set (127 of 256) and 64 % of the fresh set still wait on a per
 | Criterion | Demo step | Test | Artifact | Remaining gap |
 |---|---|---|---|---|
 | **Accuracy**: "does it get the job right on realistic examples?" | 5 | `tests/test_inspect.py`, `tests/test_accuracy.py` | `docs/RESULTS.md`, Proof tab (held-out sets 1 to 6) | Unreviewed keys; fresh sheets read by the smaller `gpt-oss-20b`; 2 missed escalations on fresh sheets |
-| **Customer value**: "would a procurement manager or superintendent use it tomorrow, as a product?" | 1 to 4 | `tests/test_case.py` | `python -m amber.case run`, the case page | One project and one equipment package |
+| **Customer value**: "would a procurement manager or superintendent use it tomorrow, as a product?" | 1 to 4 | `tests/test_case.py` | `python -m amber.case run`, the case page | The case file covers one project; package review and delivery risk take your own |
 | **Trustworthiness**: "sources cited, sensible confidence scores, nothing made up" | 1, 2, 3 | `tests/test_evidence.py`, `tests/test_registries.py`, `tests/test_verify.py` | Evidence record; quotes verified on the page | Exclusion check not verified (no SAM.gov key); one critical error on the fixed set (bid cell B2 S2) |
 | **Build quality**: "easy to run, cost and speed per run, code quality" | 4 | the whole suite | README quick start; tokens and cost on every saved run | Free model allowance limits live runs |
 

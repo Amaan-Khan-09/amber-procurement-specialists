@@ -1,0 +1,3091 @@
+{
+ "tool": "check_submittal",
+ "version": "1.0",
+ "result": {
+  "tag": "T-7A",
+  "spec": "umb-262200-transformers",
+  "submittal": "acme-t3075k0013b",
+  "summary": {
+   "complies": 3,
+   "deviates": 0,
+   "missing": 10,
+   "unclear": 38
+  },
+  "likely_deviations": 0,
+  "overall": "review",
+  "coverage": {
+   "parsed_product_clauses": 51,
+   "dispositions": 51,
+   "not_checkable": [
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R23",
+    "R38"
+   ],
+   "scope": "product section"
+  },
+  "rows": [
+   {
+    "req_id": "R01",
+    "locator": "2.1.A (Manufacturers)",
+    "requirement": "Provide product from one of the listed manufacturers",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R02",
+    "locator": "2.1.A.1",
+    "requirement": "Identify the manufacturer as ACME Electric Corporation; Power Distribution Products Division.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R03",
+    "locator": "2.1.A.2",
+    "requirement": "Identify the manufacturer as Challenger Electrical Equipment Corp.; a division of Eaton Corp.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R04",
+    "locator": "2.1.A.3",
+    "requirement": "Identify the manufacturer as Eaton Electrical Inc.; Cutler-Hammer Products.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R05",
+    "locator": "2.1.A.4",
+    "requirement": "4. Sola/Hevi-Duty.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R06",
+    "locator": "2.1.A.5",
+    "requirement": "5. Square D; Schneider Electric.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R07",
+    "locator": "2.2.A (Description)",
+    "requirement": "Unit must be factory‑assembled, air‑cooled and rated for 60‑Hz service",
+    "verdict": "unclear",
+    "confidence": 0.6
+   },
+   {
+    "req_id": "R08",
+    "locator": "2.2.B (Cores)",
+    "requirement": "Cores must be grain‑oriented, non‑aging silicon steel.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R09",
+    "locator": "2.2.C (Coils)",
+    "requirement": "Coils shall be continuous windings without splices except for taps.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R10",
+    "locator": "2.2.C.1 (Internal Coil Connections)",
+    "requirement": "Internal coil connections must be brazed or pressure type.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R11",
+    "locator": "2.2.C.2 (Coil Material)",
+    "requirement": "Coil material shall be copper.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R12",
+    "locator": "2.3.A",
+    "requirement": "Product must comply with NEMA ST 20 and be listed and labeled as complying with UL 1561.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R13",
+    "locator": "2.3.B (Cores)",
+    "requirement": "Each core shall have one leg per phase.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R14",
+    "locator": "2.3.C (Enclosure)",
+    "requirement": "Enclosure must be ventilated NEMA 250, Type 2.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R15",
+    "locator": "2.3.C.1",
+    "requirement": "Core and coil must be encapsulated within resin compound to seal out moisture and air.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R16",
+    "locator": "2.3.D (Enclosure)",
+    "requirement": "Enclosure shall be ventilated, NEMA 250, Type 4X, stainless steel.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R17",
+    "locator": "2.3.D.1",
+    "requirement": "Core and coil must be encapsulated within resin compound to seal out moisture and air.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R18",
+    "locator": "2.3.E (Transformer Enclosure Finish)",
+    "requirement": "Transformer enclosure finish shall comply with NEMA 250.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R19",
+    "locator": "2.3.E.1 (Finish Color)",
+    "requirement": "Finish color shall be ANSI 49 gray.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R20",
+    "locator": "2.3.F",
+    "requirement": "Transformer must provide one tap 5% above and one tap 5% below normal full capacity",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R21",
+    "locator": "2.3.G (Taps for Transformers 25 kVA and Larger)",
+    "requirement": "Transformer must provide two 2.5 % taps above and two 2.5 % taps below normal full capacity for units 25 kVA and larger.",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R22",
+    "locator": "2.3.H (Insulation Class)",
+    "requirement": "Transformer must not exceed a temperature rise of 1150 °C above 400 °C ambient",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R23",
+    "locator": "2.3.I (Energy Efficiency for Transformers Rated 15 kVA and Larger)",
+    "requirement": "Energy Efficiency for Transformers Rated 15 kVA and Larger",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R24",
+    "locator": "2.3.I.1",
+    "requirement": "Transformer shall meet NEMA TP‑1 Class 1 efficiency levels",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R25",
+    "locator": "2.3.I.2",
+    "requirement": "Transformer shall be tested according to NEMA TP‑2",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R26",
+    "locator": "2.3.J (K-Factor Rating)",
+    "requirement": "K‑factor rated transformers must comply with UL 1561 requirements",
+    "verdict": "complies",
+    "confidence": 0.95
+   },
+   {
+    "req_id": "R27",
+    "locator": "2.3.J.1",
+    "requirement": "Unit shall not overheat when carrying full‑load current with harmonic distortion at the designated K‑factor",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R28",
+    "locator": "2.3.J.2",
+    "requirement": "Transformer nameplate shall indicate the K‑factor value",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R29",
+    "locator": "2.3.K (Electrostatic Shielding)",
+    "requirement": "Each winding shall have an independent, single, full-width copper electrostatic shield arranged to minimize interwinding capacitance.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R30",
+    "locator": "2.3.K.1",
+    "requirement": "Arrange coil leads and terminal strips to minimize capacitive coupling between input and output terminals.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R31",
+    "locator": "2.3.K.2",
+    "requirement": "Include special terminal for grounding the shield.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R32",
+    "locator": "2.3.K.3 (Shield Effectiveness)",
+    "requirement": "Shield Effectiveness requirements are defined in sub‑clauses a‑c.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R33",
+    "locator": "2.3.K.3.a (Capacitance between Primary and Secondary Windings)",
+    "requirement": "Capacitance between Primary and Secondary Windings shall not exceed 33 picofarads over 20 Hz to 1 MHz.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R34",
+    "locator": "2.3.K.3.b (Common-Mode Noise Attenuation)",
+    "requirement": "Common‑Mode Noise Attenuation shall be at least –120 dBA from 0.5 to 1.5 kHz and at least –65 dBA from 1.5 to 100 kHz.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R35",
+    "locator": "2.3.K.3.c (Normal-Mode Noise Attenuation)",
+    "requirement": "Normal‑Mode Noise Attenuation shall be at least –52 dBA from 1.5 to 10 kHz.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R36",
+    "locator": "2.3.L (Wall Brackets)",
+    "requirement": "Wall brackets must be the manufacturer’s standard brackets.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R37",
+    "locator": "2.3.M (Low-Sound-Level Requirements)",
+    "requirement": "Sound level must be at least 3 dBA lower than the NEMA ST‑20 standard level when tested per IEEE C57.12.91.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R38",
+    "locator": "2.3.N (Low-Sound-Level Requirements)",
+    "requirement": "Maximum sound levels shall not exceed the values listed in the specification when tested per IEEE C57.12.91.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R39",
+    "locator": "2.3.N.1 (9 kVA and Less)",
+    "requirement": "Sound level must not exceed 37 dBA for units 9 kVA and less.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R40",
+    "locator": "2.3.N.2 (30 to 50 kVA)",
+    "requirement": "Sound level must not exceed 42 dBA for units 30 to 50 kVA.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R41",
+    "locator": "2.3.N.3 (51 to 150 kVA)",
+    "requirement": "Maximum sound level must not exceed 47 dBA for transformers rated between 51 and 150 kVA.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R42",
+    "locator": "2.3.N.4 (151 to 300 kVA)",
+    "requirement": "Sound level must not exceed 52 dBA for units 151 to 300 kVA.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R43",
+    "locator": "2.3.N.5 (301 to 500 kVA)",
+    "requirement": "Sound level must not exceed 57 dBA for units sized 301 to 500 kVA.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R44",
+    "locator": "2.3.N.6 (501 to 750 kVA)",
+    "requirement": "Sound level must not exceed 59 dBA for units sized 501 to 750 kVA.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R45",
+    "locator": "2.3.N.7 (751 to 1000 kVA)",
+    "requirement": "Sound level must not exceed 61 dBA for units sized 751 to 1000 kVA.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R46",
+    "locator": "2.4.A (Description)",
+    "requirement": "Transformer must be self-cooled, two‑winding dry type, rated for continuous duty with wiring terminals suitable for autotransformer connection and comply with NEMA ST 1 and be listed and labeled as UL 506 or UL 1561.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R47",
+    "locator": "2.4.B (Enclosure)",
+    "requirement": "Enclosure shall be ventilated, NEMA 250, Type 2.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R48",
+    "locator": "2.4.B.1 (Finish Color)",
+    "requirement": "Finish color shall be ANSI 49 gray.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R49",
+    "locator": "2.5.A (Nameplates)",
+    "requirement": "Each transformer shall have an engraved, laminated‑plastic or metal nameplate mounted with corrosion‑resistant screws, per Division 26 Section “Identification for Electrical Systems.”",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R50",
+    "locator": "2.6.A",
+    "requirement": "Test and inspect transformers according to IEEE C57.12.91.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R51",
+    "locator": "2.6.B (Factory Sound-Level Tests)",
+    "requirement": "Conduct factory sound-level tests on equipment for this Project.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   }
+  ],
+  "unread_scanned_pages": [],
+  "provider_switches": [],
+  "triage": {
+   "agent_decided": 13,
+   "supplier_action": 0,
+   "engineer_review": 38
+  }
+ },
+ "findings": [
+  {
+   "id": "F-R01",
+   "claim": "Provide product from one of the listed manufacturers",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A (Manufacturers)",
+     "quote": "Subject to compliance with requirements, provide products by one (1) of the following:",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "By Acme Electric",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Acme Electric By Acme Electric meets one of: ACME Electric, Challenger Electrical, Eaton Electrical, Sola/Hevi-Duty, Square D",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.1.A (Manufacturers)",
+    "conditions": [
+     {
+      "cid": "R01a",
+      "attribute": "manufacturer",
+      "condition": "one of: ACME Electric, Challenger Electrical, Eaton Electrical, Sola/Hevi-Duty, Square D",
+      "verdict": "complies",
+      "why": "offered Acme Electric By Acme Electric meets one of: ACME Electric, Challenger Electrical, Eaton Electrical, Sola/Hevi-Duty, Square D",
+      "offered": {
+       "values": [
+        "Acme Electric"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "By Acme Electric",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R02",
+   "claim": "Identify the manufacturer as ACME Electric Corporation; Power Distribution Products Division.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A.1",
+     "quote": "1. ACME Electric Corporation; Power Distribution Products Division.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.1.A.1",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R03",
+   "claim": "Identify the manufacturer as Challenger Electrical Equipment Corp.; a division of Eaton Corp.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A.2",
+     "quote": "2. Challenger Electrical Equipment Corp.; a division of Eaton Corp.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.1.A.2",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R04",
+   "claim": "Identify the manufacturer as Eaton Electrical Inc.; Cutler-Hammer Products.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A.3",
+     "quote": "3. Eaton Electrical Inc.; Cutler-Hammer Products.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.1.A.3",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R05",
+   "claim": "4. Sola/Hevi-Duty.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A.4",
+     "quote": "4. Sola/Hevi-Duty.",
+     "match": "clause",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.1.A.4",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R06",
+   "claim": "5. Square D; Schneider Electric.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.1.A.5",
+     "quote": "5. Square D; Schneider Electric.",
+     "match": "clause",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.1.A.5",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R07",
+   "claim": "Unit must be factory‑assembled, air‑cooled and rated for 60‑Hz service",
+   "status": "unclear",
+   "confidence": 0.6,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.A (Description)",
+     "quote": "Factory-assembled and -tested, air-cooled units for 60-Hz service.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Frequency Rating 60 Hz",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "only partly stated: not stated in the submittal; offered 60 Hz meets == 60 Hz",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.2.A (Description)",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "cooling",
+      "condition": "all of: air-cooled",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R07b",
+      "attribute": "frequency_hz",
+      "condition": "== 60 Hz",
+      "verdict": "complies",
+      "why": "offered 60 Hz meets == 60 Hz",
+      "offered": {
+       "values": [
+        "60"
+       ],
+       "unit": "Hz",
+       "selected": true,
+       "quote": "Frequency Rating  60 Hz",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R08",
+   "claim": "Cores must be grain‑oriented, non‑aging silicon steel.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.B (Cores)",
+     "quote": "B. Cores: Grain-oriented, non-aging silicon steel.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions material on page(s) [1]",
+   "data": {
+    "req_id": "R08",
+    "locator": "2.2.B (Cores)",
+    "conditions": [
+     {
+      "cid": "R08a",
+      "attribute": "core_material",
+      "condition": "all of: grain‑oriented, silicon, steel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions material on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R09",
+   "claim": "Coils shall be continuous windings without splices except for taps.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.C (Coils)",
+     "quote": "C. Coils: Continuous windings without splices except for taps.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions winding, taps on page(s) [1]; no value found, but the submittal mentions taps on page(s) [1]",
+   "data": {
+    "req_id": "R09",
+    "locator": "2.2.C (Coils)",
+    "conditions": [
+     {
+      "cid": "R09a",
+      "attribute": "coil_winding",
+      "condition": "all of: continuous, windings",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, taps on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R09b",
+      "attribute": "coil_splices",
+      "condition": "all of: no splices",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions taps on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R10",
+   "claim": "Internal coil connections must be brazed or pressure type.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.C.1 (Internal Coil Connections)",
+     "quote": "1. Internal Coil Connections: Brazed or pressure type.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R10",
+    "locator": "2.2.C.1 (Internal Coil Connections)",
+    "conditions": [
+     {
+      "cid": "R10a",
+      "attribute": "internal_coil_connection",
+      "condition": "one of: brazed, pressure",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R11",
+   "claim": "Coil material shall be copper.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.2.C.2 (Coil Material)",
+     "quote": "2. Coil Material: Copper.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions material on page(s) [1]",
+   "data": {
+    "req_id": "R11",
+    "locator": "2.2.C.2 (Coil Material)",
+    "conditions": [
+     {
+      "cid": "R11a",
+      "attribute": "coil_material",
+      "condition": "all of: copper",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions material on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R12",
+   "claim": "Product must comply with NEMA ST 20 and be listed and labeled as complying with UL 1561.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.A",
+     "quote": "A. Comply with NEMA ST 20, and list and label as complying with UL 1561.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions standard, nema on page(s) [1]",
+   "data": {
+    "req_id": "R12",
+    "locator": "2.3.A",
+    "conditions": [
+     {
+      "cid": "R12a",
+      "attribute": "standard_compliance",
+      "condition": "all of: NEMA ST 20, UL 1561",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R13",
+   "claim": "Each core shall have one leg per phase.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.B (Cores)",
+     "quote": "B. Cores: One leg per phase.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions phase on page(s) [1]",
+   "data": {
+    "req_id": "R13",
+    "locator": "2.3.B (Cores)",
+    "conditions": [
+     {
+      "cid": "R13a",
+      "attribute": "core_leg_per_phase",
+      "condition": "all of: one leg per phase",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R14",
+   "claim": "Enclosure must be ventilated NEMA 250, Type 2.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.C (Enclosure)",
+     "quote": "C. Enclosure: Ventilated NEMA 250, Type 2.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions ventilated, nema on page(s) [1]",
+   "data": {
+    "req_id": "R14",
+    "locator": "2.3.C (Enclosure)",
+    "conditions": [
+     {
+      "cid": "R14a",
+      "attribute": "enclosure_type",
+      "condition": "all of: ventilated, NEMA 250, Type 2",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions ventilated, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R15",
+   "claim": "Core and coil must be encapsulated within resin compound to seal out moisture and air.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.C.1",
+     "quote": "Core and coil shall be encapsulated within resin compound, sealing out moisture and air.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions material on page(s) [1]",
+   "data": {
+    "req_id": "R15",
+    "locator": "2.3.C.1",
+    "conditions": [
+     {
+      "cid": "R15a",
+      "attribute": "encapsulation_material",
+      "condition": "all of: resin",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions material on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R16",
+   "claim": "Enclosure shall be ventilated, NEMA 250, Type 4X, stainless steel.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.D (Enclosure)",
+     "quote": "Enclosure: Ventilated, NEMA 250, Type 4X, stainless steel.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions ventilated, nema on page(s) [1]",
+   "data": {
+    "req_id": "R16",
+    "locator": "2.3.D (Enclosure)",
+    "conditions": [
+     {
+      "cid": "R16a",
+      "attribute": "enclosure_type",
+      "condition": "all of: ventilated, NEMA 250, Type 4X, stainless steel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions ventilated, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R17",
+   "claim": "Core and coil must be encapsulated within resin compound to seal out moisture and air.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 3,
+     "locator": "2.3.D.1",
+     "quote": "Core and coil shall be encapsulated within resin compound, sealing out moisture and air.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions material on page(s) [1]",
+   "data": {
+    "req_id": "R17",
+    "locator": "2.3.D.1",
+    "conditions": [
+     {
+      "cid": "R17a",
+      "attribute": "encapsulation_material",
+      "condition": "all of: resin",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions material on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R18",
+   "claim": "Transformer enclosure finish shall comply with NEMA 250.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.E (Transformer Enclosure Finish)",
+     "quote": "Transformer Enclosure Finish: Comply with NEMA 250.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions standard, nema on page(s) [1]",
+   "data": {
+    "req_id": "R18",
+    "locator": "2.3.E (Transformer Enclosure Finish)",
+    "conditions": [
+     {
+      "cid": "R18a",
+      "attribute": "enclosure_finish_standard",
+      "condition": "all of: NEMA 250",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R19",
+   "claim": "Finish color shall be ANSI 49 gray.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.E.1 (Finish Color)",
+     "quote": "Finish Color: ANSI 49 gray.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R19",
+    "locator": "2.3.E.1 (Finish Color)",
+    "conditions": [
+     {
+      "cid": "R19a",
+      "attribute": "finish_color",
+      "condition": "all of: ANSI 49 gray",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R20",
+   "claim": "Transformer must provide one tap 5% above and one tap 5% below normal full capacity",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.F",
+     "quote": "One (1) 5 % tap above and one (1) 5 % tap below normal full capacity.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not stated in the submittal; no value found, but the submittal mentions below on page(s) [1]",
+   "data": {
+    "req_id": "R20",
+    "locator": "2.3.F",
+    "conditions": [
+     {
+      "cid": "R20a",
+      "attribute": "tap_percent_above",
+      "condition": "== 5 %",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": "%",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R20b",
+      "attribute": "tap_percent_below",
+      "condition": "== 5 %",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions below on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "%",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R21",
+   "claim": "Transformer must provide two 2.5 % taps above and two 2.5 % taps below normal full capacity for units 25 kVA and larger.",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.G (Taps for Transformers 25 kVA and Larger)",
+     "quote": "Taps for Transformers 25 kVA and Larger: Two (2) 2.5 % taps above and two (2) 2.5 % taps below normal full capacity.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "kVA 75.0",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Taps % Steps 2.5%",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Taps % Steps 2.5%",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "BNFC Taps 4",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "BNFC Taps 4",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered 75.0 kVA meets >= 25 kVA; offered 2.5 % meets == 2.5 %; reported value(s) [2] do not appear in the quote 'BNFC Taps 4'; discarded",
+   "data": {
+    "req_id": "R21",
+    "locator": "2.3.G (Taps for Transformers 25 kVA and Larger)",
+    "conditions": [
+     {
+      "cid": "R21a",
+      "attribute": "transformer_kva",
+      "condition": ">= 25 kVA",
+      "verdict": "complies",
+      "why": "offered 75.0 kVA meets >= 25 kVA",
+      "offered": {
+       "values": [
+        75.0
+       ],
+       "unit": "kVA",
+       "selected": true,
+       "quote": "kVA  75.0",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R21b",
+      "attribute": "tap_above_percent",
+      "condition": "== 2.5 %",
+      "verdict": "complies",
+      "why": "offered 2.5 % meets == 2.5 %",
+      "offered": {
+       "values": [
+        2.5
+       ],
+       "unit": "%",
+       "selected": true,
+       "quote": "Taps % Steps  2.5%",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R21c",
+      "attribute": "tap_below_percent",
+      "condition": "== 2.5 %",
+      "verdict": "complies",
+      "why": "offered 2.5 % meets == 2.5 %",
+      "offered": {
+       "values": [
+        2.5
+       ],
+       "unit": "%",
+       "selected": true,
+       "quote": "Taps % Steps  2.5%",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R21d",
+      "attribute": "tap_above_count",
+      "condition": "== 2",
+      "verdict": "unclear",
+      "why": "reported value(s) [2] do not appear in the quote 'BNFC Taps 4'; discarded",
+      "offered": {
+       "values": [
+        2
+       ],
+       "unit": "",
+       "selected": true,
+       "quote": "BNFC Taps  4",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R21e",
+      "attribute": "tap_below_count",
+      "condition": "== 2",
+      "verdict": "unclear",
+      "why": "reported value(s) [2] do not appear in the quote 'BNFC Taps 4'; discarded",
+      "offered": {
+       "values": [
+        2
+       ],
+       "unit": "",
+       "selected": true,
+       "quote": "BNFC Taps  4",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R22",
+   "claim": "Transformer must not exceed a temperature rise of 1150 °C above 400 °C ambient",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.H (Insulation Class)",
+     "quote": "with a maximum of 1150C rise above 400C ambient temperature",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "Max Temperature Rise 150 Degrees Celsius",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 150 C meets <= 1150 C",
+   "data": {
+    "req_id": "R22",
+    "locator": "2.3.H (Insulation Class)",
+    "conditions": [
+     {
+      "cid": "R22a",
+      "attribute": "max_temp_rise",
+      "condition": "<= 1150 C",
+      "verdict": "complies",
+      "why": "offered 150 C meets <= 1150 C",
+      "offered": {
+       "values": [
+        150
+       ],
+       "unit": "C",
+       "selected": true,
+       "quote": "Max Temperature Rise  150 Degrees Celsius",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R23",
+   "claim": "Energy Efficiency for Transformers Rated 15 kVA and Larger",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.I (Energy Efficiency for Transformers Rated 15 kVA and Larger)",
+     "quote": "Energy Efficiency for Transformers Rated 15 kVA and Larger",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R23",
+    "locator": "2.3.I (Energy Efficiency for Transformers Rated 15 kVA and Larger)",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R24",
+   "claim": "Transformer shall meet NEMA TP‑1 Class 1 efficiency levels",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.I.1",
+     "quote": "Complying with NEMA TP 1, Class 1 efficiency levels",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions standard, efficiency, levels on page(s) [1]",
+   "data": {
+    "req_id": "R24",
+    "locator": "2.3.I.1",
+    "conditions": [
+     {
+      "cid": "R24a",
+      "attribute": "efficiency_standard",
+      "condition": "all of: NEMA TP 1, Class 1",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard, efficiency, levels on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R25",
+   "claim": "Transformer shall be tested according to NEMA TP‑2",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.I.2",
+     "quote": "Tested according to NEMA TP 2",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions standard, nema on page(s) [1]",
+   "data": {
+    "req_id": "R25",
+    "locator": "2.3.I.2",
+    "conditions": [
+     {
+      "cid": "R25a",
+      "attribute": "test_standard",
+      "condition": "all of: NEMA TP 2",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R26",
+   "claim": "K‑factor rated transformers must comply with UL 1561 requirements",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.J (K-Factor Rating)",
+     "quote": "shall comply with UL 1561 requirements for nonsinusoidal load current-handling capability",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "acme-t3075k0013b",
+     "page": 1,
+     "locator": "",
+     "quote": "UL Standard UL 1561",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered UL 1561 UL Standard UL 1561 meets all of: UL 1561",
+   "data": {
+    "req_id": "R26",
+    "locator": "2.3.J (K-Factor Rating)",
+    "conditions": [
+     {
+      "cid": "R26a",
+      "attribute": "kfactor_standard",
+      "condition": "all of: UL 1561",
+      "verdict": "complies",
+      "why": "offered UL 1561 UL Standard UL 1561 meets all of: UL 1561",
+      "offered": {
+       "values": [
+        "UL 1561"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "UL Standard  UL 1561",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "F-R27",
+   "claim": "Unit shall not overheat when carrying full‑load current with harmonic distortion at the designated K‑factor",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.J.1",
+     "quote": "Unit shall not overheat when carrying full-load current with harmonic distortion corresponding to designated K-factor",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions current on page(s) [1]",
+   "data": {
+    "req_id": "R27",
+    "locator": "2.3.J.1",
+    "conditions": [
+     {
+      "cid": "R27a",
+      "attribute": "overheat_prohibition",
+      "condition": "all of: overheat",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions current on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R28",
+   "claim": "Transformer nameplate shall indicate the K‑factor value",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.J.2",
+     "quote": "Indicate value of K-factor on transformer nameplate",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R28",
+    "locator": "2.3.J.2",
+    "conditions": [
+     {
+      "cid": "R28a",
+      "attribute": "nameplate_kfactor",
+      "condition": "all of: K-factor",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R29",
+   "claim": "Each winding shall have an independent, single, full-width copper electrostatic shield arranged to minimize interwinding capacitance.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K (Electrostatic Shielding)",
+     "quote": "Each winding shall have an independent, single, full-width copper electrostatic shield arranged to minimize interwinding capacitance.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions winding, material, width on page(s) [1]",
+   "data": {
+    "req_id": "R29",
+    "locator": "2.3.K (Electrostatic Shielding)",
+    "conditions": [
+     {
+      "cid": "R29a",
+      "attribute": "shield_material",
+      "condition": "all of: copper",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, material, width on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R30",
+   "claim": "Arrange coil leads and terminal strips to minimize capacitive coupling between input and output terminals.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K.1",
+     "quote": "Arrange coil leads and terminal strips to minimize capacitive coupling between input and output terminals.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R30",
+    "locator": "2.3.K.1",
+    "conditions": [
+     {
+      "cid": "R30a",
+      "attribute": "design_goal",
+      "condition": "all of: minimize, capacitive, coupling",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R31",
+   "claim": "Include special terminal for grounding the shield.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K.2",
+     "quote": "Include special terminal for grounding the shield.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R31",
+    "locator": "2.3.K.2",
+    "conditions": [
+     {
+      "cid": "R31a",
+      "attribute": "ground_terminal",
+      "condition": "all of: grounding, shield",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R32",
+   "claim": "Shield Effectiveness requirements are defined in sub‑clauses a‑c.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K.3 (Shield Effectiveness)",
+     "quote": "Shield Effectiveness:",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R32",
+    "locator": "2.3.K.3 (Shield Effectiveness)",
+    "conditions": [
+     {
+      "cid": "R32a",
+      "attribute": "shield_effectiveness",
+      "condition": "all of: effectiveness",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R33",
+   "claim": "Capacitance between Primary and Secondary Windings shall not exceed 33 picofarads over 20 Hz to 1 MHz.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K.3.a (Capacitance between Primary and Secondary Windings)",
+     "quote": "Capacitance between Primary and Secondary Windings: Not to exceed 33 picofarads over a frequency range of 20 Hz to 1 MHz.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions secondary, primary, frequency on page(s) [1]; no value found, but the submittal mentions secondary, frequency, primary on page(s) [1]",
+   "data": {
+    "req_id": "R33",
+    "locator": "2.3.K.3.a (Capacitance between Primary and Secondary Windings)",
+    "conditions": [
+     {
+      "cid": "R33a",
+      "attribute": "capacitance_between_windings",
+      "condition": "<= 33 pF",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions secondary, primary, frequency on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "pF",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R33b",
+      "attribute": "capacitance_frequency_range",
+      "condition": "20–1000000 Hz",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions secondary, frequency, primary on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "Hz",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R34",
+   "claim": "Common‑Mode Noise Attenuation shall be at least –120 dBA from 0.5 to 1.5 kHz and at least –65 dBA from 1.5 to 100 kHz.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K.3.b (Common-Mode Noise Attenuation)",
+     "quote": "Common-Mode Noise Attenuation: Minimum of minus 120 dBA at 0.5 to 1.5 kHz; minimum of minus 65 dBA at 1.5 to 100 kHz.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R34",
+    "locator": "2.3.K.3.b (Common-Mode Noise Attenuation)",
+    "conditions": [
+     {
+      "cid": "R34a",
+      "attribute": "common_mode_noise_at_0.5_1.5_khz",
+      "condition": ">= 120 dBA",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": "dBA",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R34b",
+      "attribute": "common_mode_noise_at_1.5_100_khz",
+      "condition": ">= 65 dBA",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R35",
+   "claim": "Normal‑Mode Noise Attenuation shall be at least –52 dBA from 1.5 to 10 kHz.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.K.3.c (Normal-Mode Noise Attenuation)",
+     "quote": "Normal-Mode Noise Attenuation: Minimum of minus 52 dBA at 1.5 to 10 kHz.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R35",
+    "locator": "2.3.K.3.c (Normal-Mode Noise Attenuation)",
+    "conditions": [
+     {
+      "cid": "R35a",
+      "attribute": "normal_mode_noise_1.5_10_khz",
+      "condition": ">= 52 dBA",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R36",
+   "claim": "Wall brackets must be the manufacturer’s standard brackets.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.L (Wall Brackets)",
+     "quote": "Manufacturer's standard brackets.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R36",
+    "locator": "2.3.L (Wall Brackets)",
+    "conditions": [
+     {
+      "cid": "R36a",
+      "attribute": "wall_brackets",
+      "condition": "all of: standard, brackets",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R37",
+   "claim": "Sound level must be at least 3 dBA lower than the NEMA ST‑20 standard level when tested per IEEE C57.12.91.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 4,
+     "locator": "2.3.M (Low-Sound-Level Requirements)",
+     "quote": "Minimum of 3 dBA less than NEMA ST 20 standard sound levels when factory tested according to IEEE C57.12.91.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, levels, level on page(s) [1]",
+   "data": {
+    "req_id": "R37",
+    "locator": "2.3.M (Low-Sound-Level Requirements)",
+    "conditions": [
+     {
+      "cid": "R37a",
+      "attribute": "sound_level",
+      "condition": "all of: 3 dBA, NEMA ST 20",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, levels, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R38",
+   "claim": "Maximum sound levels shall not exceed the values listed in the specification when tested per IEEE C57.12.91.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N (Low-Sound-Level Requirements)",
+     "quote": "Maximum sound levels, when factory tested according to IEEE C57.12.91, as follows:",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R38",
+    "locator": "2.3.N (Low-Sound-Level Requirements)",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R39",
+   "claim": "Sound level must not exceed 37 dBA for units 9 kVA and less.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.1 (9 kVA and Less)",
+     "quote": "1. 9 kVA and Less: 37 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R39",
+    "locator": "2.3.N.1 (9 kVA and Less)",
+    "conditions": [
+     {
+      "cid": "R39a",
+      "attribute": "sound_level_db",
+      "condition": "<= 37 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R40",
+   "claim": "Sound level must not exceed 42 dBA for units 30 to 50 kVA.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.2 (30 to 50 kVA)",
+     "quote": "2. 30 to 50 kVA: 42 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R40",
+    "locator": "2.3.N.2 (30 to 50 kVA)",
+    "conditions": [
+     {
+      "cid": "R40a",
+      "attribute": "sound_level_db",
+      "condition": "<= 42 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R41",
+   "claim": "Maximum sound level must not exceed 47 dBA for transformers rated between 51 and 150 kVA.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.3 (51 to 150 kVA)",
+     "quote": "3. 51 to 150 kVA: 47 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R41",
+    "locator": "2.3.N.3 (51 to 150 kVA)",
+    "conditions": [
+     {
+      "cid": "R41a",
+      "attribute": "sound_level_dba",
+      "condition": "<= 47 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "dBA",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R42",
+   "claim": "Sound level must not exceed 52 dBA for units 151 to 300 kVA.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.4 (151 to 300 kVA)",
+     "quote": "4. 151 to 300 kVA: 52 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R42",
+    "locator": "2.3.N.4 (151 to 300 kVA)",
+    "conditions": [
+     {
+      "cid": "R42a",
+      "attribute": "sound_level_db",
+      "condition": "<= 52 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "dBA",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R43",
+   "claim": "Sound level must not exceed 57 dBA for units sized 301 to 500 kVA.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.5 (301 to 500 kVA)",
+     "quote": "301 to 500 kVA: 57 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R43",
+    "locator": "2.3.N.5 (301 to 500 kVA)",
+    "conditions": [
+     {
+      "cid": "R43a",
+      "attribute": "sound_level_db",
+      "condition": "<= 57 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "dBA",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R44",
+   "claim": "Sound level must not exceed 59 dBA for units sized 501 to 750 kVA.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.6 (501 to 750 kVA)",
+     "quote": "501 to 750 kVA: 59 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R44",
+    "locator": "2.3.N.6 (501 to 750 kVA)",
+    "conditions": [
+     {
+      "cid": "R44a",
+      "attribute": "sound_level_db",
+      "condition": "<= 59 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "dBA",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R45",
+   "claim": "Sound level must not exceed 61 dBA for units sized 751 to 1000 kVA.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.3.N.7 (751 to 1000 kVA)",
+     "quote": "751 to 1000 kVA: 61 dBA.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R45",
+    "locator": "2.3.N.7 (751 to 1000 kVA)",
+    "conditions": [
+     {
+      "cid": "R45a",
+      "attribute": "sound_level_db",
+      "condition": "<= 61 dBA",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "dBA",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R46",
+   "claim": "Transformer must be self-cooled, two‑winding dry type, rated for continuous duty with wiring terminals suitable for autotransformer connection and comply with NEMA ST 1 and be listed and labeled as UL 506 or UL 1561.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.4.A (Description)",
+     "quote": "Self-cooled, two-winding dry type, rated for continuous duty and with wiring terminals suitable for connection as autotransformer. Transformers shall comply with NEMA ST 1 and shall be listed and labeled as complying with UL 506 or UL 1561.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions winding, nema on page(s) [1]; no value found, but the submittal mentions standard, winding, nema on page(s) [1]",
+   "data": {
+    "req_id": "R46",
+    "locator": "2.4.A (Description)",
+    "conditions": [
+     {
+      "cid": "R46a",
+      "attribute": "type",
+      "condition": "all of: self‑cooled, dry‑type, two‑winding",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R46b",
+      "attribute": "application",
+      "condition": "one of: autotransformer",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "",
+       "selected": null,
+       "quote": "",
+       "page": "",
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R46c",
+      "attribute": "standard",
+      "condition": "all of: NEMA ST 1, UL 506, UL 1561",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard, winding, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "",
+       "selected": null,
+       "quote": "",
+       "page": "",
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R47",
+   "claim": "Enclosure shall be ventilated, NEMA 250, Type 2.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.4.B (Enclosure)",
+     "quote": "Ventilated, NEMA 250, Type 2.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions ventilated, nema on page(s) [1]",
+   "data": {
+    "req_id": "R47",
+    "locator": "2.4.B (Enclosure)",
+    "conditions": [
+     {
+      "cid": "R47a",
+      "attribute": "enclosure",
+      "condition": "all of: ventilated, NEMA 250, Type 2",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions ventilated, nema on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "",
+       "selected": null,
+       "quote": "",
+       "page": "",
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R48",
+   "claim": "Finish color shall be ANSI 49 gray.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.4.B.1 (Finish Color)",
+     "quote": "Finish Color: ANSI 49 gray.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R48",
+    "locator": "2.4.B.1 (Finish Color)",
+    "conditions": [
+     {
+      "cid": "R48a",
+      "attribute": "finish_color",
+      "condition": "all of: ANSI 49 gray",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": "",
+       "selected": null,
+       "quote": "",
+       "page": "",
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R49",
+   "claim": "Each transformer shall have an engraved, laminated‑plastic or metal nameplate mounted with corrosion‑resistant screws, per Division 26 Section “Identification for Electrical Systems.”",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.5.A (Nameplates)",
+     "quote": "Engraved, laminated-plastic or metal nameplate for each [distribution] [buck-boost] transformer, mounted with corrosion-resistant screws.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions distribution on page(s) [1]; no value found, but the submittal mentions mounting, distribution on page(s) [1]",
+   "data": {
+    "req_id": "R49",
+    "locator": "2.5.A (Nameplates)",
+    "conditions": [
+     {
+      "cid": "R49a",
+      "attribute": "nameplate_type",
+      "condition": "one of: engraved, laminated‑plastic, metal",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions distribution on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "",
+       "selected": null,
+       "quote": "",
+       "page": "",
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R49b",
+      "attribute": "mounting",
+      "condition": "all of: corrosion‑resistant screws",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions mounting, distribution on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": "",
+       "selected": null,
+       "quote": "",
+       "page": "",
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R49c",
+      "attribute": "reference",
+      "condition": "all of: Division 26 Section Identification for Electrical Systems",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions distribution on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R50",
+   "claim": "Test and inspect transformers according to IEEE C57.12.91.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.6.A",
+     "quote": "A. Test and inspect transformers according to IEEE C57.12.91.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions standard on page(s) [1]",
+   "data": {
+    "req_id": "R50",
+    "locator": "2.6.A",
+    "conditions": [
+     {
+      "cid": "R50a",
+      "attribute": "test_standard",
+      "condition": "all of: ieee c57.12.91",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R51",
+   "claim": "Conduct factory sound-level tests on equipment for this Project.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "umb-262200-transformers",
+     "page": 5,
+     "locator": "2.6.B (Factory Sound-Level Tests)",
+     "quote": "B. Factory Sound-Level Tests: Conduct sound-level tests on equipment for this Project.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+   "data": {
+    "req_id": "R51",
+    "locator": "2.6.B (Factory Sound-Level Tests)",
+    "conditions": [
+     {
+      "cid": "R51a",
+      "attribute": "test_type",
+      "condition": "all of: sound-level, test",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sound, level on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-R02",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R03",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R04",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R05",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R06",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R07",
+   "reason": "only partly stated: not stated in the submittal; offered 60 Hz meets == 60 Hz"
+  },
+  {
+   "finding_id": "F-R08",
+   "reason": "no value found, but the submittal mentions material on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R09",
+   "reason": "no value found, but the submittal mentions winding, taps on page(s) [1]; no value found, but the submittal mentions taps on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R11",
+   "reason": "no value found, but the submittal mentions material on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R12",
+   "reason": "no value found, but the submittal mentions standard, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R13",
+   "reason": "no value found, but the submittal mentions phase on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R14",
+   "reason": "no value found, but the submittal mentions ventilated, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R15",
+   "reason": "no value found, but the submittal mentions material on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R16",
+   "reason": "no value found, but the submittal mentions ventilated, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R17",
+   "reason": "no value found, but the submittal mentions material on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R18",
+   "reason": "no value found, but the submittal mentions standard, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R20",
+   "reason": "not stated in the submittal; no value found, but the submittal mentions below on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R21",
+   "reason": "offered 75.0 kVA meets >= 25 kVA; offered 2.5 % meets == 2.5 %; reported value(s) [2] do not appear in the quote 'BNFC Taps 4'; discarded"
+  },
+  {
+   "finding_id": "F-R23",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R24",
+   "reason": "no value found, but the submittal mentions standard, efficiency, levels on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R25",
+   "reason": "no value found, but the submittal mentions standard, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R27",
+   "reason": "no value found, but the submittal mentions current on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R29",
+   "reason": "no value found, but the submittal mentions winding, material, width on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R33",
+   "reason": "no value found, but the submittal mentions secondary, primary, frequency on page(s) [1]; no value found, but the submittal mentions secondary, frequency, primary on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R37",
+   "reason": "no value found, but the submittal mentions sound, levels, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R38",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R39",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R40",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R41",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R42",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R43",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R44",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R45",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R46",
+   "reason": "no value found, but the submittal mentions winding, nema on page(s) [1]; no value found, but the submittal mentions standard, winding, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R47",
+   "reason": "no value found, but the submittal mentions ventilated, nema on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R49",
+   "reason": "no value found, but the submittal mentions distribution on page(s) [1]; no value found, but the submittal mentions mounting, distribution on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R50",
+   "reason": "no value found, but the submittal mentions standard on page(s) [1]"
+  },
+  {
+   "finding_id": "F-R51",
+   "reason": "no value found, but the submittal mentions sound, level on page(s) [1]"
+  }
+ ],
+ "run": {
+  "models": [
+   {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "tokens_in": 39883,
+    "tokens_out": 14928,
+    "cost_usd": 0.014939,
+    "calls": 31
+   }
+  ],
+  "latency_ms": 345043,
+  "steps": [
+   {
+    "step": 1,
+    "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1226,
+    "tokens_out": 411,
+    "ms": 11797,
+    "ok": true
+   },
+   {
+    "step": 2,
+    "purpose": "retry omitted spec clauses R02, R03, R04",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 963,
+    "tokens_out": 194,
+    "ms": 5028,
+    "ok": true
+   },
+   {
+    "step": 3,
+    "purpose": "retry omitted spec clauses R05, R06",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 913,
+    "tokens_out": 139,
+    "ms": 10425,
+    "ok": true
+   },
+   {
+    "step": 4,
+    "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1234,
+    "tokens_out": 693,
+    "ms": 1936,
+    "ok": true
+   },
+   {
+    "step": 5,
+    "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1305,
+    "tokens_out": 890,
+    "ms": 19652,
+    "ok": true
+   },
+   {
+    "step": 6,
+    "purpose": "retry omitted spec clauses R20",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 901,
+    "tokens_out": 309,
+    "ms": 967,
+    "ok": true
+   },
+   {
+    "step": 7,
+    "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1293,
+    "tokens_out": 758,
+    "ms": 18494,
+    "ok": true
+   },
+   {
+    "step": 8,
+    "purpose": "retry omitted spec clauses R23",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 888,
+    "tokens_out": 119,
+    "ms": 11241,
+    "ok": true
+   },
+   {
+    "step": 9,
+    "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1339,
+    "tokens_out": 941,
+    "ms": 2325,
+    "ok": true
+   },
+   {
+    "step": 10,
+    "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1299,
+    "tokens_out": 242,
+    "ms": 19219,
+    "ok": true
+   },
+   {
+    "step": 11,
+    "purpose": "retry omitted spec clauses R36, R37, R38",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1012,
+    "tokens_out": 605,
+    "ms": 11079,
+    "ok": true
+   },
+   {
+    "step": 12,
+    "purpose": "retry omitted spec clauses R39, R40, R42",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 990,
+    "tokens_out": 372,
+    "ms": 10802,
+    "ok": true
+   },
+   {
+    "step": 13,
+    "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1338,
+    "tokens_out": 733,
+    "ms": 14165,
+    "ok": true
+   },
+   {
+    "step": 14,
+    "purpose": "retry omitted spec clauses R43, R44, R45",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 994,
+    "tokens_out": 436,
+    "ms": 12810,
+    "ok": true
+   },
+   {
+    "step": 15,
+    "purpose": "structure spec requirements R50, R51",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1006,
+    "tokens_out": 290,
+    "ms": 1952,
+    "ok": true
+   },
+   {
+    "step": 16,
+    "purpose": "read submittal: R01a, R07a, R07b, R08a, R09a, R09b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1365,
+    "tokens_out": 533,
+    "ms": 13981,
+    "ok": true
+   },
+   {
+    "step": 17,
+    "purpose": "read submittal: R10a, R11a, R12a, R13a, R14a, R15a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1337,
+    "tokens_out": 506,
+    "ms": 13831,
+    "ok": true
+   },
+   {
+    "step": 18,
+    "purpose": "read submittal: R16a, R17a, R18a, R19a, R20a, R20b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1367,
+    "tokens_out": 588,
+    "ms": 15040,
+    "ok": true
+   },
+   {
+    "step": 19,
+    "purpose": "read submittal: R21a, R21b, R21c, R21d, R21e, R22a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1479,
+    "tokens_out": 524,
+    "ms": 10341,
+    "ok": true
+   },
+   {
+    "step": 20,
+    "purpose": "read submittal: R24a, R25a, R26a, R27a, R28a, R29a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1337,
+    "tokens_out": 557,
+    "ms": 17014,
+    "ok": true
+   },
+   {
+    "step": 21,
+    "purpose": "read submittal: R30a, R31a, R32a, R33a, R33b, R34a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1437,
+    "tokens_out": 396,
+    "ms": 1950,
+    "ok": true
+   },
+   {
+    "step": 22,
+    "purpose": "read submittal: R34b, R35a, R36a, R37a, R39a, R40a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1454,
+    "tokens_out": 423,
+    "ms": 16964,
+    "ok": true
+   },
+   {
+    "step": 23,
+    "purpose": "read submittal: R41a, R42a, R43a, R44a, R45a, R46a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1443,
+    "tokens_out": 409,
+    "ms": 11265,
+    "ok": true
+   },
+   {
+    "step": 24,
+    "purpose": "read submittal: R46b, R46c, R47a, R48a, R49a, R49b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1456,
+    "tokens_out": 430,
+    "ms": 8698,
+    "ok": true
+   },
+   {
+    "step": 25,
+    "purpose": "read submittal: R49c, R50a, R51a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1193,
+    "tokens_out": 265,
+    "ms": 6753,
+    "ok": true
+   },
+   {
+    "step": 26,
+    "purpose": "second look for not stated: R07a, R08a, R09a, R09b, R10a, R11a, R12a, R13a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1465,
+    "tokens_out": 494,
+    "ms": 15960,
+    "ok": true
+   },
+   {
+    "step": 27,
+    "purpose": "second look for not stated: R14a, R15a, R16a, R17a, R18a, R19a, R20a, R20b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1508,
+    "tokens_out": 558,
+    "ms": 10797,
+    "ok": true
+   },
+   {
+    "step": 28,
+    "purpose": "second look for not stated: R24a, R25a, R27a, R28a, R29a, R30a, R31a, R32a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1467,
+    "tokens_out": 565,
+    "ms": 16777,
+    "ok": true
+   },
+   {
+    "step": 29,
+    "purpose": "second look for not stated: R33a, R33b, R34a, R34b, R35a, R36a, R37a, R39a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1681,
+    "tokens_out": 410,
+    "ms": 12027,
+    "ok": true
+   },
+   {
+    "step": 30,
+    "purpose": "second look for not stated: R40a, R41a, R42a, R43a, R44a, R45a, R46a, R46b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1619,
+    "tokens_out": 535,
+    "ms": 11189,
+    "ok": true
+   },
+   {
+    "step": 31,
+    "purpose": "second look for not stated: R46c, R47a, R48a, R49a, R49b, R49c, R50a, R51a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1574,
+    "tokens_out": 603,
+    "ms": 10025,
+    "ok": true
+   }
+  ]
+ }
+}

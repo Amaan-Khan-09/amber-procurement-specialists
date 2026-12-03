@@ -1,0 +1,4552 @@
+{
+  "tool": "run_package_review",
+  "version": "1.0",
+  "result": {
+    "package": "CSP Sacramento 225 kVA pad-mounted transformer procurement",
+    "comparison": [
+      {
+        "bid": "A",
+        "product": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+        "base": 96500.0,
+        "leveled_cost": 96500.0,
+        "scope_gaps": [],
+        "submittal": "reject",
+        "submittal_summary": {
+          "complies": 5,
+          "deviates": 2,
+          "missing": 0,
+          "unclear": 49
+        },
+        "likely_deviations": 0,
+        "same_product": "match",
+        "arrival_P50": "2027-07-14",
+        "arrival_P90": "2028-03-17",
+        "p_late": 1.0
+      },
+      {
+        "bid": "B",
+        "product": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+        "base": 88000.0,
+        "leveled_cost": 108000.0,
+        "scope_gaps": [
+          "S3",
+          "S4"
+        ],
+        "submittal": "not supplied",
+        "submittal_summary": null,
+        "likely_deviations": null,
+        "same_product": null,
+        "arrival_P50": "2027-07-19",
+        "arrival_P90": "2028-01-14",
+        "p_late": 1.0
+      },
+      {
+        "bid": "J",
+        "product": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+        "base": null,
+        "leveled_cost": null,
+        "scope_gaps": [
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "submittal": "not supplied",
+        "submittal_summary": null,
+        "likely_deviations": null,
+        "same_product": null,
+        "arrival_P50": "2027-04-14",
+        "arrival_P90": "2028-01-14",
+        "p_late": 0.4
+      }
+    ],
+    "decision": {
+      "recommend": null,
+      "auto_award": false,
+      "options": [
+        {
+          "bid": "A",
+          "reason": "lowest leveled cost",
+          "adjusted": 96500.0,
+          "lead_max_weeks": 22.0
+        }
+      ],
+      "notes": [
+        "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them",
+        "B: no product submittal checked yet - request it before award",
+        "J: no product submittal checked yet - request it before award"
+      ],
+      "level_bids_reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A has open commercial risk: price valid through 15 December 2026"
+    },
+    "parts": {
+      "level_bids": {
+        "package": "CSP Sacramento 225 kVA pad-mounted transformer procurement",
+        "quantity": 1,
+        "scope": [
+          {
+            "id": "S1",
+            "item": "Transformer"
+          },
+          {
+            "id": "S2",
+            "item": "Freight"
+          },
+          {
+            "id": "S3",
+            "item": "Factory reports"
+          },
+          {
+            "id": "S4",
+            "item": "Installation and commissioning"
+          },
+          {
+            "id": "S5",
+            "item": "Warranty"
+          }
+        ],
+        "matrix": {
+          "A": {
+            "S1": "included",
+            "S2": "included",
+            "S3": "included",
+            "S4": "included",
+            "S5": "included"
+          },
+          "B": {
+            "S1": "included",
+            "S2": "included",
+            "S3": "excluded",
+            "S4": "excluded",
+            "S5": "included"
+          },
+          "J": {
+            "S1": "included",
+            "S2": "alternate",
+            "S3": "unclear",
+            "S4": "unclear",
+            "S5": "silent"
+          }
+        },
+        "products": {
+          "A": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+          "B": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+          "J": "Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary"
+        },
+        "product_citations": {
+          "A": {
+            "doc_id": "bid-a",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+            "match": "exact",
+            "ocr": false
+          },
+          "B": {
+            "doc_id": "bid-b",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+            "match": "exact",
+            "ocr": false
+          },
+          "J": {
+            "doc_id": "bid-j",
+            "page": 1,
+            "locator": "",
+            "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+            "match": "exact",
+            "ocr": false
+          }
+        },
+        "uncovered_scope": [],
+        "leveling": {
+          "A": {
+            "base": 96500.0,
+            "adjustments": {},
+            "adjusted": 96500.0,
+            "notes": [],
+            "to_confirm": {},
+            "adjusted_if_confirmed": 96500.0
+          },
+          "B": {
+            "base": 88000.0,
+            "adjustments": {
+              "S3": 2000.0,
+              "S4": 18000.0
+            },
+            "adjusted": 108000.0,
+            "notes": [
+              "S3: excluded, owner's allowance 2,000",
+              "S4: excluded, owner's allowance 18,000"
+            ],
+            "to_confirm": {},
+            "adjusted_if_confirmed": 108000.0
+          },
+          "J": {
+            "base": null,
+            "adjustments": {
+              "S2": 3500.0,
+              "S5": 3500.0
+            },
+            "adjusted": null,
+            "notes": [
+              "No verified base price: ask the bidder for a complete price before ranking",
+              "S2: bidder's alternate price 3,500",
+              "S5: silent, owner's allowance 3,500"
+            ],
+            "to_confirm": {},
+            "adjusted_if_confirmed": null
+          }
+        },
+        "lead_time": {
+          "A": {
+            "min_weeks": 18,
+            "max_weeks": 22,
+            "basis": "after_submittal_approval",
+            "quote": "Delivery: 18 to 22 weeks after approved submittal",
+            "citation": {
+              "doc_id": "bid-a",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 18 to 22 weeks after approved submittal",
+              "match": "exact",
+              "ocr": false
+            }
+          },
+          "B": {
+            "min_weeks": 26,
+            "max_weeks": 32,
+            "basis": "after_order",
+            "quote": "Delivery: 26 to 32 weeks after order",
+            "citation": {
+              "doc_id": "bid-b",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 26 to 32 weeks after order",
+              "match": "exact",
+              "ocr": false
+            }
+          },
+          "J": {
+            "min_weeks": 14,
+            "max_weeks": 18,
+            "basis": "after_order",
+            "quote": "Delivery: 14 to 18 weeks after order, subject to production-slot confirmation",
+            "citation": {
+              "doc_id": "bid-j",
+              "page": 1,
+              "locator": "",
+              "quote": "Delivery: 14 to 18 weeks after order, subject to production-slot confirmation",
+              "match": "exact",
+              "ocr": false
+            }
+          }
+        },
+        "terms": {
+          "A": [
+            {
+              "note": "price valid through 15 December 2026",
+              "quote": "Price valid through 15 December 2026",
+              "risk": "short_validity",
+              "citation": {
+                "doc_id": "bid-a",
+                "page": 1,
+                "locator": "",
+                "quote": "Price valid through 15 December 2026",
+                "match": "exact",
+                "ocr": false
+              }
+            }
+          ],
+          "B": [
+            {
+              "note": "Budgetary price valid for 10 days",
+              "quote": "Budgetary price valid for 10 days",
+              "risk": "short_validity",
+              "citation": {
+                "doc_id": "bid-b",
+                "page": 1,
+                "locator": "",
+                "quote": "Budgetary price valid for 10 days",
+                "match": "exact",
+                "ocr": false
+              }
+            },
+            {
+              "note": "Subject to unquantified metals surcharge",
+              "quote": "subject to unquantified metals surcharge",
+              "risk": "unquantified_cost",
+              "citation": {
+                "doc_id": "bid-b",
+                "page": 1,
+                "locator": "",
+                "quote": "subject to unquantified metals surcharge",
+                "match": "exact",
+                "ocr": false
+              }
+            }
+          ],
+          "J": []
+        },
+        "award": {
+          "recommend": null,
+          "auto_award": false,
+          "ranked": [
+            "A",
+            "B"
+          ],
+          "options": [
+            {
+              "bid": "A",
+              "reason": "lowest leveled cost",
+              "adjusted": 96500.0,
+              "lead_max_weeks": 22.0
+            }
+          ],
+          "unpriced": [
+            "J"
+          ],
+          "clarify_before_award": [
+            "J"
+          ],
+          "blockers": [
+            "unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price",
+            "A has open commercial risk: price valid through 15 December 2026"
+          ],
+          "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A has open commercial risk: price valid through 15 December 2026"
+        },
+        "unread_bids": {},
+        "provider_switches": []
+      },
+      "delivery": {
+        "as_of": "2026-11-29",
+        "ranked": [
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to A",
+            "need": "2027-05-03",
+            "P10": "2027-06-25",
+            "P50": "2027-07-14",
+            "P90": "2028-03-17",
+            "p_late": 1.0,
+            "risk": "high"
+          },
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to B",
+            "need": "2027-05-03",
+            "P10": "2027-06-21",
+            "P50": "2027-07-19",
+            "P90": "2028-01-14",
+            "p_late": 1.0,
+            "risk": "high"
+          },
+          {
+            "tag_group": "TX-H",
+            "scenario": "market (not ordered)",
+            "need": "2027-05-03",
+            "P10": "2027-10-03",
+            "P50": "2027-11-21",
+            "P90": "2028-02-18",
+            "p_late": 1.0,
+            "risk": "high"
+          },
+          {
+            "tag_group": "TX-H",
+            "scenario": "award to J",
+            "need": "2027-05-03",
+            "P10": "2027-03-26",
+            "P50": "2027-04-14",
+            "P90": "2028-01-14",
+            "p_late": 0.4,
+            "risk": "medium"
+          }
+        ],
+        "method": "weighted mixture of cited published lead-time ranges (+ vendor quote, weight 2), plus procurement and submittal cycles; no model calls"
+      },
+      "submittals": {
+        "A": {
+          "tag": "TX-H1",
+          "spec": "cdcr-transformer-specification",
+          "submittal": "cdcr-maddox-approved-submittal",
+          "summary": {
+            "complies": 5,
+            "deviates": 2,
+            "missing": 0,
+            "unclear": 49
+          },
+          "likely_deviations": 0,
+          "overall": "reject",
+          "coverage": {
+            "parsed_product_clauses": 56,
+            "dispositions": 56,
+            "not_checkable": [
+              "R32",
+              "R33",
+              "R34",
+              "R43",
+              "R44",
+              "R45",
+              "R46",
+              "R47",
+              "R48",
+              "R49",
+              "R50",
+              "R51",
+              "R52",
+              "R53",
+              "R54",
+              "R55",
+              "R56"
+            ],
+            "scope": "product section"
+          },
+          "rows": [
+            {
+              "req_id": "R01",
+              "locator": "2.1.A (Description)",
+              "requirement": "Transformer must be pad‑mounted with a stainless‑steel tank base and copper winding as described.",
+              "verdict": "deviates",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R02",
+              "locator": "2.1.B",
+              "requirement": "Dielectric coolant shall be the specified non‑toxic, biodegradable, edible‑seed‑oil based fluid certified to UL‑EOUV and UL‑EOVK standards.",
+              "verdict": "deviates",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R03",
+              "locator": "2.1.C",
+              "requirement": "Transformer must not exceed a 55 °C winding temperature rise at base kVA and must provide at least 112 % continuous capacity at 65 °C.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R04",
+              "locator": "2.1.D (Basic Impulse Level)",
+              "requirement": "Basic impulse level shall be 30 kV.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R05",
+              "locator": "2.1.E",
+              "requirement": "Transformer must include full‑capacity high‑voltage traps and a tap‑changer labeled for de‑energized operation, configured with four 2.5 % taps.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R06",
+              "locator": "2.1.F (High-Voltage Switch)",
+              "requirement": "High‑voltage switch must be rated 200 A with a 10 kA RMS make‑and‑latch rating and provide three two‑position load‑break switches.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R07",
+              "locator": "2.1.G (Primary Fuses)",
+              "requirement": "Primary fuse assembly shall be rated 150 kV and the current‑limiting fuses shall be rated 50 kA RMS at the specified system voltage.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R08",
+              "locator": "2.1.G.1",
+              "requirement": "Provide a current‑limiting type in dry‑fuse holder wells that is mechanically interlocked with a liquid‑immersed switch in the transformer tank to prevent disconnect under load.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R09",
+              "locator": "2.1.G.2",
+              "requirement": "Install internal liquid‑immersed cartridge fuses.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R10",
+              "locator": "2.1.G.3",
+              "requirement": "Use Bay‑O‑Net liquid‑immersed fuses that are externally replaceable without opening the transformer tank.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R11",
+              "locator": "2.1.G.4",
+              "requirement": "Provide Bay‑O‑Net liquid‑immersed fuses in series with liquid‑immersed current‑limiting fuses, externally replaceable without opening the transformer tank.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R12",
+              "locator": "2.1.G.5",
+              "requirement": "Fit Bay‑O‑Net liquid‑immersed current‑limiting fuses that are externally replaceable without opening transformer tank.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R13",
+              "locator": "2.1.H (High-Voltage Terminations and Equipment)",
+              "requirement": "Provide dead‑front high‑voltage terminations with universal‑type bushing wells complying with IEEE 386.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R14",
+              "locator": "2.1.H.1 (Bushing-Well Inserts)",
+              "requirement": "Supply one bushing‑well insert for each high‑voltage bushing well.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R15",
+              "locator": "2.1.H.2 (Surge Arresters)",
+              "requirement": "Surge arresters must be dead‑front, elbow‑type, metal‑oxide‑varistor units.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R16",
+              "locator": "2.1.H.3 (Parking Stands)",
+              "requirement": "Provide one parking stand for each high‑voltage bushing well.",
+              "verdict": "complies",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R17",
+              "locator": "2.1.H.4 (Portable Insulated Bushings)",
+              "requirement": "Arrange portable insulated bushings for parking insulated, high‑voltage, load‑break cable terminators; one per primary feeder conductor terminating at the transformer.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R18",
+              "locator": "2.1.I.1 (Drain Valve)",
+              "requirement": "Drain valve shall be 1 inch with a sampling device.",
+              "verdict": "complies",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R19",
+              "locator": "2.1.I.2",
+              "requirement": "Include a dial‑type thermometer.",
+              "verdict": "complies",
+              "confidence": 0.65
+            },
+            {
+              "req_id": "R20",
+              "locator": "2.1.I.3",
+              "requirement": "Provide a liquid‑level gauge.",
+              "verdict": "complies",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R21",
+              "locator": "2.1.I.4",
+              "requirement": "Provide a pressure‑vacuum gauge.",
+              "verdict": "complies",
+              "confidence": 0.95
+            },
+            {
+              "req_id": "R22",
+              "locator": "2.1.I.5 (Pressure Relief Device)",
+              "requirement": "Pressure relief device must be self‑sealing and include an indicator",
+              "verdict": "unclear",
+              "confidence": 0.65
+            },
+            {
+              "req_id": "R23",
+              "locator": "2.1.I.6",
+              "requirement": "Mounting provisions for low‑voltage current transformers must be provided",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R24",
+              "locator": "2.1.I.7",
+              "requirement": "Mounting provisions for low‑voltage potential transformers must be provided",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R25",
+              "locator": "2.1.I.8",
+              "requirement": "Busway terminal connection must be located in the low‑voltage compartment",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R26",
+              "locator": "2.1.I.9",
+              "requirement": "Alarm contacts for gauges and thermometer must be provided",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R27",
+              "locator": "2.1.J (Compartment dimensions shall be as follows)",
+              "requirement": "Compartment dimensions must follow the listed specifications",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R28",
+              "locator": "2.1.J.1 (Height)",
+              "requirement": "Compartment height may not exceed 66 inches or transformer height plus 2 inches",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R29",
+              "locator": "2.1.J.2 (Depth)",
+              "requirement": "Depth must be between 18 and 24 inches inclusive.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R30",
+              "locator": "2.1.J.3.a (Primary Compartment)",
+              "requirement": "Primary compartment depth must be at least 42 inches.",
+              "verdict": "unclear",
+              "confidence": 0.5
+            },
+            {
+              "req_id": "R31",
+              "locator": "2.1.J.3.b (Secondary Compartment)",
+              "requirement": "Secondary compartment depth must be at least 24 inches.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R32",
+              "locator": "2.1.K.1",
+              "requirement": "1. ABB",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R33",
+              "locator": "2.1.K.2",
+              "requirement": "2. General Electric",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R34",
+              "locator": "2.1.K.3",
+              "requirement": "3. Or equal.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R35",
+              "locator": "2.1.L",
+              "requirement": "Finish color must be Munsell No. 7GY3.29/1.5",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R36",
+              "locator": "2.1.M",
+              "requirement": "Provide secondary bus supports using an insulating material to prevent spade from bending due to cable weight.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R37",
+              "locator": "2.1.N",
+              "requirement": "Provide oil level gauge with normal level at full loaded rated temperature rise indicated.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R38",
+              "locator": "2.1.O",
+              "requirement": "Provide bronze drain and sampling plug with FPT plugged discharge.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R39",
+              "locator": "2.1.P",
+              "requirement": "Provide three point vault style latches, chromium plated with 4-inch handle and provisions for padlocking.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R40",
+              "locator": "2.1.Q",
+              "requirement": "Provide Grounding Pads – Steel ground pad welded to tank wall in primary and secondary.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R41",
+              "locator": "2.2.A (Nameplates)",
+              "requirement": "Engraved, laminated-plastic or metal nameplate for each transformer, mounted with corrosion-resistant screws.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R42",
+              "locator": "2.3",
+              "requirement": "Seismic restraints as per CDCR‑SDD 20151207 26 12 16 – 5 dated 24 March 2022.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R43",
+              "locator": "2.3.A",
+              "requirement": "A. Design and fabricate transformers, and anchorage devices for them, to withstand static and seismic forces in any dire",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R44",
+              "locator": "2.4.A (Factory Tests)",
+              "requirement": "A. Factory Tests: Perform design and routine tests according to standards specified for components. Conduct transformer ",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R45",
+              "locator": "2.4.B (Factory Tests)",
+              "requirement": "B. Factory Tests: Perform the following factory-certified tests on each transformer:",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R46",
+              "locator": "2.4.B.1",
+              "requirement": "1. Resistance measurements of all windings on rated-voltage connection and on tap extreme connections.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R47",
+              "locator": "2.4.B.2",
+              "requirement": "2. Ratios on rated-voltage connection and on tap extreme connections.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R48",
+              "locator": "2.4.B.3",
+              "requirement": "3. Polarity and phase relation on rated-voltage connection.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R49",
+              "locator": "2.4.B.4",
+              "requirement": "4. No-load loss at rated voltage on rated-voltage connection.",
+              "verdict": "unclear",
+              "confidence": 0.0
+            },
+            {
+              "req_id": "R50",
+              "locator": "2.4.B.5",
+              "requirement": "Excitation current at rated voltage on rated-voltage connection.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R51",
+              "locator": "2.4.B.6",
+              "requirement": "Impedance and load loss at rated current on rated-voltage connection and on tap extreme connections.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R52",
+              "locator": "2.4.B.7",
+              "requirement": "Applied potential.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R53",
+              "locator": "2.4.B.8",
+              "requirement": "Induced potential.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R54",
+              "locator": "2.4.B.9 (Temperature Test)",
+              "requirement": "Temperature test at lowest and highest kilovolt-ampere Class OA/AA ratings when auxiliary cooling provides multiple ratings.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R55",
+              "locator": "2.4.B.9.a",
+              "requirement": "Temperature test not required if record of test on essentially duplicate unit is available.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            },
+            {
+              "req_id": "R56",
+              "locator": "2.4.B.10",
+              "requirement": "University Representative must be notified at least 14 days before factory tests and will witness all required tests.",
+              "verdict": "unclear",
+              "confidence": 0.3
+            }
+          ],
+          "unread_scanned_pages": [],
+          "provider_switches": [
+            "groq:openai/gpt-oss-120b->openai/gpt-oss-20b: groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` servic"
+          ],
+          "triage": {
+            "agent_decided": 6,
+            "supplier_action": 0,
+            "engineer_review": 50
+          }
+        }
+      }
+    },
+    "follow_ups": [
+      {
+        "to": "Bidder A",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Commercial term: price valid through 15 December 2026\n   Your proposal: bid-a p.1: \"Price valid through 15 December 2026\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 1
+      },
+      {
+        "to": "Bidder B",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S3 Factory reports\n   Your proposal: bid-b p.1: \"Factory routine test reports are excluded\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n2. S4 Installation and commissioning\n   Your proposal: bid-b p.1: \"Field installation, termination, and commissioning are by others\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n3. Commercial term: Budgetary price valid for 10 days\n   Your proposal: bid-b p.1: \"Budgetary price valid for 10 days\"\n   Request: Please extend the price validity to at least 60 days.\n\n4. Commercial term: Subject to unquantified metals surcharge\n   Your proposal: bid-b p.1: \"subject to unquantified metals surcharge\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 4
+      },
+      {
+        "to": "Bidder J",
+        "kind": "bid_clarification",
+        "subject": "Project Alpha - CSP Sacramento 225 kVA pad-mounted transformer procurement: clarification request",
+        "body": "Hello,\n\nThank you for your proposal for CSP Sacramento 225 kVA pad-mounted transformer procurement (Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary). Before we can compare bids on the same scope, please clarify the items below.\n\n1. Base price: No verified base price was offered.\n   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.\n\n2. S2 Freight\n   Your proposal: bid-j p.1: \"Freight is $3,500 as an alternate\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n3. S3 Factory reports\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n4. S4 Installation and commissioning\n   Request: Your bid is not clear on this item. Please confirm whether it is included in your base price.\n\n5. S5 Warranty\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 5
+      },
+      {
+        "to": "Supplier of cdcr-maddox-approved-submittal",
+        "kind": "submittal_review",
+        "subject": "Project Alpha TX-H1 - submittal review comments (25 items)",
+        "body": "Hello,\n\nWe have reviewed your submittal (cdcr-maddox-approved-submittal) against the project specification. Please respond to each item below.\n\n1. Transformer must be pad‑mounted with a stainless‑steel tank base and copper winding as described. (spec 2.1.A (Description))\n   Specification: cdcr-transformer-specification p.3, 2.1.A (Description) (scanned page): \"pad-mounted, 2-winding transformers. Stainless-steel tank base and cabinet. Copper Winding.\"\n   Your submittal: cdcr-maddox-approved-submittal p.2: \"33.00 5) 12GA THICK MILD STEEL CABINET 31.00 05\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n2. Dielectric coolant shall be the specified non‑toxic, biodegradable, edible‑seed‑oil based fluid certified to UL‑EOUV and UL‑EOVK standards. (spec 2.1.B)\n   Specification: cdcr-transformer-specification p.3, 2.1.B (scanned page): \"The dielectric coolant shall be listed less-flammable fluid meeting the requirements of California Electrical Code Section 450-23 and the requirements of the Na\"\n   Your submittal: cdcr-maddox-approved-submittal p.2: \"H3B 2) FILLED W/MINERAL OIL 5.00H3A 4.76 3) SECOND NP LOCATED INSIDE LV DOOR\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n3. Transformer must not exceed a 55 °C winding temperature rise at base kVA and must provide at least 112 % continuous capacity at 65 °C. (spec 2.1.C)\n   Specification: cdcr-transformer-specification p.4, 2.1.C (scanned page): \"The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65 deg C average winding temperature rise rating. The above winding temperature rise shall n\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n4. Basic impulse level shall be 30 kV. (spec 2.1.D (Basic Impulse Level))\n   Specification: cdcr-transformer-specification p.4, 2.1.D (Basic Impulse Level) (scanned page): \"Basic Impulse Level: 30kV\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Transformer must include full‑capacity high‑voltage traps and a tap‑changer labeled for de‑energized operation, configured with four 2.5 % taps. (spec 2.1.E)\n   Specification: cdcr-transformer-specification p.4, 2.1.E (scanned page): \"The transformer shall be furnished with full capacity high-voltage traps. The tap-changer shall be clearly labeled to reflect that the transformer must be de-en\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n6. High‑voltage switch must be rated 200 A with a 10 kA RMS make‑and‑latch rating and provide three two‑position load‑break switches. (spec 2.1.F (High-Voltage Switch))\n   Specification: cdcr-transformer-specification p.4, 2.1.F (High-Voltage Switch) (scanned page): \"High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for three, two position load break, load make switches; a switch for feeder\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. Primary fuse assembly shall be rated 150 kV and the current‑limiting fuses shall be rated 50 kA RMS at the specified system voltage. (spec 2.1.G (Primary Fuses))\n   Specification: cdcr-transformer-specification p.4, 2.1.G (Primary Fuses) (scanned page): \"Primary Fuses: 150-kV fuse assembly with fuses complying... Rating of current-limiting fuses shall be 50-kA RMS at specified system voltage.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n8. Provide a current‑limiting type in dry‑fuse holder wells that is mechanically interlocked with a liquid‑immersed switch in the transformer tank to prevent disconnect under load. (spec 2.1.G.1)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.1 (scanned page): \"Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed switch\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n9. Install internal liquid‑immersed cartridge fuses. (spec 2.1.G.2)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.2 (scanned page): \"Internal liquid-immersed cartridge fuses\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. Use Bay‑O‑Net liquid‑immersed fuses that are externally replaceable without opening the transformer tank. (spec 2.1.G.3)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.3 (scanned page): \"Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n11. Provide Bay‑O‑Net liquid‑immersed fuses in series with liquid‑immersed current‑limiting fuses, externally replaceable without opening the transformer tank. (spec 2.1.G.4)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.4 (scanned page): \"Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n12. Fit Bay‑O‑Net liquid‑immersed current‑limiting fuses that are externally replaceable without opening transformer tank. (spec 2.1.G.5)\n   Specification: cdcr-transformer-specification p.4, 2.1.G.5 (scanned page): \"Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer tank\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n13. Provide dead‑front high‑voltage terminations with universal‑type bushing wells complying with IEEE 386. (spec 2.1.H (High-Voltage Terminations and Equipment))\n   Specification: cdcr-transformer-specification p.4, 2.1.H (High-Voltage Terminations and Equipment) (scanned page): \"Dead front with universal-type bushing wells for dead-front bushing-well inserts, complying with IEEE 386\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n14. Supply one bushing‑well insert for each high‑voltage bushing well. (spec 2.1.H.1 (Bushing-Well Inserts))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.1 (Bushing-Well Inserts) (scanned page): \"One for each high-voltage bushing well\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n15. Surge arresters must be dead‑front, elbow‑type, metal‑oxide‑varistor units. (spec 2.1.H.2 (Surge Arresters))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.2 (Surge Arresters) (scanned page): \"Dead-front, elbow-type, metal-oxide-varistor units.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n16. Arrange portable insulated bushings for parking insulated, high‑voltage, load‑break cable terminators; one per primary feeder conductor terminating at the transformer. (spec 2.1.H.4 (Portable Insulated Bushings))\n   Specification: cdcr-transformer-specification p.4, 2.1.H.4 (Portable Insulated Bushings) (scanned page): \"Arranged for parking insulated, high-voltage, load-break cable terminators; one for each primary feeder conductor terminating at transformer.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n17. Pressure relief device must be self‑sealing and include an indicator (spec 2.1.I.5 (Pressure Relief Device))\n   Specification: cdcr-transformer-specification p.5, 2.1.I.5 (Pressure Relief Device) (scanned page): \"5. Pressure Relief Device: Self-sealing with an indicator.\"\n   Your submittal: cdcr-maddox-approved-submittal p.2: \"PRV (QUALITROL 201-020-01) W/ 0.25 NPT\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n18. Mounting provisions for low‑voltage current transformers must be provided (spec 2.1.I.6)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.6 (scanned page): \"6. Mounting provisions for low-voltage current transformers.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n19. Mounting provisions for low‑voltage potential transformers must be provided (spec 2.1.I.7)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.7 (scanned page): \"7. Mounting provisions for low-voltage potential transformers.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n20. Busway terminal connection must be located in the low‑voltage compartment (spec 2.1.I.8)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.8 (scanned page): \"8. Busway terminal connection at low-voltage compartment.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n21. Alarm contacts for gauges and thermometer must be provided (spec 2.1.I.9)\n   Specification: cdcr-transformer-specification p.5, 2.1.I.9 (scanned page): \"9. Alarm contacts for gages and thermometer listed above.\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n22. Compartment dimensions must follow the listed specifications (spec 2.1.J (Compartment dimensions shall be as follows))\n   Specification: cdcr-transformer-specification p.5, 2.1.J (Compartment dimensions shall be as follows) (scanned page): \"J. Compartment dimensions shall be as follows:\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n23. Compartment height may not exceed 66 inches or transformer height plus 2 inches (spec 2.1.J.1 (Height))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.1 (Height) (scanned page): \"1. Height: Maximum of 66 inches or the transformer height plus 2 inches (approximately).\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n24. Depth must be between 18 and 24 inches inclusive. (spec 2.1.J.2 (Depth))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.2 (Depth) (scanned page): \"Depth: 18 inches minimum, 24 inches maximum.\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n25. Primary compartment depth must be at least 42 inches. (spec 2.1.J.3.a (Primary Compartment))\n   Specification: cdcr-transformer-specification p.5, 2.1.J.3.a (Primary Compartment) (scanned page): \"Primary Compartment: 42 inches minimum.\"\n   Your submittal: cdcr-maddox-approved-submittal p.1: \"DIMENSIONS ARE IN INCHES\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 25
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-package",
+      "claim": "package review: 3 bids, 1 submittals checked",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Base total: $96,500.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Price valid through 15 December 2026",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them | B: no product submittal checked yet - request it before award | J: no product submittal checked yet - request it before award",
+      "data": {
+        "recommend": null,
+        "auto_award": false,
+        "options": [
+          {
+            "bid": "A",
+            "reason": "lowest leveled cost",
+            "adjusted": 96500.0,
+            "lead_max_weeks": 22.0
+          }
+        ],
+        "notes": [
+          "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them",
+          "B: no product submittal checked yet - request it before award",
+          "J: no product submittal checked yet - request it before award"
+        ],
+        "level_bids_reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A has open commercial risk: price valid through 15 December 2026"
+      }
+    },
+    {
+      "id": "F-same-product-A",
+      "claim": "A: the submittal is for the product bid (NP688905)",
+      "status": "complies",
+      "confidence": 0.9,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "REV ISSUE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "the model NP688905 from the bid appears in the submittal",
+      "data": {
+        "bid": "A",
+        "status": "match",
+        "token": "NP688905",
+        "citation": {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "REV ISSUE",
+          "match": "exact",
+          "ocr": false
+        }
+      }
+    },
+    {
+      "id": "level_bids/F-A-S1",
+      "claim": "A S1: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "one configured transformer",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S2",
+      "claim": "A S2: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "freight to Represa",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S2",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S3",
+      "claim": "A S3: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "factory routine test reports",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S3",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S4",
+      "claim": "A S4: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "field installation, termination, commissioning",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S4",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-A-S5",
+      "claim": "A S5: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "five-year transformer warranty",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "A",
+        "scope_id": "S5",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S1",
+      "claim": "B S1: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "The base total includes one configured transformer",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S2",
+      "claim": "B S2: included",
+      "status": "complies",
+      "confidence": 0.782,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "The base total includes ... freight to Represa",
+          "match": "segments",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S2",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-B-S3",
+      "claim": "B S3: excluded",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Factory routine test reports are excluded",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "excluded",
+      "data": {
+        "bid": "B",
+        "scope_id": "S3",
+        "scope_status": "excluded",
+        "adjustment": 2000.0
+      }
+    },
+    {
+      "id": "level_bids/F-B-S4",
+      "claim": "B S4: excluded",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Field installation, termination, and commissioning are by others",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "excluded",
+      "data": {
+        "bid": "B",
+        "scope_id": "S4",
+        "scope_status": "excluded",
+        "adjustment": 18000.0
+      }
+    },
+    {
+      "id": "level_bids/F-B-S5",
+      "claim": "B S5: included",
+      "status": "complies",
+      "confidence": 0.782,
+      "citations": [
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "The base total includes ... five-year transformer warranty",
+          "match": "segments",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "B",
+        "scope_id": "S5",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S1",
+      "claim": "J S1: included",
+      "status": "complies",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-j",
+          "page": 1,
+          "locator": "",
+          "quote": "Offered product: Maddox MIT-PAD-101, drawing NP688905.001, 225 kVA, 13,200 V primary, 208Y/120 V secondary",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "included",
+      "data": {
+        "bid": "J",
+        "scope_id": "S1",
+        "scope_status": "included",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S2",
+      "claim": "J S2: alternate",
+      "status": "deviates",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "bid-j",
+          "page": 1,
+          "locator": "",
+          "quote": "Freight is $3,500 as an alternate",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "alternate",
+      "data": {
+        "bid": "J",
+        "scope_id": "S2",
+        "scope_status": "alternate",
+        "adjustment": 3500.0
+      }
+    },
+    {
+      "id": "level_bids/F-J-S3",
+      "claim": "J S3: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "reported as not mentioned, but the bid mentions ['factory', 'reports'] | no verified source | no verified source",
+      "data": {
+        "bid": "J",
+        "scope_id": "S3",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S4",
+      "claim": "J S4: unclear",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [],
+      "needs_human": true,
+      "why": "reported as not mentioned, but the bid mentions ['installation', 'commissioning'] | no verified source | no verified source",
+      "data": {
+        "bid": "J",
+        "scope_id": "S4",
+        "scope_status": "unclear",
+        "adjustment": null
+      }
+    },
+    {
+      "id": "level_bids/F-J-S5",
+      "claim": "J S5: silent",
+      "status": "missing",
+      "confidence": 0.8,
+      "citations": [],
+      "needs_human": false,
+      "why": "silent",
+      "data": {
+        "bid": "J",
+        "scope_id": "S5",
+        "scope_status": "silent",
+        "adjustment": 3500.0
+      }
+    },
+    {
+      "id": "level_bids/F-J-base",
+      "claim": "J has no verified base price",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [],
+      "needs_human": true,
+      "why": "Ask the bidder for a complete base price; this bid cannot be ranked | no verified source | no verified source",
+      "data": {
+        "bid": "J"
+      }
+    },
+    {
+      "id": "level_bids/F-award",
+      "claim": "award recommendation",
+      "status": "unclear",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Base total: $96,500.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Price valid through 15 December 2026",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A has open commercial risk: price valid through 15 December 2026",
+      "data": {
+        "recommend": null,
+        "auto_award": false,
+        "ranked": [
+          "A",
+          "B"
+        ],
+        "options": [
+          {
+            "bid": "A",
+            "reason": "lowest leveled cost",
+            "adjusted": 96500.0,
+            "lead_max_weeks": 22.0
+          }
+        ],
+        "unpriced": [
+          "J"
+        ],
+        "clarify_before_award": [
+          "J"
+        ],
+        "blockers": [
+          "unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price",
+          "A has open commercial risk: price valid through 15 December 2026"
+        ],
+        "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A has open commercial risk: price valid through 15 December 2026"
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-market_(not_ordered)",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), market (not ordered): P50 arrival 2027-11-21, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.7,
+      "citations": [
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-015 (0-5 MVA)",
+          "quote": "Pad-mount distribution transformers (up to 5 MVA): 40 to 65 weeks.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-016 (three-phase data center class)",
+          "quote": "40-plus weeks for the three-phase padmount transformers",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "not ordered; assumes PO by 2026-12-13 (today + 2 wk); 2 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "market (not ordered)",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-10-03",
+          "P50": "2027-11-21",
+          "P90": "2028-02-18"
+        },
+        "lead_weeks": {
+          "P10": 42.0,
+          "P50": 49.0,
+          "P90": 61.75
+        },
+        "submittal_weeks": 0.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -29,
+        "latest_order_date_80pct": "2026-03-22",
+        "actions": [
+          "place the order by 2026-03-22 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-11-21 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "LT-015",
+            "range_weeks": [
+              40.0,
+              65.0
+            ],
+            "weight": 1.0,
+            "source": "Terrapin Construction Group (2026-06-10 (updated 2026-11))",
+            "dissent": false,
+            "notes": []
+          },
+          {
+            "id": "LT-016",
+            "range_weeks": [
+              40.0,
+              50.0
+            ],
+            "weight": 0.36,
+            "source": "Giga Energy (2026-08-13)",
+            "dissent": false,
+            "notes": [
+              "source does not give a size band"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_A",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to A: P50 arrival 2027-07-14, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.85,
+      "citations": [
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-015 (0-5 MVA)",
+          "quote": "Pad-mount distribution transformers (up to 5 MVA): 40 to 65 weeks.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-016 (three-phase data center class)",
+          "quote": "40-plus weeks for the three-phase padmount transformers",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-a",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 18 to 22 weeks after approved submittal",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "if awarded to A and ordered by 2026-12-13; submittal check found deviations: one resubmittal cycle added; 3 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to A",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-06-25",
+          "P50": "2027-07-14",
+          "P90": "2028-03-17"
+        },
+        "lead_weeks": {
+          "P10": 18.75,
+          "P50": 21.5,
+          "P90": 56.75
+        },
+        "submittal_weeks": 9.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -11,
+        "latest_order_date_80pct": "2026-03-22",
+        "actions": [
+          "place the order by 2026-03-22 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-07-14 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "LT-015",
+            "range_weeks": [
+              40.0,
+              65.0
+            ],
+            "weight": 1.0,
+            "source": "Terrapin Construction Group (2026-06-10 (updated 2026-11))",
+            "dissent": false,
+            "notes": []
+          },
+          {
+            "id": "LT-016",
+            "range_weeks": [
+              40.0,
+              50.0
+            ],
+            "weight": 0.36,
+            "source": "Giga Energy (2026-08-13)",
+            "dissent": false,
+            "notes": [
+              "source does not give a size band"
+            ]
+          },
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              18.0,
+              22.0
+            ],
+            "weight": 2.0,
+            "source": "A bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_B",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to B: P50 arrival 2027-07-19, need 2027-05-03, P(late) 100%",
+      "status": "deviates",
+      "confidence": 0.85,
+      "citations": [
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-015 (0-5 MVA)",
+          "quote": "Pad-mount distribution transformers (up to 5 MVA): 40 to 65 weeks.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-016 (three-phase data center class)",
+          "quote": "40-plus weeks for the three-phase padmount transformers",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-b",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 26 to 32 weeks after order",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "if awarded to B and ordered by 2026-12-13; 3 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to B",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-06-21",
+          "P50": "2027-07-19",
+          "P90": "2028-01-14"
+        },
+        "lead_weeks": {
+          "P10": 27.25,
+          "P50": 31.25,
+          "P90": 56.75
+        },
+        "submittal_weeks": 0.0,
+        "p_late": 1.0,
+        "risk": "high",
+        "float_weeks_at_P50": -11,
+        "latest_order_date_80pct": "2026-05-24",
+        "actions": [
+          "place the order by 2026-05-24 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-07-19 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "LT-015",
+            "range_weeks": [
+              40.0,
+              65.0
+            ],
+            "weight": 1.0,
+            "source": "Terrapin Construction Group (2026-06-10 (updated 2026-11))",
+            "dissent": false,
+            "notes": []
+          },
+          {
+            "id": "LT-016",
+            "range_weeks": [
+              40.0,
+              50.0
+            ],
+            "weight": 0.36,
+            "source": "Giga Energy (2026-08-13)",
+            "dissent": false,
+            "notes": [
+              "source does not give a size band"
+            ]
+          },
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              26.0,
+              32.0
+            ],
+            "weight": 2.0,
+            "source": "B bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery/F-TX-H-award_to_J",
+      "claim": "TX-H (1 x Pad-mounted liquid-filled transformer), award to J: P50 arrival 2027-04-14, need 2027-05-03, P(late) 40%",
+      "status": "unclear",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-015 (0-5 MVA)",
+          "quote": "Pad-mount distribution transformers (up to 5 MVA): 40 to 65 weeks.",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "leadtime-evidence",
+          "page": 1,
+          "locator": "LT-016 (three-phase data center class)",
+          "quote": "40-plus weeks for the three-phase padmount transformers",
+          "match": "exact",
+          "ocr": false
+        },
+        {
+          "doc_id": "bid-j",
+          "page": 1,
+          "locator": "",
+          "quote": "Delivery: 14 to 18 weeks after order, subject to production-slot confirmation",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "if awarded to J and ordered by 2026-12-13; 3 evidence sources",
+      "data": {
+        "tag_group": "TX-H",
+        "tags": [
+          "TX-H1"
+        ],
+        "scenario": "award to J",
+        "need_on_site": "2027-05-03",
+        "arrival": {
+          "P10": "2027-03-26",
+          "P50": "2027-04-14",
+          "P90": "2028-01-14"
+        },
+        "lead_weeks": {
+          "P10": 14.75,
+          "P50": 17.5,
+          "P90": 56.75
+        },
+        "submittal_weeks": 0.0,
+        "p_late": 0.4,
+        "risk": "medium",
+        "float_weeks_at_P50": 2,
+        "latest_order_date_80pct": "2026-05-24",
+        "actions": [
+          "place the order by 2026-05-24 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+          "ask the vendor for a confirmed production slot and a dated shipping commitment",
+          "plan for arrival around 2027-04-14 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+        ],
+        "evidence": [
+          {
+            "id": "LT-015",
+            "range_weeks": [
+              40.0,
+              65.0
+            ],
+            "weight": 1.0,
+            "source": "Terrapin Construction Group (2026-06-10 (updated 2026-11))",
+            "dissent": false,
+            "notes": []
+          },
+          {
+            "id": "LT-016",
+            "range_weeks": [
+              40.0,
+              50.0
+            ],
+            "weight": 0.36,
+            "source": "Giga Energy (2026-08-13)",
+            "dissent": false,
+            "notes": [
+              "source does not give a size band"
+            ]
+          },
+          {
+            "id": "VENDOR",
+            "range_weeks": [
+              14.0,
+              18.0
+            ],
+            "weight": 2.0,
+            "source": "J bid lead time",
+            "dissent": false,
+            "notes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "submittal:A/F-R01",
+      "claim": "Transformer must be pad‑mounted with a stainless‑steel tank base and copper winding as described.",
+      "status": "deviates",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "2.1.A (Description)",
+          "quote": "pad-mounted, 2-winding transformers. Stainless-steel tank base and cabinet. Copper Winding.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "33.00 5) 12GA THICK MILD STEEL CABINET 31.00 05",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "selected project configuration states mild steel, which conflicts with the specified material or fluid",
+      "data": {
+        "req_id": "R01",
+        "locator": "2.1.A (Description)",
+        "conditions": [
+          {
+            "cid": "R01a",
+            "attribute": "construction",
+            "condition": "all of: pad-mounted, stainless-steel, copper",
+            "verdict": "deviates",
+            "why": "selected project configuration states mild steel, which conflicts with the specified material or fluid",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R02",
+      "claim": "Dielectric coolant shall be the specified non‑toxic, biodegradable, edible‑seed‑oil based fluid certified to UL‑EOUV and UL‑EOVK standards.",
+      "status": "deviates",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 3,
+          "locator": "2.1.B",
+          "quote": "The dielectric coolant shall be listed less-flammable fluid meeting the requirements of California Electrical Code Section 450-23 and the requirements of the National Electrical Safety Code (IEEE Std C2-2002 standard).",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "H3B 2) FILLED W/MINERAL OIL 5.00H3A 4.76 3) SECOND NP LOCATED INSIDE LV DOOR",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "selected project configuration states mineral oil, which conflicts with the specified material or fluid",
+      "data": {
+        "req_id": "R02",
+        "locator": "2.1.B",
+        "conditions": [
+          {
+            "cid": "R02a",
+            "attribute": "dielectric_coolant",
+            "condition": "all of: non-toxic, biodegradable, edible, UL-EOUV, UL-EOVK, Envirotempt FR3",
+            "verdict": "deviates",
+            "why": "selected project configuration states mineral oil, which conflicts with the specified material or fluid",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R03",
+      "claim": "Transformer must not exceed a 55 °C winding temperature rise at base kVA and must provide at least 112 % continuous capacity at 65 °C.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.C",
+          "quote": "The transformer, filled with Envirotempt FR3 fluid, shall have a 55/65 deg C average winding temperature rise rating. The above winding temperature rise shall not exceed 55 deg C when loaded at base kVA rating. The transformer shall provide an additional 12% continuous operating capacity at the 65 deg C.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions filled, base, temperature on page(s) [1, 2]",
+      "data": {
+        "req_id": "R03",
+        "locator": "2.1.C",
+        "conditions": [
+          {
+            "cid": "R03a",
+            "attribute": "winding_temp_rise_at_base",
+            "condition": "<= 55 °C",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions filled, base, temperature on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "°C",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R03b",
+            "attribute": "continuous_operating_capacity_percent",
+            "condition": ">= 112",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions filled, base, temperature on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R04",
+      "claim": "Basic impulse level shall be 30 kV.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.D (Basic Impulse Level)",
+          "quote": "Basic Impulse Level: 30kV",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions level on page(s) [2]",
+      "data": {
+        "req_id": "R04",
+        "locator": "2.1.D (Basic Impulse Level)",
+        "conditions": [
+          {
+            "cid": "R04a",
+            "attribute": "basic_impulse_level",
+            "condition": "== 30 kV",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions level on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "kV",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R05",
+      "claim": "Transformer must include full‑capacity high‑voltage traps and a tap‑changer labeled for de‑energized operation, configured with four 2.5 % taps.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.E",
+          "quote": "The transformer shall be furnished with full capacity high-voltage traps. The tap-changer shall be clearly labeled to reflect that the transformer must be de-energized before operating the tap-changer... Four- 2.5% each (2 taps above and 2 taps below operating voltage).",
+          "match": "segments",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions high, changer on page(s) [2]; no value found, but the submittal mentions tap, high, changer on page(s) [2]",
+      "data": {
+        "req_id": "R05",
+        "locator": "2.1.E",
+        "conditions": [
+          {
+            "cid": "R05a",
+            "attribute": "high_voltage_traps",
+            "condition": "all of: high-voltage traps",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions high, changer on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R05b",
+            "attribute": "tap_changer_labeling",
+            "condition": "all of: de‑energized",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions tap, high, changer on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R05c",
+            "attribute": "tap_configuration",
+            "condition": "all of: 2.5%",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions tap, high, changer on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R06",
+      "claim": "High‑voltage switch must be rated 200 A with a 10 kA RMS make‑and‑latch rating and provide three two‑position load‑break switches.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.F (High-Voltage Switch)",
+          "quote": "High-Voltage Switch: 200A, make-and-latch rating of 10-kA RMS, symmetrical, arranged for three, two position load break, load make switches; a switch for feeder A side, a switch for feeder B side and a switch for transformer winding.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions three, switch, high on page(s) [1, 2]",
+      "data": {
+        "req_id": "R06",
+        "locator": "2.1.F (High-Voltage Switch)",
+        "conditions": [
+          {
+            "cid": "R06a",
+            "attribute": "high_voltage_switch_current",
+            "condition": "== 200 A",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions three, switch, high on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "A",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R06b",
+            "attribute": "make_and_latch_rating",
+            "condition": "== 10 kA RMS",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions three, switch, high on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "kA RMS",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R06c",
+            "attribute": "load_break_switch_count",
+            "condition": "== 3",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions three, switch, high on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R07",
+      "claim": "Primary fuse assembly shall be rated 150 kV and the current‑limiting fuses shall be rated 50 kA RMS at the specified system voltage.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G (Primary Fuses)",
+          "quote": "Primary Fuses: 150-kV fuse assembly with fuses complying... Rating of current-limiting fuses shall be 50-kA RMS at specified system voltage.",
+          "match": "segments",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions bayonet, isolation on page(s) [2]",
+      "data": {
+        "req_id": "R07",
+        "locator": "2.1.G (Primary Fuses)",
+        "conditions": [
+          {
+            "cid": "R07a",
+            "attribute": "primary_fuse_voltage",
+            "condition": "== 150 kV",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions bayonet, isolation on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "kV",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          },
+          {
+            "cid": "R07b",
+            "attribute": "current_limiting_fuse_rating",
+            "condition": "== 50 kA RMS",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions bayonet, isolation on page(s) [2]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R08",
+      "claim": "Provide a current‑limiting type in dry‑fuse holder wells that is mechanically interlocked with a liquid‑immersed switch in the transformer tank to prevent disconnect under load.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.1",
+          "quote": "Current-limiting type in dry-fuse holder wells, mechanically interlocked with liquid- immersed switch",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions liquid, switch, bayonet on page(s) [1, 2]",
+      "data": {
+        "req_id": "R08",
+        "locator": "2.1.G.1",
+        "conditions": [
+          {
+            "cid": "R08a",
+            "attribute": "fuse_configuration",
+            "condition": "all of: current-limiting, dry-fuse holder, mechanically interlocked, liquid-immersed switch",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions liquid, switch, bayonet on page(s) [1, 2]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R09",
+      "claim": "Install internal liquid‑immersed cartridge fuses.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.2",
+          "quote": "Internal liquid-immersed cartridge fuses",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions liquid, bayonet, isolation on page(s) [1, 2]",
+      "data": {
+        "req_id": "R09",
+        "locator": "2.1.G.2",
+        "conditions": [
+          {
+            "cid": "R09a",
+            "attribute": "fuse_type",
+            "condition": "all of: liquid-immersed, cartridge",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions liquid, bayonet, isolation on page(s) [1, 2]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R10",
+      "claim": "Use Bay‑O‑Net liquid‑immersed fuses that are externally replaceable without opening the transformer tank.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.3",
+          "quote": "Bay-O-Net liquid-immersed fuses that are externally replaceable without opening transformer tank",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions liquid, bayonet, opening on page(s) [1, 2]",
+      "data": {
+        "req_id": "R10",
+        "locator": "2.1.G.3",
+        "conditions": [
+          {
+            "cid": "R10a",
+            "attribute": "fuse_type",
+            "condition": "all of: bay-o-net, liquid-immersed, externally replaceable",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions liquid, bayonet, opening on page(s) [1, 2]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R11",
+      "claim": "Provide Bay‑O‑Net liquid‑immersed fuses in series with liquid‑immersed current‑limiting fuses, externally replaceable without opening the transformer tank.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.4",
+          "quote": "Bay-O-Net liquid immersed fuses in series with liquid-immersed current-limiting fuses",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions liquid, bayonet, isolation on page(s) [1, 2]",
+      "data": {
+        "req_id": "R11",
+        "locator": "2.1.G.4",
+        "conditions": [
+          {
+            "cid": "R11a",
+            "attribute": "fuse_series",
+            "condition": "all of: bay-o-net, liquid-immersed, current-limiting",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions liquid, bayonet, isolation on page(s) [1, 2]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R12",
+      "claim": "Fit Bay‑O‑Net liquid‑immersed current‑limiting fuses that are externally replaceable without opening transformer tank.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.G.5",
+          "quote": "Bay-O-Net liquid-immersed current-limiting fuses that are externally replaceable without opening transformer tank",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions liquid, bayonet, opening on page(s) [1, 2]",
+      "data": {
+        "req_id": "R12",
+        "locator": "2.1.G.5",
+        "conditions": [
+          {
+            "cid": "R12a",
+            "attribute": "fuse_type",
+            "condition": "all of: bay-o-net, liquid-immersed, current-limiting, externally replaceable",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions liquid, bayonet, opening on page(s) [1, 2]",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R13",
+      "claim": "Provide dead‑front high‑voltage terminations with universal‑type bushing wells complying with IEEE 386.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H (High-Voltage Terminations and Equipment)",
+          "quote": "Dead front with universal-type bushing wells for dead-front bushing-well inserts, complying with IEEE 386",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions front, well, bushing on page(s) [2]",
+      "data": {
+        "req_id": "R13",
+        "locator": "2.1.H (High-Voltage Terminations and Equipment)",
+        "conditions": [
+          {
+            "cid": "R13a",
+            "attribute": "termination_type",
+            "condition": "all of: dead-front, universal-type, bushing wells, IEEE 386",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions front, well, bushing on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R14",
+      "claim": "Supply one bushing‑well insert for each high‑voltage bushing well.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.1 (Bushing-Well Inserts)",
+          "quote": "One for each high-voltage bushing well",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions high, well, insert on page(s) [2]",
+      "data": {
+        "req_id": "R14",
+        "locator": "2.1.H.1 (Bushing-Well Inserts)",
+        "conditions": [
+          {
+            "cid": "R14a",
+            "attribute": "bushing_well_insert_quantity",
+            "condition": "== 1",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions high, well, insert on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R15",
+      "claim": "Surge arresters must be dead‑front, elbow‑type, metal‑oxide‑varistor units.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.2 (Surge Arresters)",
+          "quote": "Dead-front, elbow-type, metal-oxide-varistor units.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions front on page(s) [2]",
+      "data": {
+        "req_id": "R15",
+        "locator": "2.1.H.2 (Surge Arresters)",
+        "conditions": [
+          {
+            "cid": "R15a",
+            "attribute": "surge_arrester_type",
+            "condition": "all of: dead‑front, elbow‑type, metal‑oxide‑varistor",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions front on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R16",
+      "claim": "Provide one parking stand for each high‑voltage bushing well.",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.3 (Parking Stands)",
+          "quote": "One for each high-voltage bushing well.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "PARKING STAND W/STANDOFF",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered parking stand PARKING STAND W/STANDOFF meets all of: parking, stand",
+      "data": {
+        "req_id": "R16",
+        "locator": "2.1.H.3 (Parking Stands)",
+        "conditions": [
+          {
+            "cid": "R16a",
+            "attribute": "parking_stand_provision",
+            "condition": "all of: parking, stand",
+            "verdict": "complies",
+            "why": "offered parking stand PARKING STAND W/STANDOFF meets all of: parking, stand",
+            "offered": {
+              "values": [
+                "parking stand"
+              ],
+              "unit": "",
+              "selected": true,
+              "quote": "PARKING STAND W/STANDOFF",
+              "page": 2,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "submittal:A/F-R17",
+      "claim": "Arrange portable insulated bushings for parking insulated, high‑voltage, load‑break cable terminators; one per primary feeder conductor terminating at the transformer.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.H.4 (Portable Insulated Bushings)",
+          "quote": "Arranged for parking insulated, high-voltage, load-break cable terminators; one for each primary feeder conductor terminating at transformer.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions high, parking, provision on page(s) [2]",
+      "data": {
+        "req_id": "R17",
+        "locator": "2.1.H.4 (Portable Insulated Bushings)",
+        "conditions": [
+          {
+            "cid": "R17a",
+            "attribute": "portable_insulated_bushing_provision",
+            "condition": "all of: portable, insulated, bushing",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions high, parking, provision on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R18",
+      "claim": "Drain valve shall be 1 inch with a sampling device.",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 4,
+          "locator": "2.1.I.1 (Drain Valve)",
+          "quote": "1 inch with sampling device.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "1\" NPT DRAIN VALVE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered 1 in meets == 1 in",
+      "data": {
+        "req_id": "R18",
+        "locator": "2.1.I.1 (Drain Valve)",
+        "conditions": [
+          {
+            "cid": "R18a",
+            "attribute": "drain_valve_diameter",
+            "condition": "== 1 in",
+            "verdict": "complies",
+            "why": "offered 1 in meets == 1 in",
+            "offered": {
+              "values": [
+                "1"
+              ],
+              "unit": "in",
+              "selected": true,
+              "quote": "1\" NPT DRAIN VALVE",
+              "page": 2,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "submittal:A/F-R19",
+      "claim": "Include a dial‑type thermometer.",
+      "status": "complies",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.2",
+          "quote": "Dial-type thermometer.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "TEMPERATURE GAUGE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "model judgement on verified quote: 'TEMPERATURE GAUGE'",
+      "data": {
+        "req_id": "R19",
+        "locator": "2.1.I.2",
+        "conditions": [
+          {
+            "cid": "R19a",
+            "attribute": "thermometer_type",
+            "condition": "all of: dial‑type, thermometer",
+            "verdict": "complies",
+            "why": "model judgement on verified quote: 'TEMPERATURE GAUGE'",
+            "offered": {
+              "values": [
+                "dial‑type"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "TEMPERATURE GAUGE",
+              "page": 2,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R20",
+      "claim": "Provide a liquid‑level gauge.",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.3",
+          "quote": "Liquid-level gage.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "LIQUID LEVEL GAUGE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered liquid‑level LIQUID LEVEL GAUGE meets all of: liquid‑level, gauge",
+      "data": {
+        "req_id": "R20",
+        "locator": "2.1.I.3",
+        "conditions": [
+          {
+            "cid": "R20a",
+            "attribute": "gauge_type",
+            "condition": "all of: liquid‑level, gauge",
+            "verdict": "complies",
+            "why": "offered liquid‑level LIQUID LEVEL GAUGE meets all of: liquid‑level, gauge",
+            "offered": {
+              "values": [
+                "liquid‑level"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "LIQUID LEVEL GAUGE",
+              "page": 2,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "submittal:A/F-R21",
+      "claim": "Provide a pressure‑vacuum gauge.",
+      "status": "complies",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.4",
+          "quote": "Pressure-vacuum gage.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "PRESSURE/VACUUM GAUGE",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": false,
+      "why": "offered pressure‑vacuum PRESSURE/VACUUM GAUGE meets all of: pressure‑vacuum, gauge",
+      "data": {
+        "req_id": "R21",
+        "locator": "2.1.I.4",
+        "conditions": [
+          {
+            "cid": "R21a",
+            "attribute": "gauge_type",
+            "condition": "all of: pressure‑vacuum, gauge",
+            "verdict": "complies",
+            "why": "offered pressure‑vacuum PRESSURE/VACUUM GAUGE meets all of: pressure‑vacuum, gauge",
+            "offered": {
+              "values": [
+                "pressure‑vacuum"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "PRESSURE/VACUUM GAUGE",
+              "page": 2,
+              "meets": "yes"
+            }
+          }
+        ],
+        "next_action": "No action needed for this requirement"
+      }
+    },
+    {
+      "id": "submittal:A/F-R22",
+      "claim": "Pressure relief device must be self‑sealing and include an indicator",
+      "status": "unclear",
+      "confidence": 0.65,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.5 (Pressure Relief Device)",
+          "quote": "5. Pressure Relief Device: Self-sealing with an indicator.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 2,
+          "locator": "",
+          "quote": "PRV (QUALITROL 201-020-01) W/ 0.25 NPT",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "offered PRV PRV (QUALITROL 201-020-01) W/ 0.25 NPT does not meet all of: self‑sealing, indicator; submittal identifies a component/part number without confirming all required attributes; engineer or supplier must confirm",
+      "data": {
+        "req_id": "R22",
+        "locator": "2.1.I.5 (Pressure Relief Device)",
+        "conditions": [
+          {
+            "cid": "R22a",
+            "attribute": "pressure_relief_device_type",
+            "condition": "all of: self‑sealing, indicator",
+            "verdict": "unclear",
+            "why": "offered PRV PRV (QUALITROL 201-020-01) W/ 0.25 NPT does not meet all of: self‑sealing, indicator; submittal identifies a component/part number without confirming all required attributes; engineer or supplier must confirm",
+            "offered": {
+              "values": [
+                "PRV"
+              ],
+              "unit": "",
+              "selected": null,
+              "quote": "PRV (QUALITROL 201-020-01) W/ 0.25 NPT",
+              "page": 2,
+              "meets": "no"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R23",
+      "claim": "Mounting provisions for low‑voltage current transformers must be provided",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.6",
+          "quote": "6. Mounting provisions for low-voltage current transformers.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions transformer, mounting, provisions on page(s) [1, 2]",
+      "data": {
+        "req_id": "R23",
+        "locator": "2.1.I.6",
+        "conditions": [
+          {
+            "cid": "R23a",
+            "attribute": "mounting_provisions_current_transformer",
+            "condition": "all of: low‑voltage, current, transformer",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions transformer, mounting, provisions on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R24",
+      "claim": "Mounting provisions for low‑voltage potential transformers must be provided",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.7",
+          "quote": "7. Mounting provisions for low-voltage potential transformers.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions transformer, mounting, provisions on page(s) [1, 2]",
+      "data": {
+        "req_id": "R24",
+        "locator": "2.1.I.7",
+        "conditions": [
+          {
+            "cid": "R24a",
+            "attribute": "mounting_provisions_potential_transformer",
+            "condition": "all of: low‑voltage, potential, transformer",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions transformer, mounting, provisions on page(s) [1, 2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": null,
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R25",
+      "claim": "Busway terminal connection must be located in the low‑voltage compartment",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.8",
+          "quote": "8. Busway terminal connection at low-voltage compartment.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not shown in this drawing/submittal; engineer or supplier must confirm or provide supporting design/test evidence",
+      "data": {
+        "req_id": "R25",
+        "locator": "2.1.I.8",
+        "conditions": [
+          {
+            "cid": "R25a",
+            "attribute": "busway_terminal_location",
+            "condition": "all of: low‑voltage, compartment",
+            "verdict": "unclear",
+            "why": "not shown in this drawing/submittal; engineer or supplier must confirm or provide supporting design/test evidence",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R26",
+      "claim": "Alarm contacts for gauges and thermometer must be provided",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.I.9",
+          "quote": "9. Alarm contacts for gages and thermometer listed above.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "no value found, but the submittal mentions gauge, temperature on page(s) [2]",
+      "data": {
+        "req_id": "R26",
+        "locator": "2.1.I.9",
+        "conditions": [
+          {
+            "cid": "R26a",
+            "attribute": "alarm_contacts",
+            "condition": "all of: gage, thermometer",
+            "verdict": "unclear",
+            "why": "no value found, but the submittal mentions gauge, temperature on page(s) [2]",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R27",
+      "claim": "Compartment dimensions must follow the listed specifications",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J (Compartment dimensions shall be as follows)",
+          "quote": "J. Compartment dimensions shall be as follows:",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the model found no statement of this, but the words appear: dimensions on p.1 ('DIMENSIONS ARE IN INCHES'); matching words alone do not show the requirement is met, a person must read the line",
+      "data": {
+        "req_id": "R27",
+        "locator": "2.1.J (Compartment dimensions shall be as follows)",
+        "conditions": [
+          {
+            "cid": "R27a",
+            "attribute": "compartment_dimensions_specified",
+            "condition": "all of: dimensions",
+            "verdict": "unclear",
+            "why": "the model found no statement of this, but the words appear: dimensions on p.1 ('DIMENSIONS ARE IN INCHES'); matching words alone do not show the requirement is met, a person must read the line",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R28",
+      "claim": "Compartment height may not exceed 66 inches or transformer height plus 2 inches",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.1 (Height)",
+          "quote": "1. Height: Maximum of 66 inches or the transformer height plus 2 inches (approximately).",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+      "data": {
+        "req_id": "R28",
+        "locator": "2.1.J.1 (Height)",
+        "conditions": [
+          {
+            "cid": "R28a",
+            "attribute": "compartment_height_max",
+            "condition": "<= 66 in",
+            "verdict": "unclear",
+            "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R29",
+      "claim": "Depth must be between 18 and 24 inches inclusive.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.2 (Depth)",
+          "quote": "Depth: 18 inches minimum, 24 inches maximum.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+      "data": {
+        "req_id": "R29",
+        "locator": "2.1.J.2 (Depth)",
+        "conditions": [
+          {
+            "cid": "R29a",
+            "attribute": "depth",
+            "condition": "18–24 in",
+            "verdict": "unclear",
+            "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R30",
+      "claim": "Primary compartment depth must be at least 42 inches.",
+      "status": "unclear",
+      "confidence": 0.5,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.3.a (Primary Compartment)",
+          "quote": "Primary Compartment: 42 inches minimum.",
+          "match": "exact",
+          "ocr": true
+        },
+        {
+          "doc_id": "cdcr-maddox-approved-submittal",
+          "page": 1,
+          "locator": "",
+          "quote": "DIMENSIONS ARE IN INCHES",
+          "match": "exact",
+          "ocr": false
+        }
+      ],
+      "needs_human": true,
+      "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+      "data": {
+        "req_id": "R30",
+        "locator": "2.1.J.3.a (Primary Compartment)",
+        "conditions": [
+          {
+            "cid": "R30a",
+            "attribute": "primary_compartment_depth",
+            "condition": ">= 42 in",
+            "verdict": "unclear",
+            "why": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension",
+            "offered": {
+              "values": [],
+              "unit": "",
+              "selected": null,
+              "quote": "",
+              "page": "",
+              "meets": "unknown"
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R31",
+      "claim": "Secondary compartment depth must be at least 24 inches.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.J.3.b (Secondary Compartment)",
+          "quote": "Secondary Compartment: 24 inches minimum.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R31",
+        "locator": "2.1.J.3.b (Secondary Compartment)",
+        "conditions": [
+          {
+            "cid": "R31a",
+            "attribute": "secondary_compartment_depth",
+            "condition": ">= 24 in",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R32",
+      "claim": "1. ABB",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K.1",
+          "quote": "1. ABB",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R32",
+        "locator": "2.1.K.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R33",
+      "claim": "2. General Electric",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K.2",
+          "quote": "2. General Electric",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R33",
+        "locator": "2.1.K.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R34",
+      "claim": "3. Or equal.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.K.3",
+          "quote": "3. Or equal.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R34",
+        "locator": "2.1.K.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R35",
+      "claim": "Finish color must be Munsell No. 7GY3.29/1.5",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.L",
+          "quote": "Finish color to be Munsell No. 7GY3.29/1.5.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R35",
+        "locator": "2.1.L",
+        "conditions": [
+          {
+            "cid": "R35a",
+            "attribute": "finish_color",
+            "condition": "all of: Munsell, 7GY3.29/1.5",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R36",
+      "claim": "Provide secondary bus supports using an insulating material to prevent spade from bending due to cable weight.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.M",
+          "quote": "Provide secondary bus supports using an insulating material to prevent spade from bending due to cable weight",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R36",
+        "locator": "2.1.M",
+        "conditions": [
+          {
+            "cid": "R36a",
+            "attribute": "support_material",
+            "condition": "all of: insulating",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R37",
+      "claim": "Provide oil level gauge with normal level at full loaded rated temperature rise indicated.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.N",
+          "quote": "Provide oil level gauge with normal level at full loaded rated temperature rise indicated",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R37",
+        "locator": "2.1.N",
+        "conditions": [
+          {
+            "cid": "R37a",
+            "attribute": "gauge_type",
+            "condition": "all of: oil, level",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R37b",
+            "attribute": "temperature_rating",
+            "condition": "all of: full loaded",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R38",
+      "claim": "Provide bronze drain and sampling plug with FPT plugged discharge.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.O",
+          "quote": "Provide bronze drain and sampling plug with FPT plugged discharge",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R38",
+        "locator": "2.1.O",
+        "conditions": [
+          {
+            "cid": "R38a",
+            "attribute": "drain_material",
+            "condition": "all of: bronze",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R38b",
+            "attribute": "plug_type",
+            "condition": "all of: FPT",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R39",
+      "claim": "Provide three point vault style latches, chromium plated with 4-inch handle and provisions for padlocking.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.P",
+          "quote": "Provide three point vault style latches, chromium plated with 4-inch handle and provisions for padlocking",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R39",
+        "locator": "2.1.P",
+        "conditions": [
+          {
+            "cid": "R39a",
+            "attribute": "latch_style",
+            "condition": "all of: three point, vault",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R39b",
+            "attribute": "finish",
+            "condition": "all of: chromium plated",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R39c",
+            "attribute": "handle_length",
+            "condition": "== 4 inch",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R40",
+      "claim": "Provide Grounding Pads – Steel ground pad welded to tank wall in primary and secondary.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.1.Q",
+          "quote": "Provide Grounding Pads – Steel ground pad welded to tank wall in primary and secondary",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R40",
+        "locator": "2.1.Q",
+        "conditions": [
+          {
+            "cid": "R40a",
+            "attribute": "pad_material",
+            "condition": "all of: steel",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R40b",
+            "attribute": "installation",
+            "condition": "all of: welded",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R41",
+      "claim": "Engraved, laminated-plastic or metal nameplate for each transformer, mounted with corrosion-resistant screws.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.2.A (Nameplates)",
+          "quote": "Engraved, laminated-plastic or metal nameplate for each transformer, mounted with corrosion-resistant screws",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R41",
+        "locator": "2.2.A (Nameplates)",
+        "conditions": [
+          {
+            "cid": "R41a",
+            "attribute": "nameplate_type",
+            "condition": "one of: engraved, laminated-plastic, metal",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R41b",
+            "attribute": "mounting_screw",
+            "condition": "all of: corrosion-resistant",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R42",
+      "claim": "Seismic restraints as per CDCR‑SDD 20151207 26 12 16 – 5 dated 24 March 2022.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 5,
+          "locator": "2.3",
+          "quote": "SEISMIC RESTRAINTS CDCR-SDD 20151207 26 12 16 - 5 MARCH 24, 2022",
+          "match": "table",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+      "data": {
+        "req_id": "R42",
+        "locator": "2.3",
+        "conditions": [
+          {
+            "cid": "R42a",
+            "attribute": "standard",
+            "condition": "all of: CDCR‑SDD",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          },
+          {
+            "cid": "R42b",
+            "attribute": "date",
+            "condition": "all of: 24 March 2022",
+            "verdict": "unclear",
+            "why": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)",
+            "offered": {
+              "values": null,
+              "unit": null,
+              "selected": null,
+              "quote": null,
+              "page": null,
+              "meets": null
+            }
+          }
+        ],
+        "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+      }
+    },
+    {
+      "id": "submittal:A/F-R43",
+      "claim": "A. Design and fabricate transformers, and anchorage devices for them, to withstand static and seismic forces in any dire",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.3.A",
+          "quote": "A. Design and fabricate transformers, and anchorage devices for them, to withstand",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R43",
+        "locator": "2.3.A",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R44",
+      "claim": "A. Factory Tests: Perform design and routine tests according to standards specified for components. Conduct transformer ",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.A (Factory Tests)",
+          "quote": "A. Factory Tests: Perform design and routine tests according to standards specified",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R44",
+        "locator": "2.4.A (Factory Tests)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R45",
+      "claim": "B. Factory Tests: Perform the following factory-certified tests on each transformer:",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B (Factory Tests)",
+          "quote": "B. Factory Tests: Perform the following factory-certified tests on each transformer:",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R45",
+        "locator": "2.4.B (Factory Tests)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R46",
+      "claim": "1. Resistance measurements of all windings on rated-voltage connection and on tap extreme connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.1",
+          "quote": "1. Resistance measurements of all windings on rated-voltage connection and on tap",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R46",
+        "locator": "2.4.B.1",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R47",
+      "claim": "2. Ratios on rated-voltage connection and on tap extreme connections.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.2",
+          "quote": "2. Ratios on rated-voltage connection and on tap extreme connections.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R47",
+        "locator": "2.4.B.2",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R48",
+      "claim": "3. Polarity and phase relation on rated-voltage connection.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.3",
+          "quote": "3. Polarity and phase relation on rated-voltage connection.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R48",
+        "locator": "2.4.B.3",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R49",
+      "claim": "4. No-load loss at rated voltage on rated-voltage connection.",
+      "status": "unclear",
+      "confidence": 0.0,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.4",
+          "quote": "4. No-load loss at rated voltage on rated-voltage connection.",
+          "match": "clause",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it",
+      "data": {
+        "req_id": "R49",
+        "locator": "2.4.B.4",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R50",
+      "claim": "Excitation current at rated voltage on rated-voltage connection.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.5",
+          "quote": "Excitation current at rated voltage on rated-voltage connection.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R50",
+        "locator": "2.4.B.5",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R51",
+      "claim": "Impedance and load loss at rated current on rated-voltage connection and on tap extreme connections.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.6",
+          "quote": "Impedance and load loss at rated current on rated-voltage connection and on tap extreme connections.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R51",
+        "locator": "2.4.B.6",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R52",
+      "claim": "Applied potential.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.7",
+          "quote": "Applied potential.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R52",
+        "locator": "2.4.B.7",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R53",
+      "claim": "Induced potential.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.8",
+          "quote": "Induced potential.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R53",
+        "locator": "2.4.B.8",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R54",
+      "claim": "Temperature test at lowest and highest kilovolt-ampere Class OA/AA ratings when auxiliary cooling provides multiple ratings.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.9 (Temperature Test)",
+          "quote": "Temperature Test: If transformer is supplied with auxiliary cooling equipment to provide more than one rating, test at lowest kilovolt-ampere Class OA or Class AA rating and highest kilovolt-ampere Class OA/FA or Class AA/FA rating.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R54",
+        "locator": "2.4.B.9 (Temperature Test)",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R55",
+      "claim": "Temperature test not required if record of test on essentially duplicate unit is available.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.9.a",
+          "quote": "Temperature test is not required if record of temperature test on an essentially duplicate unit is available.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R55",
+        "locator": "2.4.B.9.a",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    },
+    {
+      "id": "submittal:A/F-R56",
+      "claim": "University Representative must be notified at least 14 days before factory tests and will witness all required tests.",
+      "status": "unclear",
+      "confidence": 0.3,
+      "citations": [
+        {
+          "doc_id": "cdcr-transformer-specification",
+          "page": 6,
+          "locator": "2.4.B.10",
+          "quote": "University Representative will witness all required factory tests. Notify University Representative at least 14 days before date of tests and indicate their approximate duration.",
+          "match": "exact",
+          "ocr": true
+        }
+      ],
+      "needs_human": true,
+      "why": "requirement could not be turned into a checkable condition",
+      "data": {
+        "req_id": "R56",
+        "locator": "2.4.B.10",
+        "conditions": [],
+        "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+      }
+    }
+  ],
+  "needs_human": [
+    {
+      "finding_id": "F-package",
+      "reason": "A: product submittal deviates from the spec - not like-for-like; resolve deviations before award or price them | B: no product submittal checked yet - request it before award | J: no product submittal checked yet - request it before award"
+    },
+    {
+      "finding_id": "level_bids/F-J-S3",
+      "reason": "reported as not mentioned, but the bid mentions ['factory', 'reports'] | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-J-S4",
+      "reason": "reported as not mentioned, but the bid mentions ['installation', 'commissioning'] | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-J-base",
+      "reason": "Ask the bidder for a complete base price; this bid cannot be ranked | no verified source | no verified source"
+    },
+    {
+      "finding_id": "level_bids/F-award",
+      "reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask J for a complete base price | A has open commercial risk: price valid through 15 December 2026"
+    },
+    {
+      "finding_id": "delivery/F-TX-H-award_to_J",
+      "reason": "if awarded to J and ordered by 2026-12-13; 3 evidence sources"
+    },
+    {
+      "finding_id": "submittal:A/F-R03",
+      "reason": "no value found, but the submittal mentions filled, base, temperature on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R04",
+      "reason": "no value found, but the submittal mentions level on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R05",
+      "reason": "no value found, but the submittal mentions high, changer on page(s) [2]; no value found, but the submittal mentions tap, high, changer on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R06",
+      "reason": "no value found, but the submittal mentions three, switch, high on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R07",
+      "reason": "no value found, but the submittal mentions bayonet, isolation on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R08",
+      "reason": "no value found, but the submittal mentions liquid, switch, bayonet on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R09",
+      "reason": "no value found, but the submittal mentions liquid, bayonet, isolation on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R10",
+      "reason": "no value found, but the submittal mentions liquid, bayonet, opening on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R11",
+      "reason": "no value found, but the submittal mentions liquid, bayonet, isolation on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R12",
+      "reason": "no value found, but the submittal mentions liquid, bayonet, opening on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R13",
+      "reason": "no value found, but the submittal mentions front, well, bushing on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R14",
+      "reason": "no value found, but the submittal mentions high, well, insert on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R15",
+      "reason": "no value found, but the submittal mentions front on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R17",
+      "reason": "no value found, but the submittal mentions high, parking, provision on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R19",
+      "reason": "model judgement on verified quote: 'TEMPERATURE GAUGE'"
+    },
+    {
+      "finding_id": "submittal:A/F-R22",
+      "reason": "offered PRV PRV (QUALITROL 201-020-01) W/ 0.25 NPT does not meet all of: self‑sealing, indicator; submittal identifies a component/part number without confirming all required attributes; engineer or supplier must confirm"
+    },
+    {
+      "finding_id": "submittal:A/F-R23",
+      "reason": "no value found, but the submittal mentions transformer, mounting, provisions on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R24",
+      "reason": "no value found, but the submittal mentions transformer, mounting, provisions on page(s) [1, 2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R25",
+      "reason": "not shown in this drawing/submittal; engineer or supplier must confirm or provide supporting design/test evidence"
+    },
+    {
+      "finding_id": "submittal:A/F-R26",
+      "reason": "no value found, but the submittal mentions gauge, temperature on page(s) [2]"
+    },
+    {
+      "finding_id": "submittal:A/F-R27",
+      "reason": "the model found no statement of this, but the words appear: dimensions on p.1 ('DIMENSIONS ARE IN INCHES'); matching words alone do not show the requirement is met, a person must read the line"
+    },
+    {
+      "finding_id": "submittal:A/F-R28",
+      "reason": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension"
+    },
+    {
+      "finding_id": "submittal:A/F-R29",
+      "reason": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension"
+    },
+    {
+      "finding_id": "submittal:A/F-R30",
+      "reason": "the selected project drawing contains dimensions, but the required callout was not mapped; engineer must identify the applicable dimension"
+    },
+    {
+      "finding_id": "submittal:A/F-R31",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R32",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R33",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R34",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R35",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R36",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R37",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R38",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R39",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R40",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R41",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R42",
+      "reason": "not checked (model unavailable: groq network error: [Errno 11001] getaddrinfo failed)"
+    },
+    {
+      "finding_id": "submittal:A/F-R43",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R44",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R45",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R46",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R47",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R48",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R49",
+      "reason": "model unavailable: groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by it"
+    },
+    {
+      "finding_id": "submittal:A/F-R50",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R51",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R52",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R53",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R54",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R55",
+      "reason": "requirement could not be turned into a checkable condition"
+    },
+    {
+      "finding_id": "submittal:A/F-R56",
+      "reason": "requirement could not be turned into a checkable condition"
+    }
+  ],
+  "run": {
+    "models": [
+      {
+        "name": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "tokens_in": 16480,
+        "tokens_out": 9203,
+        "cost_usd": 0.007994,
+        "calls": 17
+      },
+      {
+        "name": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "tokens_in": 30700,
+        "tokens_out": 2459,
+        "cost_usd": 0.00304,
+        "calls": 9
+      }
+    ],
+    "latency_ms": 334443,
+    "steps": [
+      {
+        "step": 1,
+        "purpose": "read bid form bid-form",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 452,
+        "tokens_out": 536,
+        "ms": 1900,
+        "ok": true
+      },
+      {
+        "step": 2,
+        "purpose": "read bid bid-a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 929,
+        "tokens_out": 542,
+        "ms": 1930,
+        "ok": true
+      },
+      {
+        "step": 3,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 360,
+        "tokens_out": 216,
+        "ms": 826,
+        "ok": true
+      },
+      {
+        "step": 4,
+        "purpose": "read bid bid-b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 939,
+        "tokens_out": 510,
+        "ms": 1500,
+        "ok": true
+      },
+      {
+        "step": 5,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 320,
+        "tokens_out": 141,
+        "ms": 889,
+        "ok": true
+      },
+      {
+        "step": 6,
+        "purpose": "read bid bid-j",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 919,
+        "tokens_out": 641,
+        "ms": 2328,
+        "ok": true
+      },
+      {
+        "step": 7,
+        "purpose": "second check of included cells",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 292,
+        "tokens_out": 61,
+        "ms": 573,
+        "ok": true
+      },
+      {
+        "step": 8,
+        "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1740,
+        "tokens_out": 1608,
+        "ms": 3884,
+        "ok": true
+      },
+      {
+        "step": 9,
+        "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1348,
+        "tokens_out": 947,
+        "ms": 30926,
+        "ok": true
+      },
+      {
+        "step": 10,
+        "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1275,
+        "tokens_out": 823,
+        "ms": 10625,
+        "ok": true
+      },
+      {
+        "step": 11,
+        "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1258,
+        "tokens_out": 726,
+        "ms": 9245,
+        "ok": true
+      },
+      {
+        "step": 12,
+        "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1234,
+        "tokens_out": 64,
+        "ms": 7965,
+        "ok": true
+      },
+      {
+        "step": 13,
+        "purpose": "retry omitted spec clauses R29, R30, R31",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 974,
+        "tokens_out": 481,
+        "ms": 8977,
+        "ok": true
+      },
+      {
+        "step": 14,
+        "purpose": "retry omitted spec clauses R32, R33, R34",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 938,
+        "tokens_out": 185,
+        "ms": 1452,
+        "ok": true
+      },
+      {
+        "step": 15,
+        "purpose": "retry omitted spec clauses R35",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 884,
+        "tokens_out": 224,
+        "ms": 776,
+        "ok": true
+      },
+      {
+        "step": 16,
+        "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1311,
+        "tokens_out": 872,
+        "ms": 10747,
+        "ok": true
+      },
+      {
+        "step": 17,
+        "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 23074,
+        "ok": false,
+        "error": "groq network error: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+      },
+      {
+        "step": 18,
+        "purpose": "structure spec requirements R50, R51, R52, R53, R54, R55, R56",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "tokens_in": 1307,
+        "tokens_out": 626,
+        "ms": 8545,
+        "ok": true
+      },
+      {
+        "step": 19,
+        "purpose": "read submittal: R01a, R02a, R03a, R03b, R04a, R05a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3151,
+        "tokens_out": 240,
+        "ms": 771,
+        "ok": true
+      },
+      {
+        "step": 20,
+        "purpose": "read submittal: R05b, R05c, R06a, R06b, R06c, R07a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3565,
+        "tokens_out": 241,
+        "ms": 695,
+        "ok": true
+      },
+      {
+        "step": 21,
+        "purpose": "read submittal: R07b, R08a, R09a, R10a, R11a, R12a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3556,
+        "tokens_out": 20,
+        "ms": 19911,
+        "ok": true
+      },
+      {
+        "step": 22,
+        "purpose": "read submittal: R13a, R14a, R15a, R16a, R17a, R18a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3487,
+        "tokens_out": 382,
+        "ms": 27541,
+        "ok": true
+      },
+      {
+        "step": 23,
+        "purpose": "read submittal: R19a, R20a, R21a, R22a, R23a, R24a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3017,
+        "tokens_out": 478,
+        "ms": 25252,
+        "ok": true
+      },
+      {
+        "step": 24,
+        "purpose": "read submittal: R25a, R26a, R27a, R28a, R29a, R30a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3036,
+        "tokens_out": 232,
+        "ms": 22970,
+        "ok": true
+      },
+      {
+        "step": 25,
+        "purpose": "read submittal: R31a, R35a, R36a, R37a, R37b, R38a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 37139,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 26,
+        "purpose": "read submittal: R38b, R39a, R39b, R39c, R40a, R40b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12012,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 27,
+        "purpose": "read submittal: R41a, R41b, R42a, R42b",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12013,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 28,
+        "purpose": "second look for not stated: R01a, R02a, R03a, R03b, R04a, R05a, R05b, R05c",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ms": 12015,
+        "ok": false,
+        "error": "groq network error: [Errno 11001] getaddrinfo failed"
+      },
+      {
+        "step": 29,
+        "purpose": "second look for not stated: R06a, R06b, R06c, R07a, R07b, R08a, R09a, R10a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3748,
+        "tokens_out": 330,
+        "ms": 13213,
+        "ok": true
+      },
+      {
+        "step": 30,
+        "purpose": "second look for not stated: R11a, R12a, R13a, R14a, R15a, R17a, R23a, R24a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3690,
+        "tokens_out": 297,
+        "ms": 730,
+        "ok": true
+      },
+      {
+        "step": 31,
+        "purpose": "second look for not stated: R25a, R26a, R27a, R28a, R29a, R30a",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "tokens_in": 3450,
+        "tokens_out": 239,
+        "ms": 22242,
+        "ok": true
+      }
+    ]
+  }
+}

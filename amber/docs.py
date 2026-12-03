@@ -59,6 +59,30 @@ def _sha(path: Path) -> str:
     return h.hexdigest()
 
 
+_MAYBE_RAISED = re.compile(r"\d\s?0\s?[CF]\b")
+
+
+def _raised_degrees(pg: "pymupdf.Page") -> list[tuple[str, str]]:
+    """Degree signs typed as a raised '0' ('115' + small raised '0' + 'C'). Plain text turns them into 1150C, ten times
+    the temperature. Returns (number, C or F) for each one the page's own layout shows is raised."""
+    out = []
+    for b in pg.get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            sp = ln["spans"]
+            for a, z, c in zip(sp, sp[1:], sp[2:]):
+                num, unit = re.search(r"(\d[\d.,]*)\s*$", a["text"]), re.match(r"\s*([CF])\b", c["text"])
+                raised = z["flags"] & 1 or (z["size"] < 0.85 * a["size"] and z["origin"][1] < a["origin"][1] - 1)
+                if z["text"].strip() == "0" and raised and num and unit:
+                    out.append((num.group(1), unit.group(1)))
+    return out
+
+
+def _fix_degrees(text: str, raised: list[tuple[str, str]]) -> str:
+    for (num, u), n in Counter(raised).items():  # only as many as were seen raised: a true '1150 C' elsewhere stays
+        text = re.sub(rf"(?<![\d.,]){re.escape(num)}\s?0\s?{u}\b", f"{num}°{u}", text, count=n)
+    return text
+
+
 def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
     """Load a PDF, or a .txt/.md/.eml as one page.
 
@@ -74,7 +98,11 @@ def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
     pages = []
     for i, pg in enumerate(pdf, 1):
         text = pg.get_text("text", sort=True)
-        pages.append(Page(i, text, raw=pg.get_text("text")))
+        raw = pg.get_text("text")
+        if _MAYBE_RAISED.search(text) or _MAYBE_RAISED.search(raw):
+            raised = _raised_degrees(pg)
+            text, raw = _fix_degrees(text, raised), _fix_degrees(raw, raised)
+        pages.append(Page(i, text, raw=raw))
 
     # Some scan workflows add a real text header to every page and place the
     # specification body in a non-extractable page form. A simple character

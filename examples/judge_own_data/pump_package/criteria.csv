@@ -1,0 +1,5 @@
+id,text,kind,op,value,ask
+C1,"General liability insurance of at least $2,000,000 per occurrence",numeric,>=,2000000,"general liability insurance, amount per occurrence"
+C2,Insurance valid on the day the pumps are needed on site,date,,need_date,the expiry date of the insurance certificate
+C3,"Safety rating (EMR, three-year average) of 1.00 or lower",numeric,<=,1.00,"the experience modification rate (EMR), three-year average"
+C4,Manufacturer's authorization letter attached,attached,,,whether a manufacturer authorization letter is attached (copy the sentence)

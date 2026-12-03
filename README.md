@@ -6,7 +6,7 @@ Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **K. Nithish**,
 TKR College. Both members enter in the Students division.
 
 Procurement specialists for a construction or data-center project (all eight on the challenge's list), exposed as **MCP tools** so Amber (or any
-MCP client) can call them. They work on the critical-power package (generators, UPS, switchgear, transformers)
+MCP client) can call them. They were built on the critical-power package (generators, UPS, switchgear, transformers), take other equipment too,
 and share one data format, so one tool's output is the next tool's input.
 
 | Tool | Question it answers | Output |
@@ -18,13 +18,15 @@ and share one data format, so one tool's output is the next tool's input.
 | `find_products` | Which products could meet this spec (for example, to replace one that fails)? | candidates from the datasheets we hold, ranked likely fits / needs a closer look / does not fit, each key rating quoted from the datasheet; never a product from model memory, never an approval |
 | `draft_follow_ups` | What do we send the vendors now? | submittal review comments, bid clarification requests and expediting requests, built only from verified quotes; **no model calls**, never sent automatically |
 | `run_case` (worked example) | Buy this equipment: where does the purchase stand, and who has to act? | a resumable case file: vendors found and pre-qualified, records linked, each supplier's bid and replies reconciled with its datasheet, cost and arrival ranges, every item routed (decided / ask the supplier / engineer), draft questions, award options with their blockers |
-| `discover_vendors` (worked example) | Who could supply it? | vendors from the vendor master ranked on audited points (product fit with datasheet quotes, manufacturer named by the spec, bid and lead time, service distance, on-time history); those that cannot supply it set aside with the record that says why |
-| `prequalify_vendors` (worked example) | May we buy from them? | meets / fails / needs verification for every criterion of the spec and the owner's policy, each with its quote; conflicting records and self-certifications flagged, never accepted |
+| `discover_vendors` | Who could supply it? | vendors from the vendor master ranked on audited points (product fit with datasheet quotes, manufacturer named by the spec, bid and lead time, service distance, on-time history); those that cannot supply it set aside with the record that says why |
+| `prequalify_vendors` | May we buy from them? | meets / fails / needs verification for every criterion of the spec and the owner's policy, each with its quote; conflicting records and self-certifications flagged, never accepted |
 
 **What takes your own documents.** `check_submittal`, `level_bids`, `assess_delivery_risk`, `run_package_review`,
-`find_products` and `draft_follow_ups` run on files you supply (under the server's data folder).
-**`run_case`, `discover_vendors` and `prequalify_vendors` do not yet:** they run one worked example, the fictional
-Project Alpha generator purchase (`case="GEN"`), with a fictional vendor master and supplier packets.
+`find_products` and `draft_follow_ups` run on files you supply (under the server's data folder). `discover_vendors` takes your
+vendor list (CSV) and `prequalify_vendors` takes your own criteria (CSV) and the suppliers' documents; without them they show the
+worked example. In the web page, **Package review** and **Delivery risk** have a *my own project* tick box.
+**`run_case` does not yet:** it runs one worked example, the fictional Project Alpha generator purchase (`case="GEN"`).
+To try a purchase the tool was not built around: [`examples/judge_own_data/pump_package/`](examples/judge_own_data/pump_package/README.md).
 
 ## Where this stands (3 December 2026)
 
@@ -34,7 +36,11 @@ Project Alpha generator purchase (`case="GEN"`), with a fictional vendor master 
   a label (all 11 matched). Reading the other 15 against the datasheet showed 5 wrong approvals (an unselected option,
   an item of an optional fuel tank, and three cases of matching words taken as a function) and 2 resting on quotes that
   did not support them. Applying the new rules to the saved run leaves 18 automatic decisions. That package is no
-  longer unseen, and no new unseen package has been run since the fix.
+  longer unseen.
+* **A new unseen set after that fix: 20 of 23 decisions made alone were right, and 5 of 7 real failures were shown**
+  ([`eval/unseen_dec3/RUNLOG.md`](eval/unseen_dec3/RUNLOG.md)). One of the three wrong ones was serious: a degree sign typed as a
+  raised zero turned 115 °C into 1150 °C and a product that fails was approved. All three causes are fixed with general rules and
+  tests; the figures after the fix come from the same documents, so they are not an unseen score.
 * **No person independent of the project has reviewed our answer keys.** They were written with AI help.
 * A quote shown with a finding is verified to be on that page. That alone does not prove it supports the finding:
   read it before acting on an approval.
