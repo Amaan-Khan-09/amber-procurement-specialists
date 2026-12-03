@@ -13,15 +13,18 @@ from pathlib import Path
 
 import pymupdf
 
+from . import office
 from .docs import MIN_TEXT_CHARS, doc_id_for
 
-EXTS = {".pdf", ".txt", ".md", ".eml", ".csv"}
+EXTS = {".pdf", ".txt", ".md", ".eml", ".csv", ".docx", ".xlsx"}
 
 
 def index(data_root: Path, exclude: set[str] = frozenset()) -> dict[str, Path]:
     """doc_id -> file, for every document under the data folder (minus excluded relative paths)."""
     out: dict[str, Path] = {}
-    for p in sorted(data_root.rglob("*")):
+    # two files can share a name: the one uploaded last is the one the latest result cites
+    up = data_root / "uploads"
+    for p in sorted(data_root.rglob("*"), key=lambda p: (0, -p.stat().st_mtime, str(p)) if up in p.parents else (1, 0, str(p))):
         if p.is_file() and p.suffix.lower() in EXTS:
             rel = p.relative_to(data_root).as_posix()
             if rel in exclude:
@@ -125,8 +128,10 @@ def _norm_find(text: str, needle: str) -> tuple[int, int] | None:
     return idx[k], idx[k + len(n) - 1] + 1
 
 
-def text_view(path: Path, quote: str = "") -> dict:
-    text = path.read_text(encoding="utf-8", errors="replace")
+def text_view(path: Path, quote: str = "", parts: list[str] | None = None, page_no: int = 1) -> dict:
+    """Plain text with the quote marked; `parts` are the pages of a Word file or the sheets of an Excel file."""
+    page_no = min(max(1, page_no), len(parts)) if parts else 1
+    text = parts[page_no - 1] if parts else path.read_text(encoding="utf-8", errors="replace")
     spans: list[tuple[int, int]] = []
     for piece in _pieces(quote):
         s = _norm_find(text, piece)
@@ -140,7 +145,7 @@ def text_view(path: Path, quote: str = "") -> dict:
         segs += [{"t": text[pos:a], "hl": False}, {"t": text[a:b], "hl": True}]
         pos = b
     segs.append({"t": text[pos:], "hl": False})
-    return {"kind": "text", "pages": 1, "page": 1, "found": len(spans), "segments": [s for s in segs if s["t"]]}
+    return {"kind": "text", "pages": len(parts) if parts else 1, "page": page_no, "found": len(spans), "segments": [s for s in segs if s["t"]]}
 
 
 def table_view(path: Path, quote: str = "", locator: str = "") -> dict:
@@ -165,6 +170,8 @@ def show(path: Path, page_no: int = 1, quote: str = "", locator: str = "") -> di
         out = render_pdf(path, page_no, quote)
     elif ext == ".csv":
         out = table_view(path, quote, locator)
+    elif ext in office.READERS:
+        out = text_view(path, quote, office.READERS[ext](path), page_no)
     else:
         out = text_view(path, quote)
     out["name"] = path.name

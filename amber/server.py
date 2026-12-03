@@ -157,7 +157,7 @@ async def find_products(tag: str, spec_path: str, library: list[str] | None = No
     sealed = _sealed()
     files = [_path(p) for p in (library or [])] or sorted(
         str(p) for p in (DATA_ROOT / "submittals").glob("*")
-        if p.suffix.lower() in (".pdf", ".txt") and f"submittals/{p.name}" not in sealed)
+        if p.suffix.lower() in (".pdf", ".txt", ".docx", ".xlsx") and f"submittals/{p.name}" not in sealed)
     spec, sched = _path(spec_path), _path(schedule_path)
     if checklist is None:
         from .web import _checklist

@@ -37,6 +37,8 @@ Nine MCP tools (`amber-mcp`) sharing one typed `ToolResult` / `Finding` / `Citat
 * **Vendor discovery and pre-qualification (`discover_vendors`, `prequalify_vendors`)**: ranks the vendors in your own list on points you can check, and reads suppliers' documents against your own criteria. Anything it cannot settle from the words on the page is asked.
 * **Worked example only: the resumable case file (`run_case`)**: reconciles bids, vendor packets and replies, and keeps its state between steps.
 
+It reads PDF, Word, Excel and text files, and every result downloads as an Excel workbook with a live bid tab, the open items and the sources.
+
 There is also a local web UI (`amber-web`) with a 3D site delivery overview, one-click PDF quote highlighting, spec-versus-datasheet side-by-side comparison, buyer triage filters (`For you to review`, `Deviates & missing`, `Supplier action`, `Engineer review`, `Agent decided`), enriched CSV export, keyboard-driven review queue, and a Proof tab.
 
 ## How we built it
@@ -50,7 +52,7 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages, behind a hard spending cap. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-* **Tests:** 317 automated tests.
+* **Tests:** 341 automated tests.
 * **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
   96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.
 * **A 265-clause public generator specification** against a public datasheet of a much smaller set. The first run made 26

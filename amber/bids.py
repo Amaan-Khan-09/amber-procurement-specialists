@@ -370,7 +370,7 @@ def uncovered_scope(form: dict, bids: dict[str, dict]) -> list[dict]:
 
 
 RESULT_CACHE = Path(__file__).resolve().parents[1] / ".cache" / "bid_results"
-_CODE_FILES = ("bids.py", "verify.py", "docs.py", "schema.py", "checks.py")
+_CODE_FILES = ("bids.py", "verify.py", "docs.py", "office.py", "schema.py", "checks.py")
 
 
 def code_fingerprint() -> str:

@@ -271,10 +271,10 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
         </div>
       </div>
       <div class="grid">
-        <div class="own hidden"><label for="p-form-up">Upload the bid form (PDF or .txt)</label><input type="file" id="p-form-up" accept=".pdf,.txt" data-kind="bids" data-target="p-form"></div>
-        <div class="own hidden"><label for="p-spec-up">Upload the specification (PDF or .txt)</label><input type="file" id="p-spec-up" accept=".pdf,.txt" data-kind="specs" data-target="p-spec"></div>
-        <div class="own hidden"><label for="p-bids-up">Upload the bids (several at once)</label><input type="file" id="p-bids-up" accept=".pdf,.txt" data-kind="bids" data-target="" multiple></div>
-        <div class="own hidden"><label for="p-subs-up">Upload product submittals (then pick one per bidder)</label><input type="file" id="p-subs-up" accept=".pdf,.txt" data-kind="submittals" data-target="" multiple></div>
+        <div class="own hidden"><label for="p-form-up">Upload the bid form (PDF, Word, Excel or text)</label><input type="file" id="p-form-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="bids" data-target="p-form"></div>
+        <div class="own hidden"><label for="p-spec-up">Upload the specification (PDF, Word, Excel or text)</label><input type="file" id="p-spec-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="specs" data-target="p-spec"></div>
+        <div class="own hidden"><label for="p-bids-up">Upload the bids (several at once)</label><input type="file" id="p-bids-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="bids" data-target="" multiple></div>
+        <div class="own hidden"><label for="p-subs-up">Upload product submittals (then pick one per bidder)</label><input type="file" id="p-subs-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="submittals" data-target="" multiple></div>
         <div><label for="p-form">Bid form (scope and allowances)</label><select id="p-form" data-list="bids"></select></div>
         <div><label for="p-spec">Specification</label><select id="p-spec" data-list="specs"></select></div>
         <div class="alpha"><label for="p-tag">Equipment tag</label><select id="p-tag" data-list="tags"></select></div>
@@ -295,9 +295,9 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <div class="grid">
         <div><label for="s-tag">Demo equipment tag (optional for your project)</label><select id="s-tag" data-list="tags"></select></div>
         <div><label for="s-spec">Specification</label><select id="s-spec" data-list="specs"></select></div>
-        <div><label for="s-spec-up">Or upload your specification (PDF)</label><input type="file" id="s-spec-up" accept=".pdf,application/pdf" data-kind="specs" data-target="s-spec"></div>
+        <div><label for="s-spec-up">Or upload your specification (PDF, Word or text)</label><input type="file" id="s-spec-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="specs" data-target="s-spec"></div>
         <div><label for="s-sub">Product submittal</label><select id="s-sub" data-list="submittals"></select></div>
-        <div><label for="s-up">Or upload a submittal (PDF)</label><input type="file" id="s-up" accept=".pdf,application/pdf" data-kind="submittals" data-target="s-sub"></div>
+        <div><label for="s-up">Or upload a submittal (PDF, Word, Excel)</label><input type="file" id="s-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="submittals" data-target="s-sub"></div>
       </div>
       <label class="small"><input type="checkbox" id="s-own"> Review my project without the bundled equipment schedule</label>
       <p class="small">For your project, select both PDFs and check the box. Requirements that depend on a missing schedule value go to review. Text PDFs work best; scanned pages need OCR.</p>
@@ -313,7 +313,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <div class="grid">
         <div><label for="d2-tag">Equipment tag</label><select id="d2-tag" data-list="tags"></select></div>
         <div><label for="d2-spec">Specification</label><select id="d2-spec" data-list="specs"></select></div>
-        <div><label for="d2-up">Add a datasheet to the library (PDF)</label><input type="file" id="d2-up" accept=".pdf,application/pdf" data-kind="submittals"></div>
+        <div><label for="d2-up">Add a datasheet to the library (PDF, Word, Excel)</label><input type="file" id="d2-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="submittals"></div>
       </div>
       <div class="row" style="margin-top:16px"><button class="btn primary" id="d2-run">Find products</button><span class="small" id="d2-note"></span></div>
     </div>
@@ -325,7 +325,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
     <div class="card">
       <div class="grid">
         <div><label for="b-form">Bid form</label><select id="b-form" data-list="bids"></select></div>
-        <div><label for="b-up">Upload a bid (PDF or .txt email)</label><input type="file" id="b-up" accept=".pdf,.txt" data-kind="bids"></div>
+        <div><label for="b-up">Upload a bid (PDF, Word, Excel or email text)</label><input type="file" id="b-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="bids"></div>
       </div>
       <h3 style="margin-top:16px">Bids</h3>
       <div id="b-bids"></div>
@@ -422,7 +422,7 @@ async function openSource(c, page) {
   catch (e) { $("#dr-body").innerHTML = `<div style="padding:24px" class="muted">${esc(e.message)}</div>`; return; }
   DR.pages = out.pages; DR.page = out.page;
   $("#dr-title").textContent = out.name;
-  $("#dr-page").textContent = out.kind === "pdf" ? `Page ${out.page} of ${out.pages}` : out.kind === "quote" ? `Page ${out.page}` : (out.kind === "table" ? "Table" : "Text");
+  $("#dr-page").textContent = out.kind === "pdf" ? `Page ${out.page} of ${out.pages}` : out.kind === "quote" ? `Page ${out.page}` : (out.kind === "table" ? "Table" : out.pages > 1 ? `Page or sheet ${out.page} of ${out.pages}` : "Text");
   $("#dr-prev").classList.toggle("hidden", out.kind !== "pdf"); $("#dr-next").classList.toggle("hidden", out.kind !== "pdf");
   $("#dr-prev").disabled = out.page <= 1; $("#dr-next").disabled = out.page >= out.pages;
   const orig = fileUrl(c.doc_id, out.kind === "pdf" ? out.page : 0);
@@ -813,7 +813,7 @@ function renderResult() {
   const cost = (run.models || []).reduce((a, m) => a + (m.cost_usd || 0), 0);
   const human = res.findings.filter(f => f.needs_human).length, done = res.findings.filter(f => f.needs_human && current.reviews[f.id]).length;
   const back = TAB_OF[res.tool] || "saved";
-  let h = `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="back">← ${back === "saved" ? "Saved results" : "Back to the form"}</button><button class="btn sm" id="tosaved">All saved results</button></div>`;
+  let h = `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="back">← ${back === "saved" ? "Saved results" : "Back to the form"}</button><button class="btn sm" id="tosaved">All saved results</button>${DEMO ? "" : `<a class="btn sm" id="xlsx" href="/api/results/${encodeURIComponent(current.id)}/workbook">Download Excel ${["level_bids", "run_package_review"].includes(res.tool) ? "bid tab" : "workbook"}</a>`}</div>`;
   h += `<h1>${esc(TOOL[res.tool] || res.tool)}: ${esc(meta.label || R.package || (R.submittal ? R.submittal + " vs " + R.tag : R.tag ? "products in the library for " + R.tag : ""))}</h1>`;
   if (current.cachedFrom) h += `<div class="card banner note"><div class="row"><div class="grow">Opened the saved result for these exact documents (from ${esc(meta.finished || meta.started || "earlier")}). No tokens used.</div><button class="btn sm" id="rerun">Run again</button></div></div>`;
   h += `<div class="tiles" style="margin-top:12px">${headlineTile(res)}
@@ -858,7 +858,8 @@ function headlineTile(res) {
 function submittalSummary(R) {
   const c = R.coverage || {};
   return `<div class="card"><div class="small">Spec: ${esc(R.spec || "")} · Submittal: ${esc(R.submittal || "")} · Tag ${esc(R.tag || "")}${(R.unread_scanned_pages || []).length ? ` · scanned pages not read: ${esc(R.unread_scanned_pages.join(", "))}` : ""}</div>
-    <div style="margin-top:8px"><b>Coverage:</b> ${esc(c.dispositions ?? "?")} dispositions from ${esc(c.parsed_product_clauses ?? "?")} ${esc(c.scope || "")}; ${esc((c.not_checkable || []).length)} need requirement review.</div></div>`;
+    <div style="margin-top:8px"><b>Coverage:</b> ${esc(c.dispositions ?? "?")} dispositions from ${esc(c.parsed_product_clauses ?? "?")} ${esc(c.scope || "")}; ${esc((c.not_checkable || []).length)} need requirement review.</div>
+    ${(c.for_another_size || []).length ? `<details style="margin-top:8px"><summary>${c.for_another_size.length} clause${c.for_another_size.length === 1 ? " is" : "s are"} written for another size and set aside</summary><ul>${c.for_another_size.map(x => `<li><b>${esc(x.locator)}</b> ${esc(x.clause.slice(0, 120))}: ${esc(x.why)} ${x.citations.map((k, i) => citeBtn(k, i ? "schedule" : "clause")).join(" ")}</li>`).join("")}</ul></details>` : ""}</div>`;
 }
 function matrixTable(scope, M, findings, prefix) {
   const bids = Object.keys(M), q = {};
@@ -1014,7 +1015,7 @@ function wireFindings() {
   document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => send(b.dataset.clear, "clear", "").catch(e => toast(e.message)));
 }
 function exportCsv() {
-  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const q = v => `"${String(v ?? "").replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;  // text from a document is never a formula
   const lines = [["finding", "claim", "agent_status", "confidence", "needs_person", "next_action", "your_decision", "your_note", "decided_at", "sources", "cited_quotes"].join(",")];
   current.result.findings.forEach(f => { const r = current.reviews[f.id] || {};
     lines.push([

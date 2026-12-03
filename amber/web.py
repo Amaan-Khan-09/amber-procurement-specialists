@@ -30,7 +30,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Respon
 from starlette.routing import Route
 
 from . import __version__, budget
-from . import crossread
+from . import crossread, office
 from . import sources as _sources
 from .bids import level_bids
 from .delivery import assess_delivery_risk
@@ -51,7 +51,7 @@ KEYS = ROOT / "eval" / "answer_keys"
 PAGE = Path(__file__).with_name("web_index.html")
 
 MAX_UPLOAD = 40 * 1024 * 1024
-UPLOAD_EXT = {".pdf", ".txt"}
+UPLOAD_EXT = {".pdf", ".txt", ".docx", ".xlsx"}
 UPLOAD_KINDS = {"submittals", "bids", "specs"}
 RATING_COLUMNS = ("standby_kw", "standby_kva", "power_factor", "voltage", "phases", "wires", "frequency_hz", "ups_kva", "bus_amps",
                   "short_circuit_ka", "transformer_kva", "primary_kv")
@@ -98,7 +98,7 @@ def _rel(p: Path) -> str:
     return p.resolve().relative_to(DATA.resolve()).as_posix()
 
 
-def _list(folder: str, exts=(".pdf", ".txt")) -> list[str]:
+def _list(folder: str, exts=(".pdf", ".txt", ".docx", ".xlsx")) -> list[str]:
     base = DATA / folder
     files = [p for p in base.rglob("*") if p.is_file() and p.suffix.lower() in exts] if base.exists() else []
     return sorted(_rel(p) for p in files)
@@ -449,12 +449,23 @@ async def upload(req: Request) -> JSONResponse:
             raise BadRequest("choose a file and what it is (submittal, bid or spec)")
         name = re.sub(r"[^A-Za-z0-9_.\-]+", "_", Path(f.filename or "upload").name).strip("._")[:80] or "upload"
         if Path(name).suffix.lower() not in UPLOAD_EXT:
-            raise BadRequest("only PDF or .txt files")
+            raise BadRequest("only PDF, Word (.docx), Excel (.xlsx) or .txt files")
         data = await f.read()
         if not data or len(data) > MAX_UPLOAD:
             raise BadRequest("file is empty or larger than 40 MB")
         if name.lower().endswith(".pdf") and not data.startswith(b"%PDF"):
             raise BadRequest("that file is not a PDF")
+        if Path(name).suffix.lower() in office.READERS:
+            tmp = UPLOADS / f".check{Path(name).suffix.lower()}"
+            UPLOADS.mkdir(parents=True, exist_ok=True)
+            tmp.write_bytes(data)
+            try:  # say now, not in the middle of a review, that a file cannot be read
+                if not "".join(await anyio.to_thread.run_sync(lambda: office.READERS[tmp.suffix](tmp))).strip():
+                    raise BadRequest("no text was found in that file")
+            except ValueError as e:
+                raise BadRequest(str(e).replace(tmp.name, name)) from e
+            finally:
+                tmp.unlink(missing_ok=True)
         dest = UPLOADS / kind
         dest.mkdir(parents=True, exist_ok=True)
         (dest / name).write_bytes(data)
@@ -732,6 +743,21 @@ async def report(req: Request) -> HTMLResponse:
     return HTMLResponse(render(res))
 
 
+async def workbook_file(req: Request) -> Response:
+    """The result as an Excel workbook: bid tab with live totals, open items with the reviewer's decisions, sources, drafts."""
+    from .workbook import build
+    try:
+        rid = req.path_params["rid"]
+        res, rf = _load(rid), _reviews_file(rid)
+        reviews = json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {}
+        data = await anyio.to_thread.run_sync(lambda: build(res, reviews))
+    except BadRequest as e:
+        return _err(e, 404)
+    name = re.sub(r"[^A-Za-z0-9_-]+", "_", rid)
+    return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="amber_{name}.xlsx"', "Cache-Control": "no-store"})
+
+
 async def drafts(req: Request) -> JSONResponse:
     try:
         rid = req.path_params["rid"]
@@ -774,6 +800,7 @@ app = Starlette(routes=[
     Route("/api/run", run, methods=["POST"]), Route("/api/jobs/{jid}", job_status),
     Route("/api/source", source), Route("/api/overview", overview), Route("/api/proof", proof), Route("/api/file/{doc}", original),
     Route("/api/results/{rid}", result), Route("/api/results/{rid}/report", report),
+    Route("/api/results/{rid}/workbook", workbook_file),
     Route("/api/results/{rid}/drafts", drafts, methods=["POST"]), Route("/api/results/{rid}/review", review, methods=["POST"]),
 ])
 

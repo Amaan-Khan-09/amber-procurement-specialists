@@ -19,7 +19,7 @@ import re
 import time
 from pathlib import Path
 
-from . import checks, docs, inspect_evidence, retrieve, spec
+from . import applies, checks, docs, inspect_evidence, retrieve, spec
 from .llm import LLM, LLMError
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 from .verify import MATCH_TRUST, listed_as_choice, only_if_selected, reads_as_one, verify
@@ -98,7 +98,7 @@ def _schedule_citation(cond: dict, row: dict, schedule_id: str) -> Citation | No
 
 
 REQ_CACHE = Path(os.getenv("AMBER_REQ_CACHE", Path(__file__).resolve().parents[1] / "data" / "requirements"))
-REQ_SCHEMA_VERSION = 6  # 4: stray, inverted and applicability conditions are removed or corrected by code
+REQ_SCHEMA_VERSION = 7  # 4: stray, inverted and applicability conditions are removed or corrected by code
 
 
 def _req_cache_file(spec_doc: docs.Document, row: dict, checklist) -> Path:
@@ -265,7 +265,7 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
                                   "error": "not checked: checklist clause not found in this spec; engineer must review"})
     else:
         payload = [{"req_id": f"R{i + 1:02d}", "locator": c.cite_label(), "page": c.page, "clause": c.text}
-                   for i, c in enumerate(clauses)]
+                   for i, c in enumerate(applies.split(clauses, row)[0])]
 
     out: list[dict] = unmatched
     for i in range(0, len(payload), 7):
@@ -1095,6 +1095,29 @@ def _mention_passages(doc: docs.Document, c: dict, pages: list[int], window: int
     return [(n, doc.page(n).text[x:y].strip()) for n, x, y in sorted(chosen)]
 
 
+MENTIONED = "no value found, but the submittal mentions"
+
+
+def _nearest_line(doc: docs.Document, c: dict) -> Citation | None:
+    """The line that shares the most words with the condition, for a person to look at first."""
+    words = _condition_words(c)
+    own = _attr_words(c) | {w for t in c.get("terms") or [] for w in re.findall(r"[a-z]{4,}", str(t).lower()) if w not in _MENTION_STOP}
+    best: tuple[float, int, str] | None = None
+    for p in doc.pages:
+        for ln in p.text.splitlines():
+            s = re.sub(r"\s+", " ", ln).strip()
+            if not 8 <= len(s) <= 220:
+                continue
+            low = s.lower()
+            score = sum((2 if w in own else 1) for w in words if re.search(rf"\b{re.escape(w)}", low))
+            if score and (best is None or score > best[0]):
+                best = (score, p.number, ln.strip())
+    cite = verify(doc, best[2], best[1]) if best else None
+    if cite:
+        cite.locator = "nearest line"
+    return cite
+
+
 TARGETED_ASK = ("A first and a second read found no value for these conditions, but a scan shows the submittal mentions "
                 "them. For each condition, read ONLY the passages listed under it. Decide whether the submittal STATES the "
                 "required value or feature there. If it does, report it and quote the exact words (verbatim from the "
@@ -1181,7 +1204,7 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         # condition's distinctive words appear anywhere, it is mentioned (partly, as an option...) -> a person reads it.
         seen = _mentioned(sub_doc, c)
         if seen:
-            return (checks.Decision(Verdict.unclear, f"no value found, but the submittal mentions "
+            return (checks.Decision(Verdict.unclear, f"{MENTIONED} "
                                                      f"{', '.join(seen['words'][:3])} on page(s) {seen['pages'][:6]}", False),
                     None, 0.5)
         if _is_drawing_only(sub_doc) or _requires_engineering_submittal(c):
@@ -1462,7 +1485,7 @@ def _combine(parts: list[tuple]) -> tuple[Verdict, str, float]:
 
 
 RESULT_CACHE = Path(__file__).resolve().parents[1] / ".cache" / "check_results"
-_CODE_FILES = ("submittal.py", "checks.py", "verify.py", "retrieve.py", "spec.py", "docs.py", "layout.py", "ocr.py",
+_CODE_FILES = ("submittal.py", "checks.py", "verify.py", "retrieve.py", "spec.py", "applies.py", "docs.py", "office.py", "layout.py", "ocr.py",
                "schema.py")
 
 
@@ -1530,6 +1553,13 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
         cites = [spec_cite] if spec_cite else []
         cites += [Citation(**c["schedule_citation"]) for c in r["conditions"] if c.get("schedule_citation")]
         cites += [cite for _, cite, _ in parts if cite]
+        if not cites[1:] and verdict == Verdict.unclear:
+            # an open item with nothing to look at is half a hand-off: show the line that comes nearest
+            near = next((n for c, (d, cite, _) in zip(r["conditions"], parts) if cite is None and d.why.startswith(MENTIONED)
+                         for n in [_nearest_line(sub_doc, {**c, "requirement": r.get("requirement"), "_spec_quote": spec_cite.quote if spec_cite else ""})] if n), None)
+            if near:
+                cites.append(near)
+                why += "; the nearest line is shown, it is not an answer"
         detail = [{"cid": c["cid"], "attribute": c.get("attribute"), "condition": checks._describe(c),
                    "verdict": d.verdict.value, "why": d.why,
                    "offered": {k: (offers.get(c["cid"]) or {}).get(k) for k in ("values", "unit", "selected", "quote", "page", "meets")}}
@@ -1543,6 +1573,9 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
             action = "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
         elif "selected option is not marked" in why or "listed as a choice" in why:
             action = "Supplier: identify the exact option supplied for this project"
+        elif verdict == Verdict.unclear and parts and all(d.verdict == Verdict.complies or d.why.startswith((MENTIONED, "not stated in the submittal"))
+                                                          for d, _, _ in parts):
+            action = "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
         elif verdict == Verdict.missing:
             action = "Supplier: provide the missing specification evidence or confirm the omission"
         elif "no verified schedule value" in why:
@@ -1605,6 +1638,13 @@ def check_submittal(spec_path: str, submittal_path: str, tag: str, schedule_path
 
     findings, rows = decide_all(reqs, offers, sub_doc)
     clauses, scope = _review_clauses(spec_doc)
+    other_size = []
+    if not checklist:
+        for x in applies.split(clauses, row)[1]:
+            cite = verify(spec_doc, " ".join(x["clause"].split()[:14]), x["page"], x["locator"])
+            sc = _schedule_citation({"schedule_field": x["field"], "value": x["value"]}, row, schedule_id) if schedule_id else None
+            other_size.append({"locator": x["locator"], "clause": x["clause"], "why": x["why"],
+                               "citations": [c.model_dump(mode="json") for c in (cite, sc) if c]})
     if not reqs:
         opening = " ".join(spec_doc.pages[0].text.split()[:12]) if spec_doc.pages else ""
         cite = verify(spec_doc, opening, 1) if opening else None
@@ -1624,6 +1664,7 @@ def check_submittal(spec_path: str, submittal_path: str, tag: str, schedule_path
                                          else "approve"),
                              "coverage": {"parsed_product_clauses": len(clauses),
                                           "dispositions": len(reqs), "not_checkable": incomplete,
+                                          "for_another_size": other_size,
                                           "scope": "checklist" if checklist else scope},
                              "rows": rows, "unread_scanned_pages": sub_doc.scanned_pages,
                              "provider_switches": list(llm.switched)},

@@ -21,6 +21,10 @@ and share one data format, so one tool's output is the next tool's input.
 | `discover_vendors` | Who could supply it? | vendors from the vendor master ranked on audited points (product fit with datasheet quotes, manufacturer named by the spec, bid and lead time, service distance, on-time history); those that cannot supply it set aside with the record that says why |
 | `prequalify_vendors` | May we buy from them? | meets / fails / needs verification for every criterion of the spec and the owner's policy, each with its quote; conflicting records and self-certifications flagged, never accepted |
 
+**Files in and out.** Documents can be PDF, Word (`.docx`, with its automatic clause numbers rebuilt), Excel (`.xlsx`, one sheet is
+one page) or text. Any result in the web page downloads as an Excel workbook: the bid tab with live totals, the open items with
+your decisions, every quote with its page, and the draft messages.
+
 **What takes your own documents.** `check_submittal`, `level_bids`, `assess_delivery_risk`, `run_package_review`,
 `find_products` and `draft_follow_ups` run on files you supply (under the server's data folder). `discover_vendors` takes your
 vendor list (CSV) and `prequalify_vendors` takes your own criteria (CSV) and the suppliers' documents; without them they show the
@@ -41,6 +45,9 @@ To try a purchase the tool was not built around: [`examples/judge_own_data/pump_
   ([`eval/unseen_dec3/RUNLOG.md`](eval/unseen_dec3/RUNLOG.md)). One of the three wrong ones was serious: a degree sign typed as a
   raised zero turned 115 °C into 1150 °C and a product that fails was approved. All three causes are fixed with general rules and
   tests; the figures after the fix come from the same documents, so they are not an unseen score.
+* **The confidence score separates what to rely on from what to check.** On 289 labelled checks of documents already seen, 96 of 96
+  answers at 0.70 or above match the label, 105 of 174 between 0.50 and 0.69, and 8 of 19 below 0.50. Everything under 0.70 goes to
+  a person (`python scripts/calibration.py`).
 * **No person independent of the project has reviewed our answer keys.** They were written with AI help.
 * A quote shown with a finding is verified to be on that page. That alone does not prove it supports the finding:
   read it before acting on an approval.

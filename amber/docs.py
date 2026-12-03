@@ -11,6 +11,7 @@ from pathlib import Path
 import pymupdf
 
 from . import layout as layout_reading
+from . import office
 
 MIN_TEXT_CHARS = 40  # below this a page is treated as scanned (image only)
 CACHE = Path(__file__).resolve().parents[1] / ".cache" / "ocr"
@@ -84,7 +85,7 @@ def _fix_degrees(text: str, raised: list[tuple[str, str]]) -> str:
 
 
 def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
-    """Load a PDF, or a .txt/.md/.eml as one page.
+    """Load a PDF, a Word (.docx) or Excel (.xlsx) file, or a .txt/.md/.eml as one page.
 
     `ocr` is an optional callable(page_png_bytes) -> str used for scanned pages. Results are cached
     on disk by file hash and page number, so a document is only OCR'd once.
@@ -93,6 +94,9 @@ def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
     doc = Document(doc_id=doc_id or doc_id_for(path), path=str(path), sha256=_sha(path))
     if path.suffix.lower() in {".txt", ".md", ".eml"}:
         doc.pages = [Page(1, path.read_text(encoding="utf-8", errors="replace"))]
+        return doc
+    if path.suffix.lower() in office.READERS:
+        doc.pages = [Page(i, t) for i, t in enumerate(office.READERS[path.suffix.lower()](path), 1)]
         return doc
     pdf = pymupdf.open(path)
     pages = []
