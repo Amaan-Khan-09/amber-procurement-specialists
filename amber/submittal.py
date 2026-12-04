@@ -409,13 +409,18 @@ def _temperature_in_quote(c: dict, o: dict, quote: str) -> dict:
 
 
 def _operating_contexts(text: str) -> set[tuple[float, str, str]]:
-    """Operating points written as degrees C/F or percent load, regardless of degree spelling."""
+    """Comparable operating points: ambient C/F, percent load, and static pressure."""
     temperatures = re.findall(
-        r"\bat\s+(\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?)?\.?\s*)?([CF])\b(?:\s+(ambient|load))?",
+        r"\bat\s+(\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?)?\.?\s*)?([CF])\b(?:\s+(?:outdoor|indoor|site))?(?:\s+(ambient|load))?",
         text, re.I)
     loads = re.findall(r"\bat\s+(\d+(?:\.\d+)?)\s*%(?:\s+(ambient|load))?", text, re.I)
-    return {(float(n), unit.upper(), noun.lower()) for n, unit, noun in temperatures} | \
-           {(float(n), "%", noun.lower()) for n, noun in loads}
+    pressure = re.findall(r"\b(\d+(?:\.\d+)?)\s*in\.?\s*w\.?\s*g\.?(?!\w)", text, re.I)
+    # 95 F and 35 C are the same specified ambient; round only the converted
+    # context, never the equipment rating being compared.
+    return {(round((float(n) - 32) * 5 / 9, 3) if unit.upper() == "F" else float(n),
+             "C", noun.lower()) for n, unit, noun in temperatures} | \
+           {(float(n), "%", noun.lower()) for n, noun in loads} | \
+           {(float(n), "in.w.g.", "") for n in pressure}
 
 
 def _missing_operating_context(c: dict, quote: str) -> str | None:
@@ -441,16 +446,38 @@ def _recover_operating_line(c: dict, o: dict, doc: docs.Document) -> tuple[dict,
             cite = verify(doc, line[:160], page.number)
             if not cite or listed_as_choice(doc, cite) or not reads_as_one(doc, cite):
                 continue
-            for value in o.get("values") or []:
-                try:
-                    printed = f"{float(value):g}"
-                except (TypeError, ValueError):
-                    continue
-                if re.search(rf"(?<![\d.]){re.escape(printed)}(?![\d.])\s*{re.escape(unit)}(?=\W|$)",
-                             cite.quote, re.I):
-                    candidates[(cite.page, cite.quote, printed)] = (dict(o, values=[value], quote=cite.quote,
-                                                                          page=cite.page, meets="unknown"), cite)
+            measured = re.findall(rf"(?<![\d.])(\d[\d,]*(?:\.\d+)?)\s*{re.escape(unit)}(?=\W|$)",
+                                  cite.quote, re.I)
+            if len(measured) == 1:
+                value = measured[0].replace(",", "")
+                candidates[(cite.page, cite.quote, value)] = (dict(o, values=[value], quote=cite.quote,
+                                                                  page=cite.page, meets="unknown"), cite)
     return next(iter(candidates.values())) if len(candidates) == 1 else None
+
+
+def _comparison_model_quote(c: dict, cite: Citation, doc: docs.Document) -> Citation | None:
+    """Flag a quoted value that belongs to a comparison column, not the selected model."""
+    page = doc.page(cite.page)
+    if not page:
+        return None
+    lines = (page.text or "").splitlines()
+    headers = [re.split(r"\s{2,}", line.strip()) for line in lines]
+    selected = next((i for cells in headers for i, cell in enumerate(cells[1:], 1)
+                     if re.search(r"\(selected\)", cell, re.I)
+                     and any(re.search(r"\(comparison\)", other, re.I) for other in cells[i + 1:])), None)
+    if selected is None:
+        return None
+    words = inspect_evidence._attr_words(c)
+    quoted = checks._squash(cite.quote)
+    for raw in lines:
+        cells = re.split(r"\s{2,}", raw.strip())
+        if len(cells) <= selected + 1 or not any(w[:6] in cells[0].lower() for w in words):
+            continue
+        chosen = checks._squash(cells[selected])
+        other = [checks._squash(cell) for cell in cells[selected + 1:]]
+        if any(v and quoted.endswith(v) and not quoted.endswith(chosen) for v in other):
+            return verify(doc, raw.strip()[:160], page.number)
+    return None
 
 
 def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
@@ -707,7 +734,7 @@ def extract_offers(llm: LLM, sub_doc: docs.Document, reqs: list[dict]) -> dict[s
 
 
 _NEGATION = re.compile(r"\bnot\s+(?:included|provided|supplied|available|furnished|offered)\b|\bexcluded\b|\bexclusions?\b"
-                       r"|\bby others\b|\bfurnished by others\b|\boptional\b|\bn/?a\b|\bnone\b", re.I)
+                       r"|\bnot\s+installed\b|\bby others\b|\bfurnished by others\b|\boptional\b|\bn/?a\b|\bnone\b", re.I)
 _NEGATED_NEARBY = re.compile(r"\b(?:no|not|non|without|never|free of)\b", re.I)
 _DUAL = re.compile(r"(-?\d[\d,]*\.?\d*)\s*\(\s*(-?\d[\d,]*\.?\d*)\s*\)")
 _DUAL_HEADER = re.compile(r"([A-Za-z][A-Za-z./°³ ]{0,12}?)\s*\(\s*([A-Za-z][A-Za-z./°³ ]{0,12}?)\s*\)")
@@ -868,7 +895,7 @@ _ENGINEERING_REQ = re.compile(
     r"certified\s+tests?|test\s+reports?|calculations?|witness(?:ed)?|warranty|commissioning|"
     r"coordination\s+study|short[- ]circuit\s+study|fault\s+study)\b", re.I
 )
-_EXPLICIT_NEG_WORD = re.compile(r"\b(?:none|not\s+(?:included|provided|supplied|available|furnished|offered)|excluded|without)\b", re.I)
+_EXPLICIT_NEG_WORD = re.compile(r"\b(?:none|not\s+(?:included|provided|supplied|available|furnished|offered|installed)|excluded|without)\b", re.I)
 
 
 # A requirement that the equipment DISPLAYS, MONITORS or RECORDS something is not met by words that merely name the thing
@@ -1012,9 +1039,10 @@ def _explicit_text_conflict(c: dict, quote: str) -> bool:
         if any(t in wanted for t in required) and any(alt in q for alt in alternatives):
             return True
     # Conflicting standard number (e.g. spec requires UL 2085, quote states UL 142 or UL 2200)
-    for fam in ("ul", "tier", "nema", "ansi", "ieee", "nfpa"):
-        req_nums = set(re.findall(rf"\b{fam}\s*([0-9]+[a-z0-9.-]*)\b", wanted))
-        q_nums = set(re.findall(rf"\b{fam}\s*([0-9]+[a-z0-9.-]*)\b", q))
+    for fam in ("ul", "tier", "nema", "ansi", "ieee", "nfpa", "merv"):
+        middle = r"(?:type\s*)?" if fam == "nema" else ""
+        req_nums = set(re.findall(rf"\b{fam}\s*{middle}([0-9]+[a-z0-9.-]*)\b", wanted))
+        q_nums = set(re.findall(rf"\b{fam}\s*{middle}([0-9]+[a-z0-9.-]*)\b", q))
         if req_nums and q_nums and not (req_nums & q_nums):
             return True
     # Conflicting cylinder / phase / wire / pole counts or incompatible enclosure/tank/exciter types
@@ -1291,6 +1319,11 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if cite is None:
         return (checks.Decision(Verdict.unclear, f"reported quote not found in the submittal ({o.get('quote', '')[:60]!r}); "
                                                  "value discarded", False), None, 0.4)
+    other_model = _comparison_model_quote(c, cite, sub_doc)
+    if other_model:
+        return (checks.Decision(Verdict.unclear,
+                                "the quoted value is in a comparison-model column, not the selected model; "
+                                "read the selected configuration before deciding", False), other_model, 0.5)
     # A catalogue may mention a feature while its product description says the
     # opposite. Neither statement can establish the supplied configuration.
     wanted = " ".join(str(x) for x in (c.get("terms") or [])) + " " + str(c.get("requirement") or "")
@@ -1322,6 +1355,20 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
                                         f"the quote is for another operating condition; provide a verified rating at "
                                         f"{missing_context} for this equipment", False), cite, 0.5)
         unsupported = checks.values_in_quote([v for v in (o.get("values") or []) if v not in (None, "")], cite.quote)
+        if unsupported and o.get("selected") is True and not cite.ocr and reads_as_one(sub_doc, cite) \
+                and inspect_evidence.same_quantity(c, cite.quote):
+            page = sub_doc.page(cite.page)
+            unit = str(c.get("unit") or "").strip()
+            stated_here = [v for v in o.get("values") or [] if v not in (None, "")
+                           and not checks.values_in_quote([v], cite.quote)]
+            # A controlling/selected sheet can contain an older or comparison
+            # value elsewhere. Use only its one cited rating, with the model's
+            # pass/fail discarded. Multiple ratings on the line stay unresolved.
+            if (page and re.search(r"\b(?:selected|controlling|supplied|offered)\b", page.text, re.I)
+                    and unit and len(stated_here) == 1
+                    and len(re.findall(rf"\b\d[\d,]*(?:\.\d+)?\s*{re.escape(unit)}\b", cite.quote, re.I)) == 1):
+                o = dict(o, values=stated_here, meets=None)
+                unsupported = []
         if unsupported and not cite.ocr:
             pg = sub_doc.page(cite.page)
             if pg:

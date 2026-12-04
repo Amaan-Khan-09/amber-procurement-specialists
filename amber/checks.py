@@ -311,6 +311,22 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     values = [v for v in offer["values"] if v not in (None, "")]
     if not values:
         return Decision(Verdict.missing, "not stated in the submittal", True)
+    if kind == "numeric" and req.get("op") == "between" and len(values) == 1:
+        # A signal span such as 4-20 mA is two positive endpoints, not -20 mA.
+        # Decide only an exact, unit-matched span; other span semantics go to a person.
+        span = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*([A-Za-z%°/]+)?\s*", str(values[0]))
+        if span:
+            offered_unit = span.group(3) or offer.get("unit") or req.get("unit")
+            try:
+                low = qty(span.group(1), offered_unit).to(unit(req.get("unit"))).magnitude
+                high = qty(span.group(2), offered_unit).to(unit(req.get("unit"))).magnitude
+                need_low, need_high = float(req["min"]), float(req["max"])
+                if (low <= high and abs(low - need_low) <= max(1e-9, abs(need_low) * .001)
+                        and abs(high - need_high) <= max(1e-9, abs(need_high) * .001)):
+                    return Decision(Verdict.complies, f"offered span {values[0]} matches {_describe(req)}", True)
+                return Decision(Verdict.unclear, f"offered span {values[0]} differs from {_describe(req)}; confirm the required range", False)
+            except (pint.errors.DimensionalityError, pint.errors.UndefinedUnitError, ValueError):
+                return Decision(Verdict.unclear, f"could not compare offered span {values[0]} with {_describe(req)}", False)
     if kind != "numeric":
         terms, how = terms_of(req)
         if how == "all" or len(values) == 1:
