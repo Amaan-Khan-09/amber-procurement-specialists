@@ -49,6 +49,8 @@ To try a purchase the tool was not built around: [`examples/judge_own_data/pump_
   12 decisions made alone. 8 equal the label, 10 counting the second answers the labels allowed beforehand. No failing product was
   approved, and 3 of 4 real failures were shown. The two wrong ones rejected a 75 kVA unit on rules for smaller sizes. Six of its
   31 clauses were not checked because the free model allowance ran out. The causes are fixed and tested since.
+* **A third set** ([`eval/unseen_dec4/RUNLOG.md`](eval/unseen_dec4/RUNLOG.md), 63 clauses): only 4 decided alone, all "not stated" and
+  all equal to the label; 18 not checked (allowance spent). It adds little evidence on accuracy and shows how much goes to a person.
 * **The confidence score separates what to rely on from what to check.** On 289 labelled checks of documents already seen, 96 of 96
   answers at 0.70 or above match the label, 105 of 174 between 0.50 and 0.69, and 8 of 19 below 0.50. Everything under 0.70 goes to
   a person (`python scripts/calibration.py`).

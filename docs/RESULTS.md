@@ -55,6 +55,10 @@ an AI before the run, not reviewed by a person; one of its two datasheets had be
 failing product approved; 3 of 4 real failures shown. Both wrong decisions applied tap rules for other sizes. After the fixes the
 saved reading gives 10 decided alone, 10 right, 4 of 4 failures shown: development figures. The 289 saved checks are unchanged.
 
+**A third set, 4 December** ([`eval/unseen_dec4/RUNLOG.md`](../eval/unseen_dec4/RUNLOG.md)): a University of Houston specification
+against a Jefferson Electric catalog section, 63 clauses. 18 not checked (allowance spent), 4 decided alone, all "not stated"
+and equal to the label. It found one fault (two tap clauses held back because they quoted one line), fixed and tested.
+
 **Confidence against the labels** (same 289 checks, `python scripts/calibration.py`): 0.90 and above 77 of 77; 0.70 to 0.89 19 of 19;
 0.50 to 0.69 105 of 174; below 0.50 8 of 19. Seen documents, so this is about the score's order, not accuracy on new ones.
 

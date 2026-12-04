@@ -1,0 +1,50 @@
+{
+ "tx": {
+  "default": [
+   "P",
+   "not stated in the datasheet, a bracketed template choice, or a design instruction"
+  ],
+  "2.2.A.1": [
+   "P",
+   "C accepted: dry type, 60 Hz; impedance and self-cooling are not all stated"
+  ],
+  "2.2.A.2": [
+   "C",
+   "delta primary, 208Y/120 with neutral X0; P accepted"
+  ],
+  "2.2.C": [
+   "C",
+   "2 at 2.5% above and 4 below at 75 kVA; P accepted"
+  ],
+  "2.2.D": [
+   "P",
+   "bracketed choice of rise; C accepted: 150 C rise, 220 C class"
+  ],
+  "2.3.A": [
+   "P",
+   "2.3 is for harmonic mitigating units, a different product; D accepted"
+  ],
+  "2.3.A.1": [
+   "P",
+   "C accepted: delta primary, wye secondary with neutral"
+  ],
+  "2.3.C.1": [
+   "P",
+   "copper asked, aluminum standard, copper optional; D accepted"
+  ],
+  "2.3.D": [
+   "P",
+   "C accepted: six taps, two above and four below, meets a minimum of two and two"
+  ],
+  "2.3.E": [
+   "P",
+   "115 C asked, 150 C standard, other rises optional; D accepted"
+  ],
+  "2.3.N": [
+   "P",
+   "shield is an option on this product; D accepted"
+  ]
+ },
+ "note": "University of Houston 26 22 00 and the Jefferson Electric 423 catalog section are both new to the tool; item T-7A, 75 kVA 480 delta to 208Y/120",
+ "reviewer": "written by an AI assistant before the run; no person has reviewed it"
+}

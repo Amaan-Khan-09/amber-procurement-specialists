@@ -73,3 +73,21 @@ def test_a_spent_allowance_is_said_in_plain_words():
     req = {"req_id": "R01", "locator": "2.1", "requirement": "r", "conditions": c}
     f = submittal.decide_all([req], {"R01a": {"cid": "R01a", "not_checked": unavailable(e)}}, doc)[0][0]
     assert f.confidence == 0 and f.data["next_action"].startswith("Reviewer: run this review again")
+
+
+def shared(a, b, quote):
+    reqs = [{"req_id": "R01", "conditions": [{"cid": "R01a", **a}]}, {"req_id": "R02", "conditions": [{"cid": "R02a", **b}]}]
+    offers = {k: {"stated": True, "quote": quote, "values": ["x"]} for k in ("R01a", "R02a")}
+    submittal._flag_shared_evidence(reqs, offers)
+    return [bool(offers[k].get("shared_with")) for k in ("R01a", "R02a")]
+
+
+def test_a_labelled_line_answers_every_requirement_about_its_label():
+    count = {"attribute": "number_of_taps", **num(">=", 4, None)}
+    words = {"attribute": "taps_configuration", "kind": "text", "terms": ["two", "below"]}
+    assert shared(words, count, "Taps: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN") == [False, False]
+    # no label, or a label only one of them asks about: still sent to a person
+    assert shared(words, count, "2 above and 4 below on all taps") == [True, True]
+    thd = {"attribute": "output_thd", **num("<=", 1, "%")}
+    reg = {"attribute": "voltage_regulation", **num("<=", 1, "%")}
+    assert shared(reg, thd, "Regulation: +/-0.25%") == [False, True]

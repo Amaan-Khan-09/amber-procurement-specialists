@@ -752,6 +752,11 @@ def _flag_shared_evidence(reqs: list[dict], offers: dict[str, dict]) -> None:
                    and bool(_attr_words(owner[c][1]) & first_words)
                    for c in winners):
                 keep_set = set(winners)
+            # 'Taps: 2 above and 4 below' answers every requirement about taps, whether it asks for a count or a wording:
+            # the line is labelled with the attribute they all ask about
+            label = re.match(r"\W*([a-z]{4,})\s*:", quote)
+            if label and all(label.group(1) in _attr_words(owner[c][1]) for c in winners):
+                keep_set = set(winners)
         for c in cids:
             if c not in keep_set:
                 others = ", ".join(owner[x][0] for x in cids if x != c)

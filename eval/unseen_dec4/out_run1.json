@@ -1,0 +1,4882 @@
+{
+ "tool": "check_submittal",
+ "version": "1.0",
+ "result": {
+  "tag": "T-7A",
+  "spec": "uh-262200",
+  "submittal": "bemag",
+  "summary": {
+   "complies": 1,
+   "deviates": 1,
+   "missing": 4,
+   "unclear": 57
+  },
+  "likely_deviations": 1,
+  "overall": "review",
+  "coverage": {
+   "parsed_product_clauses": 63,
+   "dispositions": 63,
+   "not_checkable": [
+    "R01",
+    "R06"
+   ],
+   "for_another_size": [],
+   "scope": "product section"
+  },
+  "rows": [
+   {
+    "req_id": "R01",
+    "locator": "2.1.A (General)",
+    "requirement": "Provide transformer manufacturer's standard materials and components as indicated by his published product information, designed and constructed as recommended by the manufacturer, and as required for a complete installation.",
+    "verdict": "unclear",
+    "confidence": 0.3
+   },
+   {
+    "req_id": "R02",
+    "locator": "2.2.A.1",
+    "requirement": "Indoor transformers shall be dry type, 2-winding transformers, voltage, phase and kVA rated as shown, noted or scheduled. Transformers shall be designed for 60-hertz operation, self-cooled per NEMA Class AA and shall have manufacturer's standard impedance.",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R03",
+    "locator": "2.2.A.2",
+    "requirement": "Primary winding of 3-phase standard transformers shall be delta-connected. Secondary windings of 3-phase transformers shall be wye or as required to cancel zero sequence current flux for phase cancellation type, with the common neutral brought out. Transformer primary and secondary voltages shall be as shown on the Drawings.",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R04",
+    "locator": "2.2.A.3",
+    "requirement": "Suppression transformers shall have the primary and secondary coils physically separated.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R05",
+    "locator": "2.2.B.1",
+    "requirement": "Transformer core shall be of a common core construction using cold rolled, oriented, high permeability silicon steel, formed as a coil. Windings shall be copper or electrical grade aluminum individual windings terminated with tin-plated aluminum bars or tin-plated or silver-plated copper bars or wire electrically welded to the ends of the windings. Foil windings shall not be acceptable.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R06",
+    "locator": "2.2.B.2",
+    "requirement": "2. Transformer coils shall be vacuum pressure impregnated (VPI) [or dipped] with non- hydroscopic, thermosetting varnish and shall have a final wrap of electrical insulating material designed to prevent injury to the magnet wire. Transformers having coils with magnet wire visible will not be acceptable. The core and coil shall be completely isolated from the enclosure by means of vibration absorbing mounts.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R07",
+    "locator": "2.2.B.3",
+    "requirement": "Ventilating openings must be baffled and rain shields required on all openings of ventilated dry‑type transformers in sprinklered spaces.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R08",
+    "locator": "2.2.B.4",
+    "requirement": "Base construction and enclosure finish",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R09",
+    "locator": "2.2.C (Taps)",
+    "requirement": "Tap configuration for 75 kVA transformer",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R10",
+    "locator": "2.2.D (Temperature Rating)",
+    "requirement": "Maximum temperature rises",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R11",
+    "locator": "2.2.E (K-Factor Non-Linear Load Ratings)",
+    "requirement": "Temperature limit under K‑Factor loading",
+    "verdict": "complies",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R12",
+    "locator": "2.2.F (K-Factor Rated Transformer Neutrals)",
+    "requirement": "Neutral terminal ampacity design",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R13",
+    "locator": "2.2.G.1",
+    "requirement": "Continuous operation ambient limit",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R14",
+    "locator": "2.2.G.2",
+    "requirement": "Daily overload compliance",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R15",
+    "locator": "2.2.H (Vibration Isolation)",
+    "requirement": "Vibration isolators must limit sound transmission from the 120 Hz harmonic to 10 % of the unisolated level.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R16",
+    "locator": "2.2.I (Grounding)",
+    "requirement": "The core and coils must be visibly grounded to the transformer frame with a flexible grounding strap of adequate size.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R17",
+    "locator": "2.2.J (Sound Rating)",
+    "requirement": "Transformer sound level must not exceed 50 dB as required for a 75 kVA unit (51‑150 kVA rating).",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R18",
+    "locator": "2.2.K.1",
+    "requirement": "Manufacturer must thoroughly test each transformer for proper operation before shipment.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R19",
+    "locator": "2.2.K.2",
+    "requirement": "Manufacturer must provide proof‑of‑performance test data sheets for the required additional tests upon request.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R20",
+    "locator": "2.2.K.2.a",
+    "requirement": "Provide sound level test results as part of the additional testing package.",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R21",
+    "locator": "2.2.K.2.b",
+    "requirement": "Provide temperature rise test results as part of the additional testing package.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R22",
+    "locator": "2.2.K.2.c",
+    "requirement": "Full‑load core and winding losses must be provided for the transformer",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R23",
+    "locator": "2.2.K.2.d",
+    "requirement": "Percent regulation must be given at 80% and 100% power factor load",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R24",
+    "locator": "2.2.K.2.e",
+    "requirement": "Percent impedance must be provided for the transformer",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R25",
+    "locator": "2.2.K.2.f",
+    "requirement": "Exciting current must be specified",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R26",
+    "locator": "2.2.K.2.g",
+    "requirement": "Insulation resistance must be provided",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R27",
+    "locator": "2.2.K.2.h",
+    "requirement": "Efficiency must be given at 1/4, 1/2, 3/4, and full load",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R28",
+    "locator": "2.2.K.2.i",
+    "requirement": "Noise attenuation must be provided for suppression transformers",
+    "verdict": "missing",
+    "confidence": 0.8
+   },
+   {
+    "req_id": "R29",
+    "locator": "2.2.L (Shield)",
+    "requirement": "Provide an electrostatic shield between the transformer primary and secondary to attenuate source side line interference for transformers indicated to be shielded and for all transformers with a K-factor rating greater than 1.0.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R30",
+    "locator": "2.3.A (General)",
+    "requirement": "Transformers shall be dry type, 2-winding transformers, rated as shown, shall have manufacturer's standard impedance and shall include windings to treat third harmonics in secondary windings. Transformers shall be Powersmiths International Corp. [K-Star-D] [N- 1000D] series or an approved equal.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R31",
+    "locator": "2.3.A.1",
+    "requirement": "Primary winding of 3-phase transformers shall be delta-connected. Secondary windings shall be wye connected with neutral brought out. Primary and secondary voltages shall be as shown on the drawings.",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R32",
+    "locator": "2.3.A.2",
+    "requirement": "Transformers shall be designed to treat all major harmonics produced by phase-neutral, phase-phase, and 3-phase six-pulse electronic equipment: 3rd, 5th, 7th, and 9th in addition to other zero sequence currents.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R33",
+    "locator": "2.3.A.3",
+    "requirement": "3rd harmonic and other zero sequence currents shall be treated in the secondary windings through flux cancellation and shall not be coupled into the primary winding; trapping in the primary delta winding is not acceptable.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R34",
+    "locator": "2.3.A.4",
+    "requirement": "5th and 7th harmonics for single output transformers are treated by introducing the appropriate primary-to-secondary phase‑shift so these currents subtract at the common bus with similar harmonic sources; fundamental current imbalance shall be reduced on the primary side compared to the secondary side.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R35",
+    "locator": "2.3.A.5",
+    "requirement": "Transformer efficiency shall comply with EPA ENERGY STAR Energy Savings Program.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R36",
+    "locator": "2.3.A.6",
+    "requirement": "Manufacturer must provide a harmonic cancellation performance guarantee.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R37",
+    "locator": "2.3.B (Harmonic Cancellation)",
+    "requirement": "Transformer secondary windings must cancel zero‑sequence current flux and have zero‑sequence impedance and reactance below specified limits.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R38",
+    "locator": "2.3.C.1",
+    "requirement": "Transformer core shall be cold‑rolled grain‑oriented silicon steel; windings copper with tin‑ or silver‑plated bars; neutral terminals sized for 200 % of secondary phase conductor ampacity; foil windings are prohibited.",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R39",
+    "locator": "2.3.C.2",
+    "requirement": "Transformer coils must be vacuum pressure impregnated with non‑hydroscopic thermosetting varnish and fully insulated; visible magnet wire is prohibited; core and coil must be isolated from enclosure with vibration‑absorbing mounts.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R40",
+    "locator": "2.3.C.3",
+    "requirement": "All ventilating openings shall be baffled; transformers in sprinklered spaces must have rain shields on all openings.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R41",
+    "locator": "2.3.C.4",
+    "requirement": "Transformer base shall be heavy‑gauge steel; enclosure must be degreased, cleaned, phosphatized, primed and finished with baked enamel.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R42",
+    "locator": "2.3.D (Taps)",
+    "requirement": "Three‑phase transformer shall provide at least four 2.5 % taps, with two above and two below normal.",
+    "verdict": "unclear",
+    "confidence": 0.4
+   },
+   {
+    "req_id": "R43",
+    "locator": "2.3.E (Temperature Rating)",
+    "requirement": "Transformers must not exceed the specified temperature limits for winding rise, insulation classification, and top‑of‑case rise.",
+    "verdict": "deviates",
+    "confidence": 0.65
+   },
+   {
+    "req_id": "R44",
+    "locator": "2.3.F (Non-Linear Load Ratings)",
+    "requirement": "Transformers must be K‑20 rated and coil temperature shall not exceed 220 °C.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R45",
+    "locator": "2.3.G.1",
+    "requirement": "Transformers must operate at 100 % nameplate continuously in ambient temperatures up to 40 °C.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R46",
+    "locator": "2.3.G.2",
+    "requirement": "Transformers shall meet the daily overload requirements of ANSI Standard C57.12.",
+    "verdict": "unclear",
+    "confidence": 0.5
+   },
+   {
+    "req_id": "R47",
+    "locator": "2.3.H (Energy Efficiency Ratings)",
+    "requirement": "Transformers must be 98% efficient, display the EPA ENERGY STAR logo, and be NEMA TP1 compliant.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R48",
+    "locator": "2.3.I (Lugs)",
+    "requirement": "Transformers shall have lugs suitable for the installed cable size and material, fasteners of carbon steel Grade 5 hex‑head cap screws, nuts, flat washers and lock washers, and wiring compartments shall provide adequate space for wiring to all lugs.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R49",
+    "locator": "2.3.J (Vibration Isolation)",
+    "requirement": "Each transformer core and coil shall be mounted on rubber vibration isolators that limit sound transmission of the 120 Hz harmonic to 10% of the unisolated level.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R50",
+    "locator": "2.3.K (Grounding)",
+    "requirement": "The transformer core and coils must be visibly grounded to the cubicle frame with a flexible grounding strap of adequate size.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R51",
+    "locator": "2.3.L (Sound Rating)",
+    "requirement": "The 75 kVA transformer must not exceed the maximum sound level for its voltage class as defined in NEMA ST‑20.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R52",
+    "locator": "2.3.M.1",
+    "requirement": "The manufacturer must provide evidence that each transformer was thoroughly tested for proper operation before shipment.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R53",
+    "locator": "2.3.M.2",
+    "requirement": "The manufacturer must furnish proof‑of‑performance test data sheets for additional tests on identical design units upon request.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R54",
+    "locator": "2.3.M.2.a",
+    "requirement": "Sound level testing must be performed as part of the additional tests.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R55",
+    "locator": "2.3.M.2.b",
+    "requirement": "Temperature rise testing must be performed as part of the additional tests.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R56",
+    "locator": "2.3.M.2.c",
+    "requirement": "Full‑load core and winding loss testing must be performed as part of the additional tests.",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R57",
+    "locator": "2.3.M.2.d",
+    "requirement": "Percent regulation with 80 and 100% power factor load must be met",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R58",
+    "locator": "2.3.M.2.e",
+    "requirement": "Percent impedance must be provided",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R59",
+    "locator": "2.3.M.2.f",
+    "requirement": "Exciting current must be provided",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R60",
+    "locator": "2.3.M.2.g",
+    "requirement": "Insulation resistance must be provided",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R61",
+    "locator": "2.3.M.2.h",
+    "requirement": "Efficiency at 1/4, 1/2, 3/4, and full load must be provided",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R62",
+    "locator": "2.3.M.2.i",
+    "requirement": "Noise attenuation on suppression transformers must be provided",
+    "verdict": "unclear",
+    "confidence": 0.0
+   },
+   {
+    "req_id": "R63",
+    "locator": "2.3.N (Shield)",
+    "requirement": "Provide a full width copper electrostatic shield between the transformer primary and secondary to attenuate source side line interference",
+    "verdict": "unclear",
+    "confidence": 0.0
+   }
+  ],
+  "unread_scanned_pages": [],
+  "provider_switches": [],
+  "triage": {
+   "agent_decided": 4,
+   "supplier_action": 30,
+   "engineer_review": 29
+  }
+ },
+ "findings": [
+  {
+   "id": "F-R01",
+   "claim": "Provide transformer manufacturer's standard materials and components as indicated by his published product information, designed and constructed as recommended by the manufacturer, and as required for a complete installation.",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 3,
+     "locator": "2.1.A (General)",
+     "quote": "provide transformer manufacturer's standard materials and components as indicated by his published product information",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "requirement could not be turned into a checkable condition",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.1.A (General)",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R02",
+   "claim": "Indoor transformers shall be dry type, 2-winding transformers, voltage, phase and kVA rated as shown, noted or scheduled. Transformers shall be designed for 60-hertz operation, self-cooled per NEMA Class AA and shall have manufacturer's standard impedance.",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.A.1",
+     "quote": "Indoor transformers shall be dry type, 2-winding transformers, voltage, phase and kVA rated as shown, noted or scheduled",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 4,
+     "locator": "",
+     "quote": "Jefferson Electric Dry-Type Transformers",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "Three-PhaseVentilated 2",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "240 X1, X2, X3 208 X1, X2, X3 120 X1 and X4",
+     "match": "table",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "Three-PhaseVentilated",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "15to2,500kVA",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "60 Hz operation",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Dry-Type Jefferson Electric Dry-Type Transformers meets all of: dry, type; offered 2 meets == 2; numeric requirement has no comparison target; engineer must read the specification; offered 60 Hz meets == 60 Hz; no value found, but the submittal mentions phase, winding, class on page(s) [1, 2, 3, 4, 5, 6]; scheduled requirement has no verified schedule value",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.2.A.1",
+    "conditions": [
+     {
+      "cid": "R02a",
+      "attribute": "transformer_type",
+      "condition": "all of: dry, type",
+      "verdict": "complies",
+      "why": "offered Dry-Type Jefferson Electric Dry-Type Transformers meets all of: dry, type",
+      "offered": {
+       "values": [
+        "Dry-Type"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Jefferson Electric  Dry-Type Transformers",
+       "page": 4,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R02b",
+      "attribute": "winding_count",
+      "condition": "== 2",
+      "verdict": "complies",
+      "why": "offered 2 meets == 2",
+      "offered": {
+       "values": [
+        "2"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Three-PhaseVentilated  2",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R02c",
+      "attribute": "voltage_rating",
+      "condition": "== None V",
+      "verdict": "unclear",
+      "why": "numeric requirement has no comparison target; engineer must read the specification",
+      "offered": {
+       "values": [
+        "240",
+        "208",
+        "120"
+       ],
+       "unit": "V",
+       "selected": null,
+       "quote": "240  X1, X2, X3  208  X1, X2, X3  120  X1 and X4",
+       "page": 5,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R02d",
+      "attribute": "phase_count",
+      "condition": "== None",
+      "verdict": "unclear",
+      "why": "numeric requirement has no comparison target; engineer must read the specification",
+      "offered": {
+       "values": [
+        "3"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Three-PhaseVentilated",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R02e",
+      "attribute": "kva_rating",
+      "condition": "== None kVA",
+      "verdict": "unclear",
+      "why": "numeric requirement has no comparison target; engineer must read the specification",
+      "offered": {
+       "values": [
+        "15",
+        "2500",
+        "75"
+       ],
+       "unit": "kVA",
+       "selected": null,
+       "quote": "15to2,500kVA",
+       "page": 1,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R02f",
+      "attribute": "frequency",
+      "condition": "== 60 Hz",
+      "verdict": "complies",
+      "why": "offered 60 Hz meets == 60 Hz",
+      "offered": {
+       "values": [
+        "60"
+       ],
+       "unit": "Hz",
+       "selected": null,
+       "quote": "60 Hz operation",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R02g",
+      "attribute": "cooling_class",
+      "condition": "all of: class aa",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase, winding, class on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Reviewer: provide the equipment schedule value and rerun this requirement"
+   }
+  },
+  {
+   "id": "F-R03",
+   "claim": "Primary winding of 3-phase standard transformers shall be delta-connected. Secondary windings of 3-phase transformers shall be wye or as required to cancel zero sequence current flux for phase cancellation type, with the common neutral brought out. Transformer primary and secondary voltages shall be as shown on the Drawings.",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.A.2",
+     "quote": "Primary winding of 3-phase standard transformers shall be delta-connected",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Primary: 480 Volts Delta",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Secondary: 208Y/120 Volts",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Primary: 480 Volts Delta",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Secondary: 208Y/120 Volts",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Delta Primary: 480 Volts Delta meets all of: delta; model judgement on verified quote: 'Secondary: 208Y/120 Volts'; no value found, but the submittal mentions phase, winding, primary on page(s) [1, 2, 3, 4, 5, 6]; numeric requirement has no comparison target; engineer must read the specification; scheduled requirement has no verified schedule value",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.2.A.2",
+    "conditions": [
+     {
+      "cid": "R03a",
+      "attribute": "primary_connection",
+      "condition": "all of: delta",
+      "verdict": "complies",
+      "why": "offered Delta Primary: 480 Volts Delta meets all of: delta",
+      "offered": {
+       "values": [
+        "Delta"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Primary: 480 Volts Delta",
+       "page": 5,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R03b",
+      "attribute": "secondary_connection",
+      "condition": "all of: wye",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Secondary: 208Y/120 Volts'",
+      "offered": {
+       "values": [
+        "Y"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Secondary: 208Y/120 Volts",
+       "page": 5,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R03c",
+      "attribute": "neutral_brought_out",
+      "condition": "all of: neutral",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase, winding, primary on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R03d",
+      "attribute": "primary_voltage",
+      "condition": "== None V",
+      "verdict": "unclear",
+      "why": "numeric requirement has no comparison target; engineer must read the specification",
+      "offered": {
+       "values": [
+        480,
+        600
+       ],
+       "unit": "V",
+       "selected": null,
+       "quote": "Primary: 480 Volts Delta",
+       "page": 5,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R03e",
+      "attribute": "secondary_voltage",
+      "condition": "== None V",
+      "verdict": "unclear",
+      "why": "numeric requirement has no comparison target; engineer must read the specification",
+      "offered": {
+       "values": [
+        240,
+        208,
+        120
+       ],
+       "unit": "V",
+       "selected": null,
+       "quote": "Secondary: 208Y/120 Volts",
+       "page": 5,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Reviewer: provide the equipment schedule value and rerun this requirement"
+   }
+  },
+  {
+   "id": "F-R04",
+   "claim": "Suppression transformers shall have the primary and secondary coils physically separated.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.A.3",
+     "quote": "Suppression transformers shall have the primary and secondary coils physically separated.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "nearest line",
+     "quote": "On Each Coil Primary Lines On Each Coil Primary Lines On Each Coil Primary Lines Primary Volts Primary Volts Primary Volts Jumper Taps To Connect To Jumper Taps To Connect To Jumper Taps To Connect To",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions primary, secondary, coil on page(s) [1, 2, 5]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.2.A.3",
+    "conditions": [
+     {
+      "cid": "R04a",
+      "attribute": "coil_separation",
+      "condition": "all of: physically separated",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions primary, secondary, coil on page(s) [1, 2, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R05",
+   "claim": "Transformer core shall be of a common core construction using cold rolled, oriented, high permeability silicon steel, formed as a coil. Windings shall be copper or electrical grade aluminum individual windings terminated with tin-plated aluminum bars or tin-plated or silver-plated copper bars or wire electrically welded to the ends of the windings. Foil windings shall not be acceptable.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.B.1",
+     "quote": "Transformer core shall be of a common core construction using cold rolled, oriented, high permeability silicon steel, formed as a coil. Windings shall be copper or electrical grade aluminum individual windings terminated with tin-plated aluminum bars or tin-plated or silver-plated copper bars or wire electrically welded to the ends of the windings.",
+     "match": "fuzzy",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "n Aluminum windings",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions aluminum, copper, windings on page(s) [1, 2, 3, 4, 5]; the model found no statement of this, but the words appear: aluminum on p.1 ('n Aluminum windings'); matching words alone do not show the requirement is met, a person must read the line",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.2.B.1",
+    "conditions": [
+     {
+      "cid": "R05a",
+      "attribute": "core_material",
+      "condition": "all of: silicon steel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions aluminum, copper, windings on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R05b",
+      "attribute": "winding_material",
+      "condition": "one of: copper, aluminum",
+      "verdict": "unclear",
+      "why": "the model found no statement of this, but the words appear: aluminum on p.1 ('n Aluminum windings'); matching words alone do not show the requirement is met, a person must read the line",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R05c",
+      "attribute": "termination_bar",
+      "condition": "one of: tin-plated aluminum, tin-plated copper, silver-plated copper",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions aluminum, copper, windings on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R05d",
+      "attribute": "foil_windings",
+      "condition": "not permitted: foil windings",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions aluminum, copper, windings on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R06",
+   "claim": "2. Transformer coils shall be vacuum pressure impregnated (VPI) [or dipped] with non- hydroscopic, thermosetting varnish and shall have a final wrap of electrical insulating material designed to prevent injury to the magnet wire. Transformers having coils with magnet wire visible will not be acceptable. The core and coil shall be completely isolated from the enclosure by means of vibration absorbing mounts.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.B.2",
+     "quote": "2. Transformer coils shall be vacuum pressure impregnated (VPI) [or dipped] with",
+     "match": "clause",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked: the model omitted this spec clause; engineer must review it",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.2.B.2",
+    "conditions": [],
+    "next_action": "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+   }
+  },
+  {
+   "id": "F-R07",
+   "claim": "Ventilating openings must be baffled and rain shields required on all openings of ventilated dry‑type transformers in sprinklered spaces.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.B.3",
+     "quote": "All ventilating openings shall be of the baffled type. Ventilated dry-type transformers installed in sprinklered space shall have rain shields on all openings.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 2,
+     "locator": "",
+     "quote": "Shield",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions shields, ventilated on page(s) [2]; offered Shield does not meet all of: rain shields; the expected words are missing from the quote but nothing contradicts the requirement",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.2.B.3",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "ventilating_openings_type",
+      "condition": "all of: baffled",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions shields, ventilated on page(s) [2]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R07b",
+      "attribute": "transformer_rain_shields",
+      "condition": "all of: rain shields",
+      "verdict": "unclear",
+      "why": "offered Shield does not meet all of: rain shields; the expected words are missing from the quote but nothing contradicts the requirement",
+      "offered": {
+       "values": [
+        "Shield",
+        "No shield"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shield",
+       "page": 2,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R08",
+   "claim": "Base construction and enclosure finish",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.B.4",
+     "quote": "The base of the transformer shall be constructed of heavy gauge steel. The transformer enclosure shall be degreased, cleaned, phosphatized, primed, and finished with baked enamel.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Cores of high quality electrical steel n Meets NRCAN 2019 requirements, C802.2.18 Standard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions enclosure, steel on page(s) [1, 3, 4]; no value found, but the submittal mentions enclosure, finish, steel on page(s) [1, 3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R08",
+    "locator": "2.2.B.4",
+    "conditions": [
+     {
+      "cid": "R08a",
+      "attribute": "base_construction",
+      "condition": "all of: heavy gauge steel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions enclosure, steel on page(s) [1, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R08b",
+      "attribute": "enclosure_finish",
+      "condition": "all of: baked enamel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions enclosure, finish, steel on page(s) [1, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R09",
+   "claim": "Tap configuration for 75 kVA transformer",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 4,
+     "locator": "2.2.C (Taps)",
+     "quote": "C. Taps: Transformers shall have taps as follows: KVA Rating Taps 0.25",
+     "match": "clause",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "the same quote and value ('Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN') are also the evidence for R42: probably a different attribute",
+   "data": {
+    "req_id": "R09",
+    "locator": "2.2.C (Taps)",
+    "conditions": [
+     {
+      "cid": "R09a",
+      "attribute": "taps_configuration",
+      "condition": "all of: two 2.5% taps below normal",
+      "verdict": "unclear",
+      "why": "the same quote and value ('Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN') are also the evidence for R42: probably a different attribute",
+      "offered": {
+       "values": [
+        "2 @ 2.5% FCAN & 4 @ 2.5% FCBN"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN",
+       "page": 3,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R10",
+   "claim": "Maximum temperature rises",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.D (Temperature Rating)",
+     "quote": "The maximum top of case temperature shall not exceed [35°F (energy saving design)] [50°F (standard and K Factor rated designs)] rise above ambient. ... 15 kVA and above Maximum winding temperature rise of [115°C (energy saving and K Factor rated design] [150°C] ...",
+     "match": "segments",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 2,
+     "locator": "",
+     "quote": "115°C Rise",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions temperature, temp, rise on page(s) [1, 2, 3, 4]; options 115°C Rise °C, 150°C Rise °C offered, only some meet <= 115 °C; the selected option is not marked",
+   "data": {
+    "req_id": "R10",
+    "locator": "2.2.D (Temperature Rating)",
+    "conditions": [
+     {
+      "cid": "R10a",
+      "attribute": "top_of_case_temp_rise",
+      "condition": "<= 50 °F",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature, temp, rise on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": "°F",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R10b",
+      "attribute": "max_winding_temp_rise",
+      "condition": "<= 115 °C",
+      "verdict": "unclear",
+      "why": "options 115°C Rise °C, 150°C Rise °C offered, only some meet <= 115 °C; the selected option is not marked",
+      "offered": {
+       "values": [
+        "115°C Rise",
+        "150°C Rise"
+       ],
+       "unit": "°C",
+       "selected": null,
+       "quote": "115°C Rise",
+       "page": 2,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "F-R11",
+   "claim": "Temperature limit under K‑Factor loading",
+   "status": "complies",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.E (K-Factor Non-Linear Load Ratings)",
+     "quote": "Transformer primary and secondary temperature shall not exceed 220°C at any point in the coils while carrying the transformer full rated capacity of non-linear loads at the load K Factor shown on the drawings.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "220ºC insulation class standard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered 220 °C meets <= 220 °C; unit °C is not shown in the quote, confirm; the clause applies only where the project documents say so: a person confirms that it applies here",
+   "data": {
+    "req_id": "R11",
+    "locator": "2.2.E (K-Factor Non-Linear Load Ratings)",
+    "conditions": [
+     {
+      "cid": "R11a",
+      "attribute": "max_temperature",
+      "condition": "<= 220 °C",
+      "verdict": "complies",
+      "why": "offered 220 °C meets <= 220 °C; unit °C is not shown in the quote, confirm",
+      "offered": {
+       "values": [
+        "220"
+       ],
+       "unit": "°C",
+       "selected": null,
+       "quote": "220ºC insulation class standard",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R12",
+   "claim": "Neutral terminal ampacity design",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.F (K-Factor Rated Transformer Neutrals)",
+     "quote": "Neutral terminals for phase cancellation K Factor rated transformers shall be designed for 200 percent of the secondary phase conductor ampacity",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 3,
+     "locator": "nearest line",
+     "quote": "Housing dimensions subject to change without notice. Consult website or factory where dimensions are critical.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions phase, secondary, factor on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R12",
+    "locator": "2.2.F (K-Factor Rated Transformer Neutrals)",
+    "conditions": [
+     {
+      "cid": "R12a",
+      "attribute": "neutral_ampacity_factor",
+      "condition": "== 200 %",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase, secondary, factor on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": "%",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R13",
+   "claim": "Continuous operation ambient limit",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.G.1",
+     "quote": "Transformers shall be capable of operating at 100% of nameplate rating continuously while in an ambient temperature not exceeding 40°C.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n 150ºC temperature rise",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R13",
+    "locator": "2.2.G.1",
+    "conditions": [
+     {
+      "cid": "R13a",
+      "attribute": "continuous_rating_percent",
+      "condition": ">= 100",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R13b",
+      "attribute": "ambient_temperature_limit",
+      "condition": ">= 40 °C",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": "°C",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R14",
+   "claim": "Daily overload compliance",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.G.2",
+     "quote": "Transformers 5 kVA and larger shall be capable of meeting the daily overload requirements of ANSI Standard C57.12.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Meets DOE-2016 and C802 standards for energy",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions ansi, standard on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R14",
+    "locator": "2.2.G.2",
+    "conditions": [
+     {
+      "cid": "R14a",
+      "attribute": "overload_standard",
+      "condition": "all of: ansi standard c57.12",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions ansi, standard on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R15",
+   "claim": "Vibration isolators must limit sound transmission from the 120 Hz harmonic to 10 % of the unisolated level.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.H (Vibration Isolation)",
+     "quote": "Vibration isolators shall limit the transmission of sound from the 120 Hz harmonic to 10% of its unisolated level",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R15",
+    "locator": "2.2.H (Vibration Isolation)",
+    "conditions": [
+     {
+      "cid": "R15a",
+      "attribute": "vibration_transmission_percent",
+      "condition": "<= 10 %",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": "%",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R16",
+   "claim": "The core and coils must be visibly grounded to the transformer frame with a flexible grounding strap of adequate size.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 5,
+     "locator": "2.2.I (Grounding)",
+     "quote": "by means of a flexible grounding strap of adequate size",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Cores of high quality electrical steel n Meets NRCAN 2019 requirements, C802.2.18 Standard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions size on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R16",
+    "locator": "2.2.I (Grounding)",
+    "conditions": [
+     {
+      "cid": "R16a",
+      "attribute": "grounding_strap_type",
+      "condition": "all of: flexible, grounding, strap",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions size on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R17",
+   "claim": "Transformer sound level must not exceed 50 dB as required for a 75 kVA unit (51‑150 kVA rating).",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.2.J (Sound Rating)",
+     "quote": "Transformer Rating KVA Maximum Sound Level (600 Volt Class) Decibels Per NEMA ST-20 51-150 50",
+     "match": "table",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Lugs provided for units up to and including 75 kVA on n Built in accordance with NEMA, ANSI, UL and CSA",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions nema, volt on page(s) [1, 3, 4, 5]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R17",
+    "locator": "2.2.J (Sound Rating)",
+    "conditions": [
+     {
+      "cid": "R17a",
+      "attribute": "max_sound_level_db",
+      "condition": "<= 50 dB",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions nema, volt on page(s) [1, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": "dB",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R18",
+   "claim": "Manufacturer must thoroughly test each transformer for proper operation before shipment.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.1",
+     "quote": "shall have thoroughly tested each transformer for proper operation before shipment",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "shipment",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions shipment on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R18",
+    "locator": "2.2.K.1",
+    "conditions": [
+     {
+      "cid": "R18a",
+      "attribute": "pre_shipment_testing",
+      "condition": "all of: tested, shipment",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions shipment on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R19",
+   "claim": "Manufacturer must provide proof‑of‑performance test data sheets for the required additional tests upon request.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2",
+     "quote": "Furnish proof-of-performance of these tests in the form of test data sheets upon request",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 3,
+     "locator": "nearest line",
+     "quote": "Use the “Find a Product” tool for detailed specification sheets.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions sheets on page(s) [3, 4, 5]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R19",
+    "locator": "2.2.K.2",
+    "conditions": [
+     {
+      "cid": "R19a",
+      "attribute": "proof_of_performance_documents",
+      "condition": "all of: test data sheets",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions sheets on page(s) [3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R20",
+   "claim": "Provide sound level test results as part of the additional testing package.",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.a",
+     "quote": "a. Sound levels",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R20",
+    "locator": "2.2.K.2.a",
+    "conditions": [
+     {
+      "cid": "R20a",
+      "attribute": "sound_level_test",
+      "condition": "all of: sound, levels",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R21",
+   "claim": "Provide temperature rise test results as part of the additional testing package.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.b",
+     "quote": "b. Temperature rise tests",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n 150ºC temperature rise",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions temperature, rise on page(s) [1, 2, 3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R21",
+    "locator": "2.2.K.2.b",
+    "conditions": [
+     {
+      "cid": "R21a",
+      "attribute": "temperature_rise_test",
+      "condition": "all of: temperature, rise, tests",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature, rise on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R22",
+   "claim": "Full‑load core and winding losses must be provided for the transformer",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.c",
+     "quote": "Full-load core and winding losses",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Aluminum windings",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions winding, core on page(s) [1, 3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R22",
+    "locator": "2.2.K.2.c",
+    "conditions": [
+     {
+      "cid": "R22a",
+      "attribute": "full_load_core_winding_losses",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, core on page(s) [1, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R23",
+   "claim": "Percent regulation must be given at 80% and 100% power factor load",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.d",
+     "quote": "Percent regulation with 80 and 100% power factor load",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 3,
+     "locator": "nearest line",
+     "quote": "Housing dimensions subject to change without notice. Consult website or factory where dimensions are critical.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions factor on page(s) [3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R23",
+    "locator": "2.2.K.2.d",
+    "conditions": [
+     {
+      "cid": "R23a",
+      "attribute": "percent_regulation_at_80pct_pf",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions factor on page(s) [3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R23b",
+      "attribute": "percent_regulation_at_100pct_pf",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions factor on page(s) [3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R24",
+   "claim": "Percent impedance must be provided for the transformer",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.e",
+     "quote": "Percent impedance",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R24",
+    "locator": "2.2.K.2.e",
+    "conditions": [
+     {
+      "cid": "R24a",
+      "attribute": "percent_impedance",
+      "condition": ">= 0",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R25",
+   "claim": "Exciting current must be specified",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.f",
+     "quote": "Exciting current",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 3,
+     "locator": "nearest line",
+     "quote": "be used if the single-phase load is in excess of 5%. Fuse input side per current NEC requirements.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions current on page(s) [3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R25",
+    "locator": "2.2.K.2.f",
+    "conditions": [
+     {
+      "cid": "R25a",
+      "attribute": "exciting_current",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions current on page(s) [3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R26",
+   "claim": "Insulation resistance must be provided",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.g",
+     "quote": "Insulation resistance",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n 220ºC insulation class standard Standards",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions insulation on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R26",
+    "locator": "2.2.K.2.g",
+    "conditions": [
+     {
+      "cid": "R26a",
+      "attribute": "insulation_resistance",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions insulation on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R27",
+   "claim": "Efficiency must be given at 1/4, 1/2, 3/4, and full load",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.h",
+     "quote": "Efficiency at 1/4, 1/2, 3/4, and full load",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "efficiency",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions efficiency on page(s) [1]; no value found, but the submittal mentions three, efficiency on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R27",
+    "locator": "2.2.K.2.h",
+    "conditions": [
+     {
+      "cid": "R27a",
+      "attribute": "efficiency_at_quarter_load",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions efficiency on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R27b",
+      "attribute": "efficiency_at_half_load",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions efficiency on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R27c",
+      "attribute": "efficiency_at_three_quarter_load",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions three, efficiency on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R27d",
+      "attribute": "efficiency_at_full_load",
+      "condition": ">= 0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions efficiency on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R28",
+   "claim": "Noise attenuation must be provided for suppression transformers",
+   "status": "missing",
+   "confidence": 0.8,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.K.2.i",
+     "quote": "Noise attenuation on suppression transformers",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "not stated in the submittal",
+   "data": {
+    "req_id": "R28",
+    "locator": "2.2.K.2.i",
+    "conditions": [
+     {
+      "cid": "R28a",
+      "attribute": "noise_attenuation",
+      "condition": "<= 0 dB",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": "dB",
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: provide the missing specification evidence or confirm the omission"
+   }
+  },
+  {
+   "id": "F-R29",
+   "claim": "Provide an electrostatic shield between the transformer primary and secondary to attenuate source side line interference for transformers indicated to be shielded and for all transformers with a K-factor rating greater than 1.0.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.2.L (Shield)",
+     "quote": "Provide an electrostatic shield between the transformer primary and secondary to attenuate source side line interference for transformers indicated to be shielded and for all transformers with a K-factor rating greater than 1.0.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 2,
+     "locator": "nearest line",
+     "quote": "Primary Secondary",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions primary, secondary, factor on page(s) [1, 2, 3, 4, 5]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R29",
+    "locator": "2.2.L (Shield)",
+    "conditions": [
+     {
+      "cid": "R29a",
+      "attribute": "k_factor",
+      "condition": "> 1.0",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions primary, secondary, factor on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R30",
+   "claim": "Transformers shall be dry type, 2-winding transformers, rated as shown, shall have manufacturer's standard impedance and shall include windings to treat third harmonics in secondary windings. Transformers shall be Powersmiths International Corp. [K-Star-D] [N- 1000D] series or an approved equal.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.3.A (General)",
+     "quote": "Transformers shall be dry type, 2-winding transformers, rated as shown, shall have manufacturer's standard impedance and shall include windings to treat third harmonics in secondary windings.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 2,
+     "locator": "",
+     "quote": "Jefferson Electric Dry-Type Transformers jeffersonelectric.com 800-892-3755",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "the model found no statement of this, but the words appear: dry on p.2 ('Jefferson Electric  Dry-Type Transformers  jeffersonelectric'); type on p.2 ('Type'); matching words alone do not show the requirement is met, a person must read the line; no value found, but the submittal mentions winding, windings, secondary on page(s) [1, 2, 3, 4, 5]",
+   "data": {
+    "req_id": "R30",
+    "locator": "2.3.A (General)",
+    "conditions": [
+     {
+      "cid": "R30a",
+      "attribute": "type",
+      "condition": "all of: dry, type",
+      "verdict": "unclear",
+      "why": "the model found no statement of this, but the words appear: dry on p.2 ('Jefferson Electric  Dry-Type Transformers  jeffersonelectric'); type on p.2 ('Type'); matching words alone do not show the requirement is met, a person must read the line",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R30b",
+      "attribute": "winding_count",
+      "condition": "== 2",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, windings, secondary on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R30c",
+      "attribute": "manufacturer",
+      "condition": "all of: powersmiths, international, corp, k-star-d, n-1000d",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions winding, windings, secondary on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R31",
+   "claim": "Primary winding of 3-phase transformers shall be delta-connected. Secondary windings shall be wye connected with neutral brought out. Primary and secondary voltages shall be as shown on the drawings.",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.3.A.1",
+     "quote": "Primary winding of 3-phase transformers shall be delta-connected. Secondary windings of 3-phase transformers shall be wye connected, with the common neutral brought out. Transformer primary and secondary voltages shall be as shown on the Drawings.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Primary: 480 Volts Delta",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Secondary: 208Y/120 Volts",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Primary: 480 Volts Delta Secondary: 208Y/120 Volts",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "",
+     "quote": "Primary: 480 Volts Delta ... Secondary: 208Y/120 Volts",
+     "match": "segments",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Delta Primary: 480 Volts Delta meets all of: delta; model judgement on verified quote: 'Secondary: 208Y/120 Volts'; model judgement on verified quote: 'Primary: 480 Volts Delta Secondary: 208Y/120 Volts'; reported value(s) ['3'] do not appear in the quote 'Primary: 480 Volts Delta ... Secondary: 208Y/120 Volts'; discarded; scheduled requirement has no verified schedule value",
+   "data": {
+    "req_id": "R31",
+    "locator": "2.3.A.1",
+    "conditions": [
+     {
+      "cid": "R31a",
+      "attribute": "primary_connection",
+      "condition": "all of: delta",
+      "verdict": "complies",
+      "why": "offered Delta Primary: 480 Volts Delta meets all of: delta",
+      "offered": {
+       "values": [
+        "Delta"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Primary: 480 Volts Delta",
+       "page": 5,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R31b",
+      "attribute": "secondary_connection",
+      "condition": "all of: wye",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Secondary: 208Y/120 Volts'",
+      "offered": {
+       "values": [
+        "208Y/120 Volts"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Secondary: 208Y/120 Volts",
+       "page": 5,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R31c",
+      "attribute": "voltage",
+      "condition": "all of: 480-208Y/120",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Primary: 480 Volts Delta Secondary: 208Y/120 Volts'",
+      "offered": {
+       "values": [
+        "480 Volts Delta",
+        "208Y/120 Volts"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Primary: 480 Volts Delta  Secondary: 208Y/120 Volts",
+       "page": 5,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R31d",
+      "attribute": "phases",
+      "condition": "== 3",
+      "verdict": "unclear",
+      "why": "reported value(s) ['3'] do not appear in the quote 'Primary: 480 Volts Delta ... Secondary: 208Y/120 Volts'; discarded",
+      "offered": {
+       "values": [
+        "3"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Primary: 480 Volts Delta  ... Secondary: 208Y/120 Volts",
+       "page": 5,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Reviewer: provide the equipment schedule value and rerun this requirement"
+   }
+  },
+  {
+   "id": "F-R32",
+   "claim": "Transformers shall be designed to treat all major harmonics produced by phase-neutral, phase-phase, and 3-phase six-pulse electronic equipment: 3rd, 5th, 7th, and 9th in addition to other zero sequence currents.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.3.A.2",
+     "quote": "Transformers shall be designed to treat [3rd] [all major harmonics produced by phase-neutral, phase-phase, and 3-phase six-pulse electronic equipment: 3rd, 5th, 7th, and 9th in addition to other zero sequence currents].",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "Three-PhaseVentilated 2",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions phase, addition on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R32",
+    "locator": "2.3.A.2",
+    "conditions": [
+     {
+      "cid": "R32a",
+      "attribute": "harmonic_treatment",
+      "condition": "all of: 3rd, 5th, 7th, 9th",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase, addition on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R33",
+   "claim": "3rd harmonic and other zero sequence currents shall be treated in the secondary windings through flux cancellation and shall not be coupled into the primary winding; trapping in the primary delta winding is not acceptable.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 6,
+     "locator": "2.3.A.3",
+     "quote": "3rd harmonic and other zero sequence currents shall be treated in the secondary windings the transformer through flux cancellation, and shall not be coupled into the primary winding. Trapping these currents in the primary delta winding, as is the case for the delta-wye transformer configuration, is not acceptable.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Aluminum windings",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions windings, winding, primary on page(s) [1, 2, 3, 4, 5]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R33",
+    "locator": "2.3.A.3",
+    "conditions": [
+     {
+      "cid": "R33a",
+      "attribute": "harmonic_coupling",
+      "condition": "all of: prohibited",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions windings, winding, primary on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R34",
+   "claim": "5th and 7th harmonics for single output transformers are treated by introducing the appropriate primary-to-secondary phase‑shift so these currents subtract at the common bus with similar harmonic sources; fundamental current imbalance shall be reduced on the primary side compared to the secondary side.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.A.4",
+     "quote": "[5th and 7th harmonics for single output transformers are treated by introducing the appropriate primary-to-secondary phase-shift in the transformer such that these currents subtract at the common bus with 5th and 7th harmonic currents produced by other similar harmonic current sources fed from the same bus.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 3,
+     "locator": "nearest line",
+     "quote": "be used if the single-phase load is in excess of 5%. Fuse input side per current NEC requirements.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions phase, primary, secondary on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R34",
+    "locator": "2.3.A.4",
+    "conditions": [
+     {
+      "cid": "R34a",
+      "attribute": "harmonic_phase_shift",
+      "condition": "all of: 5th, 7th, phase‑shift",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase, primary, secondary on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R35",
+   "claim": "Transformer efficiency shall comply with EPA ENERGY STAR Energy Savings Program.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.A.5",
+     "quote": "Transformer efficiency shall comply with EPA ENERGY STAR Energy Savings Program.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Meets DOE-2016 and C802 standards for energy",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions standard, efficiency, energy on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R35",
+    "locator": "2.3.A.5",
+    "conditions": [
+     {
+      "cid": "R35a",
+      "attribute": "efficiency_standard",
+      "condition": "all of: epa, energy, star",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions standard, efficiency, energy on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R36",
+   "claim": "Manufacturer must provide a harmonic cancellation performance guarantee.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.A.6",
+     "quote": "Harmonic cancellation performance guarantee shall be provided by the manufacturer",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Lugs provided for units up to and including 75 kVA on n Built in accordance with NEMA, ANSI, UL and CSA",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions provided on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R36",
+    "locator": "2.3.A.6",
+    "conditions": [
+     {
+      "cid": "R36a",
+      "attribute": "performance_guarantee",
+      "condition": "all of: guarantee",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions provided on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R37",
+   "claim": "Transformer secondary windings must cancel zero‑sequence current flux and have zero‑sequence impedance and reactance below specified limits.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.B (Harmonic Cancellation)",
+     "quote": "Zero sequence impedance/reactance shall be less than 0.95%/0.3%",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Aluminum windings",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not stated in the submittal; no value found, but the submittal mentions phase, winding on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R37",
+    "locator": "2.3.B (Harmonic Cancellation)",
+    "conditions": [
+     {
+      "cid": "R37a",
+      "attribute": "zero_sequence_impedance",
+      "condition": "<= 0.95 %",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R37b",
+      "attribute": "zero_sequence_reactance",
+      "condition": "<= 0.3 %",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R37c",
+      "attribute": "winding_phase_shift",
+      "condition": "one of: 0, 30, degree",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions phase, winding on page(s) [1, 2, 3, 4, 5, 6]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R38",
+   "claim": "Transformer core shall be cold‑rolled grain‑oriented silicon steel; windings copper with tin‑ or silver‑plated bars; neutral terminals sized for 200 % of secondary phase conductor ampacity; foil windings are prohibited.",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.C.1",
+     "quote": "Transformer core shall be a common core construction using cold rolled, grain oriented, high permeability silicon steel",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "Cores of high quality electrical steel",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "n Copper windings",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "Aluminum windings",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "model judgement on verified quote: 'Cores of high quality electrical steel'; offered Copper windings n Copper windings meets all of: copper; reported quote not found in the submittal ('neutral terminals sized for 200\\u202f% of secondary phase conduct'); value discarded; the specification does not permit foil; the quote does not say whether it is used",
+   "data": {
+    "req_id": "R38",
+    "locator": "2.3.C.1",
+    "conditions": [
+     {
+      "cid": "R38a",
+      "attribute": "core_material",
+      "condition": "all of: silicon steel",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Cores of high quality electrical steel'",
+      "offered": {
+       "values": [
+        "high quality electrical steel"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Cores of high quality electrical steel",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R38b",
+      "attribute": "winding_material",
+      "condition": "all of: copper",
+      "verdict": "complies",
+      "why": "offered Copper windings n Copper windings meets all of: copper",
+      "offered": {
+       "values": [
+        "Copper windings",
+        "Aluminum windings"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "n Copper windings",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R38c",
+      "attribute": "terminal_rating_factor",
+      "condition": ">= 200 %",
+      "verdict": "unclear",
+      "why": "reported quote not found in the submittal ('neutral terminals sized for 200\\u202f% of secondary phase conduct'); value discarded",
+      "offered": {
+       "values": [
+        "200 %"
+       ],
+       "unit": "%",
+       "selected": null,
+       "quote": "neutral terminals sized for 200 % of secondary phase conductor ampacity",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R38d",
+      "attribute": "foil_windings",
+      "condition": "not permitted: foil",
+      "verdict": "unclear",
+      "why": "the specification does not permit foil; the quote does not say whether it is used",
+      "offered": {
+       "values": [
+        "Aluminum windings",
+        "Copper windings"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Aluminum windings",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R39",
+   "claim": "Transformer coils must be vacuum pressure impregnated with non‑hydroscopic thermosetting varnish and fully insulated; visible magnet wire is prohibited; core and coil must be isolated from enclosure with vibration‑absorbing mounts.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.C.2",
+     "quote": "Transformer coils shall be vacuum pressure impregnated (VPI) with non-hydroscopic, thermosetting varnish",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 5,
+     "locator": "nearest line",
+     "quote": "On Each Coil Primary Lines On Each Coil Primary Lines On Each Coil Primary Lines Primary Volts Primary Volts Primary Volts Jumper Taps To Connect To Jumper Taps To Connect To Jumper Taps To Connect To",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions coil on page(s) [5]; no value found, but the submittal mentions insulation on page(s) [1]; not stated in the submittal; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R39",
+    "locator": "2.3.C.2",
+    "conditions": [
+     {
+      "cid": "R39a",
+      "attribute": "coil_impregnation",
+      "condition": "all of: vacuum pressure impregnated, VPI",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions coil on page(s) [5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R39b",
+      "attribute": "insulation_type",
+      "condition": "all of: non-hydroscopic, thermosetting varnish",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions insulation on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R39c",
+      "attribute": "magnet_wire_visibility",
+      "condition": "all of: visible",
+      "verdict": "missing",
+      "why": "not stated in the submittal",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R40",
+   "claim": "All ventilating openings shall be baffled; transformers in sprinklered spaces must have rain shields on all openings.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.C.3",
+     "quote": "All ventilating openings shall be of the baffled type",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 2,
+     "locator": "nearest line",
+     "quote": "Three-Phase, Ventilated",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions vent on page(s) [2]; no value found, but the submittal mentions shield on page(s) [2]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R40",
+    "locator": "2.3.C.3",
+    "conditions": [
+     {
+      "cid": "R40a",
+      "attribute": "vent_opening_type",
+      "condition": "all of: baffled",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions vent on page(s) [2]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     },
+     {
+      "cid": "R40b",
+      "attribute": "rain_shield",
+      "condition": "all of: rain shield",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions shield on page(s) [2]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "unknown"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R41",
+   "claim": "Transformer base shall be heavy‑gauge steel; enclosure must be degreased, cleaned, phosphatized, primed and finished with baked enamel.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.C.4",
+     "quote": "The base of the transformer shall be constructed of heavy gauge steel",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Cores of high quality electrical steel n Meets NRCAN 2019 requirements, C802.2.18 Standard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions steel on page(s) [1]; no value found, but the submittal mentions enclosure, finish, steel on page(s) [1, 3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R41",
+    "locator": "2.3.C.4",
+    "conditions": [
+     {
+      "cid": "R41a",
+      "attribute": "base_material",
+      "condition": "all of: heavy gauge steel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions steel on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R41b",
+      "attribute": "enclosure_finish",
+      "condition": "all of: degreased, cleaned, phosphatized, primed, baked enamel",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions enclosure, finish, steel on page(s) [1, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R42",
+   "claim": "Three‑phase transformer shall provide at least four 2.5 % taps, with two above and two below normal.",
+   "status": "unclear",
+   "confidence": 0.4,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.D (Taps)",
+     "quote": "Three phase transformers shall have a minimum of four 2-1/2% taps, two above and two below normal",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 3,
+     "locator": "",
+     "quote": "2 @ 2.5% FCAN & 4 @ 2.5% FCBN",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "the same quote and value ('Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN') are also the evidence for R09: probably a different attribute; offered 2.5% meets == 2.5 %",
+   "data": {
+    "req_id": "R42",
+    "locator": "2.3.D (Taps)",
+    "conditions": [
+     {
+      "cid": "R42a",
+      "attribute": "number_of_taps",
+      "condition": ">= 4",
+      "verdict": "unclear",
+      "why": "the same quote and value ('Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN') are also the evidence for R09: probably a different attribute",
+      "offered": {
+       "values": [
+        "2 @ 2.5% FCAN & 4 @ 2.5% FCBN"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN",
+       "page": 3,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R42b",
+      "attribute": "tap_increment",
+      "condition": "== 2.5 %",
+      "verdict": "complies",
+      "why": "offered 2.5% meets == 2.5 %",
+      "offered": {
+       "values": [
+        "2.5%"
+       ],
+       "unit": "%",
+       "selected": null,
+       "quote": "2 @ 2.5% FCAN & 4 @ 2.5% FCBN",
+       "page": 3,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "F-R43",
+   "claim": "Transformers must not exceed the specified temperature limits for winding rise, insulation classification, and top‑of‑case rise.",
+   "status": "deviates",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.E (Temperature Rating)",
+     "quote": "Transformers shall have a maximum winding temperature rise of 115°C (energy saving design)",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "150ºC temperature rise",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "",
+     "quote": "220ºC insulation class standard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered 150°C does not meet <= 115 °C; unit °C is not shown in the quote, confirm; offered 220°C meets == 220 °C; unit °C is not shown in the quote, confirm; no value found, but the submittal mentions temperature, rise, winding on page(s) [1, 2, 3, 4]; the clause applies only where the project documents say so: a person confirms that it applies here",
+   "data": {
+    "req_id": "R43",
+    "locator": "2.3.E (Temperature Rating)",
+    "conditions": [
+     {
+      "cid": "R43a",
+      "attribute": "winding_temperature_rise_max",
+      "condition": "<= 115 °C",
+      "verdict": "deviates",
+      "why": "offered 150°C does not meet <= 115 °C; unit °C is not shown in the quote, confirm",
+      "offered": {
+       "values": [
+        "150°C"
+       ],
+       "unit": "°C",
+       "selected": null,
+       "quote": "150ºC temperature rise",
+       "page": 1,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R43b",
+      "attribute": "insulation_system_temperature_classification",
+      "condition": "== 220 °C",
+      "verdict": "complies",
+      "why": "offered 220°C meets == 220 °C; unit °C is not shown in the quote, confirm",
+      "offered": {
+       "values": [
+        "220°C"
+       ],
+       "unit": "°C",
+       "selected": null,
+       "quote": "220ºC insulation class standard",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R43c",
+      "attribute": "top_of_case_temperature_rise_energy_saving",
+      "condition": "<= 35 °F",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature, rise, winding on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R43d",
+      "attribute": "top_of_case_temperature_rise_K_factor",
+      "condition": "<= 50 °F",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature, rise, winding on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval",
+    "likely_deviation": true
+   }
+  },
+  {
+   "id": "F-R44",
+   "claim": "Transformers must be K‑20 rated and coil temperature shall not exceed 220 °C.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 7,
+     "locator": "2.3.F (Non-Linear Load Ratings)",
+     "quote": "Transformers, where shown on the drawings, shall be K-20 rated to serve non-linear loads.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n For general loads, including lighting, industrial and",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions loads on page(s) [1]; no value found, but the submittal mentions temperature, loads, coil on page(s) [1, 2, 3, 4, 5]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R44",
+    "locator": "2.3.F (Non-Linear Load Ratings)",
+    "conditions": [
+     {
+      "cid": "R44a",
+      "attribute": "rating",
+      "condition": "all of: K-20",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions loads on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     },
+     {
+      "cid": "R44b",
+      "attribute": "coil_temperature",
+      "condition": "<= 220 °C",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature, loads, coil on page(s) [1, 2, 3, 4, 5]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R45",
+   "claim": "Transformers must operate at 100 % nameplate continuously in ambient temperatures up to 40 °C.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.G.1",
+     "quote": "Transformers shall be capable of operating at 100% of nameplate rating continuously while in an ambient temperature not exceeding 40°C.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n 150ºC temperature rise",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R45",
+    "locator": "2.3.G.1",
+    "conditions": [
+     {
+      "cid": "R45a",
+      "attribute": "ambient_temperature",
+      "condition": ">= 40 °C",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R46",
+   "claim": "Transformers shall meet the daily overload requirements of ANSI Standard C57.12.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.G.2",
+     "quote": "Transformers shall be capable of meeting the daily overload requirements of ANSI Standard C57.12.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bemag",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "n Meets DOE-2016 and C802 standards for energy",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions ansi, standard on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R46",
+    "locator": "2.3.G.2",
+    "conditions": [
+     {
+      "cid": "R46a",
+      "attribute": "standard_compliance",
+      "condition": "all of: ansi c57.12",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions ansi, standard on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  },
+  {
+   "id": "F-R47",
+   "claim": "Transformers must be 98% efficient, display the EPA ENERGY STAR logo, and be NEMA TP1 compliant.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.H (Energy Efficiency Ratings)",
+     "quote": "Transformers shall be 98% efficient and shall bear the EPA ENERGY STAR logo and shall be NEMA TP1 compliant",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R47",
+    "locator": "2.3.H (Energy Efficiency Ratings)",
+    "conditions": [
+     {
+      "cid": "R47a",
+      "attribute": "efficiency",
+      "condition": ">= 98 %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R47b",
+      "attribute": "logo",
+      "condition": "all of: energy star",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R47c",
+      "attribute": "standard_compliance",
+      "condition": "all of: nema tp1",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R48",
+   "claim": "Transformers shall have lugs suitable for the installed cable size and material, fasteners of carbon steel Grade 5 hex‑head cap screws, nuts, flat washers and lock washers, and wiring compartments shall provide adequate space for wiring to all lugs.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.I (Lugs)",
+     "quote": "Transformers shall be provided with lugs suitable for use with the cable size and material installed. Fasteners used to attach lugs to terminals and buses shall be carbon steel Grade 5 hex head cap screws and nuts with carbon steel flat washers and lock washers. Transformer wiring compartments shall provide adequate space for wiring to all lugs",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R48",
+    "locator": "2.3.I (Lugs)",
+    "conditions": [
+     {
+      "cid": "R48a",
+      "attribute": "lugs",
+      "condition": "all of: lugs",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R48b",
+      "attribute": "fastener_material",
+      "condition": "all of: carbon steel, grade 5, hex head, cap screw, nut, flat washer, lock washer",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R48c",
+      "attribute": "wiring_compartment_space",
+      "condition": "all of: adequate space",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R49",
+   "claim": "Each transformer core and coil shall be mounted on rubber vibration isolators that limit sound transmission of the 120 Hz harmonic to 10% of the unisolated level.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.J (Vibration Isolation)",
+     "quote": "Vibration isolators shall limit the transmission of sound from the 120 Hz harmonic to 10% of its unisolated level",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R49",
+    "locator": "2.3.J (Vibration Isolation)",
+    "conditions": [
+     {
+      "cid": "R49a",
+      "attribute": "vibration_isolator_material",
+      "condition": "all of: rubber, vibration isolator",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R49b",
+      "attribute": "sound_transmission_ratio_at_120hz_harmonic",
+      "condition": "<= 10 %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R50",
+   "claim": "The transformer core and coils must be visibly grounded to the cubicle frame with a flexible grounding strap of adequate size.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.K (Grounding)",
+     "quote": "The core and coils shall be visibly grounded to the frame of the transformer cubicle by means of a flexible grounding strap of adequate size.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R50",
+    "locator": "2.3.K (Grounding)",
+    "conditions": [
+     {
+      "cid": "R50a",
+      "attribute": "grounding_method",
+      "condition": "all of: grounded, flexible, strap",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R51",
+   "claim": "The 75 kVA transformer must not exceed the maximum sound level for its voltage class as defined in NEMA ST‑20.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.L (Sound Rating)",
+     "quote": "The transformer shall have sound levels equal to or lower than those ratings established in the latest revision of NEMA ST-20 and as shown in the following table.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R51",
+    "locator": "2.3.L (Sound Rating)",
+    "conditions": [
+     {
+      "cid": "R51a",
+      "attribute": "max_sound_level_db",
+      "condition": "<= 60 dB",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R52",
+   "claim": "The manufacturer must provide evidence that each transformer was thoroughly tested for proper operation before shipment.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.1",
+     "quote": "The manufacturer shall have thoroughly tested each transformer for proper operation before shipment.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R52",
+    "locator": "2.3.M.1",
+    "conditions": [
+     {
+      "cid": "R52a",
+      "attribute": "pre_shipment_testing",
+      "condition": "all of: thoroughly, tested",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R53",
+   "claim": "The manufacturer must furnish proof‑of‑performance test data sheets for additional tests on identical design units upon request.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2",
+     "quote": "The manufacturer shall have performed the following additional tests on units identical to the design type being supplied. Furnish proof-of-performance of these tests in the form of test data sheets upon request.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R53",
+    "locator": "2.3.M.2",
+    "conditions": [
+     {
+      "cid": "R53a",
+      "attribute": "test_data_sheets",
+      "condition": "all of: proof‑of‑performance, test, data, sheets",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R54",
+   "claim": "Sound level testing must be performed as part of the additional tests.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2.a",
+     "quote": "a. Sound levels.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R54",
+    "locator": "2.3.M.2.a",
+    "conditions": [
+     {
+      "cid": "R54a",
+      "attribute": "test_type",
+      "condition": "all of: sound, levels",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R55",
+   "claim": "Temperature rise testing must be performed as part of the additional tests.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2.b",
+     "quote": "b. Temperature rise tests.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R55",
+    "locator": "2.3.M.2.b",
+    "conditions": [
+     {
+      "cid": "R55a",
+      "attribute": "test_type",
+      "condition": "all of: temperature, rise",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R56",
+   "claim": "Full‑load core and winding loss testing must be performed as part of the additional tests.",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2.c",
+     "quote": "c. Full-load core and winding losses.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R56",
+    "locator": "2.3.M.2.c",
+    "conditions": [
+     {
+      "cid": "R56a",
+      "attribute": "test_type",
+      "condition": "all of: full‑load, core, winding, losses",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R57",
+   "claim": "Percent regulation with 80 and 100% power factor load must be met",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2.d",
+     "quote": "Percent regulation with 80 and 100% power factor load",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R57",
+    "locator": "2.3.M.2.d",
+    "conditions": [
+     {
+      "cid": "R57a",
+      "attribute": "percent_regulation_at_80pf",
+      "condition": "<= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R57b",
+      "attribute": "percent_regulation_at_100pf",
+      "condition": "<= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R58",
+   "claim": "Percent impedance must be provided",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2.e",
+     "quote": "Percent impedance",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R58",
+    "locator": "2.3.M.2.e",
+    "conditions": [
+     {
+      "cid": "R58a",
+      "attribute": "percent_impedance",
+      "condition": "<= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R59",
+   "claim": "Exciting current must be provided",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 8,
+     "locator": "2.3.M.2.f",
+     "quote": "Exciting current",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R59",
+    "locator": "2.3.M.2.f",
+    "conditions": [
+     {
+      "cid": "R59a",
+      "attribute": "exciting_current",
+      "condition": "<= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R60",
+   "claim": "Insulation resistance must be provided",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 9,
+     "locator": "2.3.M.2.g",
+     "quote": "Insulation resistance",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R60",
+    "locator": "2.3.M.2.g",
+    "conditions": [
+     {
+      "cid": "R60a",
+      "attribute": "insulation_resistance",
+      "condition": ">= None MΩ",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R61",
+   "claim": "Efficiency at 1/4, 1/2, 3/4, and full load must be provided",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 9,
+     "locator": "2.3.M.2.h",
+     "quote": "Efficiency at 1/4, 1/2, 3/4, and full load",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R61",
+    "locator": "2.3.M.2.h",
+    "conditions": [
+     {
+      "cid": "R61a",
+      "attribute": "efficiency_at_1_4_load",
+      "condition": ">= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R61b",
+      "attribute": "efficiency_at_1_2_load",
+      "condition": ">= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R61c",
+      "attribute": "efficiency_at_3_4_load",
+      "condition": ">= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R61d",
+      "attribute": "efficiency_at_full_load",
+      "condition": ">= None %",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R62",
+   "claim": "Noise attenuation on suppression transformers must be provided",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 9,
+     "locator": "2.3.M.2.i",
+     "quote": "Noise attenuation on suppression transformers",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R62",
+    "locator": "2.3.M.2.i",
+    "conditions": [
+     {
+      "cid": "R62a",
+      "attribute": "noise_attenuation",
+      "condition": "<= None dB",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  },
+  {
+   "id": "F-R63",
+   "claim": "Provide a full width copper electrostatic shield between the transformer primary and secondary to attenuate source side line interference",
+   "status": "unclear",
+   "confidence": 0.0,
+   "citations": [
+    {
+     "doc_id": "uh-262200",
+     "page": 9,
+     "locator": "2.3.N (Shield)",
+     "quote": "Provide a full width copper electrostatic shield between the transformer primary and secondary to attenuate source side line interference",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+   "data": {
+    "req_id": "R63",
+    "locator": "2.3.N (Shield)",
+    "conditions": [
+     {
+      "cid": "R63a",
+      "attribute": "shield_material",
+      "condition": "all of: copper, electrostatic",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     },
+     {
+      "cid": "R63b",
+      "attribute": "shield_type",
+      "condition": "all of: full, width",
+      "verdict": "unclear",
+      "why": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)",
+      "offered": {
+       "values": null,
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": null
+      }
+     }
+    ],
+    "next_action": "Reviewer: run this review again when the model is available; nothing was decided here"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-R01",
+   "reason": "requirement could not be turned into a checkable condition"
+  },
+  {
+   "finding_id": "F-R02",
+   "reason": "offered Dry-Type Jefferson Electric Dry-Type Transformers meets all of: dry, type; offered 2 meets == 2; numeric requirement has no comparison target; engineer must read the specification; offered 60 Hz meets == 60 Hz; no value found, but the submittal mentions phase, winding, class on page(s) [1, 2, 3, 4, 5, 6]; scheduled requirement has no verified schedule value"
+  },
+  {
+   "finding_id": "F-R03",
+   "reason": "offered Delta Primary: 480 Volts Delta meets all of: delta; model judgement on verified quote: 'Secondary: 208Y/120 Volts'; no value found, but the submittal mentions phase, winding, primary on page(s) [1, 2, 3, 4, 5, 6]; numeric requirement has no comparison target; engineer must read the specification; scheduled requirement has no verified schedule value"
+  },
+  {
+   "finding_id": "F-R04",
+   "reason": "no value found, but the submittal mentions primary, secondary, coil on page(s) [1, 2, 5]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R05",
+   "reason": "no value found, but the submittal mentions aluminum, copper, windings on page(s) [1, 2, 3, 4, 5]; the model found no statement of this, but the words appear: aluminum on p.1 ('n Aluminum windings'); matching words alone do not show the requirement is met, a person must read the line"
+  },
+  {
+   "finding_id": "F-R06",
+   "reason": "not checked: the model omitted this spec clause; engineer must review it"
+  },
+  {
+   "finding_id": "F-R07",
+   "reason": "no value found, but the submittal mentions shields, ventilated on page(s) [2]; offered Shield does not meet all of: rain shields; the expected words are missing from the quote but nothing contradicts the requirement"
+  },
+  {
+   "finding_id": "F-R08",
+   "reason": "no value found, but the submittal mentions enclosure, steel on page(s) [1, 3, 4]; no value found, but the submittal mentions enclosure, finish, steel on page(s) [1, 3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R09",
+   "reason": "the same quote and value ('Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN') are also the evidence for R42: probably a different attribute"
+  },
+  {
+   "finding_id": "F-R10",
+   "reason": "no value found, but the submittal mentions temperature, temp, rise on page(s) [1, 2, 3, 4]; options 115°C Rise °C, 150°C Rise °C offered, only some meet <= 115 °C; the selected option is not marked"
+  },
+  {
+   "finding_id": "F-R11",
+   "reason": "offered 220 °C meets <= 220 °C; unit °C is not shown in the quote, confirm; the clause applies only where the project documents say so: a person confirms that it applies here"
+  },
+  {
+   "finding_id": "F-R12",
+   "reason": "no value found, but the submittal mentions phase, secondary, factor on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R13",
+   "reason": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R14",
+   "reason": "no value found, but the submittal mentions ansi, standard on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R16",
+   "reason": "no value found, but the submittal mentions size on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R17",
+   "reason": "no value found, but the submittal mentions nema, volt on page(s) [1, 3, 4, 5]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R18",
+   "reason": "no value found, but the submittal mentions shipment on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R19",
+   "reason": "no value found, but the submittal mentions sheets on page(s) [3, 4, 5]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R21",
+   "reason": "no value found, but the submittal mentions temperature, rise on page(s) [1, 2, 3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R22",
+   "reason": "no value found, but the submittal mentions winding, core on page(s) [1, 3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R23",
+   "reason": "no value found, but the submittal mentions factor on page(s) [3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R25",
+   "reason": "no value found, but the submittal mentions current on page(s) [3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R26",
+   "reason": "no value found, but the submittal mentions insulation on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R27",
+   "reason": "no value found, but the submittal mentions efficiency on page(s) [1]; no value found, but the submittal mentions three, efficiency on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R29",
+   "reason": "no value found, but the submittal mentions primary, secondary, factor on page(s) [1, 2, 3, 4, 5]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R30",
+   "reason": "the model found no statement of this, but the words appear: dry on p.2 ('Jefferson Electric  Dry-Type Transformers  jeffersonelectric'); type on p.2 ('Type'); matching words alone do not show the requirement is met, a person must read the line; no value found, but the submittal mentions winding, windings, secondary on page(s) [1, 2, 3, 4, 5]"
+  },
+  {
+   "finding_id": "F-R31",
+   "reason": "offered Delta Primary: 480 Volts Delta meets all of: delta; model judgement on verified quote: 'Secondary: 208Y/120 Volts'; model judgement on verified quote: 'Primary: 480 Volts Delta Secondary: 208Y/120 Volts'; reported value(s) ['3'] do not appear in the quote 'Primary: 480 Volts Delta ... Secondary: 208Y/120 Volts'; discarded; scheduled requirement has no verified schedule value"
+  },
+  {
+   "finding_id": "F-R32",
+   "reason": "no value found, but the submittal mentions phase, addition on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R33",
+   "reason": "no value found, but the submittal mentions windings, winding, primary on page(s) [1, 2, 3, 4, 5]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R34",
+   "reason": "no value found, but the submittal mentions phase, primary, secondary on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R35",
+   "reason": "no value found, but the submittal mentions standard, efficiency, energy on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R36",
+   "reason": "no value found, but the submittal mentions provided on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R37",
+   "reason": "not stated in the submittal; no value found, but the submittal mentions phase, winding on page(s) [1, 2, 3, 4, 5, 6]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R38",
+   "reason": "model judgement on verified quote: 'Cores of high quality electrical steel'; offered Copper windings n Copper windings meets all of: copper; reported quote not found in the submittal ('neutral terminals sized for 200\\u202f% of secondary phase conduct'); value discarded; the specification does not permit foil; the quote does not say whether it is used"
+  },
+  {
+   "finding_id": "F-R39",
+   "reason": "no value found, but the submittal mentions coil on page(s) [5]; no value found, but the submittal mentions insulation on page(s) [1]; not stated in the submittal; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R40",
+   "reason": "no value found, but the submittal mentions vent on page(s) [2]; no value found, but the submittal mentions shield on page(s) [2]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R41",
+   "reason": "no value found, but the submittal mentions steel on page(s) [1]; no value found, but the submittal mentions enclosure, finish, steel on page(s) [1, 3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R42",
+   "reason": "the same quote and value ('Taps: 15 to 300 kVA: 2 @ 2.5% FCAN & 4 @ 2.5% FCBN') are also the evidence for R09: probably a different attribute; offered 2.5% meets == 2.5 %"
+  },
+  {
+   "finding_id": "F-R43",
+   "reason": "offered 150°C does not meet <= 115 °C; unit °C is not shown in the quote, confirm; offered 220°C meets == 220 °C; unit °C is not shown in the quote, confirm; no value found, but the submittal mentions temperature, rise, winding on page(s) [1, 2, 3, 4]; the clause applies only where the project documents say so: a person confirms that it applies here"
+  },
+  {
+   "finding_id": "F-R44",
+   "reason": "no value found, but the submittal mentions loads on page(s) [1]; no value found, but the submittal mentions temperature, loads, coil on page(s) [1, 2, 3, 4, 5]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R45",
+   "reason": "no value found, but the submittal mentions temperature on page(s) [1, 2, 3, 4]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R46",
+   "reason": "no value found, but the submittal mentions ansi, standard on page(s) [1]; the nearest line is shown, it is not an answer"
+  },
+  {
+   "finding_id": "F-R47",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R48",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R49",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R50",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R51",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R52",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R53",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R54",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R55",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R56",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R57",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R58",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R59",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R60",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R61",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R62",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  },
+  {
+   "finding_id": "F-R63",
+   "reason": "not checked (model unavailable: its usage allowance ran out (HTTP 429); run this review again later)"
+  }
+ ],
+ "run": {
+  "models": [
+   {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "tokens_in": 57608,
+    "tokens_out": 20718,
+    "cost_usd": 0.021072,
+    "calls": 28
+   }
+  ],
+  "latency_ms": 535569,
+  "steps": [
+   {
+    "step": 1,
+    "purpose": "structure spec requirements R01, R02, R03, R04, R05, R06, R07",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1498,
+    "tokens_out": 1590,
+    "ms": 3989,
+    "ok": true
+   },
+   {
+    "step": 2,
+    "purpose": "retry omitted spec clauses R01, R02, R03",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1085,
+    "tokens_out": 1069,
+    "ms": 2748,
+    "ok": true
+   },
+   {
+    "step": 3,
+    "purpose": "retry omitted spec clauses R04, R05, R06",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1105,
+    "tokens_out": 955,
+    "ms": 2556,
+    "ok": true
+   },
+   {
+    "step": 4,
+    "purpose": "retry omitted spec clauses R07",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 897,
+    "tokens_out": 275,
+    "ms": 1664,
+    "ok": true
+   },
+   {
+    "step": 5,
+    "purpose": "structure spec requirements R08, R09, R10, R11, R12, R13, R14",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1707,
+    "tokens_out": 1337,
+    "ms": 23483,
+    "ok": true
+   },
+   {
+    "step": 6,
+    "purpose": "structure spec requirements R15, R16, R17, R18, R19, R20, R21",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1393,
+    "tokens_out": 1002,
+    "ms": 18918,
+    "ok": true
+   },
+   {
+    "step": 7,
+    "purpose": "structure spec requirements R22, R23, R24, R25, R26, R27, R28",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1206,
+    "tokens_out": 771,
+    "ms": 12547,
+    "ok": true
+   },
+   {
+    "step": 8,
+    "purpose": "structure spec requirements R29, R30, R31, R32, R33, R34, R35",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1515,
+    "tokens_out": 1282,
+    "ms": 22337,
+    "ok": true
+   },
+   {
+    "step": 9,
+    "purpose": "structure spec requirements R36, R37, R38, R39, R40, R41, R42",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1541,
+    "tokens_out": 1545,
+    "ms": 21381,
+    "ok": true
+   },
+   {
+    "step": 10,
+    "purpose": "structure spec requirements R43, R44, R45, R46, R47, R48, R49",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1500,
+    "tokens_out": 643,
+    "ms": 18324,
+    "ok": true
+   },
+   {
+    "step": 11,
+    "purpose": "retry omitted spec clauses R44, R45, R46",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1044,
+    "tokens_out": 714,
+    "ms": 15574,
+    "ok": true
+   },
+   {
+    "step": 12,
+    "purpose": "retry omitted spec clauses R47, R48, R49",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1093,
+    "tokens_out": 852,
+    "ms": 17050,
+    "ok": true
+   },
+   {
+    "step": 13,
+    "purpose": "structure spec requirements R50, R51, R52, R53, R54, R55, R56",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1339,
+    "tokens_out": 765,
+    "ms": 6059,
+    "ok": true
+   },
+   {
+    "step": 14,
+    "purpose": "structure spec requirements R57, R58, R59, R60, R61, R62, R63",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1222,
+    "tokens_out": 827,
+    "ms": 2562,
+    "ok": true
+   },
+   {
+    "step": 15,
+    "purpose": "read submittal: R02a, R02b, R02c, R02d, R02e, R02f",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1955,
+    "tokens_out": 749,
+    "ms": 3548,
+    "ok": true
+   },
+   {
+    "step": 16,
+    "purpose": "read submittal: R02g, R03a, R03b, R03c, R03d, R03e",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2339,
+    "tokens_out": 576,
+    "ms": 10286,
+    "ok": true
+   },
+   {
+    "step": 17,
+    "purpose": "read submittal: R04a, R05a, R05b, R05c, R05d, R07a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 3863,
+    "tokens_out": 414,
+    "ms": 32262,
+    "ok": true
+   },
+   {
+    "step": 18,
+    "purpose": "read submittal: R07b, R08a, R08b, R09a, R10a, R10b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 3335,
+    "tokens_out": 698,
+    "ms": 29697,
+    "ok": true
+   },
+   {
+    "step": 19,
+    "purpose": "read submittal: R11a, R12a, R13a, R13b, R14a, R15a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2739,
+    "tokens_out": 439,
+    "ms": 9521,
+    "ok": true
+   },
+   {
+    "step": 20,
+    "purpose": "read submittal: R16a, R17a, R18a, R19a, R20a, R21a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 3103,
+    "tokens_out": 405,
+    "ms": 32662,
+    "ok": true
+   },
+   {
+    "step": 21,
+    "purpose": "read submittal: R22a, R23a, R23b, R24a, R25a, R26a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2247,
+    "tokens_out": 298,
+    "ms": 1259,
+    "ok": true
+   },
+   {
+    "step": 22,
+    "purpose": "read submittal: R27a, R27b, R27c, R27d, R28a, R29a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2005,
+    "tokens_out": 336,
+    "ms": 18721,
+    "ok": true
+   },
+   {
+    "step": 23,
+    "purpose": "read submittal: R30a, R30b, R30c, R31a, R31b, R31c",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2484,
+    "tokens_out": 493,
+    "ms": 24037,
+    "ok": true
+   },
+   {
+    "step": 24,
+    "purpose": "read submittal: R31d, R32a, R33a, R34a, R35a, R36a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2881,
+    "tokens_out": 571,
+    "ms": 16603,
+    "ok": true
+   },
+   {
+    "step": 25,
+    "purpose": "read submittal: R37a, R37b, R37c, R38a, R38b, R38c",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 3908,
+    "tokens_out": 358,
+    "ms": 21895,
+    "ok": true
+   },
+   {
+    "step": 26,
+    "purpose": "read submittal: R38d, R39a, R39b, R39c, R40a, R40b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2719,
+    "tokens_out": 474,
+    "ms": 30746,
+    "ok": true
+   },
+   {
+    "step": 27,
+    "purpose": "read submittal: R41a, R41b, R42a, R42b, R43a, R43b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2948,
+    "tokens_out": 793,
+    "ms": 15191,
+    "ok": true
+   },
+   {
+    "step": 28,
+    "purpose": "read submittal: R43c, R43d, R44a, R44b, R45a, R46a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2937,
+    "tokens_out": 487,
+    "ms": 26570,
+    "ok": true
+   },
+   {
+    "step": 29,
+    "purpose": "read submittal: R47a, R47b, R47c, R48a, R48b, R48c",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 96,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 30,
+    "purpose": "read submittal: R49a, R49b, R50a, R51a, R52a, R53a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 171,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 31,
+    "purpose": "read submittal: R54a, R55a, R56a, R57a, R57b, R58a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 133,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 32,
+    "purpose": "read submittal: R59a, R60a, R61a, R61b, R61c, R61d",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 133,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 33,
+    "purpose": "read submittal: R62a, R63a, R63b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 97,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 34,
+    "purpose": "second look for not stated: R02g, R03c, R04a, R05a, R05b, R05c, R05d, R07a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 142,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 35,
+    "purpose": "second look for not stated: R08a, R08b, R10a, R12a, R13a, R13b, R14a, R15a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 81,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 36,
+    "purpose": "second look for not stated: R16a, R17a, R18a, R19a, R20a, R21a, R22a, R23a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 174,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 37,
+    "purpose": "second look for not stated: R23b, R24a, R25a, R26a, R27a, R27b, R27c, R27d",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 78,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 38,
+    "purpose": "second look for not stated: R28a, R29a, R30a, R30b, R30c, R32a, R33a, R34a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 71,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 39,
+    "purpose": "second look for not stated: R35a, R36a, R37a, R37b, R37c, R39a, R39b, R39c",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 76,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 40,
+    "purpose": "second look for not stated: R40a, R40b, R41a, R41b, R43c, R43d, R44a, R44b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 99,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   },
+   {
+    "step": 41,
+    "purpose": "second look for not stated: R45a, R46a",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "ms": 82,
+    "ok": false,
+    "error": "groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `(hidden)` service tier `on_demand` on tokens per day (TP"
+   }
+  ]
+ }
+}

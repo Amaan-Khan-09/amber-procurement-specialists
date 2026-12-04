@@ -52,7 +52,7 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages, behind a hard spending cap. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-* **Tests:** 355 automated tests.
+* **Tests:** 356 automated tests.
 * **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
   96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.
 * **A 265-clause public generator specification** against a public datasheet of a much smaller set. The first run made 26
@@ -65,6 +65,8 @@ pages, behind a hard spending cap. The same checks also run fully offline on a l
 * **A second, smaller unseen set on the fixed code** (31 clauses, run once; 6 not checked because the free model allowance ran
   out): 12 decisions made alone, 8 equal to the label and 10 counting second answers the labels allowed beforehand. No failing
   product was approved, and 3 of 4 real failures were shown. Both wrong ones applied a rule for another size; fixed since.
+* **A third set** (63 clauses of a long specification against a general catalog): only 4 decisions made alone, all "not stated"
+  and matching; 18 clauses not checked (allowance spent). Little evidence on accuracy, and a fair picture of the hand-off rate.
 * **Answer keys** were written with AI help, and no person independent of the project has reviewed them.
 
 ## Handing off to a person, honestly
