@@ -314,7 +314,8 @@ def _label(tool: str, a: dict) -> str:
     if tool == "find_products":
         return f"products in the library for {a['tag']}"
     tag = a["own_project"].get("tag") if isinstance(a.get("own_project"), dict) else a["tag"]
-    return f"{tag}: {len(a['bids'])} bids, {len(a.get('submittals') or {})} submittals"
+    n = len(a.get('submittals') or {})
+    return f"{tag}: {len(a['bids'])} bids, {n} submittal{'' if n == 1 else 's'}"
 
 
 def _index() -> dict:
