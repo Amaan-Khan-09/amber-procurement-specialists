@@ -10,6 +10,8 @@ Input: the JSON result of check_submittal, level_bids, assess_delivery_risk or r
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import date, timedelta
+import re
 
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 
@@ -82,7 +84,35 @@ def _submittal_draft(doc: str, items: list[dict], project: str, tag: str | None)
             "items": len(items), "citations": cites}
 
 
-def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
+def commercial_term_action(term: dict, review_date: date) -> str | None:
+    """Check quoted validity against the review date before asking for an extension."""
+    risk = term.get("risk")
+    if risk == "unquantified_cost":
+        return "Please confirm a firm price or a cap on this adjustment."
+    if risk == "not_firm":
+        return "Please confirm this as a firm bid against the bid form."
+    if risk != "short_validity":
+        return None
+    quote = str((term.get("citation") or {}).get("quote") or term.get("quote") or "")
+    expiry_match = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", quote)
+    if expiry_match:
+        try:
+            expiry = date.fromisoformat(expiry_match.group(1))
+        except ValueError:
+            expiry = None
+        if expiry is not None:
+            if (expiry - review_date).days >= 60:
+                return None
+            return f"Please extend the firm price validity through at least {(review_date + timedelta(days=60)).isoformat()}."
+    period = re.search(r"\b(?:valid|firm)\s+for\s+(\d+)\s+days?\b", quote, re.I)
+    if period:
+        if int(period.group(1)) >= 60:
+            return None
+        return "Please extend the firm price validity to at least 60 days from this review."
+    return "Please confirm the bid's expiry date so we can verify at least 60 days of remaining validity."
+
+
+def _bid_drafts(lb: dict, findings: list[dict], project: str, review_date: date) -> list[dict]:
     scope = {s["id"]: s["item"] for s in lb.get("scope", [])}
     uncovered = {u["id"] for u in lb.get("uncovered_scope") or []}
     by_bid: dict[str, list[dict]] = defaultdict(list)
@@ -96,8 +126,9 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
             no_lead[d["bid"]] = f
         elif d.get("bid") and (str(f.get("id", "")).endswith("-base") or "no verified base price" in str(f.get("claim", "")).lower()):
             missing_base[d["bid"]] = f
-    term_bids = {b for b, ts in (lb.get("terms") or {}).items()
-                 if any(t.get("risk") in ("unquantified_cost", "short_validity", "not_firm") and t.get("citation") for t in (ts or []))}
+    term_requests = {b: [(t, commercial_term_action(t, review_date)) for t in ts or [] if t.get("citation")]
+                     for b, ts in (lb.get("terms") or {}).items()}
+    term_bids = {b for b, requests in term_requests.items() if any(ask for _, ask in requests)}
     drafts = []
     for bid in sorted(set(by_bid) | set(missing_base) | set(no_lead) | term_bids):
         fs = by_bid.get(bid, [])
@@ -136,11 +167,8 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str) -> list[dict]:
                                                          "bidder to price it." if sid in uncovered else ""))
             lines.append("")
             cites += f.get("citations", [])[:1]
-        for t in ((lb.get("terms") or {}).get(bid) or []):
-            if t.get("risk") in ("unquantified_cost", "short_validity", "not_firm") and t.get("citation"):
-                ask = {"unquantified_cost": "Please confirm a firm price or a cap on this adjustment.",
-                       "short_validity": "Please extend the price validity to at least 60 days.",
-                       "not_firm": "Please confirm this as a firm bid against the bid form."}[t["risk"]]
+        for t, ask in term_requests.get(bid) or []:
+            if ask:
                 n += 1
                 lines += [f"{n}. Commercial term: {t.get('note', '')}", f"   Your proposal: {_cite_line(t['citation'])}",
                           f"   Request: {ask}", ""]
@@ -171,22 +199,23 @@ def _delivery_drafts(findings: list[dict], project: str) -> list[dict]:
     return drafts
 
 
-def draft_follow_ups(result: dict, project: str = "Project Alpha") -> ToolResult:
+def draft_follow_ups(result: dict, project: str = "Project Alpha", as_of: str | None = None) -> ToolResult:
     tool = result.get("tool")
     findings = result.get("findings") or []
     R = result.get("result") or {}
+    review_date = date.fromisoformat(as_of or R.get("as_of")) if (as_of or R.get("as_of")) else date.today()
     drafts: list[dict] = []
     if tool == "check_submittal":
         for doc, items in _submittal_items(findings, R.get("submittal"), spec_id=R.get("spec")).items():
             drafts.append(_submittal_draft(doc, items, project, R.get("tag")))
     elif tool == "level_bids":
-        drafts += _bid_drafts(R, findings, project)
+        drafts += _bid_drafts(R, findings, project, review_date)
     elif tool == "assess_delivery_risk":
         drafts += _delivery_drafts(findings, project)
     elif tool == "run_package_review":
         parts = R.get("parts") or {}
         lb_f = [dict(f, id=f["id"].split("/", 1)[-1]) for f in findings if f["id"].startswith("level_bids/")]
-        drafts += _bid_drafts(parts.get("level_bids") or {}, lb_f, project)
+        drafts += _bid_drafts(parts.get("level_bids") or {}, lb_f, project, review_date)
         for b in (parts.get("submittals") or {}):
             sub_f = [f for f in findings if f["id"].startswith(f"submittal:{b}/")]
             for doc, items in _submittal_items(sub_f, (parts["submittals"][b] or {}).get("submittal"),

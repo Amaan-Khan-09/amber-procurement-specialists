@@ -42,8 +42,7 @@ def _bid_tab(wb: Workbook, res: dict, lb: dict, comparison: list[dict]) -> None:
     bids, scope = list(lb["matrix"]), lb["scope"]
     decision = (res["result"].get("decision") if res["tool"] == "run_package_review" else lb["award"]) or {}
     _put(ws, 1, 1, f"Bid tab: {lb.get('package') or ''}").font = Font(bold=True, size=14)
-    _put(ws, 2, 1, ("Recommended: " + str(decision.get("recommend"))) if decision.get("auto_award") else
-         "No award recommended: a person decides. " + str(lb["award"].get("why", "")).replace("A person should decide: ", ""))
+    _put(ws, 2, 1, str(decision.get("why") or ""))
     ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=2 + len(bids))
     ws.row_dimensions[2].height = 48
     _header(ws, 4, ["Item", "Scope"] + bids, [9, 46] + [20] * len(bids))
@@ -90,8 +89,8 @@ def _bid_tab(wb: Workbook, res: dict, lb: dict, comparison: list[dict]) -> None:
         line("Award blockers", ["\n".join(by.get(b, {}).get("blockers") or []) or "none" for b in bids])
         line("Who acts next", [by.get(b, {}).get("next_action") or "" for b in bids])
         if decision.get("pursue"):
-            _put(ws, r + 1, 2, "Pursue for clarification")
-            _put(ws, r + 1, 3, f"{decision['pursue']}: {decision.get('pursue_reason') or ''}")
+            _put(ws, r + 1, 2, "Advance for human approval" if decision.get("recommend") else "Pursue for clarification")
+            _put(ws, r + 1, 3, str(decision.get("pursue_reason") or ""))
     ws.freeze_panes = "C5"
 
 

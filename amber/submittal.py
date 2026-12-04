@@ -408,6 +408,51 @@ def _temperature_in_quote(c: dict, o: dict, quote: str) -> dict:
     return dict(o, values=[temps[0][0]], unit="°" + temps[0][1])
 
 
+def _operating_contexts(text: str) -> set[tuple[float, str, str]]:
+    """Operating points written as degrees C/F or percent load, regardless of degree spelling."""
+    temperatures = re.findall(
+        r"\bat\s+(\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?)?\.?\s*)?([CF])\b(?:\s+(ambient|load))?",
+        text, re.I)
+    loads = re.findall(r"\bat\s+(\d+(?:\.\d+)?)\s*%(?:\s+(ambient|load))?", text, re.I)
+    return {(float(n), unit.upper(), noun.lower()) for n, unit, noun in temperatures} | \
+           {(float(n), "%", noun.lower()) for n, noun in loads}
+
+
+def _missing_operating_context(c: dict, quote: str) -> str | None:
+    required = _operating_contexts(str(c.get("_spec_quote") or ""))
+    absent = required - _operating_contexts(quote)
+    if absent:
+        n, unit, noun = sorted(absent)[0]
+        return f"{n:g} {'°' if unit in ('C', 'F') else ''}{unit}{' ' + noun if noun else ''}"
+    return None
+
+
+def _recover_operating_line(c: dict, o: dict, doc: docs.Document) -> tuple[dict, Citation] | None:
+    """Use a different line only when it states this attribute, value, unit and required operating point."""
+    unit = str(c.get("unit") or "").strip()
+    if not unit or not _operating_contexts(str(c.get("_spec_quote") or "")):
+        return None
+    candidates = {}
+    for page in doc.pages:
+        for raw in (page.text or "").splitlines():
+            line = raw.strip()
+            if not line or _missing_operating_context(c, line) or not inspect_evidence.same_quantity(c, line):
+                continue
+            cite = verify(doc, line[:160], page.number)
+            if not cite or listed_as_choice(doc, cite) or not reads_as_one(doc, cite):
+                continue
+            for value in o.get("values") or []:
+                try:
+                    printed = f"{float(value):g}"
+                except (TypeError, ValueError):
+                    continue
+                if re.search(rf"(?<![\d.]){re.escape(printed)}(?![\d.])\s*{re.escape(unit)}(?=\W|$)",
+                             cite.quote, re.I):
+                    candidates[(cite.page, cite.quote, printed)] = (dict(o, values=[value], quote=cite.quote,
+                                                                          page=cite.page, meets="unknown"), cite)
+    return next(iter(candidates.values())) if len(candidates) == 1 else None
+
+
 def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
     """A bound or operating context is not an exact measured value. Never turn a ceiling into
     proof of a minimum, or a family-level peak into a full-load guarantee."""
@@ -424,13 +469,9 @@ def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
     if op in ("<=", "<", "==") and re.search(r"(?:>|≥|>=)\s*\d", quote):
         return "the quoted value is a lower bound, not proof of the required maximum"
     attr = str(c.get("attribute") or "").lower()
-    spec_words = str(c.get("_spec_quote") or "")
-    contexts = re.findall(r"\bat\s+(\d+(?:\.\d+)?)\s*(°?\s*[CF]|%)(?=\W|$)(?:\s+(ambient|load))?", spec_words, re.I)
-    for value, unit, noun in contexts:
-        wanted = re.compile(r"\bat\s+" + re.escape(value) + r"\s*" + re.escape(unit.strip()) +
-                            (r"\s+" + re.escape(noun) if noun else ""), re.I)
-        if not wanted.search(quote):
-            return f"the quote does not establish the required operating condition at {value}{unit} {noun}".strip()
+    missing_context = _missing_operating_context(c, quote)
+    if missing_context:
+        return f"the quote does not establish the required operating condition at {missing_context}"
     if op in (">=", ">", "==") and re.search(r"\bup to\s*\d", quote, re.I) and re.search(
             r"efficien|power.factor|runtime|duration|autonomy|backup|short[._ -]?circuit", attr):
         return "'up to' states a best case, not a guaranteed minimum at the required operating condition"
@@ -1271,6 +1312,15 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         if other_voltage:
             return checks.Decision(Verdict.unclear, other_voltage + "; ask for the rating at that voltage", False), cite, 0.5
     if c.get("kind", "numeric") == "numeric":
+        missing_context = _missing_operating_context(c, cite.quote)
+        if missing_context and not cite.ocr:
+            recovered = _recover_operating_line(c, o, sub_doc)
+            if recovered:
+                o, cite = recovered
+            else:
+                return (checks.Decision(Verdict.unclear,
+                                        f"the quote is for another operating condition; provide a verified rating at "
+                                        f"{missing_context} for this equipment", False), cite, 0.5)
         unsupported = checks.values_in_quote([v for v in (o.get("values") or []) if v not in (None, "")], cite.quote)
         if unsupported and not cite.ocr:
             pg = sub_doc.page(cite.page)

@@ -84,22 +84,24 @@ def render(res: dict) -> str:
     body.append(f'<p class="sub">{len(findings)} findings · {len(res["needs_human"])} for a person to review · models: {E(models)} · '
                 f'est. cost ${cost:.3f} · {run["latency_ms"] // 1000}s · forecast as of {E(parts["delivery"]["as_of"])}</p>')
 
-    safe = dec.get("auto_award")
+    safe = bool(dec.get("recommend"))
     notes = "".join(f"<li>{E(n)}</li>" for n in dec.get("notes", []))
-    why = E(dec.get("level_bids_reason") or "")
-    body.append(f'<div class="card banner {"safe" if safe else ""}"><h3>{"Award recommended: " + E(str(dec.get("recommend"))) if safe else "No automatic award: a person should decide"}</h3>'
-                f'<ul>{notes}</ul><div class="small">{why}</div></div>')
+    why = E(dec.get("why") or "Hold award")
+    body.append(f'<div class="card banner {"safe" if safe else ""}"><h3>{why}</h3>'
+                f'<ul>{notes}</ul></div>')
 
-    body.append("<h2>Bidders side by side</h2><div class='card'><table><tr><th>Bid</th><th>Product</th><th class='n'>Leveled cost</th>"
-                "<th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class='n'>Chance late</th></tr>")
+    body.append("<h2>Bidders side by side</h2><div class='card'><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class='n'>Leveled cost</th>"
+                "<th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class='n'>Chance late</th>"
+                "<th>Blockers</th><th>Who acts next</th></tr>")
     for r in R["comparison"]:
         sub = r["submittal"]
         late = "-" if r["p_late"] is None else "{:.0%}".format(r["p_late"])
         cls = {"reject": "bad", "review": "warn", "approve": "ok"}.get(sub, "mute")
-        body.append(f'<tr><td><b>{E(r["bid"])}</b></td><td>{E(str(r["product"]))}</td><td class="n">{money(r["leveled_cost"])}'
+        body.append(f'<tr><td><b>{E(r["bid"])}</b></td><td>{E(str(r.get("price_rank") or "-"))}</td><td>{E(str(r["product"]))}</td><td class="n">{money(r["leveled_cost"])}'
                     f'<div class="small">base {money(r["base"])}</div></td><td>{len(r["scope_gaps"])} of {len(lb["scope"])}</td>'
                     f'<td><span class="b {cls}">{E(sub)}</span></td><td>{E(str(r["arrival_P50"]))}</td>'
-                    f'<td class="n">{late}</td></tr>')
+                    f'<td class="n">{late}</td><td>{E("; ".join(r.get("blockers") or []) or "none")}</td>'
+                    f'<td>{E(r.get("next_action") or "")}</td></tr>')
     body.append("</table></div>")
 
     body.append("<h2>What each bid covers</h2><div class='card' style='overflow-x:auto'><table><tr><th>Scope item</th>" +

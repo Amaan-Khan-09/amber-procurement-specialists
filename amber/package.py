@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import re
 import time
+from datetime import date
 
 from . import docs
 from .bids import level_bids
 from .delivery import assess_delivery_risk
+from .followups import commercial_term_action
 from .llm import LLM
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
 from .submittal import check_submittal
@@ -58,6 +60,50 @@ def same_product(product: str | None, submittal_path: str, bid_evidence: str | N
         return {"status": "unknown", "tokens": tokens,
                 "why": f"{', '.join(tokens)} not on the text pages; {len(doc.scanned_pages)} scanned pages were not read"}
     return {"status": "absent", "tokens": tokens}
+
+
+def base_price_citation(bid_path: str, base: float | None) -> Citation | None:
+    if base is None:
+        return None
+    document = docs.load(bid_path)
+    amounts = (f"{base:,.0f}", f"{base:.0f}")
+    for page in document.pages:
+        for line in page.text.splitlines():
+            if re.search(r"\b(?:base|total)\b", line, re.I) and any(amount in line for amount in amounts):
+                citation = verify(document, line.strip()[:160], page.number)
+                if citation:
+                    return citation
+    return None
+
+
+def package_decision(table: list[dict], price_award: dict, notes: list[str]) -> dict:
+    """Select only after cost, technical evidence, scope and delivery have been joined."""
+    ranked = price_award.get("ranked") or []
+    by_bid = {row["bid"]: row for row in table}
+    ordered = [by_bid[b] for b in ranked if b in by_bid] + [r for r in table if r["bid"] not in ranked]
+    global_blockers = price_award.get("blockers") or []
+    eligible = [r for r in ordered if r.get("leveled_cost") is not None and not r.get("blockers")]
+    recommended = eligible[0]["bid"] if eligible and not global_blockers else None
+    if recommended:
+        why = (f"Advance {recommended} for human award approval: lowest leveled price among offers with "
+               "verified scope, an acceptable technical check and no delivery blocker")
+        pursue = recommended
+        pursue_reason = why
+        status = "approval_required"
+    else:
+        pursue_row = next((r for r in ordered if r.get("leveled_cost") is not None
+                            and r.get("submittal") != "reject" and r.get("p_late") is not None
+                            and r["p_late"] < 0.5 and not any("not priced" in b for b in r.get("blockers") or [])), None)
+        pursue = pursue_row["bid"] if pursue_row else None
+        why = ("Hold award: " + ("; ".join(global_blockers) if global_blockers else
+                              "every priced offer has an unresolved scope, technical or delivery blocker"))
+        pursue_reason = (f"Pursue {pursue} for clarification; resolve its blockers before award" if pursue else
+                          "No offer is ready to advance; resolve the listed blockers")
+        status = "hold"
+    return {"recommend": recommended, "auto_award": False, "approval_required": bool(recommended),
+            "award_status": status, "why": why, "pursue": pursue, "pursue_reason": pursue_reason,
+            "price_ranked": ranked, "options": price_award.get("options"), "notes": notes,
+            "price_only_reason": price_award.get("why")}
 
 
 def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str, tag_group: str,
@@ -108,6 +154,17 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             if "not priced" in note:
                 blockers.append(note)
                 next_actions.append("Supplier: price or confirm the open scope")
+        for term in (lb.result.get("terms") or {}).get(b) or []:
+            risk = term.get("risk")
+            if risk not in ("short_validity", "unquantified_cost", "not_firm"):
+                continue
+            action = commercial_term_action(term, date.fromisoformat(as_of)) if term.get("citation") else None
+            if action:
+                blockers.append(f"commercial term needs resolution: {term.get('note') or risk}")
+                next_actions.append(f"Supplier: {action}")
+            elif not term.get("citation"):
+                blockers.append(f"commercial term has no verified source: {term.get('note') or risk}")
+                next_actions.append("Supplier: confirm the commercial term in writing")
         if sr and sr.result["overall"] == "reject":
             blockers.append("product submittal deviates from the specification")
             next_actions.insert(0, "Supplier and engineer: resolve technical deviations before award")
@@ -120,6 +177,9 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         if same.get(b, {}).get("status") == "absent":
             blockers.append("offered product is not confirmed in the submittal")
             next_actions.append("Supplier: confirm the offered model and selected configuration")
+        elif same.get(b, {}).get("status") == "unknown":
+            blockers.append("offered product could not be matched to the submittal")
+            next_actions.append("Supplier: identify the exact offered model in the submittal")
         if fc is None:
             blockers.append("delivery date cannot be forecast from a quoted lead time")
             next_actions.append("Supplier: provide a dated delivery commitment in weeks")
@@ -148,18 +208,6 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
 
     award = lb.result["award"]
     notes = []
-    for r in table:
-        if r["submittal"] == "reject":
-            notes.append(f"{r['bid']}: product submittal deviates from the spec - not like-for-like; resolve "
-                         "deviations before award or price them")
-        elif r["submittal"] == "review" and (r.get("likely_deviations") or 0):
-            notes.append(f"{r['bid']}: {r['likely_deviations']} likely deviation(s) from the spec for a person to confirm "
-                         "before relying on this bid")
-        elif r["submittal"] == "not supplied":
-            notes.append(f"{r['bid']}: no product submittal checked yet - request it before award")
-        if r.get("same_product") == "absent":
-            notes.append(f"{r['bid']}: the submittal does not name the product bid ({r['product']}) - possible "
-                         "substitution; confirm before relying on the check")
     for u in lb.result.get("uncovered_scope") or []:
         notes.append(f"no bid includes {u['id']} ({u['item']}): ask every bidder to price it, or buy it separately")
     for f in dr.findings:
@@ -174,21 +222,35 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
     for r in table:
         if r["blockers"]:
             notes.append(f"{r['bid']}: " + "; ".join(r["blockers"]))
-    pursue = next((r["bid"] for r in table if r["leveled_cost"] is not None and r["submittal"] != "reject"
-                   and not any("not priced" in b for b in r["blockers"])
-                   and r["p_late"] is not None and r["p_late"] < 0.5), None)
-    decision = {"recommend": award.get("recommend"), "auto_award": bool(award.get("auto_award")) and not notes,
-                "pursue": pursue, "pursue_reason": (f"{pursue} is priced and forecast before the need date; "
-                                                       "resolve its blockers before award" if pursue else
-                                                       "No priced, not-rejected, on-time offer is evidenced"),
-                "options": award.get("options"), "notes": notes, "level_bids_reason": award.get("why")}
+    decision = package_decision(table, award, notes)
+    for rank, bid in enumerate(decision["price_ranked"], 1):
+        next((r for r in table if r["bid"] == bid), {})["price_rank"] = rank
+    if decision["recommend"]:
+        ready = next(r for r in table if r["bid"] == decision["recommend"])
+        ready["next_action"] = "Buyer: review cited evidence and approve award"
+        ready["next_actions"] = [ready["next_action"]]
 
     award_f = next((f for f in lb.findings if f.id == "F-award"), None)
+    if award_f:
+        award_f.claim = "commercial price-stage result before technical and delivery checks"
+        award_f.why = f"Price-stage view: {award_f.why}; package decision: {decision['why']}"
+        award_f.data = {**award_f.data, "price_only": True}
+    chosen = decision["recommend"]
+    package_cites = []
+    if chosen:
+        base_cite = base_price_citation(bids[chosen], lb.result["leveling"][chosen].get("base"))
+        if base_cite:
+            package_cites.append(base_cite)
+        package_cites.extend(c for f in lb.findings if f.id.startswith(f"F-{chosen}-") for c in f.citations[:1])
+        package_cites.extend(c for f in (sub_res[chosen].findings[:1] if chosen in sub_res else []) for c in f.citations[:2])
+        package_cites.extend(c for f in dr.findings if f.data.get("scenario") == f"award to {chosen}"
+                             for c in f.citations[:3])
+    elif award_f:
+        package_cites = list(award_f.citations)
     findings = [Finding(id="F-package", claim=f"package review: {len(bids)} bids, {len(submittals)} submittal{'' if len(submittals) == 1 else 's'} checked",
-                        status=Verdict.complies if decision["auto_award"] else Verdict.unclear,
-                        confidence=0.9 if decision["auto_award"] else 0.6, needs_human=not decision["auto_award"],
-                        citations=list(award_f.citations) if award_f else [],
-                        why=" | ".join(notes) or award.get("why", ""), data=decision)]
+                        status=Verdict.unclear, confidence=0.6, needs_human=True,
+                        citations=package_cites[:12],
+                        why=decision["why"], data=decision)]
     bid_cites = lb.result.get("product_citations") or {}
     for b, m in same.items():
         cites = [Citation(**c) for c in (bid_cites.get(b), m.get("citation")) if c]
@@ -211,7 +273,7 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             f.id = f"{name}/{f.id}"
             findings.append(f)
     res = ToolResult(tool="run_package_review", findings=findings,
-                     result={"package": lb.result.get("package"), "comparison": table, "decision": decision,
+                     result={"package": lb.result.get("package"), "as_of": as_of, "comparison": table, "decision": decision,
                              "parts": {"level_bids": lb.result, "delivery": dr.result,
                                        "submittals": {b: s.result for b, s in sub_res.items()}}},
                      run=RunInfo(models=llm.meter.models(), latency_ms=int((time.time() - t0) * 1000),
