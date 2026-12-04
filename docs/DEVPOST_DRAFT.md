@@ -52,6 +52,8 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
+* **Latest independent first run (frozen `949226a`):** on five unseen synthetic spec/submittal pairs, 13 of 20 clause outcomes were accepted. All 12 autonomous decisions were correct and none was an unsupported approval, but only 1 of 6 critical deviations was directly identified. Five went to human review; four included decisive facts and one cited the wrong operating point. This is a compliance baseline, not an award test.
+* **After review:** six findings changed as expected on a deterministic replay of those same PDFs and saved model readings, with zero model calls and 122 focused tests passing. This is a regression, not a new blind accuracy result. We need another independent blind set to measure transfer.
 * **Tests:** 359 automated tests.
 * **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
   96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.

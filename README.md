@@ -32,7 +32,11 @@ worked example. In the web page, **Package review** and **Delivery risk** have a
 **`run_case` does not yet:** it runs one worked example, the fictional Project Alpha generator purchase (`case="GEN"`).
 To try a purchase the tool was not built around: [`examples/judge_own_data/pump_package/`](examples/judge_own_data/pump_package/README.md).
 
-## Where this stands (3 December 2026)
+## Where this stands (4 December 2026)
+
+**Independent five-pair first run, frozen `949226a` (synthetic compliance baseline):** 13 of 20 clause outcomes accepted, 12 of 12 autonomous decisions correct, zero unsupported approvals, and only 1 of 6 critical deviations directly identified. The other five went to human review; four had the decisive facts cited, while one cited airflow at the wrong operating point. This is a useful safety result but weak autonomous blocker detection. The original U01–U05 responses are preserved in `Downloads/Amber-Procure-ten-docs-949226a/`.
+
+**Same-document regression, local commit `a56caf9`:** the six affected findings now use the selected model and operating row, equivalent °C/°F conditions, explicit absence and rating conflicts, and exact 4–20 mA span parsing. They changed from five `unclear` to `deviates` and one `unclear` to `complies` on a deterministic replay of the original PDFs and saved readings. The remaining image-only certificate and missing drawing still go to a person. The replay made zero model calls; 122 focused tests passed. See `Downloads/Amber-Procure-ten-docs-regression-a56caf9/RUNLOG.md`. These are **regression results**, not a new unseen accuracy score; a fresh blind run is still needed before claiming generalization.
 
 **4 December buyer handoff regression.** On the saved fictional pump package readings, the package review now says to pursue
 bid Q for technical confirmation, while withholding award: P is $44,150 after its diffuser add but its submittal fails and

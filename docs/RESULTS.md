@@ -1,6 +1,12 @@
 # Results
 
-## Current code, 3 December 2026 (read this first)
+## Independent five-pair compliance check, 4 December 2026
+
+The frozen `949226a287c26adfef597895c79ca6d5b47a55f2` first run on five previously unseen synthetic spec/submittal PDF pairs yielded **13/20 accepted clause outcomes**, **12/12 correct autonomous decisions**, **zero unsupported approvals**, and **1/6 critical deviations directly identified**, according to the independent reviewer. Five critical deviations were sent to human review; four included the decisive facts, and the air-handler airflow finding cited the wrong operating point. This is a compliance check, not an end-to-end award score. Its original responses remain in `Downloads/Amber-Procure-ten-docs-949226a/`.
+
+After that first result was preserved, commit `a56caf9c9936481eb3f3936c8073a28d556ba104` addressed six affected findings. The deterministic replay of the same PDFs and saved model readings changed five handoffs to cited deviations and one to a supported compliance decision. The material certificate image and missing connection drawing remain handoffs. The separate regression outputs and methods are in `Downloads/Amber-Procure-ten-docs-regression-a56caf9/`. **Do not add this replay to the first-run score or count it as fresh model performance.** A new independently keyed blind set is needed to measure transfer.
+
+## Earlier results, 3 December 2026
 
 Everything below this section is dated history of earlier versions; those figures are not today's.
 

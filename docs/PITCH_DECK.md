@@ -82,9 +82,17 @@ Each now goes to a person, with the reason shown. Visual: one wrong approval, be
 
 ## Slide 8 — What is measured, and what is not
 
+**Lead with the latest independent first run:** frozen `949226a`, five unseen synthetic compliance pairs: **13/20** accepted clause outcomes; **12/12** autonomous decisions correct; **0** unsupported approvals; only **1/6** critical deviations directly surfaced. Five were handed off, four with decisive facts cited. One airflow quote used the wrong operating point. This shows both a safety strength and a customer-value gap.
+
+After review, six findings were corrected on the **same saved readings** (five deviations surfaced, one valid signal span accepted). That is a regression with zero model calls, not another blind score. A new independently keyed run must measure whether the changes transfer.
+
 | Measure | Result |
 |---|---:|
-| Automated tests | 359 pass |
+| Earlier automated test suite | 359 pass |
+| Latest five-pair first run: accepted clause outcomes | 13 of 20 |
+| Latest five-pair first run: correct autonomous decisions / unsupported approvals | 12 of 12 / 0 |
+| Latest five-pair first run: critical deviations directly surfaced | 1 of 6 |
+| Focused regression gate after six fixes | 122 pass; same documents, zero model calls |
 | 289 requirements on documents already seen: decisions made alone that match the label | 96 of 96 |
 | Same set: sent to a person | about 2 in 3 |
 | 265-clause unfamiliar specification: left to a person | more than 9 in 10 |
@@ -93,7 +101,7 @@ Each now goes to a person, with the reason shown. Visual: one wrong approval, be
 | Second unseen set (3 Dec, 31 clauses, 6 not checked): decisions made alone that were right | 8 of 12; 10 of 12 with the second answers labels allowed beforehand |
 | Second set: failing products approved / real failures shown | 0 / 3 of 4 |
 | Third set (4 Dec, 63 clauses, 18 not checked): decided alone / right | 4 / 4, all "not stated" |
-| Review of answer keys by someone independent | not done |
+| Five-pair result reviewed independently | yes; earlier sets' keys were not independently reviewed |
 
 Cost and time: about $0.008 for a 21-requirement check on `gpt-oss-120b` (free tier, a few minutes); $0.69 and about
 31 minutes for the 265-clause run on `gemini-3.8-flash`.
