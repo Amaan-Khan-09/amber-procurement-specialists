@@ -111,8 +111,7 @@ def build(out: Path) -> dict:
         finally:
             web.RUNS, web.WEB, web.UPLOADS = saved_paths
 
-    state.update(providers=[], running=[], files={"specs": [], "submittals": [], "bids": []}, sealed=0,
-                 paid_model={"spent_usd": 0, "cap_usd": 0, "used_here": False})
+    state.update(providers=[], running=[], files={"specs": [], "submittals": [], "bids": []}, sealed=0)
     _write(out / "data" / "state.json", state)
     _write(out / "data" / "overview.json", overview)
     _write(out / "data" / "proof.json", proof)

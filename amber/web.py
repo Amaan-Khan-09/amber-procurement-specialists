@@ -29,7 +29,7 @@ from starlette.requests import Request
 from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 
-from . import __version__, budget
+from . import __version__
 from . import crossread, office
 from . import sources as _sources
 from .bids import level_bids
@@ -433,7 +433,6 @@ async def state(_: Request) -> JSONResponse:
     running = [{"id": j, "tool": v["tool"], "label": v["label"]} for j, v in _jobs.items() if v["state"] == "running"]
     return JSONResponse({
         "version": __version__, "providers": _providers(), "running": running, "preset": PRESET,
-        "paid_model": {"spent_usd": round(budget.spent_usd(), 2), "cap_usd": budget.cap_usd(), "used_here": False},
         "files": {"specs": _list("specs", (".pdf",)) + _list("uploads/specs"),
                   "submittals": [f for f in _list("submittals") if f not in _sealed()] + _list("uploads/submittals"),
                   "bids": _list("bids") + _list("uploads/bids")},

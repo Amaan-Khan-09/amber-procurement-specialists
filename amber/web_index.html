@@ -643,7 +643,7 @@ async function loadState(first) {
   $("#provider").innerHTML = S.providers.map(p => `<option value="${p.id}" ${p.available ? "" : "disabled"}>${esc(p.name)}${p.available ? "" : " (not set up)"}</option>`).join("");
   if (prev && av.some(p => p.id === prev)) $("#provider").value = prev; else if (av.length) $("#provider").value = av[0].id;
   $("#paid").innerHTML = `<span class="dot ${av.length ? "on" : ""}"></span>${av.length ? "ready" : "no model set up: saved results and delivery risk still work"}`;
-  $("#paid").title = `Paid model: never used from this page (overall spend so far $${S.paid_model.spent_usd} of the $${S.paid_model.cap_usd} cap).`;
+  $("#paid").title = `Gemini is never offered from this page.`;
   if (!first) {
     document.querySelectorAll("select[data-list]").forEach(el => { const v = el.value; fill(el, el.dataset.list === "tags" ? tagOpts() : S.files[el.dataset.list], v); });
     document.querySelectorAll(".bidrow").forEach(r => { const b = $(".bid", r), v = b.value; fill(b, bidFiles(), v);

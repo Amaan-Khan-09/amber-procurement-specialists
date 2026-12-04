@@ -14,7 +14,6 @@ from dataclasses import dataclass, field
 import httpx
 from dotenv import load_dotenv
 
-from . import budget
 from .schema import ModelUsage
 
 load_dotenv()
@@ -96,8 +95,6 @@ class Meter:
         u.calls += 1
         pin, pout = PRICES.get(model, (0.0, 0.0))
         u.cost_usd = round(u.tokens_in / 1e6 * pin + u.tokens_out / 1e6 * pout, 6)
-        if provider == "gemini":  # paid: every call goes on the persistent ledger
-            budget.record(tin / 1e6 * pin + tout / 1e6 * pout)
 
     def models(self) -> list[ModelUsage]:
         return list(self.usage.values())
@@ -138,7 +135,7 @@ class LLM:
         # When the primary provider is unavailable (rate limit longer than we wait, outage), calls move to
         # the next provider that has a key. Usage is metered under the model that actually answered.
         # Default: free hosts of the same model (if their keys are set); never a paid provider unless opted in with
-        # AMBER_FALLBACK=...,gemini (still capped). The local model is never a silent fallback for a cloud run.
+        # AMBER_FALLBACK=...,gemini. The local model is never a silent fallback for a cloud run.
         chain = [p.strip() for p in os.getenv("AMBER_FALLBACK", FREE_FALLBACKS).split(",") if p.strip()]
         self.fallbacks = [p for p in chain if p != self.provider and p in DEFAULTS and _has_key(p)]
         self.switched: list[str] = []
@@ -200,8 +197,6 @@ class LLM:
 
     # ---- providers -------------------------------------------------------------------------
     def _post(self, url: str, headers: dict, body: dict) -> dict:
-        if "generativelanguage.googleapis.com" in url:
-            budget.check()  # refuse before sending once the spending cap is reached
         max_wait = float(os.getenv("AMBER_MAX_WAIT", "65"))  # free tiers refill per minute
         r = None
         for attempt in range(4):
@@ -219,6 +214,10 @@ class LLM:
                 time.sleep(wait)
                 continue
             break
+        # some Gemini models refuse the 'no thinking' setting as an invalid argument: ask once more without it
+        if r.status_code == 400 and "thinkingConfig" in body.get("generationConfig", {}):
+            config = {k: v for k, v in body["generationConfig"].items() if k != "thinkingConfig"}
+            return self._post(url, headers, {**body, "generationConfig": config})
         if r.status_code >= 400:
             raise LLMError(f"{self.provider} HTTP {r.status_code}: {scrub(r.text)[:300]}")
         return r.json()
