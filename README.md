@@ -39,6 +39,9 @@ bid Q for technical confirmation, while withholding award: P is $44,150 after it
 its forecast is late; Q is $46,900 and forecast on time but has no checked product submittal; R has no base price and is
 outside the priced ranking. Each bid carries blockers and a named next action in the MCP result, web comparison and Excel
 bid tab. This is a deterministic replay of the December 3 reading, not a new model or blind run.
+Candidate `9ee0f66` passed 33 tests with one skip from a clean archive; the saved-reading handoff plus workbook took
+0.402 seconds and zero model calls. The first result and open blind-run gate are in
+[`eval/submission_candidate_9ee0f66/RUNLOG.md`](eval/submission_candidate_9ee0f66/RUNLOG.md).
 
 * **Most clauses of an unfamiliar specification go to a person.** On a 265-clause public generator specification checked
   against a public datasheet of a much smaller set, more than 90 % of clauses are left for review.

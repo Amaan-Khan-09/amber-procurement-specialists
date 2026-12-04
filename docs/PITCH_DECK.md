@@ -58,6 +58,8 @@ Buyer view: the comparison names the offer to pursue for clarification, the awar
 pump package, pursue Q for its on-time forecast, request its product submittal, and withhold award. P is cheapest after
 its missing diffuser is priced, but fails technical review and is forecast late. R has no base price and is not ranked.
 These are regression results on saved readings, not a new blind model run.
+The candidate's clean archive passed 33 tests with one skip, and the saved-reading buyer handoff plus workbook
+took 0.402 seconds with no model calls. The original live pump reading took 86 seconds and about $0.006.
 
 ## Slide 6 — Missing price never becomes zero
 
