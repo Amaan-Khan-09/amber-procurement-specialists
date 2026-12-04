@@ -34,6 +34,12 @@ To try a purchase the tool was not built around: [`examples/judge_own_data/pump_
 
 ## Where this stands (3 December 2026)
 
+**4 December buyer handoff regression.** On the saved fictional pump package readings, the package review now says to pursue
+bid Q for technical confirmation, while withholding award: P is $44,150 after its diffuser add but its submittal fails and
+its forecast is late; Q is $46,900 and forecast on time but has no checked product submittal; R has no base price and is
+outside the priced ranking. Each bid carries blockers and a named next action in the MCP result, web comparison and Excel
+bid tab. This is a deterministic replay of the December 3 reading, not a new model or blind run.
+
 * **Most clauses of an unfamiliar specification go to a person.** On a 265-clause public generator specification checked
   against a public datasheet of a much smaller set, more than 90 % of clauses are left for review.
 * **We found wrong automatic approvals on that run and fixed their causes.** Of its 26 automatic decisions only 11 had

@@ -99,6 +99,36 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         sr = sub_res.get(b)
         fc = next((f for f in dr.findings if f.data.get("tag_group") == tag_group
                    and f.data.get("scenario") == f"award to {b}"), None)
+        blockers = []
+        next_actions = []
+        if lv.get("base") is None:
+            blockers.append("no verified base price; outside the priced ranking")
+            next_actions.append("Supplier: provide a complete firm base price")
+        for note in lv.get("notes") or []:
+            if "not priced" in note:
+                blockers.append(note)
+                next_actions.append("Supplier: price or confirm the open scope")
+        if sr and sr.result["overall"] == "reject":
+            blockers.append("product submittal deviates from the specification")
+            next_actions.insert(0, "Supplier and engineer: resolve technical deviations before award")
+        elif sr and sr.result["overall"] == "review":
+            blockers.append("product submittal needs technical review")
+            next_actions.append("Engineer: resolve open technical clauses")
+        elif not sr:
+            blockers.append("product submittal not checked")
+            next_actions.append("Supplier: provide the selected product submittal")
+        if same.get(b, {}).get("status") == "absent":
+            blockers.append("offered product is not confirmed in the submittal")
+            next_actions.append("Supplier: confirm the offered model and selected configuration")
+        if fc is None:
+            blockers.append("delivery date cannot be forecast from a quoted lead time")
+            next_actions.append("Supplier: provide a dated delivery commitment in weeks")
+        elif fc.data.get("assumed_lead_time"):
+            blockers.append("delivery lead time is an unverified assumption")
+            next_actions.append("Supplier: confirm the lead time in writing")
+        elif fc.data.get("p_late", 0) >= 0.5:
+            blockers.append("likely to miss the need-on-site date")
+            next_actions.append("Buyer: seek an earlier delivery commitment or schedule mitigation")
         table.append({
             "bid": b, "product": lb.result["products"].get(b),
             "base": lv.get("base"), "leveled_cost": lv.get("adjusted"), "scope_gaps": gaps,
@@ -109,8 +139,12 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             "arrival_P50": fc.data["arrival"]["P50"] if fc else None,
             "arrival_P90": fc.data["arrival"]["P90"] if fc else None,
             "p_late": fc.data["p_late"] if fc else None,
+            "delivery_risk": fc.data.get("risk") if fc else "unknown",
+            "blockers": blockers,
+            "next_action": next_actions[0] if next_actions else "Buyer: confirm award terms",
+            "next_actions": list(dict.fromkeys(next_actions)),
         })
-    table.sort(key=lambda r: r["leveled_cost"] or float("inf"))
+    table.sort(key=lambda r: r["leveled_cost"] if r["leveled_cost"] is not None else float("inf"))
 
     award = lb.result["award"]
     notes = []
@@ -133,10 +167,20 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             who = str(f.data.get("scenario", "")).removeprefix("award to ")
             notes.append(f"{who}: the delivery time is not backed by a quote found in the bid, so its arrival forecast "
                          "is an assumption; get it in writing before award")
-    if all((r["p_late"] or 0) >= 0.5 for r in table if r["p_late"] is not None):
+    if any(r["p_late"] is not None for r in table) and all(
+            r["p_late"] >= 0.5 for r in table if r["p_late"] is not None):
         notes.append("every option is likely to miss the need date: escalate schedule mitigation now "
                      "(production slot reservation, phased energisation, temporary power)")
+    for r in table:
+        if r["blockers"]:
+            notes.append(f"{r['bid']}: " + "; ".join(r["blockers"]))
+    pursue = next((r["bid"] for r in table if r["leveled_cost"] is not None and r["submittal"] != "reject"
+                   and not any("not priced" in b for b in r["blockers"])
+                   and r["p_late"] is not None and r["p_late"] < 0.5), None)
     decision = {"recommend": award.get("recommend"), "auto_award": bool(award.get("auto_award")) and not notes,
+                "pursue": pursue, "pursue_reason": (f"{pursue} is priced and forecast before the need date; "
+                                                       "resolve its blockers before award" if pursue else
+                                                       "No priced, not-rejected, on-time offer is evidenced"),
                 "options": award.get("options"), "notes": notes, "level_bids_reason": award.get("why")}
 
     award_f = next((f for f in lb.findings if f.id == "F-award"), None)

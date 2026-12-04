@@ -28,3 +28,12 @@ Cal Poly/Eaton run as a completed purchase or as independent validation.
 
 **Before submitting the video:** show the web app live on a worked upload and the Project Alpha case. Say on screen
 that Project Alpha, its bids and its vendors are fictional.
+# Buyer handoff to show (4 December regression)
+
+Open the saved fictional pump package or run it with the files in `examples/judge_own_data/pump_package/`.
+Read the comparison across each bid: leveled cost, technical verdict, late chance, blockers and who acts next. Point out
+that P's $41,800 base becomes $44,150 after the diffuser add, yet its submittal is rejected and its delivery forecast is
+late. Q is $46,900 and forecast on time; ask for its selected product submittal. R has no base price, stays outside the
+priced ranking and needs a firm price and delivery commitment. The decision says to pursue Q for confirmation, not to
+award it. Download the workbook and show the same blocker and next-action rows on the Bid tab. This scripted result uses
+saved December 3 model readings; call it a regression demonstration.

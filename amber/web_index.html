@@ -881,11 +881,12 @@ function bidsSummary(R, findings) {
 function packageSummary(R, findings) {
   const D = R.decision || {}, lb = (R.parts || {}).level_bids || {};
   let h = `<div class="card banner ${D.auto_award ? "safe" : ""}"><h3>${D.auto_award ? "Award recommended: " + esc(D.recommend) : "No automatic award: a person should decide"}</h3>
-    <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul><div class="small">${esc(D.level_bids_reason || "")}</div></div>`;
-  h += `<div class="card scroll"><table><tr><th>Bid</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th></tr>` +
+      ${D.pursue ? `<p><b>Pursue ${esc(D.pursue)}:</b> ${esc(D.pursue_reason || "")}</p>` : ""}
+      <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul><div class="small">${esc(D.level_bids_reason || "")}</div></div>`;
+  h += `<div class="card scroll"><table><tr><th>Bid</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th><th>Blockers</th><th>Who acts next</th></tr>` +
     (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(String(r.product))}</td><td class="n">${money(r.leveled_cost)}<div class="small">base ${money(r.base)}</div></td>
       <td>${(r.scope_gaps || []).length} of ${(lb.scope || []).length}</td><td><span class="b ${OVERALL[r.submittal] || "mute"}">${esc(r.submittal)}</span>${r.same_product === "match" ? '<div class="small" style="color:var(--ok)">✓ same product as bid</div>' : r.same_product === "absent" ? '<div class="small" style="color:var(--bad);font-weight:600">possible substitution</div>' : ""}${r.submittal === "reject" ? `<div><button class="linkbtn" data-findfor="${esc(R.tag || Object.values((R.parts || {}).submittals || {}).map(x => x && x.tag).find(Boolean) || "")}">Find products that fit</button></div>` : ""}</td>
-      <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td></tr>`).join("") + `</table></div>`;
+      <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td><td class="small">${(r.blockers || []).map(esc).join("<br>") || "none"}</td><td class="small">${esc(r.next_action || "")}</td></tr>`).join("") + `</table></div>`;
   if (lb.scope && lb.matrix) h += `<h2>What each bid covers</h2>` + matrixTable(lb.scope, lb.matrix, findings, "level_bids/");
   const rows = findings.filter(f => f.id.startsWith("delivery/") && (f.data || {}).arrival && ((f.data.scenario || "").startsWith("award") || f.data.tag_group === (findings.find(x => (x.data || {}).scenario?.startsWith("award"))?.data.tag_group)))
     .map(f => ({...f.data, label: f.data.scenario.startsWith("award") ? f.data.scenario.replace("award to ", "Award to ") : "Market average (no bidder)"}));

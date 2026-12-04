@@ -54,6 +54,11 @@ Project Alpha is the fictional worked case. Every handoff carries document,
 page, quote, confidence and unresolved owner. Visual: the handoff chain with a
 small evidence card passed between steps.
 
+Buyer view: the comparison names the offer to pursue for clarification, the award blockers and who acts next. On the saved
+pump package, pursue Q for its on-time forecast, request its product submittal, and withhold award. P is cheapest after
+its missing diffuser is priced, but fails technical review and is forecast late. R has no base price and is not ranked.
+These are regression results on saved readings, not a new blind model run.
+
 ## Slide 6 — Missing price never becomes zero
 
 In one of our test packages (fictional bids), bid J has `null` base and adjusted prices.

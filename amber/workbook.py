@@ -86,6 +86,12 @@ def _bid_tab(wb: Workbook, res: dict, lb: dict, comparison: list[dict]) -> None:
         line("Product against the spec", [by.get(b, {}).get("submittal") or "" for b in bids])
         line("Typical arrival (P50)", [by.get(b, {}).get("arrival_P50") or "-" for b in bids])
         line("Chance late", [by[b]["p_late"] if by.get(b, {}).get("p_late") is not None else "-" for b in bids], "0%")
+        line("Delivery risk", [by.get(b, {}).get("delivery_risk") or "unknown" for b in bids])
+        line("Award blockers", ["\n".join(by.get(b, {}).get("blockers") or []) or "none" for b in bids])
+        line("Who acts next", [by.get(b, {}).get("next_action") or "" for b in bids])
+        if decision.get("pursue"):
+            _put(ws, r + 1, 2, "Pursue for clarification")
+            _put(ws, r + 1, 3, f"{decision['pursue']}: {decision.get('pursue_reason') or ''}")
     ws.freeze_panes = "C5"
 
 
