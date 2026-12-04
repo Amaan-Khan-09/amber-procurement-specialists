@@ -102,7 +102,9 @@ async def level_bids(bid_form_path: str, bids: dict[str, str], provider: str | N
         "the need date, latest order date for an 80% on-time chance, and actions. Built in code (no model calls) "
         "from cited published lead-time ranges and vendor quotes; dissenting sources are flagged. Optionally "
         "compares bidders' lead times for items not yet ordered (bid_lead_times: {tag_group: {bidder: "
-        "{min_weeks, max_weeks, basis, resubmittal}}})."),
+        "{min_weeks, max_weeks, basis, resubmittal}}}). Lead times passed this way have no document behind them, so "
+        "they are treated as assumptions and the forecasts that use them go to a person. A group of tags is held to "
+        "its earliest need date."),
 )
 async def assess_delivery_risk(as_of: str, schedule_path: str = "schedules/equipment_schedule.csv",
                                po_status_path: str = "schedules/po_status.csv",

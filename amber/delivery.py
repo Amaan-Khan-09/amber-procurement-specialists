@@ -8,6 +8,8 @@ No model calls: forecasting is done in code from cited evidence, so every number
                 time counts from approval (+ a resubmittal cycle if the submittal check found deviations)
   3. forecast   P10 / P50 / P90 arrival dates from the weighted mixture; P(late) against the need date
   4. actions    latest order date for 80% on-time, and rule-based suggestions
+A group of tags is held to its earliest need date. A lead time with nothing to show for it (no quote read from a
+document) still enters the forecast, but as an assumption: it is never cited and the forecast goes to a person.
 Honest ranges, not single guesses: the spread of the published evidence is the uncertainty.
 """
 from __future__ import annotations
@@ -66,7 +68,7 @@ class Evidence:
     high: float
     weight: float
     label: str
-    citation: Citation
+    citation: Citation | None  # None: an assumed figure, with no document behind it
     dissent: bool = False
     notes: list[str] = field(default_factory=list)
 
@@ -176,12 +178,22 @@ def _d(s: str | None) -> date | None:
     return date.fromisoformat(s) if s else None
 
 
+def _states(quote: str, lo: float, hi: float | None) -> bool:
+    """Does the quoted text itself give these figures, in weeks?"""
+    if not re.search(r"\b(?:weeks?|wks?)\b|\d\s*w(?:ee)?ks?\b", quote, re.I):
+        return False
+    said = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
+    return lo in said and (hi is None or hi in said)
+
+
 def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, as_of: str,
                          submittal_results: dict[str, str] | None = None,
-                         bid_lead_times: dict[str, dict] | None = None) -> ToolResult:
+                         bid_lead_times: dict[str, dict] | None = None,
+                         citations_checked: bool = False) -> ToolResult:
     """submittal_results: {tag_group: 'approve'|'review'|'reject'} from check_submittal.
     bid_lead_times: {tag_group: {bidder: {min_weeks, max_weeks, basis, citation?}}} from level_bids, used to
-    compare bidders for items not yet ordered."""
+    compare bidders for items not yet ordered. citations_checked: the citations in bid_lead_times were found in the
+    bid documents by this program (the package review). A citation typed in by a caller cannot be checked here."""
     t0 = time.time()
     today = date.fromisoformat(as_of)
     with open(schedule_path, newline="", encoding="utf-8") as f:
@@ -193,11 +205,26 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
 
     findings, rows = [], []
     for po in pos:
-        tags = po["tags"].split(";")
-        row = sched[tags[0]]
+        tags = [t.strip() for t in po["tags"].split(";") if t.strip()]
+        dated = sorted((_d(sched[t]["need_on_site"]), t) for t in tags if sched[t].get("need_on_site"))
+        if not dated:
+            findings.append(Finding(id=f"F-{po['tag_group']}-no_need_date", claim=f"{po['tag_group']}: no need date",
+                                    status=Verdict.missing, confidence=0.3,
+                                    why=f"the schedule gives no need-on-site date for {', '.join(tags)}",
+                                    data={"tag_group": po["tag_group"], "tags": tags, "scenario": "no need date",
+                                          "no_evidence": True}))
+            continue
+        need, first_needed = dated[0]  # one order serves the whole group, so the earliest date governs
+        row = sched[first_needed]
         cls = equipment_class(row)
         size, unit = size_of(row, cls)
-        need = _d(row["need_on_site"])
+        group_notes, open_points = [], []
+        if len({d for d, _ in dated}) > 1:
+            group_notes.append(f"need dates differ within the group; the earliest ({need}, {first_needed}) is used")
+        if len(dated) < len(tags):
+            open_points.append("some tags in the group have no need date")
+        if len({(equipment_class(sched[t]), size_of(sched[t], equipment_class(sched[t]))[0]) for t in tags}) > 1:
+            open_points.append(f"the group mixes equipment classes or sizes; the forecast is for {first_needed} only")
         market = load_evidence(evidence_path, cls, size)
 
         scenarios = {}  # name -> (evidence list, start date, submittal weeks, notes, vendor citation)
@@ -208,9 +235,10 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
             ev = list(market)
             sub_weeks, notes = 0.0, [f"ordered {po['po_date']} from {po['vendor']}"]
             if quoted is not None:
+                text = (po.get("quote_text") or "").strip()
                 vc = Citation(doc_id=Path(po_path).stem.replace("_", "-"), page=1, locator=f"{po['tag_group']} / {po['quote_source']}",
-                              quote=po["quote_text"])
-                lo, hi, note = _span(quoted, _f(po["quoted_max_weeks"]), po.get("quote_text", ""))
+                              quote=text) if _states(text, quoted, _f(po["quoted_max_weeks"])) else None
+                lo, hi, note = _span(quoted, _f(po["quoted_max_weeks"]), text)
                 ev.append(Evidence("VENDOR", lo, hi, 2.0, f"vendor quote ({po['quote_source']})", vc,
                                    notes=[note] if note else []))
                 if po["quote_basis"] == "after_submittal_approval":
@@ -230,12 +258,13 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
                 mn, mx = _f(q.get("min_weeks")), _f(q.get("max_weeks"))
                 if mn is None:
                     continue
-                cit = Citation(**q["citation"]) if q.get("citation") else None
+                cit = Citation(**q["citation"]) if citations_checked and q.get("citation") else None
+                if cit and not _states(cit.quote, mn, mx):
+                    cit = None
                 qtext = (cit.quote if cit else "") or str(q.get("quote") or "")
                 lo, hi, note = _span(mn, mx, qtext)
                 ev = [e for e in market] + [Evidence("VENDOR", lo, hi, 2.0, f"{bidder} bid lead time",
-                                                     cit or Citation(doc_id=bidder, page=1, quote=f"{mn}-{mx} weeks"),
-                                                     notes=[note] if note else [])]
+                                                     cit, notes=[note] if note else [])]
                 resub = q.get("resubmittal", submittal_results.get(po["tag_group"]) == "reject")
                 sw = (SUBMITTAL_PREP + SUBMITTAL_REVIEW + (RESUBMITTAL if resub else 0.0)) \
                     if q.get("basis") == "after_submittal_approval" else (RESUBMITTAL if resub else 0.0)
@@ -271,18 +300,28 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
             if any(e.dissent for e in ev):
                 actions.append("sources disagree: see dissenting evidence before relying on the low end")
             verdict = Verdict.deviates if level == "high" else Verdict.unclear if level == "medium" else Verdict.complies
-            cites = [e.citation for e in ev]
-            conf = 0.85 if len(ev) >= 3 else 0.7 if len(ev) == 2 else 0.55
+            cites = [e.citation for e in ev if e.citation]
+            conf = 0.85 if len(cites) >= 3 else 0.7 if len(cites) == 2 else 0.55
+            assumed = [e for e in ev if not e.citation]
+            review = list(open_points)
+            for e in assumed:
+                review.insert(0, f"assumption: the {e.label} of {e.low:g}-{e.high:g} weeks has no checked source document; "
+                                 "confirm it with a dated vendor quote")
+                e.notes.append("assumed: no checked source document")
+            if review:
+                verdict, conf = Verdict.unclear, min(conf, 0.6)
+                if assumed:
+                    actions.insert(0, "get the lead time in writing from the vendor before relying on this forecast")
             findings.append(Finding(
                 id=f"F-{po['tag_group']}-{name.replace(' ', '_')}",
                 claim=f"{po['tag_group']} ({len(tags)} x {row['item']}), {name}: P50 arrival {arrive['P50']}, "
                       f"need {need}, P(late) {p_late:.0%}",
                 status=verdict, confidence=conf, citations=cites,
-                why="; ".join(notes + [f"{len(ev)} evidence sources"]),
+                why="; ".join(review + group_notes + notes + [f"{len(cites)} cited sources"]),
                 data={"tag_group": po["tag_group"], "tags": tags, "scenario": name, "need_on_site": str(need),
                       "arrival": {k: str(v) for k, v in arrive.items()},
                       "lead_weeks": {"P10": p10, "P50": p50, "P90": p90}, "submittal_weeks": sub_weeks,
-                      "p_late": p_late, "risk": level, "float_weeks_at_P50": float_p50,
+                      "p_late": p_late, "risk": level, "float_weeks_at_P50": float_p50, "assumed_lead_time": bool(assumed),
                       "latest_order_date_80pct": str(latest_order), "actions": actions,
                       "evidence": [{"id": e.id, "range_weeks": [e.low, e.high], "weight": round(e.weight, 2),
                                     "source": e.label, "dissent": e.dissent, "notes": e.notes} for e in ev]}))

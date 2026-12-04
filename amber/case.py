@@ -80,7 +80,10 @@ def _sha(obj) -> str:
 
 
 def _file_sha(path: str | Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
+    body = Path(path).read_bytes()
+    if Path(path).suffix.lower() in docs.TEXT_SUFFIXES:
+        body = body.replace(b"\r\n", b"\n")  # the same file on any checkout
+    return hashlib.sha256(body).hexdigest()[:16]
 
 
 def _code_sha() -> str:

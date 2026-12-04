@@ -644,7 +644,7 @@ async function loadState(first) {
   $("#provider").innerHTML = S.providers.map(p => `<option value="${p.id}" ${p.available ? "" : "disabled"}>${esc(p.name)}${p.available ? "" : " (not set up)"}</option>`).join("");
   if (prev && av.some(p => p.id === prev)) $("#provider").value = prev; else if (av.length) $("#provider").value = av[0].id;
   $("#paid").innerHTML = `<span class="dot ${av.length ? "on" : ""}"></span>${av.length ? "ready" : "no model set up: saved results and delivery risk still work"}`;
-  $("#paid").title = `Paid model: never used from this page (overall spend so far $${S.paid_model.spent_usd} of the $${S.paid_model.cap_usd} cap).`;
+  $("#paid").title = `Gemini is never offered from this page.`;
   if (!first) {
     document.querySelectorAll("select[data-list]").forEach(el => { const v = el.value; fill(el, el.dataset.list === "tags" ? tagOpts() : S.files[el.dataset.list], v); });
     document.querySelectorAll(".bidrow").forEach(r => { const b = $(".bid", r), v = b.value; fill(b, bidFiles(), v);
@@ -817,7 +817,7 @@ function renderResult() {
   h += `<h1>${esc(TOOL[res.tool] || res.tool)}: ${esc(meta.label || R.package || (R.submittal ? R.submittal + " vs " + R.tag : R.tag ? "products in the library for " + R.tag : ""))}</h1>`;
   if (current.cachedFrom) h += `<div class="card banner note"><div class="row"><div class="grow">Opened the saved result for these exact documents (from ${esc(meta.finished || meta.started || "earlier")}). No tokens used.</div><button class="btn sm" id="rerun">Run again</button></div></div>`;
   h += `<div class="tiles" style="margin-top:12px">${headlineTile(res)}
-    <div class="tile infot"><div class="k">For you to review</div><div class="v">${done} of ${human}</div><div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about</div></div>
+    <div class="tile infot"><div class="k">For you to review</div><div class="v">${human - done}</div><div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about; ${done} of ${human} reviewed so far</div></div>
     <div class="tile"><div class="k">Findings</div><div class="v">${res.findings.length}</div><div class="s">every one with its sources</div></div>
     ${(() => { const xs = Object.values(current.cross_read || {}); const ag = xs.filter(x => x.agrees).length;
       return xs.length ? `<div class="tile ${ag / xs.length > .6 ? "okt" : "warnt"}"><div class="k">Independent reader</div><div class="v">${ag} of ${xs.length}</div><div class="s">same verdict as a second model that read the whole datasheet blind; the other ${xs.length - ag} are contested</div></div>` : ""; })()}

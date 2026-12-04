@@ -89,7 +89,8 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         lead[b] = {"min_weeks": lt.get("min_weeks"), "max_weeks": lt.get("max_weeks") or lt.get("min_weeks"),
                    "basis": basis, "citation": lt.get("citation"),
                    "resubmittal": b in sub_res and sub_res[b].result["overall"] == "reject"}
-    dr = assess_delivery_risk(schedule, po_status, evidence, as_of, bid_lead_times={tag_group: lead})
+    dr = assess_delivery_risk(schedule, po_status, evidence, as_of, bid_lead_times={tag_group: lead},
+                              citations_checked=True)  # level_bids found each quote in its bid
 
     table = []
     for b in bids:
@@ -127,6 +128,11 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
                          "substitution; confirm before relying on the check")
     for u in lb.result.get("uncovered_scope") or []:
         notes.append(f"no bid includes {u['id']} ({u['item']}): ask every bidder to price it, or buy it separately")
+    for f in dr.findings:
+        if f.data.get("tag_group") == tag_group and f.data.get("assumed_lead_time"):
+            who = str(f.data.get("scenario", "")).removeprefix("award to ")
+            notes.append(f"{who}: the delivery time is not backed by a quote found in the bid, so its arrival forecast "
+                         "is an assumption; get it in writing before award")
     if all((r["p_late"] or 0) >= 0.5 for r in table if r["p_late"] is not None):
         notes.append("every option is likely to miss the need date: escalate schedule mitigation now "
                      "(production slot reservation, phased energisation, temporary power)")

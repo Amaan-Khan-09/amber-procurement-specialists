@@ -13,7 +13,7 @@ and share one data format, so one tool's output is the next tool's input.
 |---|---|---|
 | `check_submittal` | Does the supplier's product submittal meet the spec? | one finding per spec requirement: `complies` / `deviates` / `missing` / `unclear`, citing the spec paragraph **and** the submittal page with exact quotes |
 | `level_bids` | Which bid is really cheapest, and what does each one leave out? | scope matrix (included / excluded / qualified / silent / alternate), leveled totals, commercial risks, lead times, and an award only when it is safe |
-| `assess_delivery_risk` | Which items will make us late? | P10 / P50 / P90 arrival dates, chance of missing the need date, latest order date, actions; **no model calls** |
+| `assess_delivery_risk` | Which items will make us late? | P10 / P50 / P90 arrival dates, chance of missing the need date, latest order date, actions, each group held to its earliest need date; a lead time with no checked source is an assumption for a person; **no model calls** |
 | `run_package_review` | All of the above for one package | one comparison table per bidder: leveled cost, scope gaps, submittal verdict, arrival range |
 | `find_products` | Which products could meet this spec (for example, to replace one that fails)? | candidates from the datasheets we hold, ranked likely fits / needs a closer look / does not fit, each key rating quoted from the datasheet; never a product from model memory, never an approval |
 | `draft_follow_ups` | What do we send the vendors now? | submittal review comments, bid clarification requests and expediting requests, built only from verified quotes; **no model calls**, never sent automatically |
@@ -79,7 +79,9 @@ The judging criteria weigh trust heavily, so every rule below is enforced in cod
    selected option is marked.
 5. **Silence is double-checked.** "The bid does not mention X" is re-checked in code against the bid's own text.
 6. **A failed model call is never a claim.** It degrades to "not checked" with zero confidence, never to "missing".
-7. **Nothing is invented.** Products, vendors and lead times come only from documents under `data/`, each cited.
+7. **Nothing is invented.** Products, vendors and published lead times come from documents under `data/`, each cited. A
+   lead time a caller types in, or one with no vendor wording that gives the figure, is labelled an assumption, is never
+   cited, and sends that forecast to a person (`tests/test_delivery.py`).
    The check, bid and delivery tools hold no answers for particular documents. They do use a hand-written list of equivalent wordings (`amber/checks.py`), some added after test documents showed them.
 
 ## One purchase, end to end: the case file (26 Nov 2026)
@@ -334,8 +336,8 @@ For the small own-project transformer walkthrough (seven parsed dispositions), t
 437 seconds with seven calls and $0 cost. Local speed depends heavily on the machine; the web page therefore does not
 promise the cloud tier's 2-4 minute timing for Ollama.
 
-Spend on the paid API is capped by a persistent ledger (`AMBER_GEMINI_BUDGET_USD`, default $1.50) and a Groq outage
-never silently switches to a paid provider (`AMBER_FALLBACK=gemini` opts in).
+There is no spending cap in the code: set one with the provider if your key is billed. A Groq outage
+never silently switches to Gemini (`AMBER_FALLBACK=gemini` opts in).
 
 **Scanned pages.** By default OCR is *cache-only*: scan text read earlier is reused, and a new scanned page is never
 sent anywhere; it is reported as unread and goes to a person. Set `AMBER_OCR=gemini` (or `groq` / `ollama`) to read new

@@ -52,7 +52,14 @@ def doc_id_for(path: str | Path) -> str:
     return re.sub(r"[^a-z0-9]+", "-", stem).strip("-")[:48]
 
 
+TEXT_SUFFIXES = {".txt", ".md", ".eml", ".csv"}
+
+
 def _sha(path: Path) -> str:
+    """Saved readings are looked up by this hash. A text file is the same document whichever line endings a checkout
+    gave it, so those are hashed with plain newlines."""
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):

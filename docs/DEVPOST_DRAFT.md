@@ -49,10 +49,10 @@ own evidence says "not included". Confidence is built from evidence, not asked o
 goes to a person. A failed model call is never turned into a claim.
 
 Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus Gemini 3.8 Flash only to read scanned
-pages, behind a hard spending cap. The same checks also run fully offline on a laptop with a local model.
+pages. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-* **Tests:** 356 automated tests.
+* **Tests:** 359 automated tests.
 * **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
   96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.
 * **A 265-clause public generator specification** against a public datasheet of a much smaller set. The first run made 26

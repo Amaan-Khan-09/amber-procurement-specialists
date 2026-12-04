@@ -77,7 +77,7 @@ Each now goes to a person, with the reason shown. Visual: one wrong approval, be
 
 | Measure | Result |
 |---|---:|
-| Automated tests | 356 pass |
+| Automated tests | 359 pass |
 | 289 requirements on documents already seen: decisions made alone that match the label | 96 of 96 |
 | Same set: sent to a person | about 2 in 3 |
 | 265-clause unfamiliar specification: left to a person | more than 9 in 10 |
