@@ -48,18 +48,29 @@ def same_product(product: str | None, submittal_path: str, bid_evidence: str | N
     if not tokens:
         return {"status": "unknown", "why": "the bid names no model designation to look for"}
     doc = docs.load(submittal_path)
-    squash = lambda s: re.sub(r"[\s\-]", "", s).lower()
+    def designation_pattern(token: str) -> re.Pattern:
+        # Allow harmless spacing/hyphen differences, but never accept a longer
+        # model as proof of the exact one bid (RES-8048-L != RES-8048-LX).
+        parts = [re.escape(part) for part in token.split("-")]
+        return re.compile(r"(?<![A-Za-z0-9])" + r"[\s-]*".join(parts) + r"(?![A-Za-z0-9])", re.I)
+
+    patterns = [(token, designation_pattern(token)) for token in tokens]
     for pg in doc.pages:
-        flat = squash(pg.text)
-        for t in tokens:
-            if squash(t) in flat:
-                line = next((ln.strip() for ln in pg.text.splitlines() if squash(t) in squash(ln)), "")
+        for line in (ln.strip() for ln in pg.text.splitlines()):
+            for t, pattern in patterns:
+                if not pattern.search(line):
+                    continue
                 c = verify(doc, line[:160], page=pg.number) if line else None
                 return {"status": "match", "token": t, "citation": c.model_dump() if c else None}
     if doc.scanned_pages:
         return {"status": "unknown", "tokens": tokens,
                 "why": f"{', '.join(tokens)} not on the text pages; {len(doc.scanned_pages)} scanned pages were not read"}
-    return {"status": "absent", "tokens": tokens}
+    observed = next(((line.strip(), pg.number) for pg in doc.pages for line in pg.text.splitlines()
+                     if re.search(r"\b(?:model supplied|selected model|model number|model no\.?)\b", line, re.I)), None)
+    citation = verify(doc, observed[0][:160], page=observed[1]) if observed else None
+    return {"status": "absent", "tokens": tokens,
+            "observed_model": observed[0] if observed else None,
+            "citation": citation.model_dump() if citation else None}
 
 
 def base_price_citation(bid_path: str, base: float | None) -> Citation | None:
@@ -76,12 +87,15 @@ def base_price_citation(bid_path: str, base: float | None) -> Citation | None:
     return None
 
 
-def package_decision(table: list[dict], price_award: dict, notes: list[str]) -> dict:
+def package_decision(table: list[dict], price_award: dict, notes: list[str],
+                     package_blockers: list[str] | None = None) -> dict:
     """Select only after cost, technical evidence, scope and delivery have been joined."""
     ranked = price_award.get("ranked") or []
     by_bid = {row["bid"]: row for row in table}
     ordered = [by_bid[b] for b in ranked if b in by_bid] + [r for r in table if r["bid"] not in ranked]
-    global_blockers = price_award.get("blockers") or []
+    # The bid-level specialist's blockers describe its cheapest price-stage
+    # option. They cannot veto a different offer that clears the joined checks.
+    global_blockers = package_blockers or []
     eligible = [r for r in ordered if r.get("leveled_cost") is not None and not r.get("blockers")]
     recommended = eligible[0]["bid"] if eligible and not global_blockers else None
     if recommended:
@@ -154,6 +168,10 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             if "not priced" in note:
                 blockers.append(note)
                 next_actions.append("Supplier: price or confirm the open scope")
+        if lv.get("to_confirm"):
+            items = ", ".join(sorted(lv["to_confirm"]))
+            blockers.append(f"scope and leveled price need confirmation for {items}")
+            next_actions.append(f"Buyer and supplier: confirm whether {items} is included before award")
         for term in (lb.result.get("terms") or {}).get(b) or []:
             risk = term.get("risk")
             if risk not in ("short_validity", "unquantified_cost", "not_firm"):
@@ -222,7 +240,12 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
     for r in table:
         if r["blockers"]:
             notes.append(f"{r['bid']}: " + "; ".join(r["blockers"]))
-    decision = package_decision(table, award, notes)
+    package_blockers = []
+    if lb.result.get("unread_bids"):
+        package_blockers.append("some bids could not be read: " + ", ".join(lb.result["unread_bids"]))
+    for item in lb.result.get("uncovered_scope") or []:
+        package_blockers.append(f"no offer includes scope item {item['id']}: {item['item']}")
+    decision = package_decision(table, award, notes, package_blockers)
     for rank, bid in enumerate(decision["price_ranked"], 1):
         next((r for r in table if r["bid"] == bid), {})["price_rank"] = rank
     if decision["recommend"]:
@@ -262,7 +285,10 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         elif m["status"] == "absent":
             f = Finding(id=f"F-same-product-{b}", claim=f"{b}: possible substitution: the submittal does not name {prod}",
                         status=Verdict.deviates, confidence=0.6, needs_human=True, citations=cites,
-                        why=f"none of {', '.join(m['tokens'])} appears in the submittal text", data={"bid": b, **m})
+                        why=(f"none of {', '.join(m['tokens'])} appears in the submittal; "
+                             f"it names {m['observed_model']}" if m.get("observed_model") else
+                             f"none of {', '.join(m['tokens'])} appears in the submittal text"),
+                        data={"bid": b, **m})
         else:
             f = Finding(id=f"F-same-product-{b}", claim=f"{b}: could not confirm the submittal is for {prod}",
                         status=Verdict.unclear, confidence=0.5, needs_human=True, citations=cites,
