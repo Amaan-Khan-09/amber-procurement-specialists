@@ -318,7 +318,18 @@ def test_saved_result_tables_label_buyer_flags_and_hide_review_counts_in_demo():
     source = (Path(__file__).resolve().parents[1] / "amber/web_index.html").read_text(encoding="utf-8")
     assert "For a person</th>" not in source
     assert "Flagged for buyer</th>" in source
+    assert '<th class="n">Findings</th><th class="n">Flagged for buyer</th>' in source
     assert "DEMO ?" in source
+
+
+def test_delivery_hero_names_late_groups_and_click_shows_forecast_evidence():
+    from pathlib import Path
+    source = (Path(__file__).resolve().parents[1] / "amber/web_index.html").read_text(encoding="utf-8")
+    assert "Delivery alert:" in source
+    assert "high.length} of ${rows.length}" in source
+    assert "openDeliverySource(r)" in source
+    assert "Forecast range" in source and "Need on site" in source
+    assert "modeled estimate" in source
 
 
 def test_saved_manufacturer_citation_opens_excerpt_without_downloaded_pdf(monkeypatch):

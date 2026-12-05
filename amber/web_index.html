@@ -234,7 +234,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <div class="scene-wrap" id="scene-wrap" role="img" aria-label="3D view of the site: transformers, switchgear, UPS and generators, each coloured by its chance of arriving late">
         <div class="scene-fit" id="scene-fit"><div class="scene" id="scene"><div class="sway" id="sway"></div></div></div>
         <button class="btn ghost sm spinbtn" id="spin-btn" aria-pressed="true">Pause rotation</button>
-        <div class="hint3d">Drag to spin 360° · hover a block · click for its sources</div>
+        <div class="hint3d">Drag to spin 360° · click a group for dates and its source</div>
         <div class="legend3d"><span><i style="background:#e3655a"></i>likely late</span><span><i style="background:#efb44e"></i>at risk</span><span><i style="background:#4fc08a"></i>on time</span></div>
       </div>
     </div>
@@ -252,7 +252,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <button class="card action" data-go="saved"><h3>Explore saved results</h3><p>Open a purchase decision, inspect flagged items and source quotes, and read the drafted follow-ups.</p><span class="b ok">free · instant</span></button>
     </div>
     <h2>Recent results</h2>
-    <p class="small">A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked reviewed on that basis.</p>
+    <p class="small">A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. The counts show findings and items routed to the buyer for a decision.</p>
     <div class="card scroll"><table id="ov-recent"></table></div>
   </section>
 
@@ -361,7 +361,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-saved" class="tab hidden">
     <h1>Saved results</h1>
-    <p class="lead">Open saved runs and their source evidence without a model call. A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked reviewed on that basis.</p>
+    <p class="lead">Open saved runs and their source evidence without a model call. A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Buyer flags remain visible for the next decision.</p>
     <div class="card scroll"><table id="saved"></table></div>
   </section>
 
@@ -507,6 +507,10 @@ function fitScene() { const w = $("#scene-wrap"); if (w) $("#scene-fit").style.s
 window.addEventListener("resize", fitScene);
 const SCENE = {rz: -34, auto: !matchMedia("(prefers-reduced-motion: reduce)").matches, hold: false, idle: 0, visible: true};
 const applyRz = () => $("#scene").style.setProperty("--rz", SCENE.rz.toFixed(2) + "deg");
+function openDeliverySource(r) {
+  openSource(r.citations[0]);
+  $("#dr-quote").textContent = `Need on site ${fmtDate(r.need_on_site)} · Forecast range ${fmtDate(r.arrival.P10)} to ${fmtDate(r.arrival.P90)} (typical ${fmtDate(r.arrival.P50)}) · ${pct(r.p_late)} chance late, modeled estimate. Source: “${r.citations[0].quote}”`;
+}
 function countUp(root) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.querySelectorAll("[data-count]").forEach(el => { const to = +el.dataset.count, suf = el.dataset.suf || "", t0 = performance.now();
@@ -529,7 +533,7 @@ function countUp(root) {
   wrap.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; down = {x: e.clientX, rz: SCENE.rz}; moved = false; downGrp = e.target.closest(".grp"); });
   wrap.addEventListener("pointerup", () => {
     const click = down && !moved, g = downGrp; down = null; downGrp = null; SCENE.idle = performance.now() + 2500;
-    const r = g && SCENE_ROWS[g.dataset.g]; if (click && r && r.citations && r.citations.length) openSource(r.citations[0]);
+    const r = g && SCENE_ROWS[g.dataset.g]; if (click && r && r.citations && r.citations.length) openDeliverySource(r);
   });
   wrap.addEventListener("pointermove", e => {
     if (down) {
@@ -541,7 +545,7 @@ function countUp(root) {
     const g = e.target.closest(".grp"), r = g && SCENE_ROWS[g.dataset.g];
     SCENE.hold = !!g;  // stop turning while a block is under the pointer, so its label can be read
     if (!g) { tip.classList.add("hidden"); return; }
-    tip.innerHTML = r ? `<b>${esc(r.label)}</b><br>Typical arrival <b>${fmtDate(r.arrival.P50)}</b> (${fmtDate(r.arrival.P10)} to ${fmtDate(r.arrival.P90)})<br>Needed on site <b>${fmtDate(r.need_on_site)}</b> · <b>${pct(r.p_late)}</b> chance late<br><span style="color:#aebbd0">Click to see the lead-time sources</span>`
+    tip.innerHTML = r ? `<b>${esc(r.label)}</b><br>Typical arrival <b>${fmtDate(r.arrival.P50)}</b> (${fmtDate(r.arrival.P10)} to ${fmtDate(r.arrival.P90)})<br>Needed on site <b>${fmtDate(r.need_on_site)}</b> · <b>${pct(r.p_late)}</b> chance late (modeled estimate)<br><span style="color:#aebbd0">Click to see the dates and cited source</span>`
       : `<b>Data hall</b><br>6 MW of IT load: everything upstream must arrive and match the spec before it can switch on.`;
     tip.style.left = Math.min(innerWidth - 300, e.clientX + 16) + "px"; tip.style.top = (e.clientY + 14) + "px"; tip.classList.remove("hidden");
   });
@@ -725,6 +729,7 @@ function deliveryChart(rows) {
   return s + `</svg><p class="small">Bar: earliest to latest likely arrival (P10 to P90). Tick: typical (P50). Diamond: need-on-site date.</p>`;
 }
 const ITEM = {GEN: "Generators A-D", "GEN-M": "Mechanical-plant generator", UPS: "UPS modules A-D", SWGR: "LV switchgear A-D", TX: "Pad-mount transformers A-D"};
+const HEADLINE_ITEM = {GEN: "generators", "GEN-M": "mechanical-plant generator", UPS: "UPS modules", SWGR: "switchgear", TX: "transformers"};
 async function loadOverview() {
   let o;
   try { o = await api("/api/overview"); } catch (e) { $("#ov-chart").innerHTML = `<span class="muted">${esc(e.message)}</span>`; return; }
@@ -732,8 +737,11 @@ async function loadOverview() {
   const high = rows.filter(r => r.risk === "high"), passed = rows.filter(r => r.latest_order_date_80pct && r.latest_order_date_80pct < o.as_of);
   const worst = rows.slice().sort((a, b) => b.p_late - a.p_late)[0];
   const need = rows.slice().sort((a, b) => a.need_on_site.localeCompare(b.need_on_site))[0];
-  $("#ov-head").textContent = `${high.length} of ${rows.length} power equipment groups will probably arrive late.`;
-  $("#ov-lead").textContent = `Phase 1 of a 6 MW data hall (fictional test project) · scenario date ${fmtDate(o.as_of)} · energisation target 6 Dec 2027. Every figure below comes from a cited source.`;
+  const lateNames = [...new Set(high.slice().sort((a, b) => b.p_late - a.p_late).map(r => HEADLINE_ITEM[r.tag_group] || r.tag_group))];
+  const named = lateNames.join(" and ");
+  $("#ov-head").textContent = lateNames.length ? `Delivery alert: ${named[0].toUpperCase() + named.slice(1)} ${lateNames.length === 1 ? "is" : "are"} likely to miss ${lateNames.length === 1 ? "its" : "their"} need ${lateNames.length === 1 ? "date" : "dates"}.`
+    : "Delivery outlook: no equipment group is likely to miss its need date.";
+  $("#ov-lead").textContent = `Phase 1 of a 6 MW data hall (fictional test project) · scenario date ${fmtDate(o.as_of)} · energisation target 6 Dec 2027. Arrival dates and late chances are modeled from cited inputs.`;
   $("#ov-kpis").innerHTML = `<div class="kpi hot"><b data-count="${Math.round(worst.p_late * 100)}" data-suf="%">${pct(worst.p_late)}</b><span>${esc(worst.label.split(" ")[0] === "LV" ? "Switchgear" : worst.label)} chance late</span></div>
     <div class="kpi ${high.length ? "hot" : ""}"><b data-count="${high.length}" data-suf=" of ${rows.length}">${high.length} of ${rows.length}</b><span>groups likely late</span></div>
     <div class="kpi ${passed.length ? "warm" : ""}"><b data-count="${passed.length}">${passed.length}</b><span>order-by dates already passed</span></div>
@@ -764,9 +772,9 @@ function savedLabel(m) {
 function renderRecent() {
   const t = $("#ov-recent"), list = S.saved.slice(0, 6);
   if (!list.length) { t.innerHTML = `<tr><td class="muted">Nothing yet.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">Flagged for buyer</th>${DEMO ? "" : "<th>Your saved decisions</th>"}</tr>` + list.map(m => {
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">Findings</th><th class="n">Flagged for buyer</th>${DEMO ? "" : "<th>Your saved decisions</th>"}</tr>` + list.map(m => {
     const n = m.needs_human || 0, r = Math.min(m.reviewed || 0, n);
-    return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${n}</td>
+    return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${m.findings ?? "-"}</td><td class="n">${n}</td>
       ${DEMO ? "" : `<td style="min-width:120px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td>`}</tr>`; }).join("");
   wireRows(t);
 }
