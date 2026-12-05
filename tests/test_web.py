@@ -310,6 +310,10 @@ def test_public_copy_credits_team_review_without_claiming_external_key_review():
     assert "G. Bhanu Teja" in (root / "README.md").read_text(encoding="utf-8")
     assert "G. Bhanu Teja" in (root / "docs/DEVPOST_DRAFT.md").read_text(encoding="utf-8")
     assert "no independent external review of the answer keys" in (root / "README.md").read_text(encoding="utf-8").lower()
+    for relative in ("amber/web_index.html", "docs/demo/index.html"):
+        source = (root / relative).read_text(encoding="utf-8")
+        assert "Project reviewed" in source
+        assert "Flagged for buyer</th>" in source
 
 
 def test_saved_result_tables_label_buyer_flags_and_hide_review_counts_in_demo():
