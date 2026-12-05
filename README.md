@@ -46,7 +46,7 @@ bid tab. This is a deterministic replay of the December 3 reading, not a new mod
 The saved-reading handoff plus workbook took 0.402 seconds and zero model calls. The original result and evaluation gate remain in
 [`eval/submission_candidate_9ee0f66/RUNLOG.md`](eval/submission_candidate_9ee0f66/RUNLOG.md).
 
-**Clean-copy validation:** 410 passed, 7 skipped on a clean copy. These are regression checks, not a new unseen accuracy claim.
+**Clean-copy validation:** 419 passed, 7 skipped on a clean copy. These are regression checks, not a new unseen accuracy claim.
 
 * **Unfamiliar specifications often go to a person.** That is intentional: the output keeps the clause, page quote and reason for handoff instead of inventing an approval.
 * **Evaluation records stay separate.** Detailed unseen runs, saved replays and denominators remain in `docs/RESULTS.md` and the `eval/` run logs; they are not presented as a single benchmark score.
