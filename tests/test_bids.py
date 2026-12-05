@@ -255,6 +255,34 @@ def test_panel_inclusion_lines_survive_level_bids_second_check(tmp_path, monkeyp
     assert all(result["leveling"][name]["adjusted"] == 1190000 for name in lines)
 
 
+def test_explicit_base_inclusion_recovers_long_scope_description():
+    from amber.docs import Document, Page
+    text = ("Equipment: Tideline TPW-4E-320 pumps, two units.\n"
+            "Total base bid: $41,800.\n"
+            "Base bid includes both pumps with motors and the certified factory performance test.\n")
+    form = {"scope": [{"id": "S1", "item": "Two close-coupled end suction chilled water pumps with motors, CHWP-1 and CHWP-2"}]}
+    class Reader:
+        def json(self, _system, _user, **kwargs):
+            if "second check" in kwargs.get("purpose", ""):
+                return {"checks": []}
+            return {"base_total": 41800, "base_quote": "Total base bid: $41,800.",
+                    "items": [{"scope_id": "S1", "status": "qualified", "quote": "Equipment: Tideline TPW-4E-320 pumps, two units."}],
+                    "terms": [], "lead_time": {}}
+    b = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, text)]), form)
+    assert b["items"]["S1"]["status"] == "included"
+
+
+def test_verified_base_line_recovers_model_omitted_price():
+    from amber.docs import Document, Page
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"base_total": None, "base_quote": "Total base bid: $46,900, all items S1, S2 and S3 included.",
+                    "items": [], "terms": [], "lead_time": {}}
+    b = read_bid(Reader(), Document("bid", "bid.txt", [Page(1,
+        "Total base bid: $46,900, all items S1, S2 and S3 included.")]), {"scope": []})
+    assert b["base_total"] == 46900
+
+
 def test_read_form_llm_error_raises_clear_actionable_error(tmp_path, monkeypatch):
     import pytest
     from amber import bids

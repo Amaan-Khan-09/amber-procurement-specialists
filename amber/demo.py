@@ -26,7 +26,7 @@ from .docs import doc_id_for
 from .report import render
 
 ROOT, DATA = web.ROOT, web.DATA
-OWN_PREFIXES = ("specs/project_alpha/", "bids/", "schedules/", "leadtime_sources/")
+OWN_PREFIXES = ("specs/project_alpha/", "bids/", "schedules/", "leadtime_sources/", "fictional/")
 SHIM = Path(__file__).with_name("demo_shim.js")
 DELIVERY_AS_OF = web.PRESET["as_of"]
 

@@ -214,3 +214,6 @@ def test_the_proof_tab_reports_what_the_independent_reader_tells_us(client):
     assert (C["auto_agrees"]["n"], C["auto_agrees"]["right"]) == (54, 53)
     assert (C["unclear_with_concrete_reader"]["n"], C["unclear_with_concrete_reader"]["right"]) == (40, 15)  # it never overrules
     assert (C["unclear_with_reader_missing"]["n"], C["unclear_with_reader_missing"]["right"]) == (25, 18)
+def test_fictional_source_bundle_is_publishable_in_static_demo():
+    from amber import demo
+    assert demo.is_own(demo.DATA / "fictional" / "source.pdf")

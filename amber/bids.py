@@ -76,7 +76,7 @@ def _num(v) -> float | None:
     m = re.search(r"[-+]?\d[\d.,\s]*", raw)
     if not m:
         return None
-    token = m.group(0).replace(" ", "")
+    token = m.group(0).replace(" ", "").rstrip(".,")
     multiplier = 100_000 if re.search(r"\b(?:lakh|lakhs|lac|lacs)\b", raw) else 10_000_000 if re.search(r"\b(?:crore|crores)\b", raw) else 1
     if "." in token and "," in token:
         token = token.replace(".", "").replace(",", ".") if token.rfind(",") > token.rfind(".") else token.replace(",", "")
@@ -225,14 +225,14 @@ def _resolve_multi_item_quote(bid: docs.Document, scope_item: str, raw_quote: st
 
 def _explicit_base_inclusion(bid: docs.Document, scope_item: str) -> dict | None:
     """Prefer a bidder's explicit base-inclusion sentence over an equipment-name line."""
-    want = set(_keywords(scope_item))
+    want = {w for w in re.findall(r"[a-z0-9]+", scope_item.lower()) if w not in STOP and len(w) > 3}
     if not want:
         return None
     for pg in bid.pages:
         for sentence in re.split(r"(?<=[.!?])\s+|\n+", pg.text):
             if not re.search(r"\bbase\s+(?:bid|price|total)\b[^.]{0,100}\binclud", sentence, re.I):
                 continue
-            hits = want & set(_keywords(sentence))
+            hits = want & {w for w in re.findall(r"[a-z0-9]+", sentence.lower()) if w not in STOP and len(w) > 3}
             if len(hits) < min(2, len(want)):
                 continue
             cite = verify(bid, sentence.strip(), pg.number)
@@ -273,6 +273,10 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     quoted_numbers = [_num(quote_text)] if quote_text else []
     b["base_total"] = base if b["base_citation"] and base is not None and any(
         n is not None and abs(n - base) <= 0.001 for n in quoted_numbers) else None
+    if b["base_total"] is None and b["base_citation"] and re.search(r"\b(?:base|total)\b.{0,15}\b(?:bid|price|total)\b", quote_text, re.I):
+        monetary = re.search(r"(?:[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?)\s*)\s*\d[\d.,]*(?:\s*(?:lakh|crore))?", quote_text, re.I)
+        if monetary:
+            b["base_total"] = _num(monetary.group())
     b["product_citation"] = _cite(bid, b.get("product_quote") or b.get("offered_product"))
     lt = b.get("lead_time") or {}
     lt["citation"] = _cite(bid, lt.get("quote"))
