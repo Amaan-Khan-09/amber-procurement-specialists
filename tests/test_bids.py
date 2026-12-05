@@ -223,6 +223,38 @@ def test_included_list_recovers_manuals_citation():
     assert b["items"]["S1"]["status"] == "included" and b["items"]["S1"]["citation"]
 
 
+def test_panel_inclusion_lines_survive_level_bids_second_check(tmp_path, monkeypatch):
+    from amber import bids
+    monkeypatch.setenv("AMBER_RESULT_CACHE", "off")
+    form = tmp_path / "form.txt"
+    form.write_text("Package: APFC panel\nQuantity: 1\nS1 - Detuned APFC panel rated 300 kVAr", encoding="utf-8")
+    lines = {"A": "Price includes the APFC panel", "B": "We offer our Yamuna YC-300D detuned panel. The price includes the panel"}
+    paths = {}
+    for name, line in lines.items():
+        path = tmp_path / f"{name}.txt"
+        path.write_text(f"Base bid total: Rs. 11.9 lakh.\n{line}.\n", encoding="utf-8")
+        paths[name] = str(path)
+
+    class Reader:
+        provider, model, switched = "test", "test", []
+        def __init__(self):
+            from amber.llm import Meter
+            self.meter = Meter()
+        def json(self, _system, user, **kwargs):
+            purpose = kwargs.get("purpose", "")
+            if purpose.startswith("read bid form"):
+                return {"package": "APFC", "quantity": 1, "scope": [{"id": "S1", "item": "Detuned APFC panel rated 300 kVAr", "quote": "S1 - Detuned APFC panel rated 300 kVAr"}], "allowances": []}
+            if purpose.startswith("second check"):
+                return {"checks": [{"scope_id": "S1", "answer": "no", "missing": "rating not restated"}]}
+            name = "A" if "Price includes the APFC panel" in user else "B"
+            return {"base_total": 1190000, "base_quote": "Base bid total: Rs. 11.9 lakh.",
+                    "items": [{"scope_id": "S1", "status": "included", "quote": lines[name]}], "terms": [], "lead_time": {}}
+
+    result = bids.level_bids(str(form), paths, llm=Reader()).result
+    assert all(result["matrix"][name]["S1"] == "included" for name in lines)
+    assert all(result["leveling"][name]["adjusted"] == 1190000 for name in lines)
+
+
 def test_read_form_llm_error_raises_clear_actionable_error(tmp_path, monkeypatch):
     import pytest
     from amber import bids

@@ -146,10 +146,34 @@ def test_unitless_duration_does_not_borrow_offer_unit():
         assert decision.verdict.value == "unclear"
 
 
+def test_missing_structured_unit_uses_only_clause_words():
+    from amber.docs import Document, Page
+    from amber.submittal import _decide_condition
+    doc = Document("offer", "offer.txt", [Page(1, "Warranty: 5 years.")])
+    clause = {"cid": "R01a", "kind": "numeric", "attribute": "warranty", "op": ">=", "value": 5,
+              "_spec_quote": "Warranty shall be not less than 5 years."}
+    decision, _, _ = _decide_condition(clause, {"stated": True, "values": [5], "unit": "years",
+                                          "quote": "Warranty: 5 years.", "page": 1}, doc)
+    assert decision.verdict.value == "complies"
+    assert "years years" not in decision.why
+
+
+def test_reason_does_not_repeat_equivalent_unit_words():
+    for value, unit in (("5 years", "years"), ("120 gallon", "gallons")):
+        d = checks.decide({"kind": "numeric", "op": ">=", "value": 5, "unit": unit},
+                          {"values": [value], "unit": unit})
+        assert f"{value} {unit}" not in d.why
+
+
 def test_grouped_prices_parse_without_losing_base():
     for text, expected in (("1,250,000", 1250000), ("$1,250,000", 1250000),
                            ("13,75,000", 1375000), ("INR 13,75,000", 1375000)):
         assert _num(text) == expected
+
+
+def test_repeated_dot_grouping_is_not_a_decimal():
+    assert _num("1.250.000") == 1250000
+    assert _num("EUR 1.250.000") == 1250000
 
 
 def test_compressor_units_are_registered():

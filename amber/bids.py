@@ -85,7 +85,7 @@ def _num(v) -> float | None:
         token = token.replace(",", "") if len(parts[-1]) == 3 and all(p.isdigit() for p in parts) else token.replace(",", ".")
     elif token.count(".") > 1:
         parts = token.split(".")
-        token = "".join(parts[:-1]) + "." + parts[-1]
+        token = "".join(parts) if all(len(p) == 3 for p in parts[1:]) else "".join(parts[:-1]) + "." + parts[-1]
     try:
         return float(token) * multiplier
     except ValueError:
@@ -335,9 +335,13 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
         i = b["items"].get(c.get("scope_id"))
         quote = str((i or {}).get("citation", {}).get("quote") or "")
         scope_text = scope.get(c.get("scope_id"), "")
-        quote_nums = {float(x) for x in re.findall(r"(?<![a-zA-Z-])\b\d+(?:\.\d+)?\b", quote)}
-        scope_nums = {float(x) for x in re.findall(r"(?<![a-zA-Z-])\b\d+(?:\.\d+)?\b", scope_text)}
-        contradiction = bool(quote_nums and scope_nums and min(quote_nums) < max(scope_nums))
+        # A price or a model suffix is not a contradictory rating. Compare
+        # numbers only where both texts state the same rating unit.
+        units = r"kvar|kva|kw|years?|months?|hours?|gallons?|acfm|cfm|psi|psig|amps?|volts?"
+        scope_ratings = [(float(n), u.lower()) for n, u in re.findall(rf"\b(\d+(?:\.\d+)?)\s*({units})\b", scope_text, re.I)]
+        quote_ratings = [(float(n), u.lower()) for n, u in re.findall(rf"\b(\d+(?:\.\d+)?)\s*({units})\b", quote, re.I)]
+        contradiction = any(qn < sn and qu.rstrip("s") == su.rstrip("s")
+                            for sn, su in scope_ratings for qn, qu in quote_ratings)
         contradiction |= bool(re.search(r"\b(?:not included|excluded|by others|does not include)\b", quote, re.I))
         if i and str(c.get("answer", "")).lower() == "no" and contradiction:
             i["status"], i["why"] = "qualified", f"second check: {c.get('missing') or 'quote does not show the full scope'}"

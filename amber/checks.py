@@ -373,7 +373,9 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
                                             f"symmetrical range {shown_v} exceeds {_describe(req)}; confirm whether requirement is a minimum adjustment span or maximum tolerance",
                                             False)
             results = [_num_ok(compare_req, qty(v, unit_arg)) for v in values]
-            shown = ", ".join(str(v) if str(v).strip().endswith(str(offer.get("unit") or "\0")) else f"{v} {offer.get('unit') or ''}".strip() for v in values)
+            offered_unit = str(offer.get("unit") or "")
+            shown = ", ".join(str(v) if offered_unit and re.search(rf"\b{re.escape(offered_unit.rstrip('s'))}s?\s*$", str(v), re.I)
+                              else f"{v} {offered_unit}".strip() for v in values)
             if len(values) == 1 and not results[0]:
                 near = _only_rounding(compare_req, values[0], unit_arg)
                 if near:

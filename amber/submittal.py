@@ -1353,6 +1353,12 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if cite is None:
         return (checks.Decision(Verdict.unclear, f"reported quote not found in the submittal ({o.get('quote', '')[:60]!r}); "
                                                  "value discarded", False), None, 0.4)
+    if c.get("kind", "numeric") == "numeric" and not c.get("unit") and c.get("value") is not None:
+        clause_words = str(c.get("_spec_quote") or c.get("_requirement") or "")
+        target = re.escape(str(c["value"]).removesuffix(".0"))
+        units = re.findall(rf"(?<!\d){target}\s*(years?|months?|days?|hours?|gallons?|liters?|acfm|cfm|psig|psi|kvar|kva|kw)\b", clause_words, re.I)
+        if len(set(u.lower() for u in units)) == 1:
+            c = dict(c, unit=units[0])
     if c.get("kind", "numeric") == "numeric" and len(o.get("values") or []) > 1 and not cite.ocr:
         pressure = re.search(r"\bat\s+(\d+(?:\.\d+)?)\s*psig\b", str(c.get("_spec_quote") or ""), re.I)
         if pressure:
