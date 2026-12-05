@@ -6,6 +6,7 @@ import re
 import pytest
 
 from amber import demo
+from amber.docs import doc_id_for
 
 
 @pytest.fixture(scope="module")
@@ -32,10 +33,12 @@ def test_the_demo_never_contains_a_manufacturers_document(site):
     out, _ = site
     own_pdfs = {"26_32_13_engine_generators_ALPHA.pdf", "26_33_53_static_ups_ALPHA.pdf", "B1_northline_power.pdf",
                 "B2_tidewater_generator.pdf", "B3_keystone_energy.pdf"}
+    fictional_pdfs = list((demo.DATA / "fictional").rglob("*.pdf"))
+    own_pdfs.update(p.name for p in fictional_pdfs)
     files = [f for f in out.rglob("*") if f.is_file()]
     assert {f.name for f in files if f.suffix.lower() == ".pdf"} <= own_pdfs
     allowed_images = ("26-32-13-engine-generators-alpha", "26-33-53-static-ups-alpha", "b1-northline-power",
-                      "b2-tidewater-generator", "b3-keystone-energy")
+                      "b2-tidewater-generator", "b3-keystone-energy") + tuple(doc_id_for(p) for p in fictional_pdfs)
     assert all(f.name.startswith(allowed_images) for f in files if f.suffix.lower() in (".jpg", ".png"))
     sources = json.loads((out / "data" / "sources.json").read_text(encoding="utf-8"))
     quotes = [e for e in sources.values() if e["kind"] == "quote"]
