@@ -89,7 +89,8 @@ def render(res: dict) -> str:
     notes = "".join(f"<li>{E(n)}</li>" for n in dec.get("notes", []))
     why = E(dec.get("why") or "Hold award")
     body.append(f'<div class="card banner {"safe" if safe else ""}"><h3>{why}</h3>'
-                f'<ul>{notes}</ul></div>')
+                + (f'<p>{E(dec["pursue_reason"])}</p>' if dec.get("pursue") and not safe and dec.get("pursue_reason") else "")
+                + f'<ul>{notes}</ul></div>')
 
     body.append("<h2>Bidders side by side</h2><div class='card'><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class='n'>Leveled cost</th>"
                 "<th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class='n'>Chance late</th>"

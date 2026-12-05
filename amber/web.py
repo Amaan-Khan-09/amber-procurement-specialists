@@ -536,6 +536,14 @@ async def source(req: Request) -> JSONResponse:
     doc = q.get("doc", "")
     path = _source_path(doc) if re.fullmatch(r"[a-z0-9-]{1,48}", doc) else None
     if not path:
+        # The static demo preserves only short cited excerpts for manufacturer
+        # PDFs. Reuse an exact saved citation when the optional PDF is absent.
+        saved_sources = ROOT / "docs" / "demo" / "data" / "sources.json"
+        if re.fullmatch(r"[a-z0-9-]{1,48}", doc) and saved_sources.exists():
+            key = f"{doc}|{q.get('page', '1')}|{q.get('q', '')}|{q.get('loc', '')}"
+            entry = json.loads(saved_sources.read_text(encoding="utf-8")).get(key)
+            if entry and entry.get("kind") == "quote":
+                return JSONResponse({**entry, "doc_id": doc})
         return _err(BadRequest("that document is not available on this page"), 404)
     try:
         page_no = int(q.get("page", "1"))

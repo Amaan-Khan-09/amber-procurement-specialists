@@ -244,3 +244,16 @@ def test_web_bid_prices_use_bid_currency():
     assert "money(v.base, v.currency)" in source
     assert "money(v.adjusted, v.currency)" in source
     assert "money(r.leveled_cost, r.currency)" in source
+
+
+def test_saved_manufacturer_citation_opens_excerpt_without_downloaded_pdf(monkeypatch):
+    from starlette.testclient import TestClient
+    from amber import web
+
+    monkeypatch.setattr(web, "_source_path", lambda _doc: None)
+    response = TestClient(web.app).get("/api/source", params={
+        "doc": "cummins-dqkab-submittal-csdg", "page": 13,
+        "q": "KW rating: 2000 standby", "loc": "",
+    })
+    assert response.status_code == 200
+    assert response.json()["kind"] == "quote"

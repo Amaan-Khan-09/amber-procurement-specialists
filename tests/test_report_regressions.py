@@ -56,3 +56,14 @@ def test_report_money_uses_bid_currency():
     assert money(1250000, "INR") == "₹1,250,000"
     assert money(41800.5, "EUR") == "€41,800"
     assert money_format("INR") == '"₹"#,##0'
+def test_printable_package_report_names_bid_to_pursue():
+    import json
+    from pathlib import Path
+    from amber.report import render
+
+    path = Path(__file__).resolve().parents[1] / "examples/fictional_pump_2026-12-05_06c113b.json"
+    result = json.loads(path.read_text(encoding="utf-8"))
+    report = render(result)
+    assert result["result"]["decision"]["pursue_reason"] in report
+    static = Path(__file__).resolve().parents[1] / "docs/demo/reports/example__fictional_pump_2026-12-05_06c113b.html"
+    assert result["result"]["decision"]["pursue_reason"] in static.read_text(encoding="utf-8")
