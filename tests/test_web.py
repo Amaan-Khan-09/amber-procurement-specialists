@@ -299,6 +299,8 @@ def test_saved_review_counts_are_named_as_in_app_decisions():
         source = path.read_text(encoding="utf-8")
         assert "Your saved decisions" in source
         assert "A second AI model cross-checked selected technical findings" in source
+        assert '"<th>Your saved decisions</th>"' not in source
+        assert "Open a result to record Your saved decisions" in source
 
 
 def test_public_copy_credits_team_review_without_claiming_external_key_review():
