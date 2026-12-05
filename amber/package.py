@@ -125,6 +125,13 @@ def package_decision(table: list[dict], price_award: dict, notes: list[str],
             "price_only_reason": price_award.get("why")}
 
 
+def priced_alternates_requiring_acceptance(leveling: dict, matrix: dict, bid: str) -> list[str]:
+    """A priced alternate covers the scope commercially, subject to buyer acceptance."""
+    adjustments = (leveling.get(bid) or {}).get("adjustments") or {}
+    return [sid for sid, status in (matrix.get(bid) or {}).items()
+            if status == "alternate" and sid in adjustments]
+
+
 def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str, tag_group: str,
                        schedule: str, po_status: str, evidence: str, as_of: str,
                        submittals: dict[str, str] | None = None, checklist: list[dict] | None = None,
@@ -179,6 +186,11 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             items = ", ".join(sorted(lv["to_confirm"]))
             blockers.append(f"scope and leveled price need confirmation for {items}")
             next_actions.append(f"Buyer and supplier: confirm whether {items} is included before award")
+        alternates = priced_alternates_requiring_acceptance(lb.result["leveling"], lb.result["matrix"], b)
+        if alternates:
+            items = ", ".join(sorted(alternates))
+            blockers.append(f"buyer acceptance of priced alternate needed for {items}")
+            next_actions.append(f"Buyer: confirm the bid form permits and accept the priced alternate for {items}")
         for term in (lb.result.get("terms") or {}).get(b) or []:
             risk = term.get("risk")
             if risk not in ("short_validity", "unquantified_cost", "not_firm"):

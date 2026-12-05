@@ -2,9 +2,9 @@
 not for the product that was bid). Both are decided in code, with citations."""
 from amber.bids import uncovered_scope
 from amber.followups import draft_follow_ups
-from amber.package import model_tokens, same_product
+from amber.package import model_tokens, same_product, priced_alternates_requiring_acceptance
 
-FORM = {"quantity": 4, "scope": [{"id": "S1", "item": "Generator sets"}, {"id": "S7", "item": "Offloading and rigging"}],
+FORM = {"quantity": 4, "quantity_citation": {"doc_id": "form", "page": 1, "quote": "Quantity: 4 units"}, "scope": [{"id": "S1", "item": "Generator sets"}, {"id": "S7", "item": "Offloading and rigging"}],
         "allowances": [{"scope_id": "S7", "amount": 9500, "basis": "per_unit",
                         "citation": {"doc_id": "form", "page": 1, "quote": "S7 allowance $9,500 per unit"}}]}
 BIDS = {"B1": {"items": {"S1": {"status": "included"}, "S7": {"status": "excluded"}}},
@@ -20,6 +20,20 @@ def test_scope_that_no_bid_includes_is_found_and_priced_with_the_allowance():
 def test_scope_included_by_any_bid_is_not_flagged():
     bids = {**BIDS, "B3": {"items": {"S1": {"status": "included"}, "S7": {"status": "included"}}}}
     assert uncovered_scope(FORM, bids) == []
+
+
+def test_verified_priced_alternate_is_not_package_wide_uncovered_scope():
+    bids = {"B1": {"items": {"S7": {"status": "alternate", "alt_amount": 9000,
+                                    "alt_basis": "total", "alternate_verified": True}}},
+            "B2": {"items": {"S7": {"status": "excluded"}}}}
+    assert uncovered_scope({"quantity": 4, "scope": [FORM["scope"][1]], "allowances": []}, bids) == []
+
+
+def test_priced_alternate_still_needs_buyer_acceptance_for_that_bid():
+    leveling = {"B1": {"adjustments": {"S7": 9000}}, "B2": {"adjustments": {}}}
+    matrix = {"B1": {"S7": "alternate"}, "B2": {"S7": "excluded"}}
+    assert priced_alternates_requiring_acceptance(leveling, matrix, "B1") == ["S7"]
+    assert priced_alternates_requiring_acceptance(leveling, matrix, "B2") == []
 
 
 def test_model_designations_not_ratings():

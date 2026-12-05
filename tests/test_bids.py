@@ -4,9 +4,77 @@ from pathlib import Path
 
 from amber.bids import award, level, read_bid, read_form
 
+
+def test_allowance_quote_must_support_amount_scope_and_basis():
+    bid = {"base_total": 10000, "items": {"S2": {"status": "excluded"}}}
+    allowance = {"scope_id": "S2", "amount": 5000, "basis": "per_unit",
+                 "citation": {"doc_id": "form", "page": 1, "quote": "S2 allowance $500 per unit"}}
+    form = {"quantity": 2, "quantity_citation": {"doc_id": "form", "page": 1, "quote": "Quantity: 2 units"},
+            "allowances": [allowance]}
+    row = level(form, {"B": bid})["B"]
+    assert row["adjusted"] is None and row["adjustments"] == {}
+    allowance["amount"] = 500
+    assert level(form, {"B": bid})["B"]["adjusted"] == 11000
+    allowance["scope_id"] = "S3"
+    assert level(form, {"B": bid})["B"]["adjusted"] is None
+    allowance["scope_id"], allowance["basis"] = "S2", "lump_sum"
+    assert level(form, {"B": bid})["B"]["adjusted"] is None
+
+
+def test_per_unit_allowance_requires_verified_quantity():
+    bid = {"base_total": 10000, "items": {"S2": {"status": "excluded"}}}
+    allowance = {"scope_id": "S2", "amount": 500, "basis": "per_unit",
+                 "citation": {"doc_id": "form", "page": 1, "quote": "S2 allowance $500 per unit"}}
+    form = {"allowances": [allowance]}
+    assert level(form, {"B": bid})["B"]["adjusted"] is None
+    form["quantity"] = 2
+    assert level(form, {"B": bid})["B"]["adjusted"] is None
+    form["quantity_citation"] = {"doc_id": "form", "page": 1, "quote": "Quantity: 2 units"}
+    assert level(form, {"B": bid})["B"]["adjusted"] == 11000
+
+
+def test_level_bids_exposes_conflicting_allowance_quote(tmp_path, monkeypatch):
+    from amber.bids import level_bids
+    from amber.llm import Meter
+    monkeypatch.setenv("AMBER_RESULT_CACHE", "off")
+    form_file = tmp_path / "form.txt"
+    form_file.write_text("Quantity: 2 units\nS2 allowance $500 per unit", encoding="utf-8")
+    bid_file = tmp_path / "bid.txt"
+    bid_file.write_text("Base price: $10,000.\nS2 excluded.\nDelivery: 10 weeks ARO.", encoding="utf-8")
+
+    class Reader:
+        provider, model, switched = "test", "test", []
+        def __init__(self):
+            self.meter = Meter()
+        def json(self, _system, _user, **kwargs):
+            if kwargs.get("purpose", "").startswith("read bid form"):
+                return {"quantity": 2, "scope": [{"id": "S2", "item": "S2", "quote": "S2 allowance $500 per unit"}],
+                        "allowances": [{"scope_id": "S2", "amount": 5000, "basis": "per_unit",
+                                        "quote": "S2 allowance $500 per unit"}]}
+            return {"base_total": 10000, "base_quote": "Base price: $10,000.",
+                    "items": [{"scope_id": "S2", "status": "excluded", "quote": "S2 excluded."}],
+                    "lead_time": {"min_weeks": 10, "max_weeks": 10, "basis": "after_order",
+                                  "quote": "Delivery: 10 weeks ARO."}, "terms": []}
+
+    result = level_bids(str(form_file), {"B": str(bid_file)}, llm=Reader())
+    assert result.result["leveling"]["B"]["adjusted"] is None
+    finding = next(f for f in result.findings if f.id == "F-form-S2-allowance")
+    assert finding.needs_human and finding.citations[0].quote == "S2 allowance $500 per unit"
+
+
+def test_pump_form_two_unit_count_has_source_citation():
+    from amber.docs import load
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"quantity": 2, "scope": [], "allowances": []}
+    form = read_form(Reader(), load(str(Path(__file__).resolve().parents[1] /
+                                       "examples/judge_own_data/pump_package/bid_form_pumps.txt")))
+    assert form["quantity_citation"]["quote"].startswith("S1: Two close-coupled")
+
+
 KEY = json.loads((Path(__file__).resolve().parents[1] / "eval/answer_keys/bids_genset.json").read_text(encoding="utf-8"))
 
-FORM = {"quantity": 4, "allowances": [
+FORM = {"quantity": 4, "quantity_citation": {"doc_id": "form", "page": 1, "quote": "Quantity: 4 units"}, "allowances": [
     {"scope_id": "S2", "amount": 38000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S2 allowance $38,000 per unit"}}, {"scope_id": "S3", "amount": 55000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S3 allowance $55,000 per unit"}},
     {"scope_id": "S4", "amount": 3200, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S4 allowance $3,200 per unit"}}, {"scope_id": "S5", "amount": 6000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S5 allowance $6,000 per unit"}},
     {"scope_id": "S6", "amount": 18500, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S6 allowance $18,500 per unit"}}, {"scope_id": "S7", "amount": 9500, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S7 allowance $9,500 per unit"}},
@@ -52,6 +120,7 @@ def test_numbered_form_rows_restore_omitted_scope_and_allowances():
     assert {a["scope_id"]: (a["amount"], a["basis"]) for a in parsed["allowances"]} == {
         "S2": (4000, "per_unit"), "S3": (3500, "lump_sum"), "S4": (5000, "lump_sum")}
     assert all(row["citation"] for row in parsed["scope"] + parsed["allowances"])
+    assert parsed["quantity_citation"]["quote"] == "S1 - Furnish two automatic transfer switches"
 
     x = {"base_total": 52000, "items": {"S1": {"status": "included"}, "S2": {"status": "excluded"},
          "S3": {"status": "excluded"}, "S4": {"status": "alternate", "alt_amount": 3000, "alt_basis": "total"}}}

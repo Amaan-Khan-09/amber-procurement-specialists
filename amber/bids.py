@@ -28,7 +28,7 @@ GAP = {"excluded", "qualified", "silent"}
 
 FORM_SYSTEM = """You read a construction bid form (invitation to bid) and extract its structure.
 Rules: copy quotes word for word from the text (5-25 words). Never invent items or amounts.
-Reply with JSON: {"package": "...", "quantity": <number of units being bought>, "unit_name": "set|unit|...",
+Reply with JSON: {"package": "...", "quantity": <number of units being bought>, "quantity_quote": "exact words stating that count or null", "unit_name": "set|unit|...",
  "need_date": "YYYY-MM-DD or null",
  "scope": [{"id": "S1", "item": "...", "quote": "..."}],
  "allowances": [{"scope_id": "S2", "amount": 38000, "basis": "per_unit|lump_sum", "quote": "..."}]}"""
@@ -170,6 +170,22 @@ def read_form(llm: LLM, form: docs.Document) -> dict:
                                    "basis": _basis(a.group(2), line), "quote": line.strip()}
     f["scope"] = list(scope.values())
     f["allowances"] = list(allowances.values())
+    qty = _num(f.get("quantity"))
+    f["quantity_citation"] = None
+    if qty is not None and qty > 0:
+        candidate = verify(form, f.get("quantity_quote") or "") if f.get("quantity_quote") else None
+        if candidate and _quantity_in_quote(candidate.quote) == qty:
+            f["quantity_citation"] = candidate.model_dump()
+        else:
+            for page in form.pages:
+                for line in page.text.splitlines():
+                    if _quantity_in_quote(line) == qty:
+                        citation = verify(form, line.strip(), page.number)
+                        if citation:
+                            f["quantity_citation"] = citation.model_dump()
+                            break
+                if f["quantity_citation"]:
+                    break
     for s in f["scope"]:
         c = verify(form, s.get("quote", ""))
         s["citation"] = c.model_dump() if c else None
@@ -191,9 +207,43 @@ def _basis(basis, quote="") -> str:
     return "lump_sum"
 
 
+_COUNT_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+                "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+
+
+def _quantity_in_quote(quote: str) -> float | None:
+    text = re.sub(r"^\s*S\d+\s*[-:.]\s*", "", quote.strip(), flags=re.I)
+    match = re.search(r"\b(?:quantity|qty)\s*[:=]\s*(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b|"
+                      r"\b(?:furnish|provide|supply)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b|"
+                      r"^(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+", text, re.I)
+    if not match:
+        return None
+    count = next(group for group in match.groups() if group)
+    return float(_COUNT_WORDS.get(count.lower(), count))
+
+
+def _verified_quantity(form: dict) -> float | None:
+    qty = _num(form.get("quantity"))
+    quote = (form.get("quantity_citation") or {}).get("quote", "")
+    return qty if qty is not None and qty > 0 and _quantity_in_quote(quote) == qty else None
+
+
 def _verified_allowance(a: dict | None) -> bool:
-    """An allowance may affect a leveled price only when its source quote was verified."""
-    return bool(a and a.get("amount") is not None and (a.get("citation") or a.get("verified") is True))
+    """Match the scope, amount and basis to the verified bid-form quote."""
+    if not a or not isinstance(a.get("citation"), dict):
+        return False
+    quote = a["citation"].get("quote", "")
+    scope_id = str(a.get("scope_id") or "").upper()
+    ids = {sid.upper() for sid in re.findall(r"\bS\d+\b", quote, re.I)}
+    amount = _num(a.get("amount"))
+    if not quote or ids != {scope_id} or amount is None or not re.search(r"\ballowance\b", quote, re.I):
+        return False
+    amounts = [_num(m.group()) for m in _PRICE_AMOUNT.finditer(quote) if _CURRENCY_AMOUNT.search(m.group())]
+    if len(amounts) != 1 or amounts[0] is None or abs(amounts[0] - amount) > 0.001:
+        return False
+    quote_basis = ("per_unit" if re.search(r"\b(?:per\s+(?:unit|set)|each)\b", quote, re.I) else
+                   "lump_sum" if re.search(r"\b(?:lump\s+sum|total)\b", quote, re.I) else None)
+    return quote_basis is not None and a.get("basis") == quote_basis
 
 
 _STATUS_NOISE = STOP | {"included", "include", "includes", "excluded", "exclude", "excludes", "base", "price", "total", "others"}
@@ -433,7 +483,7 @@ QUALIFIED_NOTE = "; whether this falls short of the scope is a judgement, confir
 
 
 def level(form: dict, bids: dict[str, dict]) -> dict:
-    qty = _num(form.get("quantity")) or 1
+    qty = _verified_quantity(form)
     allow = {a["scope_id"]: a for a in form.get("allowances", []) if _verified_allowance(a)}
     table = {}
     for bid_id, b in bids.items():
@@ -445,18 +495,23 @@ def level(form: dict, bids: dict[str, dict]) -> dict:
                 notes.append(f"{sid}: bidder's alternate value has no verified evidence - not priced")
             elif st == "alternate" and _num(i.get("alt_amount")) is not None and (i.get("alternate_verified") is not False):
                 per_unit = _basis(i.get("alt_basis"), i.get("quote")) == "per_unit"
-                amt = _num(i["alt_amount"]) * (qty if per_unit else 1)
-                adds[sid] = amt
-                notes.append(f"{sid}: bidder's alternate price {amt:,.0f}")
+                if per_unit and qty is None:
+                    unpriced_scope.append(sid)
+                    notes.append(f"{sid}: per-unit alternate needs a verified package quantity - not priced")
+                else:
+                    amt = _num(i["alt_amount"]) * (qty if per_unit else 1)
+                    adds[sid] = amt
+                    notes.append(f"{sid}: bidder's alternate price {amt:,.0f}")
             elif st in GAP or st == "alternate":
                 a = allow.get(sid)
-                if a:
+                if a and (a.get("basis") != "per_unit" or qty is not None):
                     amt = a["amount"] * (qty if a.get("basis") == "per_unit" else 1)
                     adds[sid] = amt
                     notes.append(f"{sid}: {st}, owner's allowance {amt:,.0f}")
                 else:
                     unpriced_scope.append(sid)
-                    notes.append(f"{sid}: {st}, no verified allowance in the bid form - not priced")
+                    reason = "per-unit allowance needs a verified package quantity" if a else "no verified allowance in the bid form"
+                    notes.append(f"{sid}: {st}, {reason} - not priced")
         base = b.get("base_total")
         if base is None:
             notes.insert(0, "No verified base price: ask the bidder for a complete price before ranking")
@@ -546,17 +601,20 @@ def award(table: dict, bids: dict) -> dict:
 
 
 def uncovered_scope(form: dict, bids: dict[str, dict]) -> list[dict]:
-    """Scope that no bid includes in its base price, found in code from the matrix. Someone still has to do it, so
-    every bidder is asked to price it, or the owner buys it separately."""
-    qty = _num(form.get("quantity")) or 1
+    """Scope with neither base inclusion nor a verified priced alternate in any bid."""
+    qty = _verified_quantity(form)
     allow = {a["scope_id"]: a for a in form.get("allowances", []) if _verified_allowance(a)}
     out = []
     for s in form.get("scope", []):
         sts = {k: (b["items"].get(s["id"]) or {}).get("status", "silent") for k, b in bids.items()}
-        if sts and not any(v == "included" for v in sts.values()):
+        priced_alternate = any((b["items"].get(s["id"]) or {}).get("status") == "alternate" and
+                               (b["items"].get(s["id"]) or {}).get("alternate_verified") is True
+                               for b in bids.values())
+        if sts and not any(v == "included" for v in sts.values()) and not priced_alternate:
             a = allow.get(s["id"])
             out.append({"id": s["id"], "item": s["item"], "statuses": sts,
-                        "allowance": a["amount"] * (qty if a.get("basis") == "per_unit" else 1) if a else None})
+                        "allowance": a["amount"] * (qty if a.get("basis") == "per_unit" else 1)
+                        if a and (a.get("basis") != "per_unit" or qty is not None) else None})
     return out
 
 
@@ -614,6 +672,17 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
         decision["why"] = f"bids not read: {', '.join(unread)} | " + decision["why"]
 
     findings = []
+    for a in form.get("allowances", []):
+        if _verified_allowance(a):
+            continue
+        cite = Citation(**a["citation"]) if a.get("citation") else None
+        findings.append(Finding(
+            id=f"F-form-{a.get('scope_id')}-allowance",
+            claim=f"{a.get('scope_id')}: owner allowance cannot be verified for leveling",
+            status=Verdict.unclear, confidence=0.4, needs_human=True,
+            citations=[cite] if cite else [],
+            why="The cited bid-form row does not support this scope ID, amount and basis together; confirm the allowance before comparing prices",
+            data={"scope_id": a.get("scope_id"), "amount": a.get("amount"), "basis": a.get("basis")}))
     for bid_id, b in bids.items():
         for sid, i in b["items"].items():
             st = i["status"]
