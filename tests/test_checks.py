@@ -2,6 +2,12 @@ from amber.checks import decide, qty
 from amber.schema import Verdict
 
 
+def test_unitless_offered_voltage_needs_human():
+    req = {"kind": "numeric", "op": "<=", "value": 700, "unit": "V"}
+    assert decide(req, {"values": [0.7], "unit": None}, evidence="Voltage 0.7").verdict == Verdict.unclear
+    assert decide(req, {"values": [0.7], "unit": "V"}, evidence="Voltage 0.7 V").verdict == Verdict.complies
+
+
 def V(req, offer):
     return decide(req, offer).verdict
 

@@ -237,3 +237,10 @@ def test_static_demo_has_downloadable_package_workbook(tmp_path):
     from amber import demo
     demo.build(tmp_path)
     assert (tmp_path / "workbooks" / "example__fictional_pump_2026-12-05_06c113b.xlsx").is_file()
+def test_web_bid_prices_use_bid_currency():
+    from pathlib import Path
+    source = (Path(__file__).resolve().parents[1] / "amber/web_index.html").read_text(encoding="utf-8")
+    assert 'const money = (x, currency = "USD")' in source
+    assert "money(v.base, v.currency)" in source
+    assert "money(v.adjusted, v.currency)" in source
+    assert "money(r.leveled_cost, r.currency)" in source

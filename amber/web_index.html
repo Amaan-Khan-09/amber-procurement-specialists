@@ -383,7 +383,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = x => x == null ? "-" : "$" + Math.round(x).toLocaleString("en-US");
+const money = (x, currency = "USD") => x == null ? "-" : `${esc(currency)} ${Math.round(x).toLocaleString("en-US")}`;
 const pct = x => x == null ? "-" : Math.round(x * 100) + "%";
 const STATUS = {complies:"ok", deviates:"bad", missing:"warn", unclear:"warn"};
 const CELL = {included:"ok", excluded:"bad", qualified:"warn", silent:"mute", alternate:"info", unclear:"warn"};
@@ -814,6 +814,8 @@ function renderResult() {
   const back = TAB_OF[res.tool] || "saved";
   let h = `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="back">← ${back === "saved" ? "Saved results" : "Back to the form"}</button><button class="btn sm" id="tosaved">All saved results</button>${DEMO ? (res.tool === "run_package_review" ? `<a class="btn sm" id="xlsx" href="${DEMO.workbookUrl(current.id)}">Download Excel bid tab</a>` : "") : `<a class="btn sm" id="xlsx" href="/api/results/${encodeURIComponent(current.id)}/workbook">Download Excel ${["level_bids", "run_package_review"].includes(res.tool) ? "bid tab" : "workbook"}</a>`}</div>`;
   h += `<h1>${esc(TOOL[res.tool] || res.tool)}: ${esc(meta.label || R.package || (R.submittal ? R.submittal + " vs " + R.tag : R.tag ? "products in the library for " + R.tag : ""))}</h1>`;
+  const warnings = [...(R.warnings || []), ...Object.values((R.parts || {}).submittals || {}).flatMap(s => (s && s.warnings) || [])];
+  if (warnings.length) h += `<div class="card banner note"><b>Specification warning</b><ul>${[...new Set(warnings)].map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`;
   if (current.cachedFrom) h += `<div class="card banner note"><div class="row"><div class="grow">Opened the saved result for these exact documents (from ${esc(meta.finished || meta.started || "earlier")}). No tokens used.</div><button class="btn sm" id="rerun">Run again</button></div></div>`;
   h += `<div class="tiles" style="margin-top:12px">${headlineTile(res)}
     <div class="tile infot"><div class="k">For you to review</div><div class="v">${human - done}</div><div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about; ${done} of ${human} reviewed so far</div></div>
@@ -876,7 +878,7 @@ function bidsSummary(R, findings) {
     ${(A.blockers || []).length ? `<ul>${A.blockers.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>`;
   h += `<div class="card scroll"><table><tr><th>Bid</th><th>Product</th><th class="n">Base</th><th class="n">Leveled</th><th>Lead time</th><th>Adjustments</th></tr>` +
     Object.entries(R.leveling || {}).sort((a, b) => (a[1].adjusted ?? Infinity) - (b[1].adjusted ?? Infinity)).map(([b, v]) => { const lt = (R.lead_time || {})[b] || {};
-      return `<tr><td><b>${esc(b)}</b></td><td>${esc((R.products || {})[b] || "")}</td><td class="n">${money(v.base)}</td><td class="n"><b>${money(v.adjusted)}</b></td>
+      return `<tr><td><b>${esc(b)}</b></td><td>${esc((R.products || {})[b] || "")}</td><td class="n">${money(v.base, v.currency)}</td><td class="n"><b>${money(v.adjusted, v.currency)}</b></td>
       <td class="nw">${lt.min_weeks ? `${lt.min_weeks}-${lt.max_weeks} wk` : "-"}<div class="small">${esc((lt.basis || "").replace(/_/g, " "))}</div>${lt.citation ? citeBtn(lt.citation, "source") : ""}</td><td class="small">${(v.notes || []).map(esc).join("<br>")}</td></tr>`; }).join("") + `</table></div>`;
   return h + matrixTable(R.scope || [], R.matrix || {}, findings);
 }
@@ -886,7 +888,7 @@ function packageSummary(R, findings) {
       ${D.pursue && !D.recommend ? `<p>${esc(D.pursue_reason || "")}</p>` : ""}
       <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
   h += `<div class="card scroll"><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th><th>Blockers</th><th>Who acts next</th></tr>` +
-    (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(r.price_rank ?? "-")}</td><td>${esc(String(r.product))}</td><td class="n">${money(r.leveled_cost)}<div class="small">base ${money(r.base)}</div></td>
+    (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(r.price_rank ?? "-")}</td><td>${esc(String(r.product))}</td><td class="n">${money(r.leveled_cost, r.currency)}<div class="small">base ${money(r.base, r.currency)}</div></td>
       <td>${(r.scope_gaps || []).length} of ${(lb.scope || []).length}</td><td><span class="b ${OVERALL[r.submittal] || "mute"}">${esc(r.submittal)}</span>${r.same_product === "match" ? '<div class="small" style="color:var(--ok)">✓ same product as bid</div>' : r.same_product === "absent" ? '<div class="small" style="color:var(--bad);font-weight:600">possible substitution</div>' : ""}${r.submittal === "reject" ? `<div><button class="linkbtn" data-findfor="${esc(R.tag || Object.values((R.parts || {}).submittals || {}).map(x => x && x.tag).find(Boolean) || "")}">Find products that fit</button></div>` : ""}</td>
       <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td><td class="small">${(r.blockers || []).map(esc).join("<br>") || "none"}</td><td class="small">${esc(r.next_action || "")}</td></tr>`).join("") + `</table></div>`;
   if (lb.scope && lb.matrix) h += `<h2>What each bid covers</h2>` + matrixTable(lb.scope, lb.matrix, findings, "level_bids/");

@@ -283,6 +283,76 @@ def test_verified_base_line_recovers_model_omitted_price():
     assert b["base_total"] == 46900
 
 
+def test_base_price_must_be_the_stated_base_amount():
+    from amber.docs import Document, Page
+    import pytest
+
+    cases = [
+        ("Performance bond $50,000 is required. Base bid price: $200,000.", 200000, 200000),
+        ("Base bid price on application. Suction diffusers add $2,350.", None, None),
+        ("Our base bid excludes suction diffusers, add $2,350 for two.", None, None),
+        ("Total price to follow; budget allowance for freight $1,200.", None, None),
+        ("The base bid price is subject to a $5,000 mobilisation fee, pricing to follow.", None, None),
+        ("Base bid price: $41,800.", None, 41800),
+        ("Total base bid: $46,900, all items included.", 46900, 46900),
+    ]
+    for quote, model_price, expected in cases:
+        class Reader:
+            def json(self, *_args, **_kwargs):
+                return {"base_total": model_price, "base_quote": quote, "items": [], "terms": [], "lead_time": {}}
+        bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]), {"scope": []})
+        assert bid["base_total"] == expected, quote
+
+
+def test_included_scope_with_exclusion_quote_is_unclear():
+    from amber.docs import Document, Page
+    for quote in ("S1 suction diffusers excluded from base bid.", "S1 suction diffusers not included."):
+        class Reader:
+            def json(self, *_args, **kwargs):
+                if "second check" in kwargs.get("purpose", ""):
+                    return {"checks": [{"scope_id": "S1", "answer": "yes"}]}
+                return {"base_total": 1000, "base_quote": "Base bid price: $1,000.",
+                        "items": [{"scope_id": "S1", "status": "included", "quote": quote}], "terms": [], "lead_time": {}}
+        text = "Base bid price: $1,000.\n" + quote
+        bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, text)]),
+                       {"scope": [{"id": "S1", "item": "suction diffusers"}]})
+        assert bid["items"]["S1"]["status"] == "unclear"
+
+
+def test_lead_weeks_must_match_cited_bid():
+    from amber.docs import Document, Page
+    for weeks, expected in [(1, None), (30, 30)]:
+        class Reader:
+            def json(self, *_args, **_kwargs):
+                return {"base_total": None, "items": [], "terms": [],
+                        "lead_time": {"min_weeks": weeks, "max_weeks": weeks,
+                                      "basis": "after_order", "quote": "30 weeks ARO"}}
+        bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, "30 weeks ARO")]), {"scope": []})
+        assert bid["lead_time"]["max_weeks"] == expected
+
+    class RangeReader:
+        def json(self, *_args, **_kwargs):
+            return {"base_total": None, "items": [], "terms": [],
+                    "lead_time": {"min_weeks": 30, "max_weeks": 35,
+                                  "basis": "after_order", "quote": "30-35 weeks ARO"}}
+    bid = read_bid(RangeReader(), Document("range", "range.txt", [Page(1, "30-35 weeks ARO")]), {"scope": []})
+    assert bid["lead_time"]["min_weeks"] == 30
+    assert bid["lead_time"]["max_weeks"] == 35
+
+
+def test_ambiguous_single_dot_price_is_unpriced():
+    from amber import bids
+    from amber.docs import Document, Page
+    assert bids._num("USD 45.000") is None
+
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"base_total": 45, "base_quote": "Base bid price: USD 45.000.",
+                    "items": [], "terms": [], "lead_time": {}}
+    bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, "Base bid price: USD 45.000.")]), {"scope": []})
+    assert bid["base_total"] is None
+
+
 def test_read_form_llm_error_raises_clear_actionable_error(tmp_path, monkeypatch):
     import pytest
     from amber import bids

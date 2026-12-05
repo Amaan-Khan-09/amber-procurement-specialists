@@ -78,6 +78,8 @@ def _num(v) -> float | None:
         return None
     token = m.group(0).replace(" ", "").rstrip(".,")
     multiplier = 100_000 if re.search(r"\b(?:lakh|lakhs|lac|lacs)\b", raw) else 10_000_000 if re.search(r"\b(?:crore|crores)\b", raw) else 1
+    if multiplier == 1 and re.fullmatch(r"[-+]?\d{1,3}\.\d{3}", token):
+        return None  # one separator could mean either a decimal or a thousands group
     if "." in token and "," in token:
         token = token.replace(".", "").replace(",", ".") if token.rfind(",") > token.rfind(".") else token.replace(",", "")
     elif "," in token:
@@ -100,6 +102,19 @@ _CURRENCY_CODES = {"₹": "INR", "rs": "INR", "rs.": "INR", "inr": "INR", "rupee
 def _currency(v: str | None) -> str:
     m = _CURRENCY_RE.search(str(v or ""))
     return _CURRENCY_CODES.get(m.group(0).lower().rstrip("."), "USD") if m else "USD"
+
+
+_BASE_PRICE = re.compile(
+    r"\b(?:base\s+bid\s+(?:price|total)|base\s+(?:price|total)|"
+    r"total\s+base\s+bid|total\s+(?:bid\s+)?price)\s*(?::|=|is)\s*"
+    r"((?:(?:[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?))\s*)?"
+    r"\d[\d.,]*(?:\s*(?:lakh|crore))?)\b", re.I)
+
+
+def _stated_base_price(quote: str) -> float | None:
+    """Only a number attached to an explicit base/total price label is a base price."""
+    values = [_num(m.group(1)) for m in _BASE_PRICE.finditer(quote)]
+    return values[0] if len(values) == 1 else None
 
 
 def _keywords(item: str) -> list[str]:
@@ -270,16 +285,22 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     # A model can return 0 when a bid says no price was offered. A real zero is valid only
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
     quote_text = (b["base_citation"] or {}).get("quote", "")
-    quoted_numbers = [_num(quote_text)] if quote_text else []
-    b["base_total"] = base if b["base_citation"] and base is not None and any(
-        n is not None and abs(n - base) <= 0.001 for n in quoted_numbers) else None
-    if b["base_total"] is None and b["base_citation"] and re.search(r"\b(?:base|total)\b.{0,15}\b(?:bid|price|total)\b", quote_text, re.I):
-        monetary = re.search(r"(?:[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?)\s*)\s*\d[\d.,]*(?:\s*(?:lakh|crore))?", quote_text, re.I)
-        if monetary:
-            b["base_total"] = _num(monetary.group())
+    stated = _stated_base_price(quote_text) if b["base_citation"] else None
+    b["base_total"] = stated if stated is not None and (base is None or abs(stated - base) <= 0.001) else None
     b["product_citation"] = _cite(bid, b.get("product_quote") or b.get("offered_product"))
     lt = b.get("lead_time") or {}
     lt["citation"] = _cite(bid, lt.get("quote"))
+    if lt["citation"]:
+        stated_weeks = [float(n) for pair in re.findall(
+            r"\b(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?weeks?\b",
+            lt["citation"]["quote"], re.I) for n in pair if n]
+        if stated_weeks and any(
+            _num(lt.get(k)) is not None and not any(abs(_num(lt[k]) - n) <= 0.001 for n in stated_weeks)
+            for k in ("min_weeks", "max_weeks")
+        ):
+            lt["min_weeks"] = lt["max_weeks"] = None
+            lt["needs_human"] = True
+            lt["why"] = "reported lead-time weeks do not match the cited bid text; confirm with supplier"
     b["lead_time"] = lt
     for t in b.get("terms", []) or []:
         t["citation"] = _cite(bid, t.get("quote"))
@@ -299,6 +320,9 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
         if i["status"] != "silent" and i["citation"] is None:
             i["status_reported"], i["status"] = i["status"], "unclear"
             i["why"] = "the quote given for this status is not in the bid"
+        if i["status"] == "included" and i.get("citation") and _EXC_VERB.search(i["citation"]["quote"]):
+            i["status_reported"], i["status"] = "included", "unclear"
+            i["why"] = "the cited bid text contradicts the reported inclusion; confirm scope with supplier"
         if i["status"] == "included" and i.get("citation") and _CONDITIONAL.search(i["citation"]["quote"]):
             # 'Included when base price is finalized', 'per specs (price TBD)': a promise with an open condition
             i["status_reported"], i["status"] = "included", "unclear"
