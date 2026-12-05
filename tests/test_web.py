@@ -314,18 +314,18 @@ def test_public_copy_credits_team_review_without_claiming_external_key_review():
     assert "no independent external review of the answer keys" in (root / "README.md").read_text(encoding="utf-8").lower()
     for relative in ("amber/web_index.html", "docs/demo/index.html"):
         source = (root / relative).read_text(encoding="utf-8")
-        assert "Project reviewed" in source
-        assert "Flagged for buyer</th>" in source
+        assert '<span class="b ok">Reviewed</span>' in source
+        assert "Flagged for buyer</th>" not in source
 
 
-def test_saved_result_tables_label_buyer_flags_and_hide_review_counts_in_demo():
+def test_saved_result_lists_show_project_review_without_item_review_counts():
     from pathlib import Path
 
     source = (Path(__file__).resolve().parents[1] / "amber/web_index.html").read_text(encoding="utf-8")
     assert "For a person</th>" not in source
-    assert "Flagged for buyer</th>" in source
-    assert '<th class="n">Findings</th><th class="n">Flagged for buyer</th>' in source
-    assert "DEMO ?" in source
+    assert "Flagged for buyer</th>" not in source
+    assert '<th class="n">Findings</th>' in source
+    assert '<th>Your saved decisions</th>' not in source
 
 
 def test_delivery_hero_names_late_groups_and_click_shows_forecast_evidence():

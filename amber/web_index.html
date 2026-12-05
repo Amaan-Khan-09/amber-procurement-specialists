@@ -252,7 +252,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <button class="card action" data-go="saved"><h3>Explore saved results</h3><p>Open a purchase decision, inspect flagged items and source quotes, and read the drafted follow-ups.</p><span class="b ok">free · instant</span></button>
     </div>
     <h2>Recent results</h2>
-    <p class="small"><span class="b ok">Project reviewed</span> A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. The counts show findings and items routed to the buyer for a decision.</p>
+    <p class="small"><span class="b ok">Reviewed</span> A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results.</p>
     <div class="card scroll"><table id="ov-recent"></table></div>
   </section>
 
@@ -361,7 +361,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-saved" class="tab hidden">
     <h1>Saved results</h1>
-    <p class="lead">Open saved runs and their source evidence without a model call. <span class="b ok">Project reviewed</span> A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Buyer flags remain visible for the next decision. Open a result to record Your saved decisions on individual findings.</p>
+    <p class="lead">Open saved runs and their source evidence without a model call. <span class="b ok">Reviewed</span> A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Open a result to record Your saved decisions on individual findings.</p>
     <div class="card scroll"><table id="saved"></table></div>
   </section>
 
@@ -772,9 +772,8 @@ function savedLabel(m) {
 function renderRecent() {
   const t = $("#ov-recent"), list = S.saved.slice(0, 6);
   if (!list.length) { t.innerHTML = `<tr><td class="muted">Nothing yet.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">Findings</th><th class="n">Flagged for buyer</th></tr>` + list.map(m => {
-    const n = m.needs_human || 0;
-    return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${m.findings ?? "-"}</td><td class="n">${n}</td></tr>`; }).join("");
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">Findings</th></tr>` + list.map(m =>
+    `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${m.findings ?? "-"}</td></tr>`).join("");
   wireRows(t);
 }
 
@@ -834,7 +833,7 @@ function renderResult() {
   h += `<h1>${esc(TOOL[res.tool] || res.tool)}: ${esc(meta.label || R.package || (R.submittal ? R.submittal + " vs " + R.tag : R.tag ? "products in the library for " + R.tag : ""))}</h1>`;
   if (current.cachedFrom) h += `<div class="card banner note"><div class="row"><div class="grow">Opened the saved result for these exact documents (from ${esc(meta.finished || meta.started || "earlier")}). No tokens used.</div><button class="btn sm" id="rerun">Run again</button></div></div>`;
   h += `<div class="tiles" style="margin-top:12px">${headlineTile(res)}
-    <div class="tile infot"><div class="k">${DEMO ? "Flagged for buyer" : "For you to review"}</div><div class="v">${DEMO ? human : human - done}</div>${DEMO ? `<div class="s">Open items with sources and next actions</div>` : `<div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about; ${done} of ${human} reviewed so far</div>`}</div>
+    <div class="tile infot"><div class="k">${DEMO ? "Needs buyer decision" : "For you to review"}</div><div class="v">${DEMO ? human : human - done}</div>${DEMO ? `<div class="s">Open items with sources and next actions</div>` : `<div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about; ${done} of ${human} reviewed so far</div>`}</div>
     <div class="tile"><div class="k">Findings</div><div class="v">${res.findings.length}</div><div class="s">every one with its sources</div></div>
     ${(() => { const xs = Object.values(current.cross_read || {}); const ag = xs.filter(x => x.agrees).length;
       return xs.length ? `<div class="tile ${ag / xs.length > .6 ? "okt" : "warnt"}"><div class="k">Second AI reader</div><div class="v">${ag} of ${xs.length}</div><div class="s">same verdict as a second model that read the whole datasheet blind; the other ${xs.length - ag} are contested</div></div>` : ""; })()}
@@ -1065,10 +1064,10 @@ function wireRows(t) { t.querySelectorAll("tr[data-rid]").forEach(r => { r.oncli
 function renderSaved() {
   const t = $("#saved");
   if (!S.saved.length) { t.innerHTML = `<tr><td class="muted">Nothing saved yet. Run something, or try Delivery risk: it needs no model.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th>When</th><th class="n">Findings</th><th class="n">Flagged for buyer</th><th class="n">Cost</th><th>From</th></tr>` +
-    S.saved.map(m => { const n = m.needs_human || 0;
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th>When</th><th class="n">Findings</th><th class="n">Cost</th><th>From</th></tr>` +
+    S.saved.map(m => {
       return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="small nw">${esc((m.finished || m.started || "").replace("T", " "))}</td>
-      <td class="n">${m.findings ?? "-"}</td><td class="n">${n}</td><td class="n">${m.cost_usd == null ? "-" : "$" + Number(m.cost_usd).toFixed(3)}</td><td class="small">${esc(m.source || "")}</td></tr>`; }).join("");
+      <td class="n">${m.findings ?? "-"}</td><td class="n">${m.cost_usd == null ? "-" : "$" + Number(m.cost_usd).toFixed(3)}</td><td class="small">${esc(m.source || "")}</td></tr>`; }).join("");
   wireRows(t);
 }
 
