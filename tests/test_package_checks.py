@@ -5,7 +5,8 @@ from amber.followups import draft_follow_ups
 from amber.package import model_tokens, same_product
 
 FORM = {"quantity": 4, "scope": [{"id": "S1", "item": "Generator sets"}, {"id": "S7", "item": "Offloading and rigging"}],
-        "allowances": [{"scope_id": "S7", "amount": 9500, "basis": "per_unit"}]}
+        "allowances": [{"scope_id": "S7", "amount": 9500, "basis": "per_unit",
+                        "citation": {"doc_id": "form", "page": 1, "quote": "S7 allowance $9,500 per unit"}}]}
 BIDS = {"B1": {"items": {"S1": {"status": "included"}, "S7": {"status": "excluded"}}},
         "B2": {"items": {"S1": {"status": "included"}, "S7": {"status": "silent"}}}}
 

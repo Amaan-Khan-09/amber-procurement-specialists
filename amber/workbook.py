@@ -18,6 +18,10 @@ FILL = {k: PatternFill("solid", fgColor=c) for k, c in (("included", "DFF3E4"), 
 MONEY = '"$"#,##0'
 
 
+def money_format(currency: str | None) -> str:
+    return {"INR": '"₹"#,##0', "EUR": '"€"#,##0', "GBP": '"£"#,##0', "JPY": '"¥"#,##0'}.get(str(currency or "USD").upper(), MONEY)
+
+
 def _put(ws, row: int, col: int, v, fmt: str = "", formula: bool = False):
     c = ws.cell(row=row, column=col)
     if isinstance(v, str) and not formula:
@@ -48,16 +52,19 @@ def _bid_tab(wb: Workbook, res: dict, lb: dict, comparison: list[dict]) -> None:
     _header(ws, 4, ["Item", "Scope"] + bids, [9, 46] + [20] * len(bids))
     r = 5
 
-    def line(label: str, values: list, fmt: str = "", bold: bool = False, formula: bool = False):
+    def line(label: str, values: list, fmt: str | list[str] = "", bold: bool = False, formula: bool = False):
         nonlocal r
         _put(ws, r, 2, label).font = Font(bold=True)
         for i, v in enumerate(values):
-            c = _put(ws, r, 3 + i, v, fmt, formula and isinstance(v, str))
+            cell_fmt = fmt[i] if isinstance(fmt, list) else fmt
+            c = _put(ws, r, 3 + i, v, cell_fmt, formula and isinstance(v, str))
             c.font = Font(bold=bold)
         r += 1
         return r - 1
     line("Offered product", [(lb.get("products") or {}).get(b) or "" for b in bids])
-    base = line("Base price", [lb["leveling"][b].get("base") if lb["leveling"][b].get("base") is not None else "not given" for b in bids], MONEY)
+    currencies = [lb["leveling"][b].get("currency") or "USD" for b in bids]
+    line("Currency", currencies)
+    base = line("Base price", [lb["leveling"][b].get("base") if lb["leveling"][b].get("base") is not None else "not given" for b in bids], [money_format(c) for c in currencies])
     first = r
     for s in scope:
         _put(ws, r, 1, s["id"])
@@ -66,13 +73,13 @@ def _bid_tab(wb: Workbook, res: dict, lb: dict, comparison: list[dict]) -> None:
             st = lb["matrix"][b].get(s["id"], "")
             add = (lb["leveling"][b].get("adjustments") or {}).get(s["id"])
             # included items add nothing; an open item without an amount stays text so nobody reads it as zero
-            c = _put(ws, r, 3 + i, add if add is not None else st, f'"{st}: +$"#,##0' if add is not None else "")
+            c = _put(ws, r, 3 + i, add if add is not None else st, money_format(currencies[i]) if add is not None else "")
             if st in FILL:
                 c.fill = FILL[st]
         r += 1
     last = r - 1
-    line("Leveled total", [f"={L(3 + i)}{base}+SUM({L(3 + i)}{first}:{L(3 + i)}{last})" if lb["leveling"][b].get("base") is not None else "not ranked: no price"
-                           for i, b in enumerate(bids)], MONEY, bold=True, formula=True)
+    line("Leveled total", [f"={L(3 + i)}{base}+SUM({L(3 + i)}{first}:{L(3 + i)}{last})" if lb["leveling"][b].get("base") is not None and not lb["leveling"][b].get("unpriced_scope") else "not ranked: no comparable price"
+                           for i, b in enumerate(bids)], [money_format(c) for c in currencies], bold=True, formula=True)
     ranked = lb["award"].get("ranked") or []
     line("Price rank", [ranked.index(b) + 1 if b in ranked else "-" for b in bids])
     lt = lb.get("lead_time") or {}

@@ -64,6 +64,7 @@ def _validity_result(expiry):
     quote = f"Firm through {expiry}."
     return {"tool": "level_bids", "result": {"package": "Switchboard", "as_of": "2026-12-04",
             "scope": [], "products": {"C": "Model C"},
+            "buyer_policy": {"min_price_validity_days": 60},
             "terms": {"C": [{"risk": "short_validity", "note": quote,
                              "citation": {"doc_id": "bid-c", "page": 1, "quote": quote}}]}}, "findings": []}
 

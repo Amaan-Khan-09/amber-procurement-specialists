@@ -145,7 +145,7 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
     for b, lt in (lb.result.get("lead_time") or {}).items():
         if not lt or lt.get("min_weeks") is None:
             continue
-        basis = lt.get("basis") if lt.get("basis") in ("after_order", "after_submittal_approval") else "after_order"
+        basis = lt.get("basis") if lt.get("basis") in ("after_order", "after_submittal_approval") else "unknown"
         lead[b] = {"min_weeks": lt.get("min_weeks"), "max_weeks": lt.get("max_weeks") or lt.get("min_weeks"),
                    "basis": basis, "citation": lt.get("citation"),
                    "resubmittal": b in sub_res and sub_res[b].result["overall"] == "reject"}
@@ -176,7 +176,8 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             risk = term.get("risk")
             if risk not in ("short_validity", "unquantified_cost", "not_firm"):
                 continue
-            action = commercial_term_action(term, date.fromisoformat(as_of)) if term.get("citation") else None
+            action = commercial_term_action(term, date.fromisoformat(as_of),
+                                            (lb.result.get("buyer_policy") or {}).get("min_price_validity_days")) if term.get("citation") else None
             if action:
                 blockers.append(f"commercial term needs resolution: {term.get('note') or risk}")
                 next_actions.append(f"Supplier: {action}")
@@ -204,12 +205,15 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         elif fc.data.get("assumed_lead_time"):
             blockers.append("delivery lead time is an unverified assumption")
             next_actions.append("Supplier: confirm the lead time in writing")
-        elif fc.data.get("p_late", 0) >= 0.5:
+        if fc and fc.data.get("unresolved_inputs"):
+            blockers.append("delivery forecast has unresolved inputs: " + "; ".join(fc.data["unresolved_inputs"]))
+            next_actions.append("Buyer: resolve the delivery input before relying on the forecast")
+        elif fc and fc.data.get("p_late", 0) >= 0.5:
             blockers.append("likely to miss the need-on-site date")
             next_actions.append("Buyer: seek an earlier delivery commitment or schedule mitigation")
         table.append({
             "bid": b, "product": lb.result["products"].get(b),
-            "base": lv.get("base"), "leveled_cost": lv.get("adjusted"), "scope_gaps": gaps,
+            "base": lv.get("base"), "currency": lv.get("currency") or "USD", "leveled_cost": lv.get("adjusted"), "scope_gaps": gaps,
             "submittal": (sr.result["overall"] if sr else "not supplied"),
             "submittal_summary": (sr.result["summary"] if sr else None),
             "likely_deviations": (sr.result.get("likely_deviations") if sr else None),
@@ -218,6 +222,7 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
             "arrival_P90": fc.data["arrival"]["P90"] if fc else None,
             "p_late": fc.data["p_late"] if fc else None,
             "delivery_risk": fc.data.get("risk") if fc else "unknown",
+            "forecast_unresolved": (fc.data.get("unresolved_inputs") or []) if fc else [],
             "blockers": blockers,
             "next_action": next_actions[0] if next_actions else "Buyer: confirm award terms",
             "next_actions": list(dict.fromkeys(next_actions)),

@@ -55,7 +55,7 @@ Rules:
 - "offered_product": manufacturer and model exactly as written in the bid.
 - "lead_time": {"min_weeks", "max_weeks", "basis": "after_order|after_submittal_approval|unknown", "quote"}.
 - "terms": short notes on validity, escalation, tariffs, surcharges, budget/non-firm pricing, each with a quote.
-Reply with JSON: {"bidder": "...", "offered_product": "...", "product_quote": "...", "base_total": null, "base_quote": null,
+Reply with JSON: {"bidder": "...", "offered_product": "...", "product_quote": "...", "base_total": null, "base_quote": null, "currency": "USD|INR|EUR|GBP|...",
  "items": [{"scope_id": "S1", "status": "...", "quote": "...", "alt_amount": null, "alt_basis": null, "note": "..."}],
  "lead_time": {...}, "terms": [{"note": "...", "quote": "...", "risk": "none|unquantified_cost|short_validity|not_firm"}]}"""
 
@@ -72,8 +72,34 @@ STOP = {"the", "and", "for", "per", "with", "one", "set", "sets", "each", "by", 
 def _num(v) -> float | None:
     if isinstance(v, (int, float)):
         return float(v)
-    m = re.search(r"-?\d[\d,]*\.?\d*", str(v or ""))
-    return float(m.group(0).replace(",", "")) if m else None
+    raw = str(v or "").strip().lower()
+    m = re.search(r"[-+]?\d[\d.,\s]*", raw)
+    if not m:
+        return None
+    token = m.group(0).replace(" ", "")
+    multiplier = 100_000 if re.search(r"\b(?:lakh|lakhs|lac|lacs)\b", raw) else 10_000_000 if re.search(r"\b(?:crore|crores)\b", raw) else 1
+    if "." in token and "," in token:
+        token = token.replace(".", "").replace(",", ".") if token.rfind(",") > token.rfind(".") else token.replace(",", "")
+    elif "," in token:
+        parts = token.split(",")
+        token = token.replace(",", "") if len(parts[-1]) == 3 and len(parts) == 2 else token.replace(",", ".")
+    elif token.count(".") > 1:
+        parts = token.split(".")
+        token = "".join(parts[:-1]) + "." + parts[-1]
+    try:
+        return float(token) * multiplier
+    except ValueError:
+        return None
+
+
+_CURRENCY_RE = re.compile(r"(?:₹|rs\.?|inr|rupees?)|(?:€|eur)|(?:£|gbp)|(?:\$|usd)|(?:¥|jpy)", re.I)
+_CURRENCY_CODES = {"₹": "INR", "rs": "INR", "rs.": "INR", "inr": "INR", "rupee": "INR", "rupees": "INR",
+                   "€": "EUR", "eur": "EUR", "£": "GBP", "gbp": "GBP", "$": "USD", "usd": "USD", "¥": "JPY", "jpy": "JPY"}
+
+
+def _currency(v: str | None) -> str:
+    m = _CURRENCY_RE.search(str(v or ""))
+    return _CURRENCY_CODES.get(m.group(0).lower().rstrip("."), "USD") if m else "USD"
 
 
 def _keywords(item: str) -> list[str]:
@@ -83,10 +109,30 @@ def _keywords(item: str) -> list[str]:
 
 def read_form(llm: LLM, form: docs.Document) -> dict:
     f = llm.json(FORM_SYSTEM, form.text()[:14000], max_tokens=2500, purpose=f"read bid form {form.doc_id}")
-    for s in f.get("scope", []):
+    scope = {s.get("id"): s for s in f.get("scope", []) if isinstance(s, dict) and s.get("id")}
+    allowances = {a.get("scope_id"): a for a in f.get("allowances", []) if isinstance(a, dict) and a.get("scope_id")}
+    # An explicitly numbered bid-form row is an authoritative scope item. A
+    # model may omit rows even when their IDs and allowances are printed plainly.
+    for page in form.pages:
+        for line in page.text.splitlines():
+            m = re.match(r"^\s*(S\d+)\s*[-:.]\s*(.+?)\s*$", line, re.I)
+            if not m:
+                continue
+            sid, wording = m.group(1).upper(), m.group(2).strip()
+            item = re.split(r"\s*\(Owner leveling allowance\s*:", wording, maxsplit=1, flags=re.I)[0].strip()
+            if not item:
+                continue
+            scope[sid] = {"id": sid, "item": item, "quote": line.strip()}
+            a = re.search(r"Owner leveling allowance\s*:\s*\$\s*([\d,]+(?:\.\d+)?)\s*(per\s+unit|per\s+set|each|lump\s+sum|total)?", wording, re.I)
+            if a:
+                allowances[sid] = {"scope_id": sid, "amount": _num(a.group(1)),
+                                   "basis": _basis(a.group(2), line), "quote": line.strip()}
+    f["scope"] = list(scope.values())
+    f["allowances"] = list(allowances.values())
+    for s in f["scope"]:
         c = verify(form, s.get("quote", ""))
         s["citation"] = c.model_dump() if c else None
-    for a in f.get("allowances", []):
+    for a in f["allowances"]:
         c = verify(form, a.get("quote", ""))
         a["citation"] = c.model_dump() if c else None
         a["amount"] = _num(a.get("amount"))
@@ -102,6 +148,11 @@ def _basis(basis, quote="") -> str:
     if re.search(r"per[ _]?(unit|set|each|generator|machine|piece)|\beach\b|/ ?(set|unit|ea)\b|\bea\b", s):
         return "per_unit"
     return "lump_sum"
+
+
+def _verified_allowance(a: dict | None) -> bool:
+    """An allowance may affect a leveled price only when its source quote was verified."""
+    return bool(a and a.get("amount") is not None and (a.get("citation") or a.get("verified") is True))
 
 
 _STATUS_NOISE = STOP | {"included", "include", "includes", "excluded", "exclude", "excludes", "base", "price", "total", "others"}
@@ -172,6 +223,24 @@ def _resolve_multi_item_quote(bid: docs.Document, scope_item: str, raw_quote: st
     return None
 
 
+def _explicit_base_inclusion(bid: docs.Document, scope_item: str) -> dict | None:
+    """Prefer a bidder's explicit base-inclusion sentence over an equipment-name line."""
+    want = set(_keywords(scope_item))
+    if not want:
+        return None
+    for pg in bid.pages:
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", pg.text):
+            if not re.search(r"\bbase\s+(?:bid|price|total)\b[^.]{0,100}\binclud", sentence, re.I):
+                continue
+            hits = want & set(_keywords(sentence))
+            if len(hits) < min(2, len(want)):
+                continue
+            cite = verify(bid, sentence.strip(), pg.number)
+            if cite:
+                return cite.model_dump()
+    return None
+
+
 _CONDITIONAL = re.compile(r"\bt\.?b\.?[dac]\b\.?|\bto be (?:determined|advised|confirmed|finali[sz]ed|agreed)\b|\bprice pending\b|"
                           r"\b(?:when|once|after|until|pending)\b[^.]{0,60}\b(?:finali[sz]ed|confirmed|review(?:ed)?|approved|agreed)\b|"
                           r"\bsubject to (?:price|pricing|review|confirmation|factory)", re.I)
@@ -182,6 +251,7 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
                  purpose=f"read bid {bid.doc_id}")
     b["base_citation"] = _cite(bid, b.get("base_quote"))
+    b["currency"] = _currency((b["base_citation"] or {}).get("quote") or b.get("base_quote"))
     base = _num(b.get("base_total"))
     # A model can return 0 when a bid says no price was offered. A real zero is valid only
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
@@ -194,6 +264,9 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     b["lead_time"] = lt
     for t in b.get("terms", []) or []:
         t["citation"] = _cite(bid, t.get("quote"))
+        if (t["citation"] and t.get("risk") in (None, "none")
+                and re.search(r"\b(?:surcharge|tariff|escalat(?:ion|e|ed|ing))\b", t["citation"]["quote"], re.I)):
+            t["risk"] = "unquantified_cost"
     items = {i.get("scope_id"): i for i in b.get("items", []) if isinstance(i, dict)}
     text = bid.text().lower()
     for s in form.get("scope", []):
@@ -213,8 +286,21 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
             hits = [k for k in _keywords(s["item"]) if k in text]
             if len(hits) >= 2:
                 i["status"], i["why"] = "unclear", f"reported as not mentioned, but the bid mentions {hits}"
+        if i["status"] == "alternate":
+            amount = _num(i.get("alt_amount"))
+            numbers = [_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", (i.get("citation") or {}).get("quote", ""))]
+            i["alternate_verified"] = bool(i.get("citation") and amount is not None and
+                                             any(n is not None and abs(n - amount) <= 0.001 for n in numbers))
+            if not i["alternate_verified"]:
+                i["why"] = "alternate value is not supported by a verified quote; it cannot affect the leveled price"
     b["items"] = items
     _second_check(llm, b, form)
+    for s in form.get("scope", []):
+        i = b["items"].get(s["id"])
+        if i and i.get("status") == "qualified":
+            cite = _explicit_base_inclusion(bid, s["item"])
+            if cite:
+                i["status"], i["citation"], i["why"] = "included", cite, "the bid explicitly includes this scope in its base price"
     return b
 
 
@@ -254,13 +340,16 @@ QUALIFIED_NOTE = "; whether this falls short of the scope is a judgement, confir
 
 def level(form: dict, bids: dict[str, dict]) -> dict:
     qty = _num(form.get("quantity")) or 1
-    allow = {a["scope_id"]: a for a in form.get("allowances", []) if a.get("amount") is not None}
+    allow = {a["scope_id"]: a for a in form.get("allowances", []) if _verified_allowance(a)}
     table = {}
     for bid_id, b in bids.items():
-        adds, notes = {}, []
+        adds, notes, unpriced_scope = {}, [], []
         for sid, i in b["items"].items():
             st = i["status"]
-            if st == "alternate" and _num(i.get("alt_amount")) is not None:
+            if st == "alternate" and i.get("alternate_verified") is False:
+                unpriced_scope.append(sid)
+                notes.append(f"{sid}: bidder's alternate value has no verified evidence - not priced")
+            elif st == "alternate" and _num(i.get("alt_amount")) is not None and (i.get("alternate_verified") is not False):
                 per_unit = _basis(i.get("alt_basis"), i.get("quote")) == "per_unit"
                 amt = _num(i["alt_amount"]) * (qty if per_unit else 1)
                 adds[sid] = amt
@@ -272,12 +361,14 @@ def level(form: dict, bids: dict[str, dict]) -> dict:
                     adds[sid] = amt
                     notes.append(f"{sid}: {st}, owner's allowance {amt:,.0f}")
                 else:
-                    notes.append(f"{sid}: {st}, no allowance in the bid form - not priced")
+                    unpriced_scope.append(sid)
+                    notes.append(f"{sid}: {st}, no verified allowance in the bid form - not priced")
         base = b.get("base_total")
         if base is None:
             notes.insert(0, "No verified base price: ask the bidder for a complete price before ranking")
-        table[bid_id] = {"base": base, "adjustments": adds,
-                         "adjusted": base + sum(adds.values()) if base is not None else None, "notes": notes}
+        table[bid_id] = {"base": base, "currency": b.get("currency") or form.get("currency") or "USD", "adjustments": adds,
+                         "adjusted": base + sum(adds.values()) if base is not None and not unpriced_scope else None,
+                         "notes": notes, "unpriced_scope": unpriced_scope}
         table[bid_id].update(to_confirm(table[bid_id], {sid: i["status"] for sid, i in b["items"].items()}))
     return table
 
@@ -309,6 +400,12 @@ def _award_citations(decision: dict, bids: dict) -> list[Citation]:
 
 
 def award(table: dict, bids: dict) -> dict:
+    currencies = {str(table[k].get("currency") or bids.get(k, {}).get("currency") or "USD").upper() for k in table}
+    if len(currencies) > 1:
+        why = "Mixed currencies cannot be ranked without an approved conversion rate: " + ", ".join(sorted(currencies))
+        return {"recommend": None, "auto_award": False, "ranked": [], "unpriced": list(table),
+                "options": [], "clarify_before_award": list(table), "blockers": [why], "why": why,
+                "currency_mismatch": sorted(currencies)}
     unpriced = [k for k, row in table.items() if row["adjusted"] is None]
     ranked = sorted((k for k in table if k not in unpriced), key=lambda k: table[k]["adjusted"])
     if not ranked:
@@ -358,7 +455,7 @@ def uncovered_scope(form: dict, bids: dict[str, dict]) -> list[dict]:
     """Scope that no bid includes in its base price, found in code from the matrix. Someone still has to do it, so
     every bidder is asked to price it, or the owner buys it separately."""
     qty = _num(form.get("quantity")) or 1
-    allow = {a["scope_id"]: a for a in form.get("allowances", []) if a.get("amount") is not None}
+    allow = {a["scope_id"]: a for a in form.get("allowances", []) if _verified_allowance(a)}
     out = []
     for s in form.get("scope", []):
         sts = {k: (b["items"].get(s["id"]) or {}).get("status", "silent") for k, b in bids.items()}

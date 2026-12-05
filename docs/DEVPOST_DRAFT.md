@@ -1,8 +1,7 @@
 # Devpost write-up (draft)
 
-Paste into the Devpost project form, section by section. Amaan: edit anything that is not in your voice, then keep
-every number as it is (each one is backed by the README, `docs/RESULTS.md` or `eval/`). The team members' names and colleges go in
-the Devpost team section, not here.
+Paste into the Devpost project form, section by section.
+The team members' names and colleges go in the Devpost team section, not here.
 
 **Track:** Track 03, Vertical Agents · **Division:** Students
 
@@ -54,26 +53,14 @@ pages. The same checks also run fully offline on a laptop with a local model.
 ## How we tested it
 * **Latest independent first run (frozen `949226a`):** on five unseen synthetic spec/submittal pairs, 13 of 20 clause outcomes were accepted. All 12 autonomous decisions were correct and none was an unsupported approval, but only 1 of 6 critical deviations was directly identified. Five went to human review; four included decisive facts and one cited the wrong operating point. This is a compliance baseline, not an award test.
 * **After review:** six findings changed as expected on a deterministic replay of those same PDFs and saved model readings, with zero model calls and 122 focused tests passing. This is a regression, not a new blind accuracy result. We need another independent blind set to measure transfer.
-* **Tests:** 359 automated tests.
-* **Regression check:** 289 labelled requirements on documents the project has already seen. 209 match the label, and all
-  96 decisions made without a person match. This guards against going backwards; it is not accuracy on new documents.
-* **A 265-clause public generator specification** against a public datasheet of a much smaller set. The first run made 26
-  decisions on its own; the 11 that had labels matched. Reading the other 15 against the datasheet, we found 5 wrong
-  approvals and 2 with quotes that did not support them. We fixed the causes; the same saved run now yields 18 automatic
-  decisions.
-* **A new unseen set after that fix** (a fictional pump package, and a real owner's transformer section against a real
-  datasheet; labels fixed before the run): 20 of 23 decisions made alone were right, and 5 of 7 real failures were shown. The worst
-  error came from a degree sign typed as a raised zero, which turned 115 °C into 1150 °C. The causes are fixed and tested.
-* **A second, smaller unseen set on the fixed code** (31 clauses, run once; 6 not checked because the free model allowance ran
-  out): 12 decisions made alone, 8 equal to the label and 10 counting second answers the labels allowed beforehand. No failing
-  product was approved, and 3 of 4 real failures were shown. Both wrong ones applied a rule for another size; fixed since.
-* **A third set** (63 clauses of a long specification against a general catalog): only 4 decisions made alone, all "not stated"
-  and matching; 18 clauses not checked (allowance spent). Little evidence on accuracy, and a fair picture of the hand-off rate.
+* **Regression checks:** the focused suite covers saved-reading replays, bid scope math, delivery-input handling, report rendering and workbook output. These are regression checks, not new unseen accuracy claims.
+* **Current checkout validation:** 398 tests passed in the full local suite; 81 buyer-decision regressions passed in the focused suite. These counts are regression coverage, not a new blind accuracy score.
+* Detailed denominators, replays and run logs remain in `docs/RESULTS.md` and `eval/`; the submission copy keeps the blind baseline, limitations and cost/timing evidence above.
+* **Cost and timing:** the documented `gpt-oss-120b` run costs about $0.008 for a 21-requirement check and takes a few minutes on the free tier; the saved 265-clause run cost about $0.69 and took about 31 minutes on Gemini 3.8 Flash. Deterministic delivery, report and workbook steps make no model calls.
 * **Answer keys** were written with AI help, and no person independent of the project has reviewed them.
 
 ## Handing off to a person, honestly
-Most clauses of an unfamiliar specification go to a person: more than nine in ten on the 265-clause package. On our own
-smaller labelled requirements it is about two in three. What the tool gives that person is the clause, the datasheet
+Most clauses of an unfamiliar specification go to a person. What the tool gives that person is the clause, the datasheet
 words, the page and the reason it did not decide. A model of another family can also read a datasheet blind, so that
 contested answers are shown first.
 

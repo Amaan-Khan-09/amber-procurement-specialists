@@ -17,6 +17,10 @@ U = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 U.define("volt_ampere_reactive = volt * ampere = var = VAR")
 U.define("gph = gallon / hour")
 U.define("lph = liter / hour")
+U.define("acfm = foot ** 3 / minute")
+U.define("kg_per_cm2 = kilogram / centimeter ** 2")
+U.define("lakh = 100000 * dimensionless")
+U.define("crore = 10000000 * dimensionless")
 U.define("sone = [loudness]")
 
 UNIT_ALIASES = {
@@ -31,11 +35,12 @@ UNIT_ALIASES = {
     "min": "minute", "s": "second", "sec": "second", "db": "dimensionless", "dba": "dimensionless",
     "gpm": "gallon / minute", "gal/min": "gallon / minute", "usgpm": "gallon / minute", "l/s": "liter / second",
     "l/min": "liter / minute", "lpm": "liter / minute", "m3/h": "meter ** 3 / hour", "m³/h": "meter ** 3 / hour",
+    "m3/hr": "meter ** 3 / hour", "m³/hr": "meter ** 3 / hour", "acfm": "acfm", "kg/cm2": "kg_per_cm2", "kg/cm²": "kg_per_cm2", "lakh": "lakh", "crore": "crore",
     "cfm": "foot ** 3 / minute", "bar": "bar", "kpa": "kilopascal", "mpa": "megapascal",
     "fpm": "foot / minute", "ft/min": "foot / minute", "ft./min": "foot / minute", "ft./min.": "foot / minute",
     "m/min": "meter / minute", "m/s": "meter / second",
     "%": "percent", "percent": "percent", "lb": "pound", "lbs": "pound", "kg": "kilogram",
-    "in": "inch", "mm": "millimeter", "weeks": "week", "week": "week", "wk": "week", "days": "day",
+    "in": "inch", "mm": "millimeter", "weeks": "week", "week": "week", "wk": "week", "days": "day", "year": "year", "years": "year", "yr": "year", "yrs": "year",
 }
 
 
@@ -347,6 +352,7 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     try:
         if kind == "numeric":
             unit_arg = offer.get("unit") or req.get("unit")
+            compare_req = req if req.get("unit") or not unit_arg else {**req, "unit": unit_arg}
             if _same_unknown_unit(req.get("unit"), unit_arg):
                 need_said = _describe(req)
                 d = decide({**req, "unit": None}, {**offer, "unit": None})
@@ -364,10 +370,10 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
                             return Decision(Verdict.unclear,
                                             f"symmetrical range {shown_v} exceeds {_describe(req)}; confirm whether requirement is a minimum adjustment span or maximum tolerance",
                                             False)
-            results = [_num_ok(req, qty(v, unit_arg)) for v in values]
+            results = [_num_ok(compare_req, qty(v, unit_arg)) for v in values]
             shown = ", ".join(str(v) if str(v).strip().endswith(str(offer.get("unit") or "\0")) else f"{v} {offer.get('unit') or ''}".strip() for v in values)
             if len(values) == 1 and not results[0]:
-                near = _only_rounding(req, values[0], unit_arg)
+                near = _only_rounding(compare_req, values[0], unit_arg)
                 if near:
                     return Decision(Verdict.unclear, near, False)
         else:
@@ -376,7 +382,7 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     except (pint.errors.DimensionalityError, pint.errors.UndefinedUnitError, ValueError) as e:
         return Decision(Verdict.unclear, f"could not compare units: {e}", False)
 
-    need = _describe(req)
+    need = _describe(compare_req if kind == "numeric" and 'compare_req' in locals() else req)
     if kind != "numeric" and req.get("prohibited"):
         said = set(re.findall(r"[a-z0-9]+", _squash_keep_words(" ".join(str(v) for v in values))))
         if any(results) or any(set(re.findall(r"[a-z0-9]+", _squash_keep_words(str(t)))) <= said for t in terms_of(req)[0]):

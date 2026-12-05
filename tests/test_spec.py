@@ -61,3 +61,22 @@ def test_products_skips_bare_part2_heading_while_keeping_clauses_beneath_it():
     assert [c.locator for c in prods] == ["2.1", "2.2"]
     inline = docs.Document("spec2", "spec2.pdf", pages=[docs.Page(1, "PART 2 - PRODUCTS Transformer shall be 500 kVA")])
     assert len(spec.products(spec.parse(inline))) == 1
+
+
+def test_equipment_tag_in_article_heading_does_not_replace_first_requirement():
+    doc = docs.Document("compressor", "compressor.txt", pages=[docs.Page(1,
+        "PART 2 - PRODUCTS\n2.1 AIR COMPRESSOR, TAG AC-1\n"
+        "A. Compressor shall be an oil-injected rotary screw type.\n"
+        "B. Delivered capacity shall be at least 125 acfm.")])
+    assert [c.locator for c in spec.products(spec.parse(doc))] == ["2.1.A", "2.1.B"]
+
+
+def test_flat_dotted_clauses_keep_each_clause_number():
+    doc = docs.Document("ats", "ats.txt", pages=[docs.Page(1,
+        "PART 2 - PRODUCTS\n2.2 PERFORMANCE AND FEATURES\n"
+        "2.2.A Short-circuit rating: Minimum 65 kA.\n"
+        "2.2.B Ambient rating: Full rating at 40 C.\n"
+        "2.2.C Bypass isolation: Provide closed-transition bypass.\n"
+        "2.2.D Seismic: Required for 800 A and larger.")])
+    assert [c.locator for c in spec.parse(doc) if c.locator.startswith("2.2.")] == [
+        "2.2.A", "2.2.B", "2.2.C", "2.2.D"]

@@ -180,6 +180,9 @@ def _d(s: str | None) -> date | None:
 
 def _states(quote: str, lo: float, hi: float | None) -> bool:
     """Does the quoted text itself give these figures, in weeks?"""
+    if re.search(r"\bmonths?\b", quote, re.I):
+        vals = [float(n) * 4.345 for n in re.findall(r"\d+(?:\.\d+)?", quote)]
+        return any(abs(lo - v) <= 1.5 or (hi is not None and abs(hi - v) <= 1.5) for v in vals)
     if not re.search(r"\b(?:weeks?|wks?)\b|\d\s*w(?:ee)?ks?\b", quote, re.I):
         return False
     said = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote)}
@@ -228,6 +231,8 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
         market = load_evidence(evidence_path, cls, size)
 
         scenarios = {}  # name -> (evidence list, start date, submittal weeks, notes, vendor citation)
+        basis_issues = []
+        bidder_input_issues: dict[str, list[str]] = {}
         quoted = _f(po.get("quoted_min_weeks"))
         if po["status"] == "placed":
             start = _d(po["po_date"])
@@ -258,16 +263,24 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
                 mn, mx = _f(q.get("min_weeks")), _f(q.get("max_weeks"))
                 if mn is None:
                     continue
+                basis = q.get("basis")
+                if basis not in ("after_order", "after_submittal_approval"):
+                    issue = f"{bidder} lead-time basis is unresolved ({basis or 'missing'}; expected after_order or after_submittal_approval)"
+                    basis_issues.append(issue)
+                    bidder_input_issues.setdefault(bidder, []).append(issue)
                 cit = Citation(**q["citation"]) if citations_checked and q.get("citation") else None
                 if cit and not _states(cit.quote, mn, mx):
                     cit = None
                 qtext = (cit.quote if cit else "") or str(q.get("quote") or "")
+                if cit and re.search(r"\bmonths?\b", qtext, re.I):
+                    bidder_input_issues.setdefault(bidder, []).append(
+                        f"{bidder} lead time is quoted in months, not weeks; confirm the converted duration")
                 lo, hi, note = _span(mn, mx, qtext)
                 ev = [e for e in market] + [Evidence("VENDOR", lo, hi, 2.0, f"{bidder} bid lead time",
                                                      cit, notes=[note] if note else [])]
                 resub = q.get("resubmittal", submittal_results.get(po["tag_group"]) == "reject")
                 sw = (SUBMITTAL_PREP + SUBMITTAL_REVIEW + (RESUBMITTAL if resub else 0.0)) \
-                    if q.get("basis") == "after_submittal_approval" else (RESUBMITTAL if resub else 0.0)
+                    if basis == "after_submittal_approval" else (RESUBMITTAL if resub else 0.0)
                 n = [f"if awarded to {bidder} and ordered by {start}"]
                 if resub:
                     n.append("submittal check found deviations: one resubmittal cycle added")
@@ -304,6 +317,9 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
             conf = 0.85 if len(cites) >= 3 else 0.7 if len(cites) == 2 else 0.55
             assumed = [e for e in ev if not e.citation]
             review = list(open_points)
+            if name.startswith("award to "):
+                bidder = name.removeprefix("award to ")
+                review.extend(bidder_input_issues.get(bidder, []))
             for e in assumed:
                 review.insert(0, f"assumption: the {e.label} of {e.low:g}-{e.high:g} weeks has no checked source document; "
                                  "confirm it with a dated vendor quote")
@@ -322,6 +338,7 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
                       "arrival": {k: str(v) for k, v in arrive.items()},
                       "lead_weeks": {"P10": p10, "P50": p50, "P90": p90}, "submittal_weeks": sub_weeks,
                       "p_late": p_late, "risk": level, "float_weeks_at_P50": float_p50, "assumed_lead_time": bool(assumed),
+                      "unresolved_inputs": list(review),
                       "latest_order_date_80pct": str(latest_order), "actions": actions,
                       "evidence": [{"id": e.id, "range_weeks": [e.low, e.high], "weight": round(e.weight, 2),
                                     "source": e.label, "dissent": e.dissent, "notes": e.notes} for e in ev]}))

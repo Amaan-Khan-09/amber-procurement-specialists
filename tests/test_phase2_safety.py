@@ -105,6 +105,70 @@ def test_short_retry_recovers_clause_omitted_from_first_requirement_batch():
     assert reqs[1]["spec_citation"]["quote"] == "Manufacturer shall be Acme or equal"
 
 
+def test_wrong_clause_response_is_retried_before_safe_handoff():
+    class Reader:
+        def __init__(self): self.calls = 0
+        def json(self, _system, _user, **kwargs):
+            self.calls += 1
+            if "retry wrong-clause" in kwargs.get("purpose", ""):
+                return {"requirements": [{"req_id": "R01", "requirement": "weatherproof",
+                                           "quote": "2.1 The enclosure shall be weatherproof.",
+                                           "conditions": [{"kind": "text", "attribute": "enclosure",
+                                                           "terms": ["weatherproof"], "match": "all"}]}]}
+            return {"requirements": [{"req_id": "R01", "requirement": "weatherproof",
+                                       "quote": "2.2 Wrong clause",
+                                       "conditions": [{"kind": "text", "attribute": "enclosure",
+                                                       "terms": ["weatherproof"], "match": "all"}]}]}
+
+    reader = Reader()
+    doc = Document("spec", "spec.pdf", pages=[Page(1, "2.1 The enclosure shall be weatherproof.\n2.2 Wrong clause")])
+    reqs = _structure_requirements(reader, doc, {}, "")
+    assert reader.calls >= 2
+    assert reqs[0]["conditions"][0]["terms"] == ["weatherproof"]
+    assert "different clause" not in reqs[0].get("error", "")
+
+
+def test_duplicate_structured_clause_is_emitted_once():
+    class Reader:
+        def json(self, _system, _user, **_kwargs):
+            return {"requirements": [
+                {"req_id": "R06", "requirement": "receiver rated 150 psi",
+                 "quote": "2.6 Receiver shall be rated 150 psi.", "conditions": []},
+                {"req_id": "R07", "requirement": "receiver rated 150 psi",
+                 "quote": "2.6 Receiver shall be rated 150 psi.", "conditions": []}]}
+
+    doc = Document("spec", "spec.pdf", pages=[Page(1, "2.6 Receiver shall be rated 150 psi.")])
+    checklist = [{"req_id": "R06", "spec_locator": "2.6", "spec_anchor": "2.6 receiver", "requirement": "receiver rated 150 psi"},
+                 {"req_id": "R07", "spec_locator": "2.6", "spec_anchor": "2.6 receiver", "requirement": "receiver rated 150 psi"}]
+    reqs = _structure_requirements(Reader(), doc, {}, "", checklist=checklist)
+    assert len(reqs) == 1
+
+
+def test_partial_requirement_structure_is_cached_for_all_bidders(tmp_path, monkeypatch):
+    from amber import submittal
+    monkeypatch.setattr(submittal, "REQ_CACHE", tmp_path / "requirements")
+
+    class Reader:
+        model = "test-model"
+        def __init__(self): self.calls = 0
+        def json(self, *_args, **_kwargs):
+            self.calls += 1
+            return {"requirements": [{"req_id": "R01", "requirement": "weatherproof",
+                                       "quote": "2.1 The enclosure shall be weatherproof.", "conditions": []}]}
+
+    doc = Document("spec", "spec.pdf", pages=[Page(1, "2.1 The enclosure shall be weatherproof.")])
+    first_reader = Reader()
+    first = submittal.structure_requirements(first_reader, doc, {"tag": "A"}, "schedule")
+    assert first_reader.calls == 1 and first[0]["conditions"] == []
+
+    class NoCall:
+        model = "test-model"
+        def json(self, *_args, **_kwargs): raise AssertionError("requirements regenerated per bidder")
+
+    second = submittal.structure_requirements(NoCall(), doc, {"tag": "A"}, "schedule")
+    assert second == first
+
+
 def test_clause_citation_uses_page_local_opening_across_page_break():
     class Reader:
         def json(self, *_args, **_kwargs): return {"requirements": []}

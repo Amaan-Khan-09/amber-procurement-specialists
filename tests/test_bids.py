@@ -2,16 +2,16 @@
 import json
 from pathlib import Path
 
-from amber.bids import award, level, read_bid
+from amber.bids import award, level, read_bid, read_form
 
 KEY = json.loads((Path(__file__).resolve().parents[1] / "eval/answer_keys/bids_genset.json").read_text(encoding="utf-8"))
 
 FORM = {"quantity": 4, "allowances": [
-    {"scope_id": "S2", "amount": 38000, "basis": "per_unit"}, {"scope_id": "S3", "amount": 55000, "basis": "per_unit"},
-    {"scope_id": "S4", "amount": 3200, "basis": "per_unit"}, {"scope_id": "S5", "amount": 6000, "basis": "per_unit"},
-    {"scope_id": "S6", "amount": 18500, "basis": "per_unit"}, {"scope_id": "S7", "amount": 9500, "basis": "per_unit"},
-    {"scope_id": "S8", "amount": 7500, "basis": "per_unit"}, {"scope_id": "S9", "amount": 14000, "basis": "per_unit"},
-    {"scope_id": "S10", "amount": 3000, "basis": "lump_sum"}, {"scope_id": "S11", "amount": 24000, "basis": "per_unit"}]}
+    {"scope_id": "S2", "amount": 38000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S2 allowance $38,000 per unit"}}, {"scope_id": "S3", "amount": 55000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S3 allowance $55,000 per unit"}},
+    {"scope_id": "S4", "amount": 3200, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S4 allowance $3,200 per unit"}}, {"scope_id": "S5", "amount": 6000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S5 allowance $6,000 per unit"}},
+    {"scope_id": "S6", "amount": 18500, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S6 allowance $18,500 per unit"}}, {"scope_id": "S7", "amount": 9500, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S7 allowance $9,500 per unit"}},
+    {"scope_id": "S8", "amount": 7500, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S8 allowance $7,500 per unit"}}, {"scope_id": "S9", "amount": 14000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S9 allowance $14,000 per unit"}},
+    {"scope_id": "S10", "amount": 3000, "basis": "lump_sum", "citation": {"doc_id": "form", "page": 1, "quote": "S10 allowance $3,000 lump sum"}}, {"scope_id": "S11", "amount": 24000, "basis": "per_unit", "citation": {"doc_id": "form", "page": 1, "quote": "S11 allowance $24,000 per unit"}}]}
 
 ALTS = {("B1", "S11"): (96000, "total"), ("B3", "S3"): (62000, "per_unit")}
 LEADS = {"B1": 62, "B2": 54, "B3": 74, "B4": 60}
@@ -31,6 +31,35 @@ def bids_from_key():
         out[b] = {"base_total": KEY["base_bid"][b], "items": items, "lead_time": {"max_weeks": LEADS[b]},
                   "terms": TERMS.get(b, [])}
     return out
+
+
+def test_numbered_form_rows_restore_omitted_scope_and_allowances():
+    from amber.docs import Document, Page
+
+    source = ("S1 - Furnish two automatic transfer switches\n"
+              "S2 - Factory witness testing (Owner leveling allowance: $4,000 per unit)\n"
+              "S3 - Field startup and commissioning service (Owner leveling allowance: $3,500 lump sum)\n"
+              "S4 - Extended 5-year parts and labor warranty (Owner leveling allowance: $5,000 lump sum)")
+    form = Document("ats-form", "ats.txt", [Page(1, source)])
+
+    class OmittedRows:
+        def json(self, *_args, **_kwargs):
+            return {"quantity": 2, "scope": [{"id": "S1", "item": "two switches", "quote": "S1 - Furnish two automatic transfer switches"}],
+                    "allowances": []}
+
+    parsed = read_form(OmittedRows(), form)
+    assert [row["id"] for row in parsed["scope"]] == ["S1", "S2", "S3", "S4"]
+    assert {a["scope_id"]: (a["amount"], a["basis"]) for a in parsed["allowances"]} == {
+        "S2": (4000, "per_unit"), "S3": (3500, "lump_sum"), "S4": (5000, "lump_sum")}
+    assert all(row["citation"] for row in parsed["scope"] + parsed["allowances"])
+
+    x = {"base_total": 52000, "items": {"S1": {"status": "included"}, "S2": {"status": "excluded"},
+         "S3": {"status": "excluded"}, "S4": {"status": "alternate", "alt_amount": 3000, "alt_basis": "total"}}}
+    y = {"base_total": 63000, "items": {"S1": {"status": "included"}, "S2": {"status": "included"},
+         "S3": {"status": "alternate", "alt_amount": 4000, "alt_basis": "total"}, "S4": {"status": "included"}}}
+    rows = level(parsed, {"X": x, "Y": y})
+    assert rows["X"]["adjusted"] == 66500
+    assert rows["Y"]["adjusted"] == 67000
 
 
 def test_leveling_reproduces_answer_key_totals():
@@ -122,6 +151,25 @@ def test_read_bid_resolves_multi_item_sentence_to_each_scope_item_quote():
                                ("S5", "five-year transformer warranty")]:
         assert b["items"][sid]["status"] == "included"
         assert expected_part in b["items"][sid]["citation"]["quote"]
+
+
+def test_explicit_base_inclusion_overrides_weak_equipment_line():
+    from amber.docs import Document, Page
+    text = ("Equipment offered: Air compressor package AC-1.\n"
+            "Base bid includes the compressor package and startup service.\n")
+    form = {"scope": [{"id": "S1", "item": "one compressor package"}], "allowances": []}
+
+    class Reader:
+        def json(self, _system, _user, **kwargs):
+            if "second check" in kwargs.get("purpose", ""):
+                return {"checks": [{"scope_id": "S1", "answer": "no", "missing": "full package detail"}]}
+            return {"base_total": 1000, "base_quote": "Base bid total: $1,000",
+                    "items": [{"scope_id": "S1", "status": "included", "quote": "Equipment offered: Air compressor package AC-1"}],
+                    "terms": [], "lead_time": {}}
+
+    bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, text)]), form)
+    assert bid["items"]["S1"]["status"] == "included"
+    assert "Base bid includes" in bid["items"]["S1"]["citation"]["quote"]
 
 
 def test_read_form_llm_error_raises_clear_actionable_error(tmp_path, monkeypatch):

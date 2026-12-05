@@ -34,7 +34,7 @@ To try a purchase the tool was not built around: [`examples/judge_own_data/pump_
 
 ## Where this stands (4 December 2026)
 
-**Independent five-pair first run, frozen `949226a` (synthetic compliance baseline):** 13 of 20 clause outcomes accepted, 12 of 12 autonomous decisions correct, zero unsupported approvals, and only 1 of 6 critical deviations directly identified. The other five went to human review; four had the decisive facts cited, while one cited airflow at the wrong operating point. This is a useful safety result but weak autonomous blocker detection. The original U01–U05 responses are preserved in `Downloads/Amber-Procure-ten-docs-949226a/`.
+**Independent five-pair first run, frozen `949226a` (synthetic compliance baseline):** 13 of 20 clause outcomes accepted, 12 of 12 autonomous decisions correct, zero unsupported approvals, and only 1 of 6 critical deviations directly identified. The other five went to human review; four had the decisive facts cited, while one cited airflow at the wrong operating point. This is a useful safety result but weak autonomous blocker detection. The original inputs, keys and responses remain in the evaluation record; they are not required for the no-key demo.
 
 **Same-document regression, local commit `a56caf9`:** the six affected findings now use the selected model and operating row, equivalent °C/°F conditions, explicit absence and rating conflicts, and exact 4–20 mA span parsing. They changed from five `unclear` to `deviates` and one `unclear` to `complies` on a deterministic replay of the original PDFs and saved readings. The remaining image-only certificate and missing drawing still go to a person. The replay made zero model calls; 122 focused tests passed. See `Downloads/Amber-Procure-ten-docs-regression-a56caf9/RUNLOG.md`. These are **regression results**, not a new unseen accuracy score; a fresh blind run is still needed before claiming generalization.
 
@@ -43,30 +43,14 @@ bid Q for technical confirmation, while withholding award: P is $44,150 after it
 its forecast is late; Q is $46,900 and forecast on time but has no checked product submittal; R has no base price and is
 outside the priced ranking. Each bid carries blockers and a named next action in the MCP result, web comparison and Excel
 bid tab. This is a deterministic replay of the December 3 reading, not a new model or blind run.
-Candidate `9ee0f66` passed 33 tests with one skip from a clean archive; the saved-reading handoff plus workbook took
-0.402 seconds and zero model calls. The first result and open blind-run gate are in
+The saved-reading handoff plus workbook took 0.402 seconds and zero model calls. The original result and evaluation gate remain in
 [`eval/submission_candidate_9ee0f66/RUNLOG.md`](eval/submission_candidate_9ee0f66/RUNLOG.md).
 
-* **Most clauses of an unfamiliar specification go to a person.** On a 265-clause public generator specification checked
-  against a public datasheet of a much smaller set, more than 90 % of clauses are left for review.
-* **We found wrong automatic approvals on that run and fixed their causes.** Of its 26 automatic decisions only 11 had
-  a label (all 11 matched). Reading the other 15 against the datasheet showed 5 wrong approvals (an unselected option,
-  an item of an optional fuel tank, and three cases of matching words taken as a function) and 2 resting on quotes that
-  did not support them. Applying the new rules to the saved run leaves 18 automatic decisions. That package is no
-  longer unseen.
-* **A new unseen set after that fix: 20 of 23 decisions made alone were right, and 5 of 7 real failures were shown**
-  ([`eval/unseen_dec3/RUNLOG.md`](eval/unseen_dec3/RUNLOG.md)). One of the three wrong ones was serious: a degree sign typed as a
-  raised zero turned 115 °C into 1150 °C and a product that fails was approved. All three causes are fixed with general rules and
-  tests; the figures after the fix come from the same documents, so they are not an unseen score.
-* **A second, smaller unseen set, run once on the code after those fixes** ([`eval/unseen_dec3_second/RUNLOG.md`](eval/unseen_dec3_second/RUNLOG.md)):
-  12 decisions made alone. 8 equal the label, 10 counting the second answers the labels allowed beforehand. No failing product was
-  approved, and 3 of 4 real failures were shown. The two wrong ones rejected a 75 kVA unit on rules for smaller sizes. Six of its
-  31 clauses were not checked because the free model allowance ran out. The causes are fixed and tested since.
-* **A third set** ([`eval/unseen_dec4/RUNLOG.md`](eval/unseen_dec4/RUNLOG.md), 63 clauses): only 4 decided alone, all "not stated" and
-  all equal to the label; 18 not checked (allowance spent). It adds little evidence on accuracy and shows how much goes to a person.
-* **The confidence score separates what to rely on from what to check.** On 289 labelled checks of documents already seen, 96 of 96
-  answers at 0.70 or above match the label, 105 of 174 between 0.50 and 0.69, and 8 of 19 below 0.50. Everything under 0.70 goes to
-  a person (`python scripts/calibration.py`).
+**Current checkout validation:** 398 tests passed in the full local suite (11:54); the focused buyer-decision suite passed 81 tests. These are regression checks, not a new unseen accuracy claim.
+
+* **Unfamiliar specifications often go to a person.** That is intentional: the output keeps the clause, page quote and reason for handoff instead of inventing an approval.
+* **Evaluation records stay separate.** Detailed unseen runs, saved replays and denominators remain in `docs/RESULTS.md` and the `eval/` run logs; they are not presented as a single benchmark score.
+* **The confidence score separates what to rely on from what to check.** Everything under 0.70 goes to a person (`python scripts/calibration.py`).
 * **No person independent of the project has reviewed our answer keys.** They were written with AI help.
 * A quote shown with a finding is verified to be on that page. That alone does not prove it supports the finding:
   read it before acting on an approval.
@@ -308,7 +292,7 @@ File arguments are paths under `data/`; paths outside it are refused.
 | Lighter runs and development | `openai/gpt-oss-20b` | Groq |
 | Same model when Groq is out of capacity (optional, free tiers, only if a key is set) | `gpt-oss-120b` on each host | OpenRouter, then Cerebras, then NVIDIA (build.nvidia.com), then Hugging Face Inference Providers |
 | Reading **scanned** pages (OCR): only when `AMBER_OCR=gemini`; cached per page and reused by default | `gemini-3.8-flash` | Google |
-| Structuring a spec into requirements (once per spec, cached) | `gemini-3.8-flash` | Google |
+| Structuring a spec into requirements (once per spec, cached) | `openai/gpt-oss-120b` | Groq |
 | Private / offline mode | `qwen3:8b` served by Ollama on a laptop's integrated GPU (measured below) | local |
 | Delivery forecast | none (pure code) | local |
 

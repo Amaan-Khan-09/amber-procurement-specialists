@@ -22,7 +22,7 @@ from pathlib import Path
 from . import applies, checks, docs, inspect_evidence, retrieve, spec
 from .llm import LLM, LLMError, unavailable
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
-from .verify import MATCH_TRUST, listed_as_choice, only_if_selected, reads_as_one, verify
+from .verify import MATCH_TRUST, listed_as_choice, match_level, only_if_selected, reads_as_one, verify
 
 BATCH = 6  # conditions per extraction call
 PASSAGES_PER_COND = 3
@@ -128,7 +128,10 @@ def structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedul
         if legacy.exists():
             return json.loads(legacy.read_text(encoding="utf-8"))["requirements"]
     out = _structure_requirements(llm, spec_doc, row, schedule_id, checklist)
-    if out and all(r.get("conditions") for r in out):  # cache only a complete, error-free structuring
+    if out:
+        # Cache the package-level structure even when one clause is unresolved.
+        # Empty conditions/error are evidence to carry to every bidder, not a
+        # reason to regenerate a different requirement list per submittal.
         REQ_CACHE.mkdir(parents=True, exist_ok=True)
         cf.write_text(json.dumps({"spec": spec_doc.doc_id, "tag": row.get("tag"), "model": llm.model,
                                   "requirements": out}, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -329,6 +332,27 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
                 r = {"req_id": p["req_id"], "requirement": p.get("focus") or p["clause"],
                      "conditions": [], "error": "not checked: the model omitted this spec clause; engineer must review it"}
             s = src[p["req_id"]]
+            if not checklist and r.get("quote") and not match_level(r["quote"], s["clause"]):
+                # A wrong-clause response is recoverable: ask once with the
+                # exact source clause before falling back to a safe handoff.
+                try:
+                    retry = llm.json(
+                        REQ_SYSTEM,
+                        "The prior quote was from the wrong clause. Return exactly one entry for this req_id, "
+                        "quoting only the source clause below and extracting conditions from that clause.\n\n" +
+                        json.dumps({"req_id": p["req_id"], "locator": p["locator"], "page": p["page"],
+                                    "clause": p["clause"]}, ensure_ascii=False),
+                        max_tokens=1600, purpose="retry wrong-clause requirement " + p["req_id"])
+                    candidate = next((x for x in _items(retry.get("requirements", retry), "req_id")
+                                      if x.get("req_id") == p["req_id"]), None)
+                    if candidate and (not candidate.get("quote") or match_level(candidate["quote"], s["clause"])):
+                        r = candidate
+                    else:
+                        r = {"req_id": p["req_id"], "requirement": s["clause"], "conditions": [],
+                             "error": "not checked: the model quoted a different clause after retry; engineer must review it"}
+                except LLMError:
+                    r = {"req_id": p["req_id"], "requirement": s["clause"], "conditions": [],
+                         "error": "not checked: the model quoted a different clause; engineer must review it"}
             cite = verify(spec_doc, r.get("quote", ""), s.get("page"), s.get("locator", r.get("locator", "")))
             if cite is None and s.get("clause"):
                 # A parsed clause can run across a page break. Cite its opening words on the
@@ -362,7 +386,17 @@ def _structure_requirements(llm: LLM, spec_doc: docs.Document, row: dict, schedu
             if not checklist and _IF_INDICATED.search(s.get("clause", "")):
                 r["if_indicated"] = True
             out.append(r)
-    return out
+    # Model retries can repeat a clause under a second ID. Keep one canonical
+    # requirement per locator/text so a receiver clause cannot appear twice.
+    unique, seen = [], set()
+    for r in out:
+        key = (str(r.get("locator") or "").strip().lower(),
+               re.sub(r"\s+", " ", str(r.get("requirement") or "").strip().lower()))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(r)
+    return unique
 
 
 _AT_VOLTS = re.compile(r"\bat\s+(\d{3,5}(?:\s*y?\s*/\s*\d{2,5})?)\s*(k?)v(?:ac|dc|olts?)?\b", re.I)

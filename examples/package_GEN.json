@@ -3,11 +3,13 @@
   "version": "1.0",
   "result": {
     "package": "BP-26-04",
+    "as_of": "2026-12-03",
     "comparison": [
       {
         "bid": "B4",
         "product": "Cummins C2000D6 2000kW standby 480V gensets",
         "base": 4240000.0,
+        "currency": "USD",
         "leveled_cost": 4469800.0,
         "scope_gaps": [
           "S4",
@@ -24,15 +26,31 @@
           "missing": 0,
           "unclear": 9
         },
+        "likely_deviations": null,
         "same_product": "match",
         "arrival_P50": "2028-02-08",
         "arrival_P90": "2028-03-24",
-        "p_late": 0.97
+        "p_late": 0.97,
+        "delivery_risk": "high",
+        "forecast_unresolved": [],
+        "blockers": [
+          "commercial term needs resolution: Price firm 15 days",
+          "product submittal needs technical review",
+          "likely to miss the need-on-site date"
+        ],
+        "next_action": "Supplier: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.",
+        "next_actions": [
+          "Supplier: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.",
+          "Engineer: resolve open technical clauses",
+          "Buyer: seek an earlier delivery commitment or schedule mitigation"
+        ],
+        "price_rank": 1
       },
       {
         "bid": "B3",
         "product": "Kohler KD2000 2000 kW standby diesel generator sets",
         "base": 3980000.0,
+        "currency": "USD",
         "leveled_cost": 4487800.0,
         "scope_gaps": [
           "S3",
@@ -51,15 +69,33 @@
           "missing": 1,
           "unclear": 10
         },
+        "likely_deviations": null,
         "same_product": "match",
         "arrival_P50": "2028-04-11",
         "arrival_P90": "2028-05-12",
-        "p_late": 0.97
+        "p_late": 0.97,
+        "delivery_risk": "high",
+        "forecast_unresolved": [],
+        "blockers": [
+          "scope and leveled price need confirmation for S10, S11, S8, S9",
+          "commercial term needs resolution: Prices are subject to adjustment for tariffs, duties or trade measures enacted after the proposal date",
+          "product submittal needs technical review",
+          "likely to miss the need-on-site date"
+        ],
+        "next_action": "Buyer and supplier: confirm whether S10, S11, S8, S9 is included before award",
+        "next_actions": [
+          "Buyer and supplier: confirm whether S10, S11, S8, S9 is included before award",
+          "Supplier: Please confirm a firm price or a cap on this adjustment.",
+          "Engineer: resolve open technical clauses",
+          "Buyer: seek an earlier delivery commitment or schedule mitigation"
+        ],
+        "price_rank": 2
       },
       {
         "bid": "B1",
         "product": "Caterpillar 3516C diesel generator sets",
         "base": 4316000.0,
+        "currency": "USD",
         "leveled_cost": 4658000.0,
         "scope_gaps": [
           "S2",
@@ -74,15 +110,35 @@
           "missing": 5,
           "unclear": 14
         },
+        "likely_deviations": null,
         "same_product": "match",
         "arrival_P50": "2028-03-08",
         "arrival_P90": "2028-04-28",
-        "p_late": 0.97
+        "p_late": 0.97,
+        "delivery_risk": "high",
+        "forecast_unresolved": [],
+        "blockers": [
+          "scope and leveled price need confirmation for S2",
+          "commercial term needs resolution: Price valid 30 days",
+          "commercial term needs resolution: Copper and steel content subject to metals surcharge at time of shipment",
+          "product submittal needs technical review",
+          "likely to miss the need-on-site date"
+        ],
+        "next_action": "Buyer and supplier: confirm whether S2 is included before award",
+        "next_actions": [
+          "Buyer and supplier: confirm whether S2 is included before award",
+          "Supplier: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.",
+          "Supplier: Please confirm a firm price or a cap on this adjustment.",
+          "Engineer: resolve open technical clauses",
+          "Buyer: seek an earlier delivery commitment or schedule mitigation"
+        ],
+        "price_rank": 3
       },
       {
         "bid": "B2",
         "product": "Cummins C2000D6 (model DQKAB) diesel generator set",
         "base": 4415000.0,
+        "currency": "USD",
         "leveled_cost": 4985000.0,
         "scope_gaps": [
           "S2",
@@ -99,15 +155,43 @@
           "missing": 0,
           "unclear": 6
         },
+        "likely_deviations": null,
         "same_product": "match",
         "arrival_P50": "2028-01-26",
         "arrival_P90": "2028-04-28",
-        "p_late": 0.97
+        "p_late": 0.97,
+        "delivery_risk": "high",
+        "forecast_unresolved": [],
+        "blockers": [
+          "scope and leveled price need confirmation for S2, S3, S8, S9",
+          "commercial term needs resolution: Pricing firm through validity date, no escalation",
+          "product submittal needs technical review",
+          "likely to miss the need-on-site date"
+        ],
+        "next_action": "Buyer and supplier: confirm whether S2, S3, S8, S9 is included before award",
+        "next_actions": [
+          "Buyer and supplier: confirm whether S2, S3, S8, S9 is included before award",
+          "Supplier: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.",
+          "Engineer: resolve open technical clauses",
+          "Buyer: seek an earlier delivery commitment or schedule mitigation"
+        ],
+        "price_rank": 4
       }
     ],
     "decision": {
       "recommend": null,
       "auto_award": false,
+      "approval_required": false,
+      "award_status": "hold",
+      "why": "Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps)",
+      "pursue": null,
+      "pursue_reason": "No offer is ready to advance; resolve the listed blockers",
+      "price_ranked": [
+        "B4",
+        "B3",
+        "B1",
+        "B2"
+      ],
       "options": [
         {
           "bid": "B4",
@@ -126,9 +210,13 @@
       "notes": [
         "no bid includes S7 (Offloading and rigging onto pads): ask every bidder to price it, or buy it separately",
         "no bid includes S9 (Field load bank test (25/50/75/100 % steps)): ask every bidder to price it, or buy it separately",
-        "every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)"
+        "every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)",
+        "B4: commercial term needs resolution: Price firm 15 days; product submittal needs technical review; likely to miss the need-on-site date",
+        "B3: scope and leveled price need confirmation for S10, S11, S8, S9; commercial term needs resolution: Prices are subject to adjustment for tariffs, duties or trade measures enacted after the proposal date; product submittal needs technical review; likely to miss the need-on-site date",
+        "B1: scope and leveled price need confirmation for S2; commercial term needs resolution: Price valid 30 days; commercial term needs resolution: Copper and steel content subject to metals surcharge at time of shipment; product submittal needs technical review; likely to miss the need-on-site date",
+        "B2: scope and leveled price need confirmation for S2, S3, S8, S9; commercial term needs resolution: Pricing firm through validity date, no escalation; product submittal needs technical review; likely to miss the need-on-site date"
       ],
-      "level_bids_reason": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
+      "price_only_reason": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
     },
     "parts": {
       "level_bids": {
@@ -1380,29 +1468,29 @@
         "to": "Bidder B1",
         "kind": "bid_clarification",
         "subject": "Project Alpha - BP-26-04: clarification request",
-        "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Caterpillar 3516C diesel generator sets). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S11 Warranty: 5 years parts, travel and labor\n   Your proposal: b1-northline-power p.1: \"Extend standard 2-year warranty to 5-year comprehensive (parts, travel, labor), all four sets\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n2. S2 Outdoor sound‑attenuated weatherproof enclosure, silencer inside\n   Your proposal: b1-northline-power p.1: \"level 2 sound attenuated walk-in enclosures, silencers inside\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S7 Offloading and rigging onto pads\n   Your proposal: b1-northline-power p.1: \"Oﬄoading, rigging and setting on pads by others\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. S9 Field load bank test (25/50/75/100 % steps)\n   Your proposal: b1-northline-power p.1: \"Field load bank testing is excluded; resistive load bank can be rented at prevailing rates\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n5. Commercial term: Price valid 30 days\n   Your proposal: b1-northline-power p.1: \"Price valid 30 days\"\n   Request: Please extend the price validity to at least 60 days.\n\n6. Commercial term: Copper and steel content subject to metals surcharge at time of shipment\n   Your proposal: b1-northline-power p.1: \"Copper and steel content subject to metals surcharge at time of shipment\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
-        "items": 4
+        "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Caterpillar 3516C diesel generator sets). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S11 Warranty: 5 years parts, travel and labor\n   Your proposal: b1-northline-power p.1: \"Extend standard 2-year warranty to 5-year comprehensive (parts, travel, labor), all four sets\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n2. S2 Outdoor sound‑attenuated weatherproof enclosure, silencer inside\n   Your proposal: b1-northline-power p.1: \"level 2 sound attenuated walk-in enclosures, silencers inside\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S7 Offloading and rigging onto pads\n   Your proposal: b1-northline-power p.1: \"Oﬄoading, rigging and setting on pads by others\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n4. S9 Field load bank test (25/50/75/100 % steps)\n   Your proposal: b1-northline-power p.1: \"Field load bank testing is excluded; resistive load bank can be rented at prevailing rates\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n5. Commercial term: Price valid 30 days\n   Your proposal: b1-northline-power p.1: \"Price valid 30 days\"\n   Request: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.\n\n6. Commercial term: Copper and steel content subject to metals surcharge at time of shipment\n   Your proposal: b1-northline-power p.1: \"Copper and steel content subject to metals surcharge at time of shipment\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 6
       },
       {
         "to": "Bidder B2",
         "kind": "bid_clarification",
         "subject": "Project Alpha - BP-26-04: clarification request",
-        "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Cummins C2000D6 (model DQKAB) diesel generator set). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Outdoor sound‑attenuated weatherproof enclosure, silencer inside\n   Your proposal: b2-tidewater-generator p.1: \"weather protective enclosure with critical grade silencer\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n2. S3 UL 2085 sub‑base fuel tank, 24 hours at full standby load\n   Your proposal: b2-tidewater-generator p.1: \"12-hour UL 2085 sub-base fuel tank\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S6 Freight to site (FOB jobsite, Ashburn VA)\n   Your proposal: b2-tidewater-generator p.1: \"Freight: FOB factory, freight to site not included\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n4. S7 Offloading and rigging onto pads\n   Your proposal: b2-tidewater-generator p.1: \"Unloading and setting: not included\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n5. S8 Start‑up and checkout by manufacturer's representative\n   Your proposal: b2-tidewater-generator p.1: \"start-up by factory‑trained technicians\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n6. S9 Field load bank test (25/50/75/100 % steps)\n   Your proposal: b2-tidewater-generator p.1: \"on-site load bank test per specification 3.6\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change. No bid we received includes this item, so we are asking every bidder to price it.\n\n7. Commercial term: Pricing firm through validity date, no escalation\n   Your proposal: b2-tidewater-generator p.1: \"Pricing firm through validity date. No escalation.\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
-        "items": 6
+        "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Cummins C2000D6 (model DQKAB) diesel generator set). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Outdoor sound‑attenuated weatherproof enclosure, silencer inside\n   Your proposal: b2-tidewater-generator p.1: \"weather protective enclosure with critical grade silencer\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n2. S3 UL 2085 sub‑base fuel tank, 24 hours at full standby load\n   Your proposal: b2-tidewater-generator p.1: \"12-hour UL 2085 sub-base fuel tank\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S6 Freight to site (FOB jobsite, Ashburn VA)\n   Your proposal: b2-tidewater-generator p.1: \"Freight: FOB factory, freight to site not included\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n4. S7 Offloading and rigging onto pads\n   Your proposal: b2-tidewater-generator p.1: \"Unloading and setting: not included\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n5. S8 Start‑up and checkout by manufacturer's representative\n   Your proposal: b2-tidewater-generator p.1: \"start-up by factory‑trained technicians\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n6. S9 Field load bank test (25/50/75/100 % steps)\n   Your proposal: b2-tidewater-generator p.1: \"on-site load bank test per specification 3.6\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change. No bid we received includes this item, so we are asking every bidder to price it.\n\n7. Commercial term: Pricing firm through validity date, no escalation\n   Your proposal: b2-tidewater-generator p.1: \"Pricing firm through validity date. No escalation.\"\n   Request: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 7
       },
       {
         "to": "Bidder B3",
         "kind": "bid_clarification",
         "subject": "Project Alpha - BP-26-04: clarification request",
         "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Kohler KD2000 2000 kW standby diesel generator sets). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S10 Operator training, minimum 4 hours\n   Your proposal: b3-keystone-energy p.1: \"Owner training, 2 hours\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n2. S11 Warranty: 5 years parts, travel and labor\n   Your proposal: b3-keystone-energy p.1: \"Manufacturer's standard 2-year limited warranty\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n3. S3 UL 2085 sub‑base fuel tank, 24 hours at full standby load\n   Your proposal: b3-keystone-energy p.1: \"UL 2085 sub-base fuel tank, 24 hr runtime at full load\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\n4. S4 Remote annunciator, one per set\n   Your proposal: b3-keystone-energy p.1: \"Remote annunciators.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n5. S5 Witnessed factory test\n   Your proposal: b3-keystone-energy p.1: \"Witnessed factory testing (standard production test report provided).\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\n6. S7 Offloading and rigging onto pads\n   Your proposal: b3-keystone-energy p.1: \"Oﬄoading and rigging.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others. No bid we received includes this item, so we are asking every bidder to price it.\n\n7. S8 Start‑up and checkout by manufacturer's representative\n   Your proposal: b3-keystone-energy p.1: \"Start-up and checkout by factory-authorized technician\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n8. S9 Field load bank test (25/50/75/100 % steps)\n   Your proposal: b3-keystone-energy p.1: \"Field load bank test, 4 steps per 3.6\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change. No bid we received includes this item, so we are asking every bidder to price it.\n\n9. Commercial term: Prices are subject to adjustment for tariffs, duties or trade measures enacted after the proposal date\n   Your proposal: b3-keystone-energy p.1: \"Prices are subject to adjustment for tariffs, duties or trade measures enacted after the proposal date.\"\n   Request: Please confirm a firm price or a cap on this adjustment.\n\nThank you.\nProcurement, Project Alpha",
-        "items": 8
+        "items": 9
       },
       {
         "to": "Bidder B4",
         "kind": "bid_clarification",
         "subject": "Project Alpha - BP-26-04: clarification request",
-        "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Cummins C2000D6 2000kW standby 480V gensets). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S10 Operator training, minimum 4 hours\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n2. S11 Warranty: 5 years parts, travel and labor\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n3. S4 Remote annunciator, one per set\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n4. S5 Witnessed factory test\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n5. S7 Offloading and rigging onto pads\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n6. S9 Field load bank test (25/50/75/100 % steps)\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n7. Commercial term: Price firm 15 days\n   Your proposal: b4-ridgeway-power-email p.1: \"Price firm 15 days\"\n   Request: Please extend the price validity to at least 60 days.\n\nThank you.\nProcurement, Project Alpha",
-        "items": 6
+        "body": "Hello,\n\nThank you for your proposal for BP-26-04 (Cummins C2000D6 2000kW standby 480V gensets). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S10 Operator training, minimum 4 hours\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n2. S11 Warranty: 5 years parts, travel and labor\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n3. S4 Remote annunciator, one per set\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n4. S5 Witnessed factory test\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price.\n\n5. S7 Offloading and rigging onto pads\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n6. S9 Field load bank test (25/50/75/100 % steps)\n   Request: Your bid does not mention this item. Please confirm whether it is included in your base price. No bid we received includes this item, so we are asking every bidder to price it.\n\n7. Commercial term: Price firm 15 days\n   Your proposal: b4-ridgeway-power-email p.1: \"Price firm 15 days\"\n   Request: Please confirm the bid's expiry date so the buyer can check its validity against the project policy.\n\nThank you.\nProcurement, Project Alpha",
+        "items": 7
       },
       {
         "to": "Supplier of cat-3516c-2000ekw-lehe1376",
@@ -1440,7 +1528,7 @@
         "items": 1
       }
     ],
-    "decided_again": "The model readings are those of the 25 Nov 2026 run. The decision code was applied to them again on 26 Nov 2026 after the fixes described in the README (rejections, tick-box choices, quotes without a value, qualified bid readings); no model was called."
+    "saved_readings_recombined": true
   },
   "findings": [
     {
@@ -1499,10 +1587,21 @@
         }
       ],
       "needs_human": true,
-      "why": "no bid includes S7 (Offloading and rigging onto pads): ask every bidder to price it, or buy it separately | no bid includes S9 (Field load bank test (25/50/75/100 % steps)): ask every bidder to price it, or buy it separately | every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)",
+      "why": "Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps)",
       "data": {
         "recommend": null,
         "auto_award": false,
+        "approval_required": false,
+        "award_status": "hold",
+        "why": "Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps)",
+        "pursue": null,
+        "pursue_reason": "No offer is ready to advance; resolve the listed blockers",
+        "price_ranked": [
+          "B4",
+          "B3",
+          "B1",
+          "B2"
+        ],
         "options": [
           {
             "bid": "B4",
@@ -1521,9 +1620,13 @@
         "notes": [
           "no bid includes S7 (Offloading and rigging onto pads): ask every bidder to price it, or buy it separately",
           "no bid includes S9 (Field load bank test (25/50/75/100 % steps)): ask every bidder to price it, or buy it separately",
-          "every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)"
+          "every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)",
+          "B4: commercial term needs resolution: Price firm 15 days; product submittal needs technical review; likely to miss the need-on-site date",
+          "B3: scope and leveled price need confirmation for S10, S11, S8, S9; commercial term needs resolution: Prices are subject to adjustment for tariffs, duties or trade measures enacted after the proposal date; product submittal needs technical review; likely to miss the need-on-site date",
+          "B1: scope and leveled price need confirmation for S2; commercial term needs resolution: Price valid 30 days; commercial term needs resolution: Copper and steel content subject to metals surcharge at time of shipment; product submittal needs technical review; likely to miss the need-on-site date",
+          "B2: scope and leveled price need confirmation for S2, S3, S8, S9; commercial term needs resolution: Pricing firm through validity date, no escalation; product submittal needs technical review; likely to miss the need-on-site date"
         ],
-        "level_bids_reason": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
+        "price_only_reason": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
       }
     },
     {
@@ -2774,7 +2877,7 @@
     },
     {
       "id": "level_bids/F-award",
-      "claim": "award recommendation",
+      "claim": "commercial price-stage result before technical and delivery checks",
       "status": "unclear",
       "confidence": 0.6,
       "citations": [
@@ -2828,7 +2931,7 @@
         }
       ],
       "needs_human": true,
-      "why": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm",
+      "why": "Price-stage view: Price-stage view: A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm; package decision: Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps); package decision: Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps)",
       "data": {
         "recommend": null,
         "auto_award": false,
@@ -2861,7 +2964,8 @@
           "B4 needs clarification on S10, S11, S4, S5, S7, S9",
           "the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
         ],
-        "why": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
+        "why": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm",
+        "price_only": true
       }
     },
     {
@@ -3768,7 +3872,7 @@
       "id": "delivery/F-TX-as_ordered",
       "claim": "TX (4 x Pad-mount liquid-filled transformer), as ordered: P50 arrival 2027-06-21, need 2027-07-05, P(late) 32%",
       "status": "unclear",
-      "confidence": 0.85,
+      "confidence": 0.65,
       "citations": [
         {
           "doc_id": "leadtime-evidence",
@@ -6409,7 +6513,7 @@
       "id": "submittal:B3/F-R05",
       "claim": "Engine shall be an 8, 12, or 16 cylinder, 4-cycle diesel engine, either turbocharged/aftercooled or normally aspirated.",
       "status": "unclear",
-      "confidence": 0.836,
+      "confidence": 0.65,
       "citations": [
         {
           "doc_id": "26-32-13-engine-generators-alpha",
@@ -8517,7 +8621,7 @@
   "needs_human": [
     {
       "finding_id": "F-package",
-      "reason": "no bid includes S7 (Offloading and rigging onto pads): ask every bidder to price it, or buy it separately | no bid includes S9 (Field load bank test (25/50/75/100 % steps)): ask every bidder to price it, or buy it separately | every option is likely to miss the need date: escalate schedule mitigation now (production slot reservation, phased energisation, temporary power)"
+      "reason": "Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps)"
     },
     {
       "finding_id": "level_bids/F-B1-S2",
@@ -8565,7 +8669,7 @@
     },
     {
       "finding_id": "level_bids/F-award",
-      "reason": "A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm"
+      "reason": "Price-stage view: Price-stage view: A person should decide: B4 has open commercial risk: Price firm 15 days | B4 needs clarification on S10, S11, S4, S5, S7, S9 | the price order is not settled: B3 is 18,000 above B4, and 185,000 of its total rests on 'qualified' readings (S8, S9, S10, S11) that a person has to confirm; package decision: Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps); package decision: Hold award: no offer includes scope item S7: Offloading and rigging onto pads; no offer includes scope item S9: Field load bank test (25/50/75/100 % steps)"
     },
     {
       "finding_id": "delivery/F-TX-as_ordered",

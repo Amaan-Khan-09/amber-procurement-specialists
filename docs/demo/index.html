@@ -847,7 +847,9 @@ function headlineTile(res) {
   const R = res.result || {};
   if (res.tool === "check_submittal") { const c = OVERALL[R.overall] || "mute";
     return `<div class="tile ${c === "ok" ? "okt" : c === "bad" ? "badt" : "warnt"}"><div class="k">Verdict</div><div class="v">${esc(R.overall || "-")}</div><div class="s">${Object.entries(R.summary || {}).map(([k, v]) => `${v} ${k}`).join(" · ")}</div></div>`; }
-  if (res.tool === "level_bids" || res.tool === "run_package_review") { const A = res.tool === "level_bids" ? (R.award || {}) : (R.decision || {});
+  if (res.tool === "run_package_review") { const D = R.decision || {};
+    return `<div class="tile ${D.recommend ? "okt" : "warnt"}"><div class="k">Package decision</div><div class="v" style="font-size:20px">${D.recommend ? "Advance " + esc(D.recommend) : "Hold award"}</div><div class="s">${esc(D.why || "")}</div></div>`; }
+  if (res.tool === "level_bids") { const A = R.award || {};
     const auto = A.auto_award;
     return `<div class="tile ${auto ? "okt" : "warnt"}"><div class="k">Award</div><div class="v" style="font-size:20px">${auto ? "Recommend " + esc(A.recommend) : "A person decides"}</div><div class="s">${auto ? "safe to award on the evidence" : "the agent does not auto-award with open risks"}</div></div>`; }
   if (res.tool === "find_products") { const fit = res.findings.filter(f => f.data.verdict === "likely fits").length;
@@ -881,12 +883,13 @@ function bidsSummary(R, findings) {
 }
 function packageSummary(R, findings) {
   const D = R.decision || {}, lb = (R.parts || {}).level_bids || {};
-  let h = `<div class="card banner ${D.auto_award ? "safe" : ""}"><h3>${D.auto_award ? "Award recommended: " + esc(D.recommend) : "No automatic award: a person should decide"}</h3>
-    <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul><div class="small">${esc(D.level_bids_reason || "")}</div></div>`;
-  h += `<div class="card scroll"><table><tr><th>Bid</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th></tr>` +
-    (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(String(r.product))}</td><td class="n">${money(r.leveled_cost)}<div class="small">base ${money(r.base)}</div></td>
+  let h = `<div class="card banner ${D.recommend ? "safe" : ""}"><h3>${esc(D.why || "Hold award")}</h3>
+      ${D.pursue && !D.recommend ? `<p>${esc(D.pursue_reason || "")}</p>` : ""}
+      <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+  h += `<div class="card scroll"><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th><th>Blockers</th><th>Who acts next</th></tr>` +
+    (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(r.price_rank ?? "-")}</td><td>${esc(String(r.product))}</td><td class="n">${money(r.leveled_cost)}<div class="small">base ${money(r.base)}</div></td>
       <td>${(r.scope_gaps || []).length} of ${(lb.scope || []).length}</td><td><span class="b ${OVERALL[r.submittal] || "mute"}">${esc(r.submittal)}</span>${r.same_product === "match" ? '<div class="small" style="color:var(--ok)">✓ same product as bid</div>' : r.same_product === "absent" ? '<div class="small" style="color:var(--bad);font-weight:600">possible substitution</div>' : ""}${r.submittal === "reject" ? `<div><button class="linkbtn" data-findfor="${esc(R.tag || Object.values((R.parts || {}).submittals || {}).map(x => x && x.tag).find(Boolean) || "")}">Find products that fit</button></div>` : ""}</td>
-      <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td></tr>`).join("") + `</table></div>`;
+      <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td><td class="small">${(r.blockers || []).map(esc).join("<br>") || "none"}</td><td class="small">${esc(r.next_action || "")}</td></tr>`).join("") + `</table></div>`;
   if (lb.scope && lb.matrix) h += `<h2>What each bid covers</h2>` + matrixTable(lb.scope, lb.matrix, findings, "level_bids/");
   const rows = findings.filter(f => f.id.startsWith("delivery/") && (f.data || {}).arrival && ((f.data.scenario || "").startsWith("award") || f.data.tag_group === (findings.find(x => (x.data || {}).scenario?.startsWith("award"))?.data.tag_group)))
     .map(f => ({...f.data, label: f.data.scenario.startsWith("award") ? f.data.scenario.replace("award to ", "Award to ") : "Market average (no bidder)"}));

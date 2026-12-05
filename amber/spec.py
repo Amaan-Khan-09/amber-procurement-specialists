@@ -98,6 +98,17 @@ def parse(doc: Document) -> list[Clause]:
             clauses.append(Clause(cur["loc"], m.group(1).strip() if m else "", text, cur["page"], cur["part"]))
 
     for page, line in _lines(doc):
+        source_line = line
+        # Some short specifications print the full locator on each row
+        # ("2.2.A Minimum ...") without a separate 2.2 article heading.
+        flat = re.match(r"^(\d\.\d{1,2})\.([A-Z])\.?(?:\s+|$)", line)
+        if flat:
+            if path.get(1) != flat.group(1):
+                path[1] = flat.group(1)
+                for d in list(path):
+                    if d > 1:
+                        del path[d]
+            line = flat.group(2) + ". " + line[flat.end():]
         mk = _marker(line)
         if mk and not _plausible(mk[0], mk[1], path):
             mk = None
@@ -112,7 +123,7 @@ def parse(doc: Document) -> list[Clause]:
                     del path[d]
             close()
             loc = ".".join(path[d] for d in sorted(path) if d >= 1) or f"PART {part}"
-            cur = {"loc": loc, "text": line, "page": page, "part": part}
+            cur = {"loc": loc, "text": source_line, "page": page, "part": part}
         elif cur is not None:
             cur["text"] += " " + line
     close()
@@ -130,9 +141,14 @@ def is_title(c: Clause, nxt: Clause | None) -> bool:
     A title with no clause beneath it is kept, so no requirement can disappear this way."""
     body = re.sub(r"^\S+\s+", "", c.text).strip()
     words = re.findall(r"[A-Za-z][A-Za-z&/,'-]*", body)
+    article = re.fullmatch(r"\d\.\d{1,2}", c.locator) is not None
+    # Equipment tags in an article heading (for example "TAG AC-1") contain
+    # digits, but do not turn that heading into a product requirement.
+    if (article and nxt is not None and nxt.locator.startswith(c.locator + ".")
+            and body.isupper() and not re.search(r"\b(?:shall|must|provide|furnish|include|comply)\b", body, re.I)):
+        return True
     if nxt is None or not nxt.locator.startswith(c.locator + ".") or not 1 <= len(words) <= 8 or _REQUIRES.search(body):
         return False
-    article = re.fullmatch(r"\d\.\d{1,2}", c.locator) is not None
     return body.isupper() or (article and not body.endswith("."))
 
 

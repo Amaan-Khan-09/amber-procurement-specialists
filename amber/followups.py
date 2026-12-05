@@ -84,7 +84,7 @@ def _submittal_draft(doc: str, items: list[dict], project: str, tag: str | None)
             "items": len(items), "citations": cites}
 
 
-def commercial_term_action(term: dict, review_date: date) -> str | None:
+def commercial_term_action(term: dict, review_date: date, min_validity_days: int | None = None) -> str | None:
     """Check quoted validity against the review date before asking for an extension."""
     risk = term.get("risk")
     if risk == "unquantified_cost":
@@ -94,6 +94,11 @@ def commercial_term_action(term: dict, review_date: date) -> str | None:
     if risk != "short_validity":
         return None
     quote = str((term.get("citation") or {}).get("quote") or term.get("quote") or "")
+    # A quoted duration is not an expiry date, and a fixed buyer policy is not
+    # implied by the document.  Keep the item in the human queue until the
+    # buyer confirms the actual expiry (or supplies a configured policy).
+    if min_validity_days is None:
+        return "Please confirm the bid's expiry date so the buyer can check its validity against the project policy."
     expiry_match = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", quote)
     if expiry_match:
         try:
@@ -101,15 +106,15 @@ def commercial_term_action(term: dict, review_date: date) -> str | None:
         except ValueError:
             expiry = None
         if expiry is not None:
-            if (expiry - review_date).days >= 60:
+            if (expiry - review_date).days >= min_validity_days:
                 return None
-            return f"Please extend the firm price validity through at least {(review_date + timedelta(days=60)).isoformat()}."
+            return f"Please extend the firm price validity through at least {(review_date + timedelta(days=min_validity_days)).isoformat()}."
     period = re.search(r"\b(?:valid|firm)\s+for\s+(\d+)\s+days?\b", quote, re.I)
     if period:
-        if int(period.group(1)) >= 60:
+        if int(period.group(1)) >= min_validity_days:
             return None
-        return "Please extend the firm price validity to at least 60 days from this review."
-    return "Please confirm the bid's expiry date so we can verify at least 60 days of remaining validity."
+        return f"Please extend the firm price validity to at least {min_validity_days} days from this review."
+    return "Please confirm the bid's expiry date so the buyer can check its validity against the project policy."
 
 
 def _bid_drafts(lb: dict, findings: list[dict], project: str, review_date: date) -> list[dict]:
@@ -126,7 +131,8 @@ def _bid_drafts(lb: dict, findings: list[dict], project: str, review_date: date)
             no_lead[d["bid"]] = f
         elif d.get("bid") and (str(f.get("id", "")).endswith("-base") or "no verified base price" in str(f.get("claim", "")).lower()):
             missing_base[d["bid"]] = f
-    term_requests = {b: [(t, commercial_term_action(t, review_date)) for t in ts or [] if t.get("citation")]
+    policy_days = (lb.get("buyer_policy") or {}).get("min_price_validity_days")
+    term_requests = {b: [(t, commercial_term_action(t, review_date, policy_days)) for t in ts or [] if t.get("citation")]
                      for b, ts in (lb.get("terms") or {}).items()}
     term_bids = {b for b, requests in term_requests.items() if any(ask for _, ask in requests)}
     drafts = []

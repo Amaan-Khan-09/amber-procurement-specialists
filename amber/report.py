@@ -31,8 +31,9 @@ q{display:block;color:var(--mute);font-size:12.5px;margin:2px 0 0;quotes:"\\201C
 """
 
 
-def money(x):
-    return f"${x:,.0f}" if x is not None else "-"
+def money(x, currency="USD"):
+    symbols = {"USD": "$", "INR": "₹", "EUR": "€", "GBP": "£", "JPY": "¥"}
+    return f"{symbols.get(str(currency or 'USD').upper(), str(currency or 'USD').upper() + ' ')}{x:,.0f}" if x is not None else "-"
 
 
 def cites(f):
@@ -97,8 +98,9 @@ def render(res: dict) -> str:
         sub = r["submittal"]
         late = "-" if r["p_late"] is None else "{:.0%}".format(r["p_late"])
         cls = {"reject": "bad", "review": "warn", "approve": "ok"}.get(sub, "mute")
-        body.append(f'<tr><td><b>{E(r["bid"])}</b></td><td>{E(str(r.get("price_rank") or "-"))}</td><td>{E(str(r["product"]))}</td><td class="n">{money(r["leveled_cost"])}'
-                    f'<div class="small">base {money(r["base"])}</div></td><td>{len(r["scope_gaps"])} of {len(lb["scope"])}</td>'
+        cur = r.get("currency") or "USD"
+        body.append(f'<tr><td><b>{E(r["bid"])}</b></td><td>{E(str(r.get("price_rank") or "-"))}</td><td>{E(str(r["product"]))}</td><td class="n">{money(r["leveled_cost"], cur)}'
+                    f'<div class="small">base {money(r["base"], cur)} · {E(cur)}</div></td><td>{len(r["scope_gaps"])} of {len(lb["scope"])}</td>'
                     f'<td><span class="b {cls}">{E(sub)}</span></td><td>{E(str(r["arrival_P50"]))}</td>'
                     f'<td class="n">{late}</td><td>{E("; ".join(r.get("blockers") or []) or "none")}</td>'
                     f'<td>{E(r.get("next_action") or "")}</td></tr>')
@@ -118,7 +120,7 @@ def render(res: dict) -> str:
             body.append(f'<td><div class="cell {CELL.get(st, "mute")}" title="{E(tip)}">{E(st)}</div></td>')
         body.append("</tr>")
     body.append("</table><p class='small'>Hover a cell for the bid's own words. Totals: " +
-                " · ".join(f'{b}: {money(v["adjusted"])}' for b, v in lb["leveling"].items()) + "</p></div>")
+                " · ".join(f'{b}: {money(v["adjusted"], v.get("currency"))}' for b, v in lb["leveling"].items()) + "</p></div>")
 
     rows = []
     award_rows = [f for f in findings if f["id"].startswith("delivery/") and f["data"].get("arrival")
@@ -127,7 +129,8 @@ def render(res: dict) -> str:
     for f in award_rows:
         rows.append(dict(f["data"], label=f["data"]["scenario"].replace("award to ", "Award to ")))
     for f in findings:
-        if f["id"].startswith("delivery/") and f["data"].get("scenario") == "market (not ordered)" and f["data"].get("tag_group") == group:
+        if (f["id"].startswith("delivery/") and f["data"].get("scenario") == "market (not ordered)"
+                and f["data"].get("tag_group") == group and f["data"].get("arrival")):
             rows.append(dict(f["data"], label="Market average (no bidder)"))
     body.append("<h2>When will it arrive?</h2><div class='card'>" + delivery_chart(rows) +
                 "<p class='small'>Bar = earliest-likely to latest-likely arrival (P10 to P90), tick = typical (P50). "
