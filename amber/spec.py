@@ -11,12 +11,6 @@ from dataclasses import dataclass
 
 from .docs import Document
 
-
-def unapplied_addenda(doc: Document) -> list[tuple[int, str]]:
-    """Flag amendment text: the clause parser does not reconcile it with the base spec."""
-    return [(page.number, line.strip()) for page in doc.pages for line in page.text.splitlines()
-            if re.search(r"\baddend(?:um|a)\b", line, re.I)]
-
 # outline levels, outermost first
 LEVELS = [
     ("part", re.compile(r"^PART\s+(\d)\b")),

@@ -104,17 +104,39 @@ def _currency(v: str | None) -> str:
     return _CURRENCY_CODES.get(m.group(0).lower().rstrip("."), "USD") if m else "USD"
 
 
-_BASE_PRICE = re.compile(
-    r"\b(?:base\s+bid\s+(?:price|total)|base\s+(?:price|total)|"
-    r"total\s+base\s+bid|total\s+(?:bid\s+)?price)\s*(?::|=|is)\s*"
-    r"((?:(?:[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?))\s*)?"
-    r"\d[\d.,]*(?:\s*(?:lakh|crore))?)\b", re.I)
+_PRICE_AMOUNT = re.compile(
+    r"(?<![\w.])(?:[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?)\s*)?\s*"
+    r"\d[\d.,]*(?:\s*(?:lakh|crore))?(?:\s*(?:USD|EUR|GBP|INR))?", re.I)
+_NONBASE = re.compile(r"\b(?:bond|fees?|allowance|freight|add(?:ed|ition|itional|s)?|add-on|"
+                      r"option(?:al)?|deduction|discount|surcharge|exclud(?:ed|es?)|mobilisation|mobilization|"
+                      r"valid(?:ity)?|budgetary)\b", re.I)
+_PRICE_CONTEXT = re.compile(r"\b(?:price|pricing|lump\s+sum|total\s+base\s+bid|base\s+total)\b|"
+                            r"\b(?:base\s+bid|total)\s*[:=]", re.I)
+_CURRENCY_AMOUNT = re.compile(r"[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?|lakh|crore)\b", re.I)
+_TECHNICAL_UNIT = re.compile(r"^\s*(?:kW|kVA|kVAr|V|Hz|hp|psi|psig|gpm|acfm|cfm|weeks?|days?)\b", re.I)
 
 
-def _stated_base_price(quote: str) -> float | None:
-    """Only a number attached to an explicit base/total price label is a base price."""
-    values = [_num(m.group(1)) for m in _BASE_PRICE.finditer(quote)]
-    return values[0] if len(values) == 1 else None
+def _quoted_model_base(quote: str, base: float | None) -> float | None:
+    """Corroborate the model's number without confusing nearby extras for the base bid."""
+    if base is None:
+        return None
+    for amount in _PRICE_AMOUNT.finditer(quote):
+        value = _num(amount.group())
+        if value is None or abs(value - base) > 0.001:
+            continue
+        before = quote[:amount.start()]
+        # A preceding sentence or semicolon can discuss another sum (a bond, for example).
+        before = re.split(r"(?:[.!?]\s+|;)\s*", before)[-1]
+        leading = " ".join(re.findall(r"[\w-]+", before)[-6:])
+        after = quote[amount.end():].split(";", 1)[0]
+        after = re.split(r"[.!?]\s+", after, maxsplit=1)[0]
+        trailing = " ".join(re.findall(r"[\w-]+", after)[:4])
+        if _TECHNICAL_UNIT.match(after) or not (_CURRENCY_AMOUNT.search(amount.group()) or _PRICE_CONTEXT.search(before)):
+            continue
+        if _NONBASE.search(leading) or _NONBASE.search(trailing):
+            continue
+        return base
+    return None
 
 
 def _keywords(item: str) -> list[str]:
@@ -173,6 +195,15 @@ def _verified_allowance(a: dict | None) -> bool:
 _STATUS_NOISE = STOP | {"included", "include", "includes", "excluded", "exclude", "excludes", "base", "price", "total", "others"}
 _INC_VERB = re.compile(r"\b(?:base\s+(?:total|price|bid)\s+includes?|includes?|included|furnish(?:es|ed)?|provid(?:es?|ed)|covered)\b", re.I)
 _EXC_VERB = re.compile(r"\b(?:exclud(?:e|es|ed)|not\s+included|by\s+others|does\s+not\s+include)\b", re.I)
+
+
+def _excludes_scope(quote: str, scope_item: str) -> bool:
+    """Tie exclusion wording to this row, not an unrelated item in the same quote."""
+    wanted = set(_keywords(scope_item))
+    for clause in re.split(r"[.;,]\s*", quote):
+        if _EXC_VERB.search(clause) and wanted.intersection(re.findall(r"[a-z0-9]+", clause.lower())):
+            return True
+    return False
 _MIXED_RISK = re.compile(r"\b(?:optional|alternate|add(?:itional)?\s+price)\b", re.I)
 
 
@@ -285,8 +316,7 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     # A model can return 0 when a bid says no price was offered. A real zero is valid only
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
     quote_text = (b["base_citation"] or {}).get("quote", "")
-    stated = _stated_base_price(quote_text) if b["base_citation"] else None
-    b["base_total"] = stated if stated is not None and (base is None or abs(stated - base) <= 0.001) else None
+    b["base_total"] = _quoted_model_base(quote_text, base) if b["base_citation"] else None
     b["product_citation"] = _cite(bid, b.get("product_quote") or b.get("offered_product"))
     lt = b.get("lead_time") or {}
     lt["citation"] = _cite(bid, lt.get("quote"))
@@ -320,7 +350,7 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
         if i["status"] != "silent" and i["citation"] is None:
             i["status_reported"], i["status"] = i["status"], "unclear"
             i["why"] = "the quote given for this status is not in the bid"
-        if i["status"] == "included" and i.get("citation") and _EXC_VERB.search(i["citation"]["quote"]):
+        if i["status"] == "included" and i.get("citation") and _excludes_scope(i["citation"]["quote"], s["item"]):
             i["status_reported"], i["status"] = "included", "unclear"
             i["why"] = "the cited bid text contradicts the reported inclusion; confirm scope with supplier"
         if i["status"] == "included" and i.get("citation") and _CONDITIONAL.search(i["citation"]["quote"]):
@@ -370,7 +400,7 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
         quote_ratings = [(float(n), u.lower()) for n, u in re.findall(rf"\b(\d+(?:\.\d+)?)\s*({units})\b", quote, re.I)]
         contradiction = any(qn < sn and qu.rstrip("s") == su.rstrip("s")
                             for sn, su in scope_ratings for qn, qu in quote_ratings)
-        contradiction |= bool(re.search(r"\b(?:not included|excluded|by others|does not include)\b", quote, re.I))
+        contradiction |= _excludes_scope(quote, scope_text)
         if i and str(c.get("answer", "")).lower() == "no" and contradiction:
             i["status"], i["why"] = "qualified", f"second check: {c.get('missing') or 'quote does not show the full scope'}"
 

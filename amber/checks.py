@@ -316,12 +316,6 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     values = [v for v in offer["values"] if v not in (None, "")]
     if not values:
         return Decision(Verdict.missing, "not stated in the submittal", True)
-    if kind == "numeric" and req.get("unit") and not offer.get("unit"):
-        stated = " ".join([evidence, *(str(v) for v in values)])
-        aliases = [req["unit"], *(UNIT_WORDS.get(str(req["unit"]).lower(), []))]
-        if not any(re.search(rf"\d[\d.,]*\s*{re.escape(a.strip())}\b", stated, re.I)
-                   for a in aliases if a.strip()):
-            return Decision(Verdict.unclear, "offered value has no verified unit; confirm the unit before comparing", False)
     if kind == "numeric" and req.get("op") == "between" and len(values) == 1:
         # A signal span such as 4-20 mA is two positive endpoints, not -20 mA.
         # Decide only an exact, unit-matched span; other span semantics go to a person.

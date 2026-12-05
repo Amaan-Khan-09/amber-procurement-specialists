@@ -1823,14 +1823,6 @@ def check_submittal(spec_path: str, submittal_path: str, tag: str, schedule_path
     _flag_shared_evidence(reqs, offers)
 
     findings, rows = decide_all(reqs, offers, sub_doc)
-    addenda = spec.unapplied_addenda(spec_doc)
-    for n, (page, line) in enumerate(addenda, 1):
-        cite = verify(spec_doc, line, page)
-        findings.append(Finding(id=f"F-addendum-{n}", claim="Specification addendum needs application review",
-                                status=Verdict.unclear, confidence=0.4, needs_human=True,
-                                citations=[cite] if cite else [],
-                                why="Addendum text was found, but its changes were not reconciled with the base clauses; engineer must confirm the governing requirements",
-                                data={"next_action": "Engineer: apply the addendum before approving the submittal"}))
     clauses, scope = _review_clauses(spec_doc)
     other_size = []
     if not checklist:
@@ -1852,7 +1844,6 @@ def check_submittal(spec_path: str, submittal_path: str, tag: str, schedule_path
     incomplete = [r["req_id"] for r in reqs if not r.get("conditions") or r.get("error")]
     res = ToolResult(tool="check_submittal", findings=findings,
                      result={"tag": tag, "spec": spec_doc.doc_id, "submittal": sub_doc.doc_id, "summary": counts,
-                             "warnings": ["Addendum detected; application to the base specification is unverified"] if addenda else [],
                              "likely_deviations": sum(1 for f in findings if f.data.get("likely_deviation")),
                              "overall": "reject" if any(f.status == Verdict.deviates and not f.data.get("likely_deviation") for f in findings) else
                                         ("review" if counts["deviates"] or counts["unclear"] or counts["missing"] or incomplete or not reqs

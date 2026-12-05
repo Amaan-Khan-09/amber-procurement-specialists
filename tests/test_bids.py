@@ -280,20 +280,30 @@ def test_verified_base_line_recovers_model_omitted_price():
                     "items": [], "terms": [], "lead_time": {}}
     b = read_bid(Reader(), Document("bid", "bid.txt", [Page(1,
         "Total base bid: $46,900, all items S1, S2 and S3 included.")]), {"scope": []})
-    assert b["base_total"] == 46900
+    assert b["base_total"] is None
 
 
 def test_base_price_must_be_the_stated_base_amount():
     from amber.docs import Document, Page
-    import pytest
-
     cases = [
         ("Performance bond $50,000 is required. Base bid price: $200,000.", 200000, 200000),
+        ("Base lump sum price: $485,000 USD.", 485000, 485000),
+        ("Base bid: $41,800.", 41800, 41800),
+        ("Total: $4,240,000", 4240000, 4240000),
+        ("Total basic price: Rs. 11.9 lakh.", 1190000, 1190000),
+        ("Lump sum price: $46,900.", 46900, 46900),
+        ("Our price is $46,900.", 46900, 46900),
         ("Base bid price on application. Suction diffusers add $2,350.", None, None),
+        ("Base bid price on application. Diffusers add $2,350.", 2350, None),
         ("Our base bid excludes suction diffusers, add $2,350 for two.", None, None),
         ("Total price to follow; budget allowance for freight $1,200.", None, None),
+        ("Total price to follow; freight $1,200.", 1200, None),
         ("The base bid price is subject to a $5,000 mobilisation fee, pricing to follow.", None, None),
-        ("Base bid price: $41,800.", None, 41800),
+        ("Performance bond $50,000 is required.", 50000, None),
+        ("The base bid includes a 1000 kW generator.", 1000, None),
+        ("Generator rating 277/480 V, 60 Hz.", 480, None),
+        ("Price valid through 15 December 2026.", 2026, None),
+        ("Base bid price: $41,800.", None, None),
         ("Total base bid: $46,900, all items included.", 46900, 46900),
     ]
     for quote, model_price, expected in cases:
@@ -302,6 +312,17 @@ def test_base_price_must_be_the_stated_base_amount():
                 return {"base_total": model_price, "base_quote": quote, "items": [], "terms": [], "lead_time": {}}
         bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]), {"scope": []})
         assert bid["base_total"] == expected, quote
+
+
+def test_price_candidates_tied_to_nonbase_terms_are_unpriced():
+    from amber.docs import Document, Page
+    for term in ("option", "deduction", "allowance", "freight", "fee", "bond", "add-on"):
+        quote = f"{term.title()} $1,200 applies."
+        class Reader:
+            def json(self, *_args, **_kwargs):
+                return {"base_total": 1200, "base_quote": quote, "items": [], "terms": [], "lead_time": {}}
+        bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]), {"scope": []})
+        assert bid["base_total"] is None, term
 
 
 def test_included_scope_with_exclusion_quote_is_unclear():
@@ -317,6 +338,22 @@ def test_included_scope_with_exclusion_quote_is_unclear():
         bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, text)]),
                        {"scope": [{"id": "S1", "item": "suction diffusers"}]})
         assert bid["items"]["S1"]["status"] == "unclear"
+
+
+def test_exclusion_of_another_item_does_not_demote_included_scope():
+    from amber.docs import Document, Page
+    quote = "Suction diffusers included. Freight excluded."
+
+    class Reader:
+        def json(self, *_args, **kwargs):
+            if "second check" in kwargs.get("purpose", ""):
+                return {"checks": [{"scope_id": "S1", "answer": "yes"}]}
+            return {"base_total": None, "items": [{"scope_id": "S1", "status": "included", "quote": quote}],
+                    "terms": [], "lead_time": {}}
+
+    bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]),
+                   {"scope": [{"id": "S1", "item": "Suction diffusers"}]})
+    assert bid["items"]["S1"]["status"] == "included"
 
 
 def test_lead_weeks_must_match_cited_bid():

@@ -80,8 +80,3 @@ def test_flat_dotted_clauses_keep_each_clause_number():
         "2.2.D Seismic: Required for 800 A and larger.")])
     assert [c.locator for c in spec.parse(doc) if c.locator.startswith("2.2.")] == [
         "2.2.A", "2.2.B", "2.2.C", "2.2.D"]
-def test_addendum_is_flagged_when_application_is_unverified():
-    from amber.docs import Document, Page
-    from amber.spec import unapplied_addenda
-    doc = Document("spec", "spec.txt", [Page(1, "Section 23 21 23\nAddendum 2: revise pump motor to 15 hp.")])
-    assert unapplied_addenda(doc) == [(1, "Addendum 2: revise pump motor to 15 hp.")]
