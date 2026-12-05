@@ -220,7 +220,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
     <button role="tab" data-tab="proof">Proof</button>
   </nav>
 </header>
-<div id="demo-banner" class="demo-banner hidden"><div><b>Read-only demo.</b> You are looking at saved results of the real agents on Project Alpha (fictional). Nothing is sent anywhere, and your review decisions stay in this browser. To run the agents on your own documents, <a href="https://github.com/Amaan-Khan-09/amber-procurement-specialists" target="_blank" rel="noopener">install the project</a>: no API key is needed to explore.</div></div>
+<div id="demo-banner" class="demo-banner hidden"><div><b>Read-only demo.</b> Explore saved fictional purchases, source quotes and buyer handoffs without a key. To run the agents on your own documents, <a href="https://github.com/Amaan-Khan-09/amber-procurement-specialists" target="_blank" rel="noopener">install the project</a>.</div></div>
 <main>
   <section id="tab-overview" class="tab">
     <div class="hero">
@@ -249,16 +249,16 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <button class="card action" data-go="submittal"><h3>Check a supplier's submittal</h3><p>Requirement by requirement against the spec, with both documents quoted and the page shown.</p><span class="b info">uses the model · 2-4 minutes</span></button>
       <button class="card action" data-go="products"><h3>Find a product that fits</h3><p>Screen every datasheet you hold against the key ratings, and see which could replace one that fails the spec.</p><span class="b info">uses the model once per datasheet · then free</span></button>
       <button class="card action" data-go="bids"><h3>Compare bids like for like</h3><p>What each bid includes, excludes or qualifies, priced with the owner's allowances, and the risky terms.</p><span class="b info">uses the model · about 1 minute</span></button>
-      <button class="card action" data-go="saved"><h3>Pick up where you left off</h3><p>Open any saved result for free, finish reviewing the items handed to you, and send the follow-ups.</p><span class="b ok">free · instant</span></button>
+      <button class="card action" data-go="saved"><h3>Explore saved results</h3><p>Open a purchase decision, inspect flagged items and source quotes, and read the drafted follow-ups.</p><span class="b ok">free · instant</span></button>
     </div>
     <h2>Recent results</h2>
-    <p class="small">A separate AI reader cross-checked selected technical findings. “Your saved decisions” counts only decisions entered on this page.</p>
+    <p class="small">A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked reviewed on that basis.</p>
     <div class="card scroll"><table id="ov-recent"></table></div>
   </section>
 
   <section id="tab-package" class="tab hidden">
     <h1>Review a procurement package</h1>
-    <p class="lead">Levels the bids, checks each bidder's product against the spec, forecasts delivery for each award option and drafts the vendor follow-ups. It recommends an award only when that is safe; otherwise it lays out the options for you.</p>
+    <p class="lead">Levels the bids, checks each bidder's product against the spec, forecasts delivery for each award option and drafts the vendor follow-ups. It shows which bid to pursue or hold, why, and who acts next. A buyer makes the award decision.</p>
     <div class="card">
       <label class="small" style="display:block;margin-bottom:10px"><input type="checkbox" id="p-own"> Use my own project: upload the documents below instead of the Project Alpha example</label>
       <div class="own hidden" id="p-ownbox">
@@ -361,7 +361,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-saved" class="tab hidden">
     <h1>Saved results</h1>
-    <p class="lead">Every run from this page and from the command line. Opening one costs nothing. A separate AI reader cross-checked selected technical findings. “Your saved decisions” counts only decisions entered on this page.</p>
+    <p class="lead">Open saved runs and their source evidence without a model call. A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked reviewed on that basis.</p>
     <div class="card scroll"><table id="saved"></table></div>
   </section>
 
@@ -751,13 +751,23 @@ async function loadOverview() {
       <td class="n"><span class="b ${RISK[r.risk]}">${pct(r.p_late)}</span></td><td>${r.citations.slice(0, 3).map((c, i) => citeBtn(c, c.locator ? c.locator.split(" ")[0] : "source " + (i + 1))).join(" · ")}</td></tr>`).join("") +
     `</table></div><p class="small">Calculated in code from cited lead-time evidence (no model, no tokens). Open the Delivery risk tab for actions and order-by dates.</p>`;
 }
+function savedLabel(m) {
+  const label = String(m.label || "");
+  const name = label.includes(": ") ? label.slice(label.indexOf(": ") + 2) : label;
+  if (m.tool === "find_products" && name.startsWith("vs ")) return `Products for ${name.slice(3)}`;
+  if (m.tool === "check_submittal" && name.includes(" vs ")) {
+    const i = name.lastIndexOf(" vs ");
+    return name.slice(0, i).replace(/[-_]/g, " ") + name.slice(i);
+  }
+  return name;
+}
 function renderRecent() {
   const t = $("#ov-recent"), list = S.saved.slice(0, 6);
   if (!list.length) { t.innerHTML = `<tr><td class="muted">Nothing yet.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">For a person</th><th>Your saved decisions</th></tr>` + list.map(m => {
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">Flagged for buyer</th>${DEMO ? "" : "<th>Your saved decisions</th>"}</tr>` + list.map(m => {
     const n = m.needs_human || 0, r = Math.min(m.reviewed || 0, n);
-    return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(m.label)}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${n}</td>
-      <td style="min-width:120px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td></tr>`; }).join("");
+    return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${n}</td>
+      ${DEMO ? "" : `<td style="min-width:120px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td>`}</tr>`; }).join("");
   wireRows(t);
 }
 
@@ -817,10 +827,10 @@ function renderResult() {
   h += `<h1>${esc(TOOL[res.tool] || res.tool)}: ${esc(meta.label || R.package || (R.submittal ? R.submittal + " vs " + R.tag : R.tag ? "products in the library for " + R.tag : ""))}</h1>`;
   if (current.cachedFrom) h += `<div class="card banner note"><div class="row"><div class="grow">Opened the saved result for these exact documents (from ${esc(meta.finished || meta.started || "earlier")}). No tokens used.</div><button class="btn sm" id="rerun">Run again</button></div></div>`;
   h += `<div class="tiles" style="margin-top:12px">${headlineTile(res)}
-    <div class="tile infot"><div class="k">For you to review</div><div class="v">${human - done}</div><div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about; ${done} of ${human} reviewed so far</div></div>
+    <div class="tile infot"><div class="k">${DEMO ? "Flagged for buyer" : "For you to review"}</div><div class="v">${DEMO ? human : human - done}</div>${DEMO ? `<div class="s">Open items with sources and next actions</div>` : `<div class="progress"><i style="width:${human ? Math.round(done / human * 100) : 100}%"></i></div><div class="s">items the agent was not sure about; ${done} of ${human} reviewed so far</div>`}</div>
     <div class="tile"><div class="k">Findings</div><div class="v">${res.findings.length}</div><div class="s">every one with its sources</div></div>
     ${(() => { const xs = Object.values(current.cross_read || {}); const ag = xs.filter(x => x.agrees).length;
-      return xs.length ? `<div class="tile ${ag / xs.length > .6 ? "okt" : "warnt"}"><div class="k">Independent reader</div><div class="v">${ag} of ${xs.length}</div><div class="s">same verdict as a second model that read the whole datasheet blind; the other ${xs.length - ag} are contested</div></div>` : ""; })()}
+      return xs.length ? `<div class="tile ${ag / xs.length > .6 ? "okt" : "warnt"}"><div class="k">Second AI reader</div><div class="v">${ag} of ${xs.length}</div><div class="s">same verdict as a second model that read the whole datasheet blind; the other ${xs.length - ag} are contested</div></div>` : ""; })()}
     <div class="tile"><div class="k">Run</div><div class="v" style="font-size:20px">${Math.round((run.latency_ms || 0) / 1000)} s · $${cost.toFixed(3)}</div><div class="s">${esc(models)}</div></div></div>`;
   if (res.tool === "check_submittal") h += submittalSummary(R);
   if (res.tool === "level_bids") h += bidsSummary(R, res.findings);
@@ -887,7 +897,7 @@ function packageSummary(R, findings) {
       ${D.pursue && !D.recommend ? `<p>${esc(D.pursue_reason || "")}</p>` : ""}
       <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
   h += `<div class="card scroll"><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th><th>Blockers</th><th>Who acts next</th></tr>` +
-    (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(r.price_rank ?? "-")}</td><td>${esc(String(r.product))}</td><td class="n">${money(r.leveled_cost, r.currency)}<div class="small">base ${money(r.base, r.currency)}</div></td>
+    (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(r.price_rank ?? "-")}</td><td>${esc(r.product || "Not stated")}</td><td class="n">${money(r.leveled_cost, r.currency)}<div class="small">base ${money(r.base, r.currency)}</div></td>
       <td>${(r.scope_gaps || []).length} of ${(lb.scope || []).length}</td><td><span class="b ${OVERALL[r.submittal] || "mute"}">${esc(r.submittal)}</span>${r.same_product === "match" ? '<div class="small" style="color:var(--ok)">✓ same product as bid</div>' : r.same_product === "absent" ? '<div class="small" style="color:var(--bad);font-weight:600">possible substitution</div>' : ""}${r.submittal === "reject" ? `<div><button class="linkbtn" data-findfor="${esc(R.tag || Object.values((R.parts || {}).submittals || {}).map(x => x && x.tag).find(Boolean) || "")}">Find products that fit</button></div>` : ""}</td>
       <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td><td class="small">${(r.blockers || []).map(esc).join("<br>") || "none"}</td><td class="small">${esc(r.next_action || "")}</td></tr>`).join("") + `</table></div>`;
   if (lb.scope && lb.matrix) h += `<h2>What each bid covers</h2>` + matrixTable(lb.scope, lb.matrix, findings, "level_bids/");
@@ -931,7 +941,7 @@ function findingsBlock(fs) {
     ...(blockers.length ? [["blockers", `Deviates & missing (${blockers.length})`]] : []),
     ...(sup.length ? [["supplier", `Supplier action (${sup.length})`]] : []),
     ...(eng.length ? [["engineer", `Engineer review (${eng.length})`]] : []),
-    ...(contested.length ? [["contested", `Contested by the independent reader (${contested.length})`]] : []),
+    ...(contested.length ? [["contested", `Contested by the second AI reader (${contested.length})`]] : []),
     ...(auto.length ? [["auto", `Agent decided (${auto.length})`]] : []),
     ["all", `All (${fs.length})`],
     ...Object.entries(counts).map(([k, v]) => [k, `${k} (${v})`])
@@ -954,7 +964,7 @@ function findingsBlock(fs) {
   }
   const triageLine = fs.length ? `<div class="small" style="margin:-4px 0 8px"><b>Triage:</b> ${auto.length} decided autonomously · ${sup.length} supplier action${sup.length === 1 ? "" : "s"} · ${eng.length} engineer review${eng.length === 1 ? "" : "s"}${blockers.length ? ` · <b>${blockers.length} blocker${blockers.length === 1 ? "" : "s"}</b>` : ""}</div>` : "";
   return `<h2>Findings</h2>${triageLine}<div class="toolbar"><div class="chips" role="group" aria-label="Filter findings">${chips.map(([k, t]) => `<button class="chip" data-filter="${k}" aria-pressed="${filter === k}">${esc(t)}</button>`).join("")}</div>
-    <div class="grow"></div><input type="search" id="fsearch" placeholder="Search findings and quotes" aria-label="Search findings" value="${esc(search)}">${fs.some(f => f.needs_human && !current.reviews[f.id]) ? `<button class="btn sm primary" id="startrev">Review ${fs.filter(f => f.needs_human && !current.reviews[f.id]).length} items one by one</button>` : ""}<button class="btn sm" id="export">Export decisions (CSV)</button></div>
+    <div class="grow"></div><input type="search" id="fsearch" placeholder="Search findings and quotes" aria-label="Search findings" value="${esc(search)}">${!DEMO && fs.some(f => f.needs_human && !current.reviews[f.id]) ? `<button class="btn sm primary" id="startrev">Review ${fs.filter(f => f.needs_human && !current.reviews[f.id]).length} items one by one</button>` : ""}${DEMO ? "" : `<button class="btn sm" id="export">Export decisions (CSV)</button>`}</div>
     <div id="flist">${shown.length ? shown.map(findingCard).join("") : `<p class="muted">Nothing here.</p>`}</div>`;
 }
 const isContested = f => ((current.cross_read || {})[f.id] || {}).agrees === false;
@@ -967,10 +977,10 @@ function xBadge(f) {
 function crossCardHtml(C) {
   if (!C) return "";
   const p = g => g.n ? `${g.right} of ${g.n} (${pct(g.right / g.n)})` : "-";
-  return `<div class="card"><h3>The independent reader: a second opinion that sorts the queue</h3>
+  return `<div class="card"><h3>A second AI reader: another view of selected findings</h3>
     <p class="small" style="margin:0 0 8px">A model of another family (${esc(C.model)}) reads each whole datasheet <b>blind</b>: it never sees our answers or our answer key. Tested on ${C.n} labelled requirements from ${C.documents.length} datasheets.
     It agrees with our answer key on ${C.reviewer_agrees_with_key} of ${C.n} (kappa ${C.kappa}); the differences are in the human review packet.</p>
-    <div class="scroll"><table><tr><th>Our pipeline's answer</th><th>Independent reader</th><th class="n">Answers</th><th class="n">Pipeline right</th></tr>
+    <div class="scroll"><table><tr><th>Our pipeline's answer</th><th>Second AI reader</th><th class="n">Answers</th><th class="n">Pipeline right</th></tr>
     <tr><td>decided by the agent alone</td><td>agrees</td><td class="n">${C.auto_agrees.n}</td><td class="n">${p(C.auto_agrees)}</td></tr>
     <tr><td>handed to a person</td><td><b>agrees</b></td><td class="n">${C.handed_agrees.n}</td><td class="n"><b>${p(C.handed_agrees)}</b></td></tr>
     <tr><td>handed to a person</td><td><b>disagrees</b></td><td class="n">${C.handed_disagrees.n}</td><td class="n"><b>${p(C.handed_disagrees)}</b></td></tr></table></div>
@@ -992,7 +1002,7 @@ function findingCard(f) {
   const specC = ownSpec || f.citations.find(c => /^26-/.test(c.doc_id)), subC = f.citations.find(c => c.doc_id === (current.result.result || {}).submittal) || f.citations.find(c => !/^(26-|equipment-schedule|leadtime-evidence|po-status)/.test(c.doc_id) && c !== specC);
   const cmpBtn = specC && subC ? ` · <button class="linkbtn" data-cmp="${cite(specC)},${cite(subC)}">Compare side by side</button>` : "";
   let rev = "";
-  if (f.needs_human) {
+  if (!DEMO && f.needs_human) {
     rev = r ? `<div class="rev"><span class="b ok">${r.decision === "agree" ? "You agreed" : "You changed it to " + esc(r.decision)}</span><span class="small">${esc(r.note)} · ${esc(r.at)}</span><button class="btn sm" data-clear="${esc(f.id)}">Undo</button></div>`
       : `<div class="rev" data-fid="${esc(f.id)}"><button class="btn sm" data-agree>Agree</button><select aria-label="Change the verdict"><option value="">Change to…</option>${["complies", "deviates", "missing", "unclear"].map(s => `<option>${s}</option>`).join("")}</select>
         <input type="text" placeholder="Note (optional): why, or what you checked" maxlength="1000" aria-label="Review note"><button class="btn sm" data-save>Save</button></div>`;
@@ -1007,7 +1017,7 @@ function wireFindings() {
   document.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => { filter = b.dataset.filter; renderResult(); });
   const fs = $("#fsearch");
   fs.oninput = () => { search = fs.value; const pos = fs.selectionStart; renderResult(); const n = $("#fsearch"); n.focus(); n.setSelectionRange(pos, pos); };
-  $("#export").onclick = exportCsv;
+  if ($("#export")) $("#export").onclick = exportCsv;
   if ($("#startrev")) $("#startrev").onclick = startReview;
   const send = async (fid, decision, note) => { const r = await api(`/api/results/${encodeURIComponent(current.id)}/review`, {method: "POST", body: {finding: fid, decision, note}}); current.reviews = r.reviews; renderResult(); };
   document.querySelectorAll(".rev[data-fid]").forEach(el => {
@@ -1048,10 +1058,10 @@ function wireRows(t) { t.querySelectorAll("tr[data-rid]").forEach(r => { r.oncli
 function renderSaved() {
   const t = $("#saved");
   if (!S.saved.length) { t.innerHTML = `<tr><td class="muted">Nothing saved yet. Run something, or try Delivery risk: it needs no model.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th>When</th><th class="n">Findings</th><th>Your saved decisions</th><th class="n">Cost</th><th>From</th></tr>` +
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th>When</th><th class="n">Findings</th>${DEMO ? "" : "<th>Your saved decisions</th>"}<th class="n">Cost</th><th>From</th></tr>` +
     S.saved.map(m => { const n = m.needs_human || 0, r = Math.min(m.reviewed || 0, n);
-      return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(m.label)}</b></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="small nw">${esc((m.finished || m.started || "").replace("T", " "))}</td>
-      <td class="n">${m.findings ?? "-"}</td><td style="min-width:110px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td><td class="n">${m.cost_usd == null ? "-" : "$" + Number(m.cost_usd).toFixed(3)}</td><td class="small">${esc(m.source || "")}</td></tr>`; }).join("");
+      return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(savedLabel(m))}</b></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="small nw">${esc((m.finished || m.started || "").replace("T", " "))}</td>
+      <td class="n">${m.findings ?? "-"}</td>${DEMO ? "" : `<td style="min-width:110px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td>`}<td class="n">${m.cost_usd == null ? "-" : "$" + Number(m.cost_usd).toFixed(3)}</td><td class="small">${esc(m.source || "")}</td></tr>`; }).join("");
   wireRows(t);
 }
 
@@ -1092,7 +1102,7 @@ function renderReview() {
   el.innerHTML = head + `
     <div class="row" style="margin-top:14px;align-items:flex-start"><span class="b ${STATUS[f.status] || "mute"}">${esc(f.status)}</span><b class="grow">${esc(f.claim)}${(f.data || {}).locator ? ` <span class="small">${esc(f.data.locator)}</span>` : ""}</b><span class="small nw">confidence ${f.confidence.toFixed(2)}</span></div>
     <div class="small" style="margin-top:6px"><b>Why you were asked:</b> ${esc(f.why)}</div>
-    ${(() => { const x = (current.cross_read || {})[f.id]; return x ? `<div class="small" style="margin-top:4px"><b>Independent reader</b> (${esc(x.model)}, read the whole datasheet blind): <b>${esc(x.verdict)}</b> ${x.agrees ? "(agrees)" : "(differs: look at this one first)"}${x.quote && x.page ? ` · p.${x.page}: “${esc(x.quote)}”` : ""}</div>` : ""; })()}
+    ${(() => { const x = (current.cross_read || {})[f.id]; return x ? `<div class="small" style="margin-top:4px"><b>Second AI reader</b> (${esc(x.model)}, read the whole datasheet blind): <b>${esc(x.verdict)}</b> ${x.agrees ? "(agrees)" : "(differs: look at this one first)"}${x.quote && x.page ? ` · p.${x.page}: “${esc(x.quote)}”` : ""}</div>` : ""; })()}
     ${q}${specC && subC ? `<div style="margin-top:8px"><button class="linkbtn" data-cmp="${cite(specC)},${cite(subC)}">Compare the spec and the supplier's page side by side</button></div>` : ""}
     ${r ? `<div class="rv-q" style="border-left:4px solid var(--ok)">You decided: <b>${r.decision === "agree" ? "agree with the agent" : esc(r.decision)}</b>${r.note ? " · " + esc(r.note) : ""}</div>` : ""}
     <div class="rv-actions"><button class="btn primary" data-dec="agree">Agree with the agent <kbd>A</kbd></button>
