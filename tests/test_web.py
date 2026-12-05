@@ -291,6 +291,17 @@ def test_web_bid_prices_use_bid_currency():
     assert "money(r.leveled_cost, r.currency)" in source
 
 
+def test_saved_review_counts_are_named_as_in_app_decisions():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / "amber/web_index.html", root / "docs/demo/index.html"):
+        source = path.read_text(encoding="utf-8")
+        assert "Your saved decisions" in source
+        assert "G. Bhanu Teja" in source
+        assert "A separate AI reader cross-checked selected technical findings" in source
+
+
 def test_saved_manufacturer_citation_opens_excerpt_without_downloaded_pdf(monkeypatch):
     from starlette.testclient import TestClient
     from amber import web

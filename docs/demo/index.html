@@ -252,6 +252,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
       <button class="card action" data-go="saved"><h3>Pick up where you left off</h3><p>Open any saved result for free, finish reviewing the items handed to you, and send the follow-ups.</p><span class="b ok">free · instant</span></button>
     </div>
     <h2>Recent results</h2>
+    <p class="small">A separate AI reader cross-checked selected technical findings. Team member G. Bhanu Teja reviewed the project results. “Your saved decisions” counts only decisions entered on this page.</p>
     <div class="card scroll"><table id="ov-recent"></table></div>
   </section>
 
@@ -360,7 +361,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-saved" class="tab hidden">
     <h1>Saved results</h1>
-    <p class="lead">Every run from this page and from the command line. Opening one costs nothing. Your review decisions are saved with each result.</p>
+    <p class="lead">Every run from this page and from the command line. Opening one costs nothing. A separate AI reader cross-checked selected technical findings. Team member G. Bhanu Teja reviewed the project results. “Your saved decisions” counts only decisions entered on this page.</p>
     <div class="card scroll"><table id="saved"></table></div>
   </section>
 
@@ -754,7 +755,7 @@ async function loadOverview() {
 function renderRecent() {
   const t = $("#ov-recent"), list = S.saved.slice(0, 6);
   if (!list.length) { t.innerHTML = `<tr><td class="muted">Nothing yet.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">For a person</th><th>Reviewed</th></tr>` + list.map(m => {
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th class="n">For a person</th><th>Your saved decisions</th></tr>` + list.map(m => {
     const n = m.needs_human || 0, r = Math.min(m.reviewed || 0, n);
     return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(m.label)}</b><div class="small">${esc((m.finished || "").replace("T", " "))}</div></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="n">${n}</td>
       <td style="min-width:120px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td></tr>`; }).join("");
@@ -1048,7 +1049,7 @@ function wireRows(t) { t.querySelectorAll("tr[data-rid]").forEach(r => { r.oncli
 function renderSaved() {
   const t = $("#saved");
   if (!S.saved.length) { t.innerHTML = `<tr><td class="muted">Nothing saved yet. Run something, or try Delivery risk: it needs no model.</td></tr>`; return; }
-  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th>When</th><th class="n">Findings</th><th>Reviewed by you</th><th class="n">Cost</th><th>From</th></tr>` +
+  t.innerHTML = `<tr><th>Result</th><th>Specialist</th><th>When</th><th class="n">Findings</th><th>Your saved decisions</th><th class="n">Cost</th><th>From</th></tr>` +
     S.saved.map(m => { const n = m.needs_human || 0, r = Math.min(m.reviewed || 0, n);
       return `<tr class="click" data-rid="${esc(m.id)}" tabindex="0"><td><b>${esc(m.label)}</b></td><td>${esc(TOOL[m.tool] || m.tool)}</td><td class="small nw">${esc((m.finished || m.started || "").replace("T", " "))}</td>
       <td class="n">${m.findings ?? "-"}</td><td style="min-width:110px">${n ? `${r} of ${n}<div class="progress"><i style="width:${Math.round(r / n * 100)}%"></i></div>` : "-"}</td><td class="n">${m.cost_usd == null ? "-" : "$" + Number(m.cost_usd).toFixed(3)}</td><td class="small">${esc(m.source || "")}</td></tr>`; }).join("");
