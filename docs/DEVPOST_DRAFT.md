@@ -56,7 +56,7 @@ pages. The same checks also run fully offline on a laptop with a local model.
 * **Clean-copy validation:** 423 passed, 7 skipped on a clean copy. These counts are regression coverage, not a new blind accuracy score.
 * Detailed denominators, replays and run logs remain in `docs/RESULTS.md` and `eval/`; the submission copy keeps the blind baseline, limitations and cost/timing evidence above.
 * **Cost and timing:** the documented `gpt-oss-120b` run costs about $0.008 for a 21-requirement check and takes a few minutes on the free tier; the saved 265-clause run cost about $0.69 and took about 31 minutes on Gemini 3.8 Flash. Deterministic delivery, report and workbook steps make no model calls.
-* **Answer keys** were written with AI help, and no person independent of the project has reviewed them.
+* **Review context:** a separate AI model cross-read selected technical findings, and team member G. Bhanu Teja reviewed the project results. The answer keys were written with AI help; an independent external review of them remains pending.
 
 ## Handing off to a person, honestly
 Most clauses of an unfamiliar specification go to a person. What the tool gives that person is the clause, the datasheet
