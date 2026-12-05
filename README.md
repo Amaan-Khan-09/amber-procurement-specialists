@@ -2,8 +2,8 @@
 
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
-Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **K. Nithish**,
-TKR College. Both members enter in the Students division.
+Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **G. Bhanu Teja**,
+CSE, CMR Institute of Technology. Both members enter in the Students division.
 
 Procurement specialists for a construction or data-center project (all eight on the challenge's list), exposed as **MCP tools** so Amber (or any
 MCP client) can call them. They were built on the critical-power package (generators, UPS, switchgear, transformers), take other equipment too,
@@ -46,7 +46,7 @@ bid tab. This is a deterministic replay of the December 3 reading, not a new mod
 The saved-reading handoff plus workbook took 0.402 seconds and zero model calls. The original result and evaluation gate remain in
 [`eval/submission_candidate_9ee0f66/RUNLOG.md`](eval/submission_candidate_9ee0f66/RUNLOG.md).
 
-**Current checkout validation:** 408 tests passed in the full local suite (6:18); the focused buyer-decision suite passed 99 tests. These are regression checks, not a new unseen accuracy claim.
+**Clean-copy validation:** 405 passed, 7 skipped on a clean copy. These are regression checks, not a new unseen accuracy claim.
 
 * **Unfamiliar specifications often go to a person.** That is intentional: the output keeps the clause, page quote and reason for handoff instead of inventing an approval.
 * **Evaluation records stay separate.** Detailed unseen runs, saved replays and denominators remain in `docs/RESULTS.md` and the `eval/` run logs; they are not presented as a single benchmark score.

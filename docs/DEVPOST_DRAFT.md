@@ -5,8 +5,7 @@ The team members' names and colleges go in the Devpost team section, not here.
 
 **Track:** Track 03, Vertical Agents · **Division:** Students
 
-**Team:** Mohammed Amaan Khan — CMR Institute of Technology; K. Nithish — TKR
-College. The official rules require 2–4 members and do not require student team
+**Team:** Mohammed Amaan Khan — CMR Institute of Technology; G. Bhanu Teja — CSE, CMR Institute of Technology. Both are students. The official rules require 2–4 members and do not require student team
 members to attend the same college.
 
 ---
@@ -54,7 +53,7 @@ pages. The same checks also run fully offline on a laptop with a local model.
 * **Latest independent first run (frozen `949226a`):** on five unseen synthetic spec/submittal pairs, 13 of 20 clause outcomes were accepted. All 12 autonomous decisions were correct and none was an unsupported approval, but only 1 of 6 critical deviations was directly identified. Five went to human review; four included decisive facts and one cited the wrong operating point. This is a compliance baseline, not an award test.
 * **After review:** six findings changed as expected on a deterministic replay of those same PDFs and saved model readings, with zero model calls and 122 focused tests passing. This is a regression, not a new blind accuracy result. We need another independent blind set to measure transfer.
 * **Regression checks:** the focused suite covers saved-reading replays, bid scope math, delivery-input handling, report rendering and workbook output. These are regression checks, not new unseen accuracy claims.
-* **Current checkout validation:** 408 tests passed in the full local suite; 99 buyer-decision regressions passed in the focused suite. These counts are regression coverage, not a new blind accuracy score.
+* **Clean-copy validation:** 405 passed, 7 skipped on a clean copy. These counts are regression coverage, not a new blind accuracy score.
 * Detailed denominators, replays and run logs remain in `docs/RESULTS.md` and `eval/`; the submission copy keeps the blind baseline, limitations and cost/timing evidence above.
 * **Cost and timing:** the documented `gpt-oss-120b` run costs about $0.008 for a 21-requirement check and takes a few minutes on the free tier; the saved 265-clause run cost about $0.69 and took about 31 minutes on Gemini 3.8 Flash. Deterministic delivery, report and workbook steps make no model calls.
 * **Answer keys** were written with AI help, and no person independent of the project has reviewed them.

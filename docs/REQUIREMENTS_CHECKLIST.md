@@ -38,7 +38,7 @@ this repository a judge can check. Status: **met**, **partly met** (with the gap
 | Code repository link with README | https://github.com/Amaan-Khan-09/amber-procurement-specialists |
 | Demo video, up to 5 minutes, solving a realistic example end to end | to do (script: `docs/DEMO_SCRIPT.md`) |
 | Pitch deck, 8 to 10 slides | met: finished nine-slide deck and editable PowerPoint download are linked in `docs/PITCH_DECK.md` |
-| Names and affiliations of all team members | met: Mohammed Amaan Khan — CMR Institute of Technology; K. Nithish — TKR College. Both are students. |
+| Names and affiliations of all team members | met: Mohammed Amaan Khan — CMR Institute of Technology; G. Bhanu Teja — CSE, CMR Institute of Technology. Both are students. |
 
 Also from the rules: original work created during the hackathon period (repository history starts 21 Nov 2026; Round 1
 opened 9 Nov); IP terms "will be shared before launch" (check the Devpost page before submitting).
