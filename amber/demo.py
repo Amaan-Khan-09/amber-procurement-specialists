@@ -41,6 +41,12 @@ def safe(rid: str) -> str:
     return rid.replace(":", "__")
 
 
+def _source_index() -> dict[str, Path]:
+    found = sources.index(DATA)
+    found.update(sources.index(DATA / "fictional"))
+    return found
+
+
 def _third_party_urls() -> dict[str, str]:
     spec = importlib.util.spec_from_file_location("amber_fetch_data", ROOT / "tools" / "data_prep" / "fetch_data.py")
     mod = importlib.util.module_from_spec(spec)
@@ -82,7 +88,7 @@ def _pdf_entry(path: Path, c: dict) -> dict:
 def build(out: Path) -> dict:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    idx = sources.index(DATA)
+    idx = _source_index()
     urls = _third_party_urls()
     summary: dict[str, Any] = {}
 
@@ -120,6 +126,9 @@ def build(out: Path) -> dict:
         if res["result"]["tool"] == "run_package_review":
             (out / "reports").mkdir(parents=True, exist_ok=True)
             (out / "reports" / f"{safe(rid)}.html").write_text(render(res["result"]), encoding="utf-8")
+            from .workbook import build as build_workbook
+            (out / "workbooks").mkdir(parents=True, exist_ok=True)
+            (out / "workbooks" / f"{safe(rid)}.xlsx").write_bytes(build_workbook(res["result"]))
 
     # sources: every distinct citation anywhere in the saved results or the overview
     cites: dict[str, dict] = {}

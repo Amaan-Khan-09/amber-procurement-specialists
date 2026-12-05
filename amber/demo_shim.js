@@ -7,6 +7,7 @@
   window.__demoErrors = [];
   window.AMBER_DEMO = {
     reportUrl: rid => `reports/${safe(rid)}.html`,
+    workbookUrl: rid => `workbooks/${safe(rid)}.xlsx`,
     fileUrl: (doc, page) => { const u = CFG.files[doc]; return u ? (page && /\.pdf$/i.test(u) ? `${u}#page=${page}` : u) : null; },
   };
   const realFetch = window.fetch.bind(window);

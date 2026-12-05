@@ -217,3 +217,23 @@ def test_the_proof_tab_reports_what_the_independent_reader_tells_us(client):
 def test_fictional_source_bundle_is_publishable_in_static_demo():
     from amber import demo
     assert demo.is_own(demo.DATA / "fictional" / "source.pdf")
+
+
+def test_static_demo_prefers_committed_fictional_source_over_local_upload(tmp_path, monkeypatch):
+    from amber import demo
+    from amber.docs import doc_id_for
+    root = tmp_path / "data"
+    original = root / "fictional" / "source.txt"
+    uploaded = root / "uploads" / "bids" / "source.txt"
+    original.parent.mkdir(parents=True)
+    uploaded.parent.mkdir(parents=True)
+    original.write_text("committed source", encoding="utf-8")
+    uploaded.write_text("local upload", encoding="utf-8")
+    monkeypatch.setattr(demo, "DATA", root)
+    assert demo._source_index()[doc_id_for(original)] == original
+
+
+def test_static_demo_has_downloadable_package_workbook(tmp_path):
+    from amber import demo
+    demo.build(tmp_path)
+    assert (tmp_path / "workbooks" / "example__fictional_pump_2026-12-05_06c113b.xlsx").is_file()

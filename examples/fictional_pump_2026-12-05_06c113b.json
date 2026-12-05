@@ -1,0 +1,2290 @@
+{
+ "tool": "run_package_review",
+ "version": "1.0",
+ "result": {
+  "package": "P-23 HYDRONIC PUMPS",
+  "as_of": "2026-12-05",
+  "comparison": [
+   {
+    "bid": "P",
+    "product": "Tideline TPW-4E-320 pumps",
+    "base": 41800.0,
+    "currency": "USD",
+    "leveled_cost": 44150.0,
+    "scope_gaps": [
+     "S2"
+    ],
+    "submittal": "reject",
+    "submittal_summary": {
+     "complies": 8,
+     "deviates": 4,
+     "missing": 0,
+     "unclear": 6
+    },
+    "likely_deviations": 1,
+    "same_product": "match",
+    "arrival_P50": "2027-06-05",
+    "arrival_P90": "2027-06-12",
+    "p_late": 1.0,
+    "delivery_risk": "high",
+    "forecast_unresolved": [],
+    "blockers": [
+     "product submittal deviates from the specification",
+     "likely to miss the need-on-site date"
+    ],
+    "next_action": "Supplier and engineer: resolve technical deviations before award",
+    "next_actions": [
+     "Supplier and engineer: resolve technical deviations before award",
+     "Buyer: seek an earlier delivery commitment or schedule mitigation"
+    ],
+    "price_rank": 1
+   },
+   {
+    "bid": "Q",
+    "product": "end suction pumps",
+    "base": 46900.0,
+    "currency": "USD",
+    "leveled_cost": 46900.0,
+    "scope_gaps": [],
+    "submittal": "not supplied",
+    "submittal_summary": null,
+    "likely_deviations": null,
+    "same_product": null,
+    "arrival_P50": "2027-03-07",
+    "arrival_P90": "2027-03-09",
+    "p_late": 0.0,
+    "delivery_risk": "low",
+    "forecast_unresolved": [],
+    "blockers": [
+     "product submittal not checked"
+    ],
+    "next_action": "Supplier: provide the selected product submittal",
+    "next_actions": [
+     "Supplier: provide the selected product submittal"
+    ],
+    "price_rank": 2
+   },
+   {
+    "bid": "R",
+    "product": null,
+    "base": null,
+    "currency": "USD",
+    "leveled_cost": null,
+    "scope_gaps": [
+     "S2",
+     "S3"
+    ],
+    "submittal": "not supplied",
+    "submittal_summary": null,
+    "likely_deviations": null,
+    "same_product": null,
+    "arrival_P50": null,
+    "arrival_P90": null,
+    "p_late": null,
+    "delivery_risk": "unknown",
+    "forecast_unresolved": [],
+    "blockers": [
+     "no verified base price; outside the priced ranking",
+     "S2: qualified, no verified allowance in the bid form - not priced",
+     "S3: excluded, no verified allowance in the bid form - not priced",
+     "product submittal not checked",
+     "delivery date cannot be forecast from a quoted lead time"
+    ],
+    "next_action": "Supplier: provide a complete firm base price",
+    "next_actions": [
+     "Supplier: provide a complete firm base price",
+     "Supplier: price or confirm the open scope",
+     "Supplier: provide the selected product submittal",
+     "Supplier: provide a dated delivery commitment in weeks"
+    ]
+   }
+  ],
+  "decision": {
+   "recommend": null,
+   "auto_award": false,
+   "approval_required": false,
+   "award_status": "hold",
+   "why": "Hold award: every priced offer has an unresolved scope, technical or delivery blocker",
+   "pursue": "Q",
+   "pursue_reason": "Pursue Q for clarification at known base 46,900; resolve product submittal not checked before award",
+   "price_ranked": [
+    "P",
+    "Q"
+   ],
+   "options": [
+    {
+     "bid": "P",
+     "reason": "lowest leveled cost",
+     "adjusted": 44150.0,
+     "lead_max_weeks": 16.0
+    },
+    {
+     "bid": "Q",
+     "reason": "shortest lead time",
+     "adjusted": 46900.0,
+     "lead_max_weeks": 11.0,
+     "premium_vs_cheapest": 2750.0
+    }
+   ],
+   "notes": [
+    "P: product submittal deviates from the specification; likely to miss the need-on-site date",
+    "Q: product submittal not checked",
+    "R: no verified base price; outside the priced ranking; S2: qualified, no verified allowance in the bid form - not priced; S3: excluded, no verified allowance in the bid form - not priced; product submittal not checked; delivery date cannot be forecast from a quoted lead time"
+   ],
+   "price_only_reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price"
+  },
+  "parts": {
+   "level_bids": {
+    "package": "P-23 HYDRONIC PUMPS",
+    "quantity": 2,
+    "scope": [
+     {
+      "id": "S1",
+      "item": "Two close-coupled end suction chilled water pumps with motors, CHWP-1 and CHWP-2"
+     },
+     {
+      "id": "S2",
+      "item": "Suction diffusers with strainers, one per pump"
+     },
+     {
+      "id": "S3",
+      "item": "Factory performance test with certified curves"
+     }
+    ],
+    "matrix": {
+     "P": {
+      "S1": "included",
+      "S2": "alternate",
+      "S3": "included"
+     },
+     "Q": {
+      "S1": "included",
+      "S2": "included",
+      "S3": "included"
+     },
+     "R": {
+      "S1": "included",
+      "S2": "qualified",
+      "S3": "excluded"
+     }
+    },
+    "products": {
+     "P": "Tideline TPW-4E-320 pumps",
+     "Q": "end suction pumps",
+     "R": null
+    },
+    "product_citations": {
+     "P": {
+      "doc_id": "bid-p",
+      "page": 1,
+      "locator": "",
+      "quote": "Equipment: Tideline TPW-4E-320 pumps, two units.",
+      "match": "exact",
+      "ocr": false
+     },
+     "Q": {
+      "doc_id": "bid-q",
+      "page": 1,
+      "locator": "",
+      "quote": "Equipment: end suction pumps to specification, two units.",
+      "match": "exact",
+      "ocr": false
+     },
+     "R": null
+    },
+    "uncovered_scope": [],
+    "leveling": {
+     "P": {
+      "base": 41800.0,
+      "currency": "USD",
+      "adjustments": {
+       "S2": 2350.0
+      },
+      "adjusted": 44150.0,
+      "notes": [
+       "S2: bidder's alternate price 2,350"
+      ],
+      "unpriced_scope": [],
+      "to_confirm": {},
+      "adjusted_if_confirmed": 44150.0
+     },
+     "Q": {
+      "base": 46900.0,
+      "currency": "USD",
+      "adjustments": {},
+      "adjusted": 46900.0,
+      "notes": [],
+      "unpriced_scope": [],
+      "to_confirm": {},
+      "adjusted_if_confirmed": 46900.0
+     },
+     "R": {
+      "base": null,
+      "currency": "USD",
+      "adjustments": {},
+      "adjusted": null,
+      "notes": [
+       "No verified base price: ask the bidder for a complete price before ranking",
+       "S2: qualified, no verified allowance in the bid form - not priced",
+       "S3: excluded, no verified allowance in the bid form - not priced"
+      ],
+      "unpriced_scope": [
+       "S2",
+       "S3"
+      ],
+      "to_confirm": {},
+      "adjusted_if_confirmed": null
+     }
+    },
+    "lead_time": {
+     "P": {
+      "min_weeks": 14,
+      "max_weeks": 16,
+      "basis": "after_submittal_approval",
+      "quote": "Delivery: 14 to 16 weeks from release of approved submittals.",
+      "citation": {
+       "doc_id": "bid-p",
+       "page": 1,
+       "locator": "",
+       "quote": "Delivery: 14 to 16 weeks from release of approved submittals.",
+       "match": "exact",
+       "ocr": false
+      }
+     },
+     "Q": {
+      "min_weeks": 11,
+      "max_weeks": 11,
+      "basis": "after_order",
+      "quote": "Delivery: 11 weeks from order.",
+      "citation": {
+       "doc_id": "bid-q",
+       "page": 1,
+       "locator": "",
+       "quote": "Delivery: 11 weeks from order.",
+       "match": "exact",
+       "ocr": false
+      }
+     },
+     "R": {
+      "min_weeks": null,
+      "max_weeks": null,
+      "basis": "unknown",
+      "quote": "Delivery: to be confirmed.",
+      "citation": {
+       "doc_id": "bid-r",
+       "page": 1,
+       "locator": "",
+       "quote": "Delivery: to be confirmed.",
+       "match": "exact",
+       "ocr": false
+      }
+     }
+    },
+    "terms": {
+     "P": [],
+     "Q": [],
+     "R": []
+    },
+    "award": {
+     "recommend": null,
+     "auto_award": false,
+     "ranked": [
+      "P",
+      "Q"
+     ],
+     "options": [
+      {
+       "bid": "P",
+       "reason": "lowest leveled cost",
+       "adjusted": 44150.0,
+       "lead_max_weeks": 16.0
+      },
+      {
+       "bid": "Q",
+       "reason": "shortest lead time",
+       "adjusted": 46900.0,
+       "lead_max_weeks": 11.0,
+       "premium_vs_cheapest": 2750.0
+      }
+     ],
+     "unpriced": [
+      "R"
+     ],
+     "clarify_before_award": [
+      "R"
+     ],
+     "blockers": [
+      "unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price"
+     ],
+     "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price"
+    },
+    "unread_bids": {},
+    "provider_switches": []
+   },
+   "delivery": {
+    "as_of": "2026-12-05",
+    "ranked": [
+     {
+      "tag_group": "CHWP-1",
+      "scenario": "award to P",
+      "need": "2027-05-03",
+      "P10": "2027-05-30",
+      "P50": "2027-06-05",
+      "P90": "2027-06-12",
+      "p_late": 1.0,
+      "risk": "high"
+     },
+     {
+      "tag_group": "CHWP-1",
+      "scenario": "award to Q",
+      "need": "2027-05-03",
+      "P10": "2027-03-03",
+      "P50": "2027-03-07",
+      "P90": "2027-03-09",
+      "p_late": 0.0,
+      "risk": "low"
+     }
+    ],
+    "method": "weighted mixture of cited published lead-time ranges (+ vendor quote, weight 2), plus procurement and submittal cycles; no model calls"
+   },
+   "submittals": {
+    "P": {
+     "tag": "CHWP-1",
+     "spec": "pump-spec",
+     "submittal": "pump-offer",
+     "summary": {
+      "complies": 8,
+      "deviates": 4,
+      "missing": 0,
+      "unclear": 6
+     },
+     "likely_deviations": 1,
+     "overall": "reject",
+     "coverage": {
+      "parsed_product_clauses": 18,
+      "dispositions": 18,
+      "not_checkable": [],
+      "for_another_size": [],
+      "scope": "product section"
+     },
+     "rows": [
+      {
+       "req_id": "R01",
+       "locator": "2.1.A (Capacity)",
+       "requirement": "Pump must provide at least 320\u202fgpm flow and 75\u202fft total head.",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R02",
+       "locator": "2.1.B (Pump efficiency at the duty point)",
+       "requirement": "Pump efficiency at the duty point must be not less than 72\u202fpercent.",
+       "verdict": "deviates",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R03",
+       "locator": "2.1.C (Working pressure)",
+       "requirement": "Working pressure must be at least 175\u202fpsi.",
+       "verdict": "unclear",
+       "confidence": 0.74
+      },
+      {
+       "req_id": "R04",
+       "locator": "2.1.D (Casing)",
+       "requirement": "Casing shall be cast iron, ASTM\u202fA48, with ANSI\u202fClass\u202f125 flanges.",
+       "verdict": "complies",
+       "confidence": 0.65
+      },
+      {
+       "req_id": "R05",
+       "locator": "2.1.E (Impeller)",
+       "requirement": "Impeller material shall be bronze or stainless steel.",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R06",
+       "locator": "2.1.F (Shaft)",
+       "requirement": "Shaft shall be stainless steel.",
+       "verdict": "deviates",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R07",
+       "locator": "2.1.G (Seal)",
+       "requirement": "Seal shall be a mechanical seal; packed stuffing boxes are prohibited.",
+       "verdict": "unclear",
+       "confidence": 0.74
+      },
+      {
+       "req_id": "R08",
+       "locator": "2.1.H (Maximum operating fluid temperature)",
+       "requirement": "H. Maximum operating fluid temperature: 225 degrees F.",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R09",
+       "locator": "2.2.A (Motor)",
+       "requirement": "Motor must be 10\u202fhp, 1750\u202frpm, 460\u202fV three\u2011phase, 60\u202fHz",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R10",
+       "locator": "2.2.B (Enclosure)",
+       "requirement": "Enclosure shall be totally enclosed fan cooled (TEFC)",
+       "verdict": "deviates",
+       "confidence": 0.65
+      },
+      {
+       "req_id": "R11",
+       "locator": "2.2.C (Motor service factor)",
+       "requirement": "Motor service factor must be at least 1.15",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R12",
+       "locator": "2.2.D",
+       "requirement": "Motor shall be suitable for use with variable frequency drives",
+       "verdict": "unclear",
+       "confidence": 0.5
+      },
+      {
+       "req_id": "R13",
+       "locator": "2.2.E",
+       "requirement": "Provide a shaft grounding ring for the motor",
+       "verdict": "unclear",
+       "confidence": 0.5
+      },
+      {
+       "req_id": "R14",
+       "locator": "2.2.F (Insulation)",
+       "requirement": "Insulation class shall be Class\u202fF",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R15",
+       "locator": "2.3.A",
+       "requirement": "Provide a coupling guard.",
+       "verdict": "complies",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R16",
+       "locator": "2.3.B",
+       "requirement": "Provide at least two spare mechanical seals.",
+       "verdict": "deviates",
+       "confidence": 0.95
+      },
+      {
+       "req_id": "R17",
+       "locator": "2.3.C",
+       "requirement": "Include a suction diffuser with strainer.",
+       "verdict": "unclear",
+       "confidence": 0.5
+      },
+      {
+       "req_id": "R18",
+       "locator": "2.4.A",
+       "requirement": "Submit certified factory performance test curves.",
+       "verdict": "unclear",
+       "confidence": 0.5
+      }
+     ],
+     "unread_scanned_pages": [],
+     "provider_switches": [],
+     "triage": {
+      "agent_decided": 10,
+      "supplier_action": 4,
+      "engineer_review": 4
+     },
+     "reused_saved_check": "2026-12-05 13:53"
+    }
+   }
+  },
+  "follow_ups": [
+   {
+    "to": "Bidder P",
+    "kind": "bid_clarification",
+    "subject": "Harbor Clinic (fictional) - P-23 HYDRONIC PUMPS: clarification request",
+    "body": "Hello,\n\nThank you for your proposal for P-23 HYDRONIC PUMPS (Tideline TPW-4E-320 pumps). Before we can compare bids on the same scope, please clarify the items below.\n\n1. S2 Suction diffusers with strainers, one per pump\n   Your proposal: bid-p p.1: \"Suction diffusers are not included; add $2,350 for two.\"\n   Request: This item is priced as an alternate. Please confirm the alternate price is firm for the same validity period.\n\nThank you.\nProcurement, Harbor Clinic (fictional)",
+    "items": 1
+   },
+   {
+    "to": "Bidder R",
+    "kind": "bid_clarification",
+    "subject": "Harbor Clinic (fictional) - P-23 HYDRONIC PUMPS: clarification request",
+    "body": "Hello,\n\nThank you for your proposal for P-23 HYDRONIC PUMPS. Before we can compare bids on the same scope, please clarify the items below.\n\n1. Base price: No verified base price was offered.\n   Request: Your bid does not include a verified base price. Please provide a complete firm base price for the base scope so your bid can be ranked.\n\n2. Delivery time: no delivery time in weeks was offered.\n   Your proposal: bid-r p.1: \"Delivery: to be confirmed.\"\n   Request: Please give the delivery time in weeks and state whether it counts from the order or from submittal approval.\n\n3. S2 Suction diffusers with strainers, one per pump\n   Your proposal: bid-r p.1: \"S2 included once the diffuser size is confirmed.\"\n   Request: Your bid offers this item short of the requirement. Please confirm a compliant offer and any price change.\n\n4. S3 Factory performance test with certified curves\n   Your proposal: bid-r p.1: \"S3 by others.\"\n   Request: Your bid excludes this item. Please price it as an add, or confirm it is provided by others.\n\nThank you.\nProcurement, Harbor Clinic (fictional)",
+    "items": 4
+   },
+   {
+    "to": "Supplier of pump-offer",
+    "kind": "submittal_review",
+    "subject": "Harbor Clinic (fictional) CHWP-1 - submittal review comments (10 items)",
+    "body": "Hello,\n\nWe have reviewed your submittal (pump-offer) against the project specification. Please respond to each item below.\n\n1. Pump efficiency at the duty point must be not less than 72\u202fpercent. (spec 2.1.B (Pump efficiency at the duty point))\n   Specification: pump-spec p.1, 2.1.B (Pump efficiency at the duty point): \"B. Pump efficiency at the duty point: not less than 72 percent.\"\n   Your submittal: pump-offer p.1: \"Efficiency at duty point 69 %\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n2. Working pressure must be at least 175\u202fpsi. (spec 2.1.C (Working pressure))\n   Specification: pump-spec p.1, 2.1.C (Working pressure): \"C. Working pressure: 175 psi minimum.\"\n   Your submittal: pump-offer p.1: \"Maximum working pressure 12 bar\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n3. Shaft shall be stainless steel. (spec 2.1.F (Shaft))\n   Specification: pump-spec p.1, 2.1.F (Shaft): \"F. Shaft: Stainless steel.\"\n   Your submittal: pump-offer p.1: \"Shaft Carbon steel with bronze sleeve\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n4. Seal shall be a mechanical seal; packed stuffing boxes are prohibited. (spec 2.1.G (Seal))\n   Specification: pump-spec p.1, 2.1.G (Seal): \"G. Seal: Mechanical seal. Packed stuffing boxes are not acceptable.\"\n   Your submittal: pump-offer p.1: \"Shaft sealing Mechanical seal\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n5. Enclosure shall be totally enclosed fan cooled (TEFC) (spec 2.2.B (Enclosure))\n   Specification: pump-spec p.1, 2.2.B (Enclosure): \"Enclosure: Totally enclosed fan cooled (TEFC).\"\n   Your submittal: pump-offer p.1: \"Motor enclosure ODP\"\n   Request: The submittal appears not to meet this requirement. Please confirm what will be supplied, or offer a compliant alternative with any cost or schedule impact.\n\n6. Motor shall be suitable for use with variable frequency drives (spec 2.2.D)\n   Specification: pump-spec p.1, 2.2.D: \"Motor shall be suitable for use with variable frequency drives.\"\n   Your submittal: pump-offer p.1: \"Inverter duty motor\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n7. Provide a shaft grounding ring for the motor (spec 2.2.E)\n   Specification: pump-spec p.1, 2.2.E: \"For motors 5 hp and larger, provide a shaft grounding ring.\"\n   Your submittal: pump-offer p.1: \"Shaft grounding ring\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n8. Provide at least two spare mechanical seals. (spec 2.3.B)\n   Specification: pump-spec p.1, 2.3.B: \"B. Provide a minimum of 2 spare mechanical seals.\"\n   Your submittal: pump-offer p.1: \"One spare mechanical seal\"\n   Request: The submittal does not meet this requirement. Please confirm a compliant alternative, or submit a formal deviation request with the reason and any cost or schedule impact.\n\n9. Include a suction diffuser with strainer. (spec 2.3.C)\n   Specification: pump-spec p.1, 2.3.C: \"C. Suction diffuser with strainer.\"\n   Your submittal: pump-offer p.1: \"Suction diffuser with strainer\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\n10. Submit certified factory performance test curves. (spec 2.4.A)\n   Specification: pump-spec p.1, 2.4.A: \"A. Submit certified factory performance test curves.\"\n   Your submittal: pump-offer p.1, nearest line: \"SUBMITTAL DATA FOR CHWP-1 AND CHWP-2, HARBOR CLINIC\"\n   Request: The submittal is not clear on this point. Please confirm exactly what will be supplied for this project.\n\nThank you.\nProcurement, Harbor Clinic (fictional)",
+    "items": 10
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "F-package",
+   "claim": "package review: 3 bids, 1 submittal checked",
+   "status": "unclear",
+   "confidence": 0.6,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $41,800.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: 14 to 16 weeks from release of approved submittals.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $46,900, all items S1, S2 and S3 included.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: 11 weeks from order.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "Hold award: every priced offer has an unresolved scope, technical or delivery blocker",
+   "data": {
+    "recommend": null,
+    "auto_award": false,
+    "approval_required": false,
+    "award_status": "hold",
+    "why": "Hold award: every priced offer has an unresolved scope, technical or delivery blocker",
+    "pursue": "Q",
+    "pursue_reason": "Pursue Q for clarification at known base 46,900; resolve product submittal not checked before award",
+    "price_ranked": [
+     "P",
+     "Q"
+    ],
+    "options": [
+     {
+      "bid": "P",
+      "reason": "lowest leveled cost",
+      "adjusted": 44150.0,
+      "lead_max_weeks": 16.0
+     },
+     {
+      "bid": "Q",
+      "reason": "shortest lead time",
+      "adjusted": 46900.0,
+      "lead_max_weeks": 11.0,
+      "premium_vs_cheapest": 2750.0
+     }
+    ],
+    "notes": [
+     "P: product submittal deviates from the specification; likely to miss the need-on-site date",
+     "Q: product submittal not checked",
+     "R: no verified base price; outside the priced ranking; S2: qualified, no verified allowance in the bid form - not priced; S3: excluded, no verified allowance in the bid form - not priced; product submittal not checked; delivery date cannot be forecast from a quoted lead time"
+    ],
+    "price_only_reason": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price"
+   }
+  },
+  {
+   "id": "F-same-product-P",
+   "claim": "P: the submittal is for the product bid (TPW-4E-320)",
+   "status": "complies",
+   "confidence": 0.9,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Equipment: Tideline TPW-4E-320 pumps, two units.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Model supplied: TPW-4E-320",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "the model TPW-4E-320 from the bid appears in the submittal",
+   "data": {
+    "bid": "P",
+    "status": "match",
+    "token": "TPW-4E-320",
+    "citation": {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Model supplied: TPW-4E-320",
+     "match": "exact",
+     "ocr": false
+    }
+   }
+  },
+  {
+   "id": "level_bids/F-P-S1",
+   "claim": "P S1: included",
+   "status": "complies",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Base bid includes both pumps with motors and the certified factory performance test.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "the bid explicitly includes this scope in its base price",
+   "data": {
+    "bid": "P",
+    "scope_id": "S1",
+    "scope_status": "included",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-P-S2",
+   "claim": "P S2: alternate",
+   "status": "deviates",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Suction diffusers are not included; add $2,350 for two.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "Price for diffusers offered as add-on",
+   "data": {
+    "bid": "P",
+    "scope_id": "S2",
+    "scope_status": "alternate",
+    "adjustment": 2350.0
+   }
+  },
+  {
+   "id": "level_bids/F-P-S3",
+   "claim": "P S3: included",
+   "status": "complies",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Base bid includes both pumps with motors and the certified factory performance test.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "the bid explicitly includes this scope in its base price",
+   "data": {
+    "bid": "P",
+    "scope_id": "S3",
+    "scope_status": "included",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-Q-S1",
+   "claim": "Q S1: included",
+   "status": "complies",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $46,900, all items S1, S2 and S3 included.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "included",
+   "data": {
+    "bid": "Q",
+    "scope_id": "S1",
+    "scope_status": "included",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-Q-S2",
+   "claim": "Q S2: included",
+   "status": "complies",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $46,900, all items S1, S2 and S3 included.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "included",
+   "data": {
+    "bid": "Q",
+    "scope_id": "S2",
+    "scope_status": "included",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-Q-S3",
+   "claim": "Q S3: included",
+   "status": "complies",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $46,900, all items S1, S2 and S3 included.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "included",
+   "data": {
+    "bid": "Q",
+    "scope_id": "S3",
+    "scope_status": "included",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-R-S1",
+   "claim": "R S1: included",
+   "status": "complies",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-r",
+     "page": 1,
+     "locator": "",
+     "quote": "S1 included.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "included",
+   "data": {
+    "bid": "R",
+    "scope_id": "S1",
+    "scope_status": "included",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-R-S2",
+   "claim": "R S2: qualified",
+   "status": "deviates",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "bid-r",
+     "page": 1,
+     "locator": "",
+     "quote": "S2 included once the diffuser size is confirmed.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "Inclusion conditional on diffuser size confirmation; whether this falls short of the scope is a judgement, confirm",
+   "data": {
+    "bid": "R",
+    "scope_id": "S2",
+    "scope_status": "qualified",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-R-S3",
+   "claim": "R S3: excluded",
+   "status": "deviates",
+   "confidence": 0.92,
+   "citations": [
+    {
+     "doc_id": "bid-r",
+     "page": 1,
+     "locator": "",
+     "quote": "S3 by others.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "excluded",
+   "data": {
+    "bid": "R",
+    "scope_id": "S3",
+    "scope_status": "excluded",
+    "adjustment": null
+   }
+  },
+  {
+   "id": "level_bids/F-R-base",
+   "claim": "R has no verified base price",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [],
+   "needs_human": true,
+   "why": "Ask the bidder for a complete base price; this bid cannot be ranked | no verified source | no verified source",
+   "data": {
+    "bid": "R"
+   }
+  },
+  {
+   "id": "level_bids/F-R-lead",
+   "claim": "R gives no delivery time",
+   "status": "unclear",
+   "confidence": 0.3,
+   "citations": [
+    {
+     "doc_id": "bid-r",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: to be confirmed.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "Ask the bidder for a delivery time in weeks and what it counts from",
+   "data": {
+    "bid": "R",
+    "no_lead_time": true
+   }
+  },
+  {
+   "id": "level_bids/F-award",
+   "claim": "commercial price-stage result before technical and delivery checks",
+   "status": "unclear",
+   "confidence": 0.6,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $41,800.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: 14 to 16 weeks from release of approved submittals.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Total base bid: $46,900, all items S1, S2 and S3 included.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: 11 weeks from order.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "Price-stage view: A person should decide: unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price; package decision: Hold award: every priced offer has an unresolved scope, technical or delivery blocker",
+   "data": {
+    "recommend": null,
+    "auto_award": false,
+    "ranked": [
+     "P",
+     "Q"
+    ],
+    "options": [
+     {
+      "bid": "P",
+      "reason": "lowest leveled cost",
+      "adjusted": 44150.0,
+      "lead_max_weeks": 16.0
+     },
+     {
+      "bid": "Q",
+      "reason": "shortest lead time",
+      "adjusted": 46900.0,
+      "lead_max_weeks": 11.0,
+      "premium_vs_cheapest": 2750.0
+     }
+    ],
+    "unpriced": [
+     "R"
+    ],
+    "clarify_before_award": [
+     "R"
+    ],
+    "blockers": [
+     "unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price"
+    ],
+    "why": "A person should decide: unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price",
+    "price_only": true
+   }
+  },
+  {
+   "id": "delivery/F-CHWP-1-market (not ordered)",
+   "claim": "CHWP-1: no lead-time evidence",
+   "status": "missing",
+   "confidence": 0.3,
+   "citations": [],
+   "needs_human": true,
+   "why": "the evidence file has no published lead time for Chilled water pumps (section 23 21 23); use the bidders' quoted times or add a cited row for this equipment",
+   "data": {
+    "tag_group": "CHWP-1",
+    "tags": [
+     "CHWP-1"
+    ],
+    "scenario": "market (not ordered)",
+    "no_evidence": true
+   }
+  },
+  {
+   "id": "delivery/F-CHWP-1-award_to_P",
+   "claim": "CHWP-1 (1 x Chilled water pumps), award to P: P50 arrival 2027-06-05, need 2027-05-03, P(late) 100%",
+   "status": "deviates",
+   "confidence": 0.55,
+   "citations": [
+    {
+     "doc_id": "bid-p",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: 14 to 16 weeks from release of approved submittals.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "if awarded to P and ordered by 2026-12-19; submittal check found deviations: one resubmittal cycle added; 1 cited sources",
+   "data": {
+    "tag_group": "CHWP-1",
+    "tags": [
+     "CHWP-1"
+    ],
+    "scenario": "award to P",
+    "need_on_site": "2027-05-03",
+    "arrival": {
+     "P10": "2027-05-30",
+     "P50": "2027-06-05",
+     "P90": "2027-06-12"
+    },
+    "lead_weeks": {
+     "P10": 14.25,
+     "P50": 15.0,
+     "P90": 16.0
+    },
+    "submittal_weeks": 9.0,
+    "p_late": 1.0,
+    "risk": "high",
+    "float_weeks_at_P50": -5,
+    "assumed_lead_time": false,
+    "unresolved_inputs": [],
+    "latest_order_date_80pct": "2026-11-11",
+    "actions": [
+     "place the order by 2026-11-11 for an 80% chance of arriving by 2027-05-03 - that date has already passed",
+     "ask the vendor for a confirmed production slot and a dated shipping commitment",
+     "plan for arrival around 2027-06-05 (P50) and protect the install sequence; consider temporary/rental equipment for commissioning if P90 is past energisation"
+    ],
+    "evidence": [
+     {
+      "id": "VENDOR",
+      "range_weeks": [
+       14.0,
+       16.0
+      ],
+      "weight": 2.0,
+      "source": "P bid lead time",
+      "dissent": false,
+      "notes": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "delivery/F-CHWP-1-award_to_Q",
+   "claim": "CHWP-1 (1 x Chilled water pumps), award to Q: P50 arrival 2027-03-07, need 2027-05-03, P(late) 0%",
+   "status": "complies",
+   "confidence": 0.55,
+   "citations": [
+    {
+     "doc_id": "bid-q",
+     "page": 1,
+     "locator": "",
+     "quote": "Delivery: 11 weeks from order.",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "if awarded to Q and ordered by 2026-12-19; 1 cited sources",
+   "data": {
+    "tag_group": "CHWP-1",
+    "tags": [
+     "CHWP-1"
+    ],
+    "scenario": "award to Q",
+    "need_on_site": "2027-05-03",
+    "arrival": {
+     "P10": "2027-03-03",
+     "P50": "2027-03-07",
+     "P90": "2027-03-09"
+    },
+    "lead_weeks": {
+     "P10": 10.7,
+     "P50": 11.2,
+     "P90": 11.45
+    },
+    "submittal_weeks": 0.0,
+    "p_late": 0.0,
+    "risk": "low",
+    "float_weeks_at_P50": 8,
+    "assumed_lead_time": false,
+    "unresolved_inputs": [],
+    "latest_order_date_80pct": "2027-02-12",
+    "actions": [
+     "place the order by 2027-02-12 for an 80% chance of arriving by 2027-05-03"
+    ],
+    "evidence": [
+     {
+      "id": "VENDOR",
+      "range_weeks": [
+       10.45,
+       11.55
+      ],
+      "weight": 2.0,
+      "source": "Q bid lead time",
+      "dissent": false,
+      "notes": [
+       "single figure quoted (11 wk); treated as \u00b15%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "submittal:P/F-R01",
+   "claim": "Pump must provide at least 320\u202fgpm flow and 75\u202fft total head.",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.A (Capacity)",
+     "quote": "A. Capacity: 320 gpm at 75 ft total head.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Rated flow 320 gpm",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Total head at rated flow 78 ft",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 320 gpm meets >= 320 gpm; offered 78 ft meets >= 75 ft",
+   "data": {
+    "req_id": "R01",
+    "locator": "2.1.A (Capacity)",
+    "conditions": [
+     {
+      "cid": "R01a",
+      "attribute": "flow_gpm",
+      "condition": ">= 320 gpm",
+      "verdict": "complies",
+      "why": "offered 320 gpm meets >= 320 gpm",
+      "offered": {
+       "values": [
+        320
+       ],
+       "unit": "gpm",
+       "selected": true,
+       "quote": "Rated flow  320 gpm",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R01b",
+      "attribute": "head_ft",
+      "condition": ">= 75 ft",
+      "verdict": "complies",
+      "why": "offered 78 ft meets >= 75 ft",
+      "offered": {
+       "values": [
+        78
+       ],
+       "unit": "ft",
+       "selected": true,
+       "quote": "Total head at rated flow  78 ft",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R02",
+   "claim": "Pump efficiency at the duty point must be not less than 72\u202fpercent.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.B (Pump efficiency at the duty point)",
+     "quote": "B. Pump efficiency at the duty point: not less than 72 percent.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Efficiency at duty point 69 %",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 69 % does not meet >= 72 %",
+   "data": {
+    "req_id": "R02",
+    "locator": "2.1.B (Pump efficiency at the duty point)",
+    "conditions": [
+     {
+      "cid": "R02a",
+      "attribute": "efficiency_percent",
+      "condition": ">= 72 %",
+      "verdict": "deviates",
+      "why": "offered 69 % does not meet >= 72 %",
+      "offered": {
+       "values": [
+        69
+       ],
+       "unit": "%",
+       "selected": true,
+       "quote": "Efficiency at duty point  69 %",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "submittal:P/F-R03",
+   "claim": "Working pressure must be at least 175\u202fpsi.",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.C (Working pressure)",
+     "quote": "C. Working pressure: 175 psi minimum.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Maximum working pressure 12 bar",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "12 bar is 174 psi, within rounding of 175 psi; a person decides",
+   "data": {
+    "req_id": "R03",
+    "locator": "2.1.C (Working pressure)",
+    "conditions": [
+     {
+      "cid": "R03a",
+      "attribute": "working_pressure_psi",
+      "condition": ">= 175 psi",
+      "verdict": "unclear",
+      "why": "12 bar is 174 psi, within rounding of 175 psi; a person decides",
+      "offered": {
+       "values": [
+        12
+       ],
+       "unit": "bar",
+       "selected": true,
+       "quote": "Maximum working pressure  12 bar",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "submittal:P/F-R04",
+   "claim": "Casing shall be cast iron, ASTM\u202fA48, with ANSI\u202fClass\u202f125 flanges.",
+   "status": "complies",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.D (Casing)",
+     "quote": "D. Casing: Cast iron, ASTM A48, with ANSI Class 125 flanges.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Casing Cast iron ASTM A48, Class 125 flanges",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "model judgement on verified quote: 'Casing Cast iron ASTM A48, Class 125 flanges'",
+   "data": {
+    "req_id": "R04",
+    "locator": "2.1.D (Casing)",
+    "conditions": [
+     {
+      "cid": "R04a",
+      "attribute": "casing_material",
+      "condition": "all of: cast iron, ASTM A48, ANSI Class 125",
+      "verdict": "complies",
+      "why": "model judgement on verified quote: 'Casing Cast iron ASTM A48, Class 125 flanges'",
+      "offered": {
+       "values": [
+        "Cast iron ASTM A48, Class 125 flanges"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Casing  Cast iron ASTM A48, Class 125 flanges",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "submittal:P/F-R05",
+   "claim": "Impeller material shall be bronze or stainless steel.",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.E (Impeller)",
+     "quote": "E. Impeller: Bronze or stainless steel.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Impeller Bronze",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Bronze Impeller Bronze meets one of: bronze, stainless steel",
+   "data": {
+    "req_id": "R05",
+    "locator": "2.1.E (Impeller)",
+    "conditions": [
+     {
+      "cid": "R05a",
+      "attribute": "impeller_material",
+      "condition": "one of: bronze, stainless steel",
+      "verdict": "complies",
+      "why": "offered Bronze Impeller Bronze meets one of: bronze, stainless steel",
+      "offered": {
+       "values": [
+        "Bronze"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "Impeller  Bronze",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R06",
+   "claim": "Shaft shall be stainless steel.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.F (Shaft)",
+     "quote": "F. Shaft: Stainless steel.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft Carbon steel with bronze sleeve",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Carbon steel with bronze sleeve Shaft Carbon steel with bronze sleeve does not meet all of: stainless steel",
+   "data": {
+    "req_id": "R06",
+    "locator": "2.1.F (Shaft)",
+    "conditions": [
+     {
+      "cid": "R06a",
+      "attribute": "shaft_material",
+      "condition": "all of: stainless steel",
+      "verdict": "deviates",
+      "why": "offered Carbon steel with bronze sleeve Shaft Carbon steel with bronze sleeve does not meet all of: stainless steel",
+      "offered": {
+       "values": [
+        "Carbon steel with bronze sleeve"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shaft  Carbon steel with bronze sleeve",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "submittal:P/F-R07",
+   "claim": "Seal shall be a mechanical seal; packed stuffing boxes are prohibited.",
+   "status": "unclear",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.G (Seal)",
+     "quote": "G. Seal: Mechanical seal. Packed stuffing boxes are not acceptable.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft sealing Mechanical seal",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft sealing Mechanical seal",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Mechanical seal Shaft sealing Mechanical seal meets all of: mechanical seal; the specification does not permit packed stuffing boxes; the quote does not say whether it is used",
+   "data": {
+    "req_id": "R07",
+    "locator": "2.1.G (Seal)",
+    "conditions": [
+     {
+      "cid": "R07a",
+      "attribute": "seal_type",
+      "condition": "all of: mechanical seal",
+      "verdict": "complies",
+      "why": "offered Mechanical seal Shaft sealing Mechanical seal meets all of: mechanical seal",
+      "offered": {
+       "values": [
+        "Mechanical seal"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shaft sealing  Mechanical seal",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R07b",
+      "attribute": "packed_stuffing_boxes",
+      "condition": "not permitted: packed stuffing boxes",
+      "verdict": "unclear",
+      "why": "the specification does not permit packed stuffing boxes; the quote does not say whether it is used",
+      "offered": {
+       "values": [
+        "Mechanical seal"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shaft sealing  Mechanical seal",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Engineer: compare the cited words and resolve this requirement before approval"
+   }
+  },
+  {
+   "id": "submittal:P/F-R08",
+   "claim": "H. Maximum operating fluid temperature: 225 degrees F.",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.1.H (Maximum operating fluid temperature)",
+     "quote": "Maximum operating fluid temperature: 225 degrees F.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Maximum fluid temperature 110 C",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 110 C meets >= 225 \u00b0F",
+   "data": {
+    "req_id": "R08",
+    "locator": "2.1.H (Maximum operating fluid temperature)",
+    "conditions": [
+     {
+      "cid": "R08a",
+      "attribute": "max_operating_fluid_temp",
+      "condition": ">= 225 \u00b0F",
+      "verdict": "complies",
+      "why": "offered 110 C meets >= 225 \u00b0F",
+      "offered": {
+       "values": [
+        "110"
+       ],
+       "unit": "C",
+       "selected": null,
+       "quote": "Maximum fluid temperature  110 C",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R09",
+   "claim": "Motor must be 10\u202fhp, 1750\u202frpm, 460\u202fV three\u2011phase, 60\u202fHz",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.A (Motor)",
+     "quote": "Motor: 10 hp, 1750 rpm, 460 V, 3 phase, 60 Hz.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor rating 10 hp, 1750 rpm",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor rating 10 hp, 1750 rpm",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Electrical supply 460 V, 3 phase, 60 Hz",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Electrical supply 460 V, 3 phase, 60 Hz",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 10 hp meets == 10 hp; offered 1750 rpm meets == 1750 rpm; offered 460 V, 3 phase Electrical supply 460 V, 3 phase, 60 Hz meets all of: 460 V, 3 phase; offered 60 Hz meets == 60 Hz",
+   "data": {
+    "req_id": "R09",
+    "locator": "2.2.A (Motor)",
+    "conditions": [
+     {
+      "cid": "R09a",
+      "attribute": "motor_hp",
+      "condition": "== 10 hp",
+      "verdict": "complies",
+      "why": "offered 10 hp meets == 10 hp",
+      "offered": {
+       "values": [
+        "10"
+       ],
+       "unit": "hp",
+       "selected": null,
+       "quote": "Motor rating  10 hp, 1750 rpm",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R09b",
+      "attribute": "motor_rpm",
+      "condition": "== 1750 rpm",
+      "verdict": "complies",
+      "why": "offered 1750 rpm meets == 1750 rpm",
+      "offered": {
+       "values": [
+        "1750"
+       ],
+       "unit": "rpm",
+       "selected": null,
+       "quote": "Motor rating  10 hp, 1750 rpm",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R09c",
+      "attribute": "motor_voltage_phases",
+      "condition": "all of: 460 V, 3 phase",
+      "verdict": "complies",
+      "why": "offered 460 V, 3 phase Electrical supply 460 V, 3 phase, 60 Hz meets all of: 460 V, 3 phase",
+      "offered": {
+       "values": [
+        "460 V, 3 phase"
+       ],
+       "unit": "V",
+       "selected": null,
+       "quote": "Electrical supply  460 V, 3 phase, 60 Hz",
+       "page": 1,
+       "meets": "yes"
+      }
+     },
+     {
+      "cid": "R09d",
+      "attribute": "motor_frequency",
+      "condition": "== 60 Hz",
+      "verdict": "complies",
+      "why": "offered 60 Hz meets == 60 Hz",
+      "offered": {
+       "values": [
+        "60 Hz"
+       ],
+       "unit": "Hz",
+       "selected": null,
+       "quote": "Electrical supply  460 V, 3 phase, 60 Hz",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R10",
+   "claim": "Enclosure shall be totally enclosed fan cooled (TEFC)",
+   "status": "deviates",
+   "confidence": 0.65,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.B (Enclosure)",
+     "quote": "Enclosure: Totally enclosed fan cooled (TEFC).",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Motor enclosure ODP",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "likely deviation, a person must confirm: offered ODP Motor enclosure ODP does not meet one of: tefc",
+   "data": {
+    "req_id": "R10",
+    "locator": "2.2.B (Enclosure)",
+    "conditions": [
+     {
+      "cid": "R10a",
+      "attribute": "enclosure_type",
+      "condition": "one of: tefc",
+      "verdict": "deviates",
+      "why": "likely deviation, a person must confirm: offered ODP Motor enclosure ODP does not meet one of: tefc",
+      "offered": {
+       "values": [
+        "ODP"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Motor enclosure  ODP",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Engineer: confirm the likely deviation, then ask the supplier for a compliant alternative",
+    "likely_deviation": true
+   }
+  },
+  {
+   "id": "submittal:P/F-R11",
+   "claim": "Motor service factor must be at least 1.15",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.C (Motor service factor)",
+     "quote": "Motor service factor: 1.15 minimum.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Service factor 1.15",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 1.15 meets >= 1.15",
+   "data": {
+    "req_id": "R11",
+    "locator": "2.2.C (Motor service factor)",
+    "conditions": [
+     {
+      "cid": "R11a",
+      "attribute": "motor_service_factor",
+      "condition": ">= 1.15",
+      "verdict": "complies",
+      "why": "offered 1.15 meets >= 1.15",
+      "offered": {
+       "values": [
+        "1.15"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Service factor  1.15",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R12",
+   "claim": "Motor shall be suitable for use with variable frequency drives",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.D",
+     "quote": "Motor shall be suitable for use with variable frequency drives.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Inverter duty motor",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "model judgement on verified quote: 'Inverter duty motor'; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+   "data": {
+    "req_id": "R12",
+    "locator": "2.2.D",
+    "conditions": [
+     {
+      "cid": "R12a",
+      "attribute": "vfd_compatible",
+      "condition": "one of: variable frequency drives",
+      "verdict": "unclear",
+      "why": "model judgement on verified quote: 'Inverter duty motor'; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "offered": {
+       "values": [
+        "Inverter duty motor"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Inverter duty motor",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "submittal:P/F-R13",
+   "claim": "Provide a shaft grounding ring for the motor",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.E",
+     "quote": "For motors 5 hp and larger, provide a shaft grounding ring.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Shaft grounding ring",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Shaft grounding ring meets one of: shaft grounding ring; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+   "data": {
+    "req_id": "R13",
+    "locator": "2.2.E",
+    "conditions": [
+     {
+      "cid": "R13a",
+      "attribute": "shaft_grounding_ring",
+      "condition": "one of: shaft grounding ring",
+      "verdict": "unclear",
+      "why": "offered Shaft grounding ring meets one of: shaft grounding ring; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "offered": {
+       "values": [
+        "Shaft grounding ring"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Shaft grounding ring",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "submittal:P/F-R14",
+   "claim": "Insulation class shall be Class\u202fF",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.2.F (Insulation)",
+     "quote": "Insulation: Class F.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Insulation class Class F",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Class F Insulation class Class F meets one of: class f",
+   "data": {
+    "req_id": "R14",
+    "locator": "2.2.F (Insulation)",
+    "conditions": [
+     {
+      "cid": "R14a",
+      "attribute": "insulation_class",
+      "condition": "one of: class f",
+      "verdict": "complies",
+      "why": "offered Class F Insulation class Class F meets one of: class f",
+      "offered": {
+       "values": [
+        "Class F"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Insulation class  Class F",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R15",
+   "claim": "Provide a coupling guard.",
+   "status": "complies",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.3.A",
+     "quote": "A. Provide a coupling guard.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Coupling guard",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered Coupling guard meets all of: coupling, guard",
+   "data": {
+    "req_id": "R15",
+    "locator": "2.3.A",
+    "conditions": [
+     {
+      "cid": "R15a",
+      "attribute": "coupling_guard",
+      "condition": "all of: coupling, guard",
+      "verdict": "complies",
+      "why": "offered Coupling guard meets all of: coupling, guard",
+      "offered": {
+       "values": [
+        "Coupling guard"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Coupling guard",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "No action needed for this requirement"
+   }
+  },
+  {
+   "id": "submittal:P/F-R16",
+   "claim": "Provide at least two spare mechanical seals.",
+   "status": "deviates",
+   "confidence": 0.95,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.3.B",
+     "quote": "B. Provide a minimum of 2 spare mechanical seals.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "One spare mechanical seal",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": false,
+   "why": "offered 1 does not meet >= 2",
+   "data": {
+    "req_id": "R16",
+    "locator": "2.3.B",
+    "conditions": [
+     {
+      "cid": "R16a",
+      "attribute": "spare_mechanical_seals",
+      "condition": ">= 2",
+      "verdict": "deviates",
+      "why": "offered 1 does not meet >= 2",
+      "offered": {
+       "values": [
+        "One spare mechanical seal"
+       ],
+       "unit": null,
+       "selected": true,
+       "quote": "One spare mechanical seal",
+       "page": 1,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier / Engineer: resolve deviation by providing a compliant alternative or formal deviation request before approval"
+   }
+  },
+  {
+   "id": "submittal:P/F-R17",
+   "claim": "Include a suction diffuser with strainer.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.3.C",
+     "quote": "C. Suction diffuser with strainer.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "",
+     "quote": "Suction diffuser with strainer",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "offered Suction diffuser with strainer meets all of: suction, diffuser, strainer; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+   "data": {
+    "req_id": "R17",
+    "locator": "2.3.C",
+    "conditions": [
+     {
+      "cid": "R17a",
+      "attribute": "suction_diffuser_strainer",
+      "condition": "all of: suction, diffuser, strainer",
+      "verdict": "unclear",
+      "why": "offered Suction diffuser with strainer meets all of: suction, diffuser, strainer; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied",
+      "offered": {
+       "values": [
+        "Suction diffuser with strainer"
+       ],
+       "unit": null,
+       "selected": null,
+       "quote": "Suction diffuser with strainer",
+       "page": 1,
+       "meets": "yes"
+      }
+     }
+    ],
+    "next_action": "Supplier: identify the exact option supplied for this project"
+   }
+  },
+  {
+   "id": "submittal:P/F-R18",
+   "claim": "Submit certified factory performance test curves.",
+   "status": "unclear",
+   "confidence": 0.5,
+   "citations": [
+    {
+     "doc_id": "pump-spec",
+     "page": 1,
+     "locator": "2.4.A",
+     "quote": "A. Submit certified factory performance test curves.",
+     "match": "exact",
+     "ocr": false
+    },
+    {
+     "doc_id": "pump-offer",
+     "page": 1,
+     "locator": "nearest line",
+     "quote": "SUBMITTAL DATA FOR CHWP-1 AND CHWP-2, HARBOR CLINIC",
+     "match": "exact",
+     "ocr": false
+    }
+   ],
+   "needs_human": true,
+   "why": "no value found, but the submittal mentions submit on page(s) [1]; the nearest line is shown, it is not an answer",
+   "data": {
+    "req_id": "R18",
+    "locator": "2.4.A",
+    "conditions": [
+     {
+      "cid": "R18a",
+      "attribute": "performance_test_curves",
+      "condition": "all of: certified, factory, performance, test, curves",
+      "verdict": "unclear",
+      "why": "no value found, but the submittal mentions submit on page(s) [1]",
+      "offered": {
+       "values": [],
+       "unit": null,
+       "selected": null,
+       "quote": null,
+       "page": null,
+       "meets": "no"
+      }
+     }
+    ],
+    "next_action": "Supplier: state this value or feature (the question is in the draft message); glance at the nearest line first"
+   }
+  }
+ ],
+ "needs_human": [
+  {
+   "finding_id": "F-package",
+   "reason": "Hold award: every priced offer has an unresolved scope, technical or delivery blocker"
+  },
+  {
+   "finding_id": "level_bids/F-R-S2",
+   "reason": "Inclusion conditional on diffuser size confirmation; whether this falls short of the scope is a judgement, confirm"
+  },
+  {
+   "finding_id": "level_bids/F-R-base",
+   "reason": "Ask the bidder for a complete base price; this bid cannot be ranked | no verified source | no verified source"
+  },
+  {
+   "finding_id": "level_bids/F-R-lead",
+   "reason": "Ask the bidder for a delivery time in weeks and what it counts from"
+  },
+  {
+   "finding_id": "level_bids/F-award",
+   "reason": "Price-stage view: A person should decide: unpriced bids cannot be compared or excluded from consideration: ask R for a complete base price; package decision: Hold award: every priced offer has an unresolved scope, technical or delivery blocker"
+  },
+  {
+   "finding_id": "delivery/F-CHWP-1-market (not ordered)",
+   "reason": "the evidence file has no published lead time for Chilled water pumps (section 23 21 23); use the bidders' quoted times or add a cited row for this equipment"
+  },
+  {
+   "finding_id": "delivery/F-CHWP-1-award_to_P",
+   "reason": "if awarded to P and ordered by 2026-12-19; submittal check found deviations: one resubmittal cycle added; 1 cited sources"
+  },
+  {
+   "finding_id": "delivery/F-CHWP-1-award_to_Q",
+   "reason": "if awarded to Q and ordered by 2026-12-19; 1 cited sources"
+  },
+  {
+   "finding_id": "submittal:P/F-R03",
+   "reason": "12 bar is 174 psi, within rounding of 175 psi; a person decides"
+  },
+  {
+   "finding_id": "submittal:P/F-R04",
+   "reason": "model judgement on verified quote: 'Casing Cast iron ASTM A48, Class 125 flanges'"
+  },
+  {
+   "finding_id": "submittal:P/F-R07",
+   "reason": "offered Mechanical seal Shaft sealing Mechanical seal meets all of: mechanical seal; the specification does not permit packed stuffing boxes; the quote does not say whether it is used"
+  },
+  {
+   "finding_id": "submittal:P/F-R10",
+   "reason": "likely deviation, a person must confirm: offered ODP Motor enclosure ODP does not meet one of: tefc"
+  },
+  {
+   "finding_id": "submittal:P/F-R12",
+   "reason": "model judgement on verified quote: 'Inverter duty motor'; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+  },
+  {
+   "finding_id": "submittal:P/F-R13",
+   "reason": "offered Shaft grounding ring meets one of: shaft grounding ring; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+  },
+  {
+   "finding_id": "submittal:P/F-R17",
+   "reason": "offered Suction diffuser with strainer meets all of: suction, diffuser, strainer; but this is listed as a choice (a tick box or a list of what is available), not marked as supplied"
+  },
+  {
+   "finding_id": "submittal:P/F-R18",
+   "reason": "no value found, but the submittal mentions submit on page(s) [1]; the nearest line is shown, it is not an answer"
+  }
+ ],
+ "run": {
+  "models": [
+   {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "tokens_in": 3937,
+    "tokens_out": 1694,
+    "cost_usd": 0.001607,
+    "calls": 7
+   }
+  ],
+  "latency_ms": 7507,
+  "steps": [
+   {
+    "step": 1,
+    "purpose": "read bid form bid-form-pumps",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 318,
+    "tokens_out": 235,
+    "ms": 1308,
+    "ok": true
+   },
+   {
+    "step": 2,
+    "purpose": "read bid bid-p",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 915,
+    "tokens_out": 567,
+    "ms": 1481,
+    "ok": true
+   },
+   {
+    "step": 3,
+    "purpose": "second check of included cells",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 272,
+    "tokens_out": 85,
+    "ms": 771,
+    "ok": true
+   },
+   {
+    "step": 4,
+    "purpose": "read bid bid-q",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 883,
+    "tokens_out": 338,
+    "ms": 1185,
+    "ok": true
+   },
+   {
+    "step": 5,
+    "purpose": "second check of included cells",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 392,
+    "tokens_out": 82,
+    "ms": 647,
+    "ok": true
+   },
+   {
+    "step": 6,
+    "purpose": "read bid bid-r",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 879,
+    "tokens_out": 332,
+    "ms": 1327,
+    "ok": true
+   },
+   {
+    "step": 7,
+    "purpose": "second check of included cells",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 278,
+    "tokens_out": 55,
+    "ms": 614,
+    "ok": true
+   }
+  ]
+ }
+}

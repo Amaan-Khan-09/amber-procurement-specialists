@@ -1,6 +1,6 @@
 # Amber Procure — nine-slide submission deck
 
-The finished deck is saved in Spaces: [Amber Procure — Kaya AI Grand Challenge Round 1](https://chatgpt.com/api/pages/page_df0945a6d9d48191b988ce9397c481a4/download/pptx). Download the editable PowerPoint for submission. The video (up to five minutes) is pending recording.
+The nine-slide deck has been prepared, but its editable PowerPoint must be attached to the submission separately; a prior ChatGPT download URL required account access and is not a public judge link. The video (up to five minutes) is pending recording.
 
 1. **Amber Procure** — Track 03 Vertical Agents, Students; team names and affiliations.
 2. **One purchase, four failure paths** — specification, submittal, bid, and delivery risk.
