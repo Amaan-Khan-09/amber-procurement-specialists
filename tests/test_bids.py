@@ -172,6 +172,57 @@ def test_explicit_base_inclusion_overrides_weak_equipment_line():
     assert "Base bid includes" in bid["items"]["S1"]["citation"]["quote"]
 
 
+def test_lakh_base_survives_level_bids(tmp_path, monkeypatch):
+    from amber import bids
+    monkeypatch.setenv("AMBER_RESULT_CACHE", "off")
+    form = tmp_path / "form.txt"
+    form.write_text("Package: Compressor\nQuantity: 1\nS1 - Compressor package", encoding="utf-8")
+    bid = tmp_path / "bid.txt"
+    bid.write_text("Base bid total is Rs. 11.9 lakh for the package.\nIncluded: Compressor package.", encoding="utf-8")
+
+    class Reader:
+        provider, model, switched = "test", "test", []
+        def __init__(self):
+            from amber.llm import Meter
+            self.meter = Meter()
+        def json(self, _system, _user, **kwargs):
+            purpose = kwargs.get("purpose", "")
+            if purpose.startswith("read bid form"):
+                return {"package": "Compressor", "quantity": 1, "scope": [{"id": "S1", "item": "Compressor package", "quote": "S1 - Compressor package"}], "allowances": []}
+            if purpose.startswith("second check"):
+                return {"checks": [{"scope_id": "S1", "answer": "yes"}]}
+            return {"base_total": 1190000, "base_quote": "Base bid total is Rs. 11.9 lakh for the package.",
+                    "items": [{"scope_id": "S1", "status": "included", "quote": "Included: Compressor package."}],
+                    "lead_time": {}, "terms": []}
+
+    result = bids.level_bids(str(form), {"B": str(bid)}, llm=Reader())
+    assert result.result["leveling"]["B"]["base"] == 1190000
+    assert result.result["leveling"]["B"]["currency"] == "INR"
+
+
+def test_second_check_does_not_demote_offer_without_contradiction():
+    from amber.bids import _second_check
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"checks": [{"scope_id": "S1", "answer": "no", "missing": "rating not restated"}]}
+    bid = {"items": {"S1": {"status": "included", "citation": {"quote": "We offer our Yamuna YC-300D detuned panel."}}}}
+    _second_check(Reader(), bid, {"scope": [{"id": "S1", "item": "Detuned panel, rated 300 kVAr"}]})
+    assert bid["items"]["S1"]["status"] == "included"
+
+
+def test_included_list_recovers_manuals_citation():
+    from amber.docs import Document, Page
+    text = "Included:\n- O&M manuals\n- Startup service"
+    class Reader:
+        def json(self, _system, _user, **kwargs):
+            if "second check" in kwargs.get("purpose", ""):
+                return {"checks": [{"scope_id": "S1", "answer": "yes"}]}
+            return {"base_total": None, "items": [{"scope_id": "S1", "status": "included", "quote": "Included: O&M manuals"}], "terms": [], "lead_time": {}}
+    b = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, text)]),
+                 {"scope": [{"id": "S1", "item": "O&M manuals"}]})
+    assert b["items"]["S1"]["status"] == "included" and b["items"]["S1"]["citation"]
+
+
 def test_read_form_llm_error_raises_clear_actionable_error(tmp_path, monkeypatch):
     import pytest
     from amber import bids

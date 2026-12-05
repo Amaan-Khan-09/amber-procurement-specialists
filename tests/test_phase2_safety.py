@@ -169,6 +169,17 @@ def test_partial_requirement_structure_is_cached_for_all_bidders(tmp_path, monke
     assert second == first
 
 
+def test_requirement_schema_bump_preserves_bundled_legacy_fallback():
+    from pathlib import Path
+    from amber.submittal import REQ_SCHEMA_VERSION, _legacy_req_cache_file
+    from amber import docs
+    assert REQ_SCHEMA_VERSION > 7
+    spec_path = Path(__file__).resolve().parents[1] / "data" / "specs" / "26_32_13_generator_spec.pdf"
+    if spec_path.exists():
+        doc = docs.load(str(spec_path))
+        assert _legacy_req_cache_file(doc, {}, None).name
+
+
 def test_clause_citation_uses_page_local_opening_across_page_break():
     class Reader:
         def json(self, *_args, **_kwargs): return {"requirements": []}

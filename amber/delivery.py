@@ -264,6 +264,8 @@ def assess_delivery_risk(schedule_path: str, po_path: str, evidence_path: str, a
                 if mn is None:
                     continue
                 basis = q.get("basis")
+                if basis == "after_approval_of_drawings" and re.search(r"approval of (?:shop )?drawings", str((q.get("citation") or {}).get("quote") or q.get("quote") or ""), re.I):
+                    basis = "after_submittal_approval"
                 if basis not in ("after_order", "after_submittal_approval"):
                     issue = f"{bidder} lead-time basis is unresolved ({basis or 'missing'}; expected after_order or after_submittal_approval)"
                     basis_issues.append(issue)

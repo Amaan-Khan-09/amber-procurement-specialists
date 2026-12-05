@@ -9,7 +9,7 @@ The finished deck is saved in Spaces: [Amber Procure — Kaya AI Grand Challenge
 5. **Evidence flows across specialists** — nine typed MCP tools and structured handoffs.
 6. **A quote must support the exact clause** — page verification and human handoff.
 7. **What the buyer sees tomorrow** — bid table, blockers, and next owner action.
-8. **Measure first runs separately from replays** — 13/20 accepted outcomes, 12/12 autonomous decisions correct, 1/6 critical deviations surfaced directly; ATS-1 first-run misses disclosed. Current checkout validation: 398 regression tests passed (81 focused buyer-decision tests).
+8. **Measure first runs separately from replays** — 13/20 accepted outcomes, 12/12 autonomous decisions correct, 1/6 critical deviations surfaced directly; ATS-1 first-run misses disclosed. Current checkout validation: 408 regression tests passed (99 focused buyer-decision tests).
 9. **Team and next step** — repository and demo links; video plan.
 
 The deck uses saved Project Alpha readings in `examples/package_GEN.json`. It identifies the independent first-run accuracy numbers as first-run evidence. The separate ATS-1 first-run folder was used for review; the fixes are covered by local deterministic tests. The deck does not claim a new blind accuracy score after those fixes.

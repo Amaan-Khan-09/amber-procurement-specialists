@@ -98,7 +98,7 @@ def _schedule_citation(cond: dict, row: dict, schedule_id: str) -> Citation | No
 
 
 REQ_CACHE = Path(os.getenv("AMBER_REQ_CACHE", Path(__file__).resolve().parents[1] / "data" / "requirements"))
-REQ_SCHEMA_VERSION = 7  # 4: stray, inverted and applicability conditions are removed or corrected by code
+REQ_SCHEMA_VERSION = 8  # invalidate shifted clause readings; legacy no-key fixture uses its separate key
 
 
 def _req_cache_file(spec_doc: docs.Document, row: dict, checklist) -> Path:
@@ -1353,6 +1353,13 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if cite is None:
         return (checks.Decision(Verdict.unclear, f"reported quote not found in the submittal ({o.get('quote', '')[:60]!r}); "
                                                  "value discarded", False), None, 0.4)
+    if c.get("kind", "numeric") == "numeric" and len(o.get("values") or []) > 1 and not cite.ocr:
+        pressure = re.search(r"\bat\s+(\d+(?:\.\d+)?)\s*psig\b", str(c.get("_spec_quote") or ""), re.I)
+        if pressure:
+            rows = re.findall(r"(?:capacity\s+)?at\s+(\d+(?:\.\d+)?)\s*psig\s*[:=]\s*(\d+(?:\.\d+)?)\s*acfm\b", cite.quote, re.I)
+            selected = [float(value) for at, value in rows if float(at) == float(pressure.group(1))]
+            if len(selected) == 1 and selected[0] in [float(v) for v in o["values"]]:
+                o = dict(o, values=selected, selected=True, meets=None)
     other_model = _comparison_model_quote(c, cite, sub_doc)
     if other_model:
         return (checks.Decision(Verdict.unclear,

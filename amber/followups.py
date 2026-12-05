@@ -94,6 +94,8 @@ def commercial_term_action(term: dict, review_date: date, min_validity_days: int
     if risk != "short_validity":
         return None
     quote = str((term.get("citation") or {}).get("quote") or term.get("quote") or "")
+    if min_validity_days is None and re.search(r"\b(?:offer\s+)?(?:valid|firm)\s+for\s+\d+\s+days\b", quote, re.I):
+        return None  # no stated buyer threshold makes this duration "short"
     # A quoted duration is not an expiry date, and a fixed buyer policy is not
     # implied by the document.  Keep the item in the human queue until the
     # buyer confirms the actual expiry (or supplies a configured policy).

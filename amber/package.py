@@ -108,10 +108,15 @@ def package_decision(table: list[dict], price_award: dict, notes: list[str],
         pursue_row = next((r for r in ordered if r.get("leveled_cost") is not None
                             and r.get("submittal") != "reject" and r.get("p_late") is not None
                             and r["p_late"] < 0.5 and not any("not priced" in b for b in r.get("blockers") or [])), None)
+        if pursue_row is None and not ranked:
+            candidates = [r for r in ordered if r.get("base") is not None and r.get("submittal") != "reject"]
+            pursue_row = min(candidates, key=lambda r: r["base"]) if candidates else None
         pursue = pursue_row["bid"] if pursue_row else None
         why = ("Hold award: " + ("; ".join(global_blockers) if global_blockers else
                               "every priced offer has an unresolved scope, technical or delivery blocker"))
-        pursue_reason = (f"Pursue {pursue} for clarification; resolve its blockers before award" if pursue else
+        known_base = f" at known base {pursue_row['base']:,.0f}" if pursue_row and pursue_row.get("base") is not None else ""
+        pursue_reason = (f"Pursue {pursue} for clarification{known_base}; resolve "
+                          + "; ".join(pursue_row.get("blockers") or []) + " before award" if pursue else
                           "No offer is ready to advance; resolve the listed blockers")
         status = "hold"
     return {"recommend": recommended, "auto_award": False, "approval_required": bool(recommended),
@@ -146,6 +151,8 @@ def run_package_review(bid_form: str, bids: dict[str, str], spec: str, tag: str,
         if not lt or lt.get("min_weeks") is None:
             continue
         basis = lt.get("basis") if lt.get("basis") in ("after_order", "after_submittal_approval") else "unknown"
+        if lt.get("basis") == "after_approval_of_drawings" and re.search(r"approval of (?:shop )?drawings", str((lt.get("citation") or {}).get("quote") or ""), re.I):
+            basis = "after_submittal_approval"
         lead[b] = {"min_weeks": lt.get("min_weeks"), "max_weeks": lt.get("max_weeks") or lt.get("min_weeks"),
                    "basis": basis, "citation": lt.get("citation"),
                    "resubmittal": b in sub_res and sub_res[b].result["overall"] == "reject"}

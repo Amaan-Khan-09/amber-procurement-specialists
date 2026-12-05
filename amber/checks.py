@@ -345,6 +345,8 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
         if err:
             return Decision(Verdict.unclear, err, False)
     if kind == "numeric":
+        if not req.get("unit") and offer.get("unit") and str(offer["unit"]).strip() not in ("", "dimensionless"):
+            return Decision(Verdict.unclear, f"requirement has no verified unit; offered {', '.join(map(str, values))} {offer['unit']} cannot be compared safely", False)
         fr, fo = _family(req.get("unit")), _family(offer.get("unit") or req.get("unit"))
         if fr and fo and fr != fo:
             return Decision(Verdict.unclear, f"submittal states {offer.get('unit')}, requirement is in "
@@ -352,7 +354,7 @@ def decide(req: dict, offer: dict | None, evidence: str = "") -> Decision:
     try:
         if kind == "numeric":
             unit_arg = offer.get("unit") or req.get("unit")
-            compare_req = req if req.get("unit") or not unit_arg else {**req, "unit": unit_arg}
+            compare_req = req
             if _same_unknown_unit(req.get("unit"), unit_arg):
                 need_said = _describe(req)
                 d = decide({**req, "unit": None}, {**offer, "unit": None})

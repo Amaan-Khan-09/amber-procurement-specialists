@@ -82,7 +82,7 @@ def _num(v) -> float | None:
         token = token.replace(".", "").replace(",", ".") if token.rfind(",") > token.rfind(".") else token.replace(",", "")
     elif "," in token:
         parts = token.split(",")
-        token = token.replace(",", "") if len(parts[-1]) == 3 and len(parts) == 2 else token.replace(",", ".")
+        token = token.replace(",", "") if len(parts[-1]) == 3 and all(p.isdigit() for p in parts) else token.replace(",", ".")
     elif token.count(".") > 1:
         parts = token.split(".")
         token = "".join(parts[:-1]) + "." + parts[-1]
@@ -241,6 +241,20 @@ def _explicit_base_inclusion(bid: docs.Document, scope_item: str) -> dict | None
     return None
 
 
+def _included_list_citation(bid: docs.Document, scope_item: str) -> dict | None:
+    wanted = set(_keywords(scope_item))
+    for page in bid.pages:
+        lines = page.text.splitlines()
+        for n, line in enumerate(lines):
+            if n == 0 or not re.search(r"^\s*included\s*:\s*$", lines[n - 1], re.I):
+                continue
+            if wanted and wanted <= set(_keywords(line)):
+                cite = verify(bid, line.strip(), page.number)
+                if cite:
+                    return cite.model_dump()
+    return None
+
+
 _CONDITIONAL = re.compile(r"\bt\.?b\.?[dac]\b\.?|\bto be (?:determined|advised|confirmed|finali[sz]ed|agreed)\b|\bprice pending\b|"
                           r"\b(?:when|once|after|until|pending)\b[^.]{0,60}\b(?:finali[sz]ed|confirmed|review(?:ed)?|approved|agreed)\b|"
                           r"\bsubject to (?:price|pricing|review|confirmation|factory)", re.I)
@@ -255,7 +269,8 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     base = _num(b.get("base_total"))
     # A model can return 0 when a bid says no price was offered. A real zero is valid only
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
-    quoted_numbers = [_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", (b["base_citation"] or {}).get("quote", ""))]
+    quote_text = (b["base_citation"] or {}).get("quote", "")
+    quoted_numbers = [_num(quote_text)] if quote_text else []
     b["base_total"] = base if b["base_citation"] and base is not None and any(
         n is not None and abs(n - base) <= 0.001 for n in quoted_numbers) else None
     b["product_citation"] = _cite(bid, b.get("product_quote") or b.get("offered_product"))
@@ -275,6 +290,8 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
         i["citation"] = _cite(bid, i.get("quote")) if i["status"] != "silent" else None
         if i["status"] != "silent" and i["citation"] is None:
             i["citation"] = _resolve_multi_item_quote(bid, s["item"], i.get("quote"), i["status"])
+        if i["status"] == "included" and i["citation"] is None:
+            i["citation"] = _included_list_citation(bid, s["item"])
         if i["status"] != "silent" and i["citation"] is None:
             i["status_reported"], i["status"] = i["status"], "unclear"
             i["why"] = "the quote given for this status is not in the bid"
@@ -297,7 +314,7 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     _second_check(llm, b, form)
     for s in form.get("scope", []):
         i = b["items"].get(s["id"])
-        if i and i.get("status") == "qualified":
+        if i and i.get("status") in ("qualified", "included"):
             cite = _explicit_base_inclusion(bid, s["item"])
             if cite:
                 i["status"], i["citation"], i["why"] = "included", cite, "the bid explicitly includes this scope in its base price"
@@ -316,7 +333,13 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
                      purpose="second check of included cells")
     for c in reply.get("checks", []) if isinstance(reply.get("checks"), list) else []:
         i = b["items"].get(c.get("scope_id"))
-        if i and str(c.get("answer", "")).lower() == "no":
+        quote = str((i or {}).get("citation", {}).get("quote") or "")
+        scope_text = scope.get(c.get("scope_id"), "")
+        quote_nums = {float(x) for x in re.findall(r"(?<![a-zA-Z-])\b\d+(?:\.\d+)?\b", quote)}
+        scope_nums = {float(x) for x in re.findall(r"(?<![a-zA-Z-])\b\d+(?:\.\d+)?\b", scope_text)}
+        contradiction = bool(quote_nums and scope_nums and min(quote_nums) < max(scope_nums))
+        contradiction |= bool(re.search(r"\b(?:not included|excluded|by others|does not include)\b", quote, re.I))
+        if i and str(c.get("answer", "")).lower() == "no" and contradiction:
             i["status"], i["why"] = "qualified", f"second check: {c.get('missing') or 'quote does not show the full scope'}"
 
 

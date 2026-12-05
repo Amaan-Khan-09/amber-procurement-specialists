@@ -40,7 +40,8 @@ def _fixtures(tmp_path: Path, tags: str = "G-1;G-2", need2: str = ""):
 def _forecast(tmp_path, basis="after_order", need2=""):
     s, p, e = _fixtures(tmp_path, need2=need2)
     return assess_delivery_risk(str(s), str(p), str(e), "2026-12-01",
-                                bid_lead_times={"G": {"B": {"min_weeks": 10, "max_weeks": 12, "basis": basis}}})
+                                bid_lead_times={"G": {"B": {"min_weeks": 10, "max_weeks": 12, "basis": basis,
+                                                             "quote": "Delivery 10 to 12 weeks after approval of drawings" if basis == "after_approval_of_drawings" else ""}}})
 
 
 def test_unresolved_group_need_date_is_a_forecast_blocker(tmp_path):
@@ -58,6 +59,13 @@ def test_unknown_lead_time_basis_is_not_rewritten_to_after_order(tmp_path):
     finding = next(f for f in result.findings if f.data.get("scenario") == "award to B")
     assert finding.needs_human and finding.status.value == "unclear"
     assert any("mystery_basis" in x for x in finding.data["unresolved_inputs"])
+
+
+def test_drawings_approval_basis_is_submittal_approval(tmp_path):
+    result = _forecast(tmp_path, basis="after_approval_of_drawings", need2="2027-03-01")
+    finding = next(f for f in result.findings if f.data.get("scenario") == "award to B")
+    assert not any("basis is unresolved" in x for x in finding.data.get("unresolved_inputs", []))
+    assert finding.data["submittal_weeks"] >= 5
 
 
 def test_unverified_allowance_cannot_enter_total_but_verified_one_can():
@@ -105,16 +113,43 @@ def test_mixed_currency_bids_are_not_ranked():
     assert "Mixed currencies" in decision["why"]
 
 
+def test_all_open_bids_can_name_clarification_target_without_award():
+    rows = [{"bid": "A", "base": 52000, "leveled_cost": None, "blockers": ["S1 unpriced"], "submittal": "review", "p_late": .2},
+            {"bid": "B", "base": 63000, "leveled_cost": None, "blockers": ["S2 confirmation"], "submittal": "review", "p_late": .1}]
+    d = package_decision(rows, {"ranked": [], "options": []}, [])
+    assert d["recommend"] is None and d["award_status"] == "hold" and d["pursue"] == "A"
+    assert "S1" in d["pursue_reason"]
+
+
 def test_price_validity_without_buyer_policy_asks_for_expiry_only():
     term = {"risk": "short_validity", "citation": {"quote": "Price firm for 60 days"}}
     action = commercial_term_action(term, date(2026, 12, 5))
-    assert "expiry date" in action and "60 days" not in action
+    assert action is None
+    assert "90 days" in commercial_term_action(term, date(2026, 12, 5), min_validity_days=90)
+
+
+def test_ninety_day_validity_is_not_an_unstated_short_validity_blocker():
+    term = {"risk": "short_validity", "citation": {"quote": "Offer valid for 90 days"}}
+    assert commercial_term_action(term, date(2026, 12, 5)) is None
 
 
 def test_duration_requirement_infers_offer_year_unit():
-    result = checks.decide({"kind": "numeric", "op": ">=", "value": 5},
+    result = checks.decide({"kind": "numeric", "op": ">=", "value": 5, "unit": "years"},
                            {"values": [5], "unit": "years"})
     assert result.verdict.value == "complies"
+
+
+def test_unitless_duration_does_not_borrow_offer_unit():
+    for unit, value in (("months", 6), ("days", 90), ("months", 24)):
+        decision = checks.decide({"kind": "numeric", "op": ">=", "value": 2},
+                                 {"values": [value], "unit": unit})
+        assert decision.verdict.value == "unclear"
+
+
+def test_grouped_prices_parse_without_losing_base():
+    for text, expected in (("1,250,000", 1250000), ("$1,250,000", 1250000),
+                           ("13,75,000", 1375000), ("INR 13,75,000", 1375000)):
+        assert _num(text) == expected
 
 
 def test_compressor_units_are_registered():
@@ -124,3 +159,15 @@ def test_compressor_units_are_registered():
 
 def test_months_lead_time_is_recognized_but_kept_as_an_input_warning():
     assert _states("approximately 5 months", 21.725, 21.725)
+
+
+def test_capacity_at_required_pressure_selects_matching_operating_row():
+    from amber.docs import Document, Page
+    from amber.submittal import _decide_condition
+    doc = Document("sheet", "sheet.txt", [Page(1, "Capacity at 100 psig: 130 acfm. Capacity at 125 psig: 118 acfm.")])
+    req = {"cid": "R01a", "kind": "numeric", "attribute": "capacity", "op": ">=", "value": 125,
+           "unit": "acfm", "_spec_quote": "Capacity shall be at least 125 acfm at 125 psig."}
+    offer = {"stated": True, "values": [130, 118], "unit": "acfm",
+             "quote": "Capacity at 100 psig: 130 acfm. Capacity at 125 psig: 118 acfm.", "page": 1, "meets": "yes"}
+    decision, _, _ = _decide_condition(req, offer, doc)
+    assert decision.verdict.value == "deviates"
