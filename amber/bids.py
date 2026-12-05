@@ -107,9 +107,11 @@ def _currency(v: str | None) -> str:
 _PRICE_AMOUNT = re.compile(
     r"(?<![\w.])(?:[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?)\s*)?\s*"
     r"\d[\d.,]*(?:\s*(?:lakh|crore))?(?:\s*(?:USD|EUR|GBP|INR))?", re.I)
-_NONBASE = re.compile(r"\b(?:bond|fees?|allowance|freight|add(?:ed|ition|itional|s)?|add-on|"
-                      r"option(?:al)?|deduction|discount|surcharge|exclud(?:ed|es?)|mobilisation|mobilization|"
-                      r"valid(?:ity)?|budgetary)\b", re.I)
+_NONBASE_BEFORE = re.compile(r"\b(?:bond|fees?|allowance|freight|add(?:ed|ition|itional|s)?|add-on|"
+                             r"option(?:al)?|deduction|discount|surcharge|mobilisation|mobilization)\b"
+                             r"(?:\s+(?:of|for))?\s*[:=]?\s*$", re.I)
+_NONBASE_AFTER = re.compile(r"^\s*(?:bond|fees?|allowance|freight|add-on|surcharge|"
+                            r"mobilisation|mobilization)\b", re.I)
 _PRICE_CONTEXT = re.compile(r"\b(?:price|pricing|lump\s+sum|total\s+base\s+bid|base\s+total)\b|"
                             r"\b(?:base\s+bid|total)\s*[:=]", re.I)
 _CURRENCY_AMOUNT = re.compile(r"[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?|lakh|crore)\b", re.I)
@@ -127,13 +129,15 @@ def _quoted_model_base(quote: str, base: float | None) -> float | None:
         before = quote[:amount.start()]
         # A preceding sentence or semicolon can discuss another sum (a bond, for example).
         before = re.split(r"(?:[.!?]\s+|;)\s*", before)[-1]
-        leading = " ".join(re.findall(r"[\w-]+", before)[-6:])
         after = quote[amount.end():].split(";", 1)[0]
         after = re.split(r"[.!?]\s+", after, maxsplit=1)[0]
-        trailing = " ".join(re.findall(r"[\w-]+", after)[:4])
         if _TECHNICAL_UNIT.match(after) or not (_CURRENCY_AMOUNT.search(amount.group()) or _PRICE_CONTEXT.search(before)):
             continue
-        if _NONBASE.search(leading) or _NONBASE.search(trailing):
+        if not _CURRENCY_AMOUNT.search(amount.group()) and re.search(r"\bvalid(?:ity)?\b", before, re.I):
+            continue
+        if _NONBASE_BEFORE.search(before) and not re.search(r"\bprice\b[^.;]*\bincluding\s+freight\s*:\s*$", before, re.I):
+            continue
+        if _NONBASE_AFTER.match(after) and not amount.group().rstrip().endswith(","):
             continue
         return base
     return None
@@ -197,11 +201,14 @@ _INC_VERB = re.compile(r"\b(?:base\s+(?:total|price|bid)\s+includes?|includes?|i
 _EXC_VERB = re.compile(r"\b(?:exclud(?:e|es|ed)|not\s+included|by\s+others|does\s+not\s+include)\b", re.I)
 
 
-def _excludes_scope(quote: str, scope_item: str) -> bool:
+def _excludes_scope(quote: str, scope_item: str, scope_id: str | None = None) -> bool:
     """Tie exclusion wording to this row, not an unrelated item in the same quote."""
-    wanted = set(_keywords(scope_item))
+    normalize = lambda s: re.sub(r"(?<=\w)-(?=\w)", "", s.lower())
+    wanted = set(_keywords(normalize(scope_item)))
     for clause in re.split(r"[.;,]\s*", quote):
-        if _EXC_VERB.search(clause) and wanted.intersection(re.findall(r"[a-z0-9]+", clause.lower())):
+        words = re.findall(r"[a-z0-9]+", normalize(clause))
+        if _EXC_VERB.search(clause) and (wanted.intersection(words) or
+                                         (scope_id and scope_id.lower() in words)):
             return True
     return False
 _MIXED_RISK = re.compile(r"\b(?:optional|alternate|add(?:itional)?\s+price)\b", re.I)
@@ -350,7 +357,7 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
         if i["status"] != "silent" and i["citation"] is None:
             i["status_reported"], i["status"] = i["status"], "unclear"
             i["why"] = "the quote given for this status is not in the bid"
-        if i["status"] == "included" and i.get("citation") and _excludes_scope(i["citation"]["quote"], s["item"]):
+        if i["status"] == "included" and i.get("citation") and _excludes_scope(i["citation"]["quote"], s["item"], s["id"]):
             i["status_reported"], i["status"] = "included", "unclear"
             i["why"] = "the cited bid text contradicts the reported inclusion; confirm scope with supplier"
         if i["status"] == "included" and i.get("citation") and _CONDITIONAL.search(i["citation"]["quote"]):
@@ -400,7 +407,9 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
         quote_ratings = [(float(n), u.lower()) for n, u in re.findall(rf"\b(\d+(?:\.\d+)?)\s*({units})\b", quote, re.I)]
         contradiction = any(qn < sn and qu.rstrip("s") == su.rstrip("s")
                             for sn, su in scope_ratings for qn, qu in quote_ratings)
-        contradiction |= _excludes_scope(quote, scope_text)
+        if i and _excludes_scope(quote, scope_text, c.get("scope_id")):
+            i["status"], i["why"] = "unclear", "second check: cited bid text excludes this scope; confirm with supplier"
+            continue
         if i and str(c.get("answer", "")).lower() == "no" and contradiction:
             i["status"], i["why"] = "qualified", f"second check: {c.get('missing') or 'quote does not show the full scope'}"
 

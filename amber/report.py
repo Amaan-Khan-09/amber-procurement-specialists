@@ -121,7 +121,7 @@ def render(res: dict) -> str:
             body.append(f'<td><div class="cell {CELL.get(st, "mute")}" title="{E(tip)}">{E(st)}</div></td>')
         body.append("</tr>")
     body.append("</table><p class='small'>Hover a cell for the bid's own words. Totals: " +
-                " · ".join(f'{b}: {money(v["adjusted"], v.get("currency"))}' for b, v in lb["leveling"].items()) + "</p></div>")
+                " · ".join(f'{E(b)}: {money(v["adjusted"], v.get("currency"))}' for b, v in lb["leveling"].items()) + "</p></div>")
 
     rows = []
     award_rows = [f for f in findings if f["id"].startswith("delivery/") and f["data"].get("arrival")

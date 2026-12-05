@@ -51,7 +51,7 @@ The saved-reading handoff plus workbook took 0.402 seconds and zero model calls.
 * **Unfamiliar specifications often go to a person.** That is intentional: the output keeps the clause, page quote and reason for handoff instead of inventing an approval.
 * **Evaluation records stay separate.** Detailed unseen runs, saved replays and denominators remain in `docs/RESULTS.md` and the `eval/` run logs; they are not presented as a single benchmark score.
 * **The confidence score separates what to rely on from what to check.** Everything under 0.70 goes to a person (`python scripts/calibration.py`).
-* **Review context.** A separate AI model cross-read selected technical findings, and team member G. Bhanu Teja reviewed the project results. The answer keys were written with AI help; an independent external review of them remains pending.
+* **Review context.** A separate AI model cross-read selected technical findings. The answer keys were written with AI help; an independent external review of them remains pending.
 * A quote shown with a finding is verified to be on that page. That alone does not prove it supports the finding:
   read it before acting on an approval.
 

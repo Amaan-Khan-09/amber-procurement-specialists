@@ -67,3 +67,12 @@ def test_printable_package_report_names_bid_to_pursue():
     assert result["result"]["decision"]["pursue_reason"] in report
     static = Path(__file__).resolve().parents[1] / "docs/demo/reports/example__fictional_pump_2026-12-05_06c113b.html"
     assert result["result"]["decision"]["pursue_reason"] in static.read_text(encoding="utf-8")
+
+
+def test_report_escapes_bidder_name_in_scope_totals():
+    saved = json.loads((Path(__file__).parents[1] / "examples/package_GEN.json").read_text(encoding="utf-8"))
+    totals = saved["result"]["parts"]["level_bids"]["leveling"]
+    totals["<img src=x onerror=alert(1)>"] = totals.pop(next(iter(totals)))
+    page = render(saved)
+    assert "<img src=x onerror=alert(1)>" not in page
+    assert "&lt;img src=x onerror=alert(1)&gt;" in page

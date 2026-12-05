@@ -314,6 +314,27 @@ def test_base_price_must_be_the_stated_base_amount():
         assert bid["base_total"] == expected, quote
 
 
+def test_base_price_is_not_rejected_for_other_commercial_terms():
+    from amber.docs import Document, Page
+
+    quotes = (
+        "Total price: $46,900, freight included.",
+        "Total price $46,900 including all fees.",
+        "Total price: $46,900, valid for 30 days.",
+        "Price including freight: $46,900.",
+        "Total bid price excluding optional items: $46,900.",
+        "Total price for the pumps as option A: $46,900",
+        "After discount, our total price is $46,900.",
+        "Total price: $46,900, fee $500 applies.",
+    )
+    for quote in quotes:
+        class Reader:
+            def json(self, *_args, **_kwargs):
+                return {"base_total": 46900, "base_quote": quote, "items": [], "terms": [], "lead_time": {}}
+        bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]), {"scope": []})
+        assert bid["base_total"] == 46900, quote
+
+
 def test_price_candidates_tied_to_nonbase_terms_are_unpriced():
     from amber.docs import Document, Page
     for term in ("option", "deduction", "allowance", "freight", "fee", "bond", "add-on"):
@@ -340,6 +361,37 @@ def test_included_scope_with_exclusion_quote_is_unclear():
         assert bid["items"]["S1"]["status"] == "unclear"
 
 
+def test_exclusion_by_scope_id_or_equivalent_item_wording_is_unclear():
+    from amber.docs import Document, Page
+
+    cases = (("S1: Excluded.", "suction diffusers"),
+             ("Excluded: S1.", "suction diffusers"),
+             ("Startup is not included.", "Start-up and commissioning"))
+    for quote, item in cases:
+        class Reader:
+            def json(self, *_args, **kwargs):
+                if "second check" in kwargs.get("purpose", ""):
+                    return {"checks": [{"scope_id": "S1", "answer": "no"}]}
+                return {"base_total": None, "items": [{"scope_id": "S1", "status": "included", "quote": quote}],
+                        "terms": [], "lead_time": {}}
+        bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]),
+                       {"scope": [{"id": "S1", "item": item}]})
+        assert bid["items"]["S1"]["status"] == "unclear", quote
+
+
+def test_second_scope_check_uses_same_exclusion_rule():
+    from amber.bids import _second_check
+
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"checks": [{"scope_id": "S1", "answer": "no"}]}
+
+    for quote in ("S1: Excluded.", "Excluded: S1.", "Startup is not included."):
+        bid = {"items": {"S1": {"status": "included", "citation": {"quote": quote}}}}
+        _second_check(Reader(), bid, {"scope": [{"id": "S1", "item": "Start-up and commissioning"}]})
+        assert bid["items"]["S1"]["status"] == "unclear", quote
+
+
 def test_exclusion_of_another_item_does_not_demote_included_scope():
     from amber.docs import Document, Page
     quote = "Suction diffusers included. Freight excluded."
@@ -352,6 +404,19 @@ def test_exclusion_of_another_item_does_not_demote_included_scope():
                     "terms": [], "lead_time": {}}
 
     bid = read_bid(Reader(), Document("bid", "bid.txt", [Page(1, quote)]),
+                   {"scope": [{"id": "S1", "item": "Suction diffusers"}]})
+    assert bid["items"]["S1"]["status"] == "included"
+
+    other_id = "S2: Excluded. S1: Included."
+
+    class OtherReader:
+        def json(self, *_args, **kwargs):
+            if "second check" in kwargs.get("purpose", ""):
+                return {"checks": [{"scope_id": "S1", "answer": "no"}]}
+            return {"base_total": None, "items": [{"scope_id": "S1", "status": "included", "quote": other_id}],
+                    "terms": [], "lead_time": {}}
+
+    bid = read_bid(OtherReader(), Document("bid", "bid.txt", [Page(1, other_id)]),
                    {"scope": [{"id": "S1", "item": "Suction diffusers"}]})
     assert bid["items"]["S1"]["status"] == "included"
 
