@@ -24,6 +24,7 @@ from typing import Any
 
 import anyio
 import httpx
+import pymupdf
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response
@@ -455,6 +456,13 @@ async def upload(req: Request) -> JSONResponse:
             raise BadRequest("file is empty or larger than 40 MB")
         if name.lower().endswith(".pdf") and not data.startswith(b"%PDF"):
             raise BadRequest("that file is not a PDF")
+        if name.lower().endswith(".pdf"):
+            try:
+                with pymupdf.open(stream=data, filetype="pdf") as pdf:
+                    if pdf.page_count == 0:
+                        raise BadRequest("that PDF has no pages")
+            except pymupdf.FileDataError as e:
+                raise BadRequest("that PDF cannot be read; export it again and retry") from e
         if Path(name).suffix.lower() in office.READERS:
             tmp = UPLOADS / f".check{Path(name).suffix.lower()}"
             UPLOADS.mkdir(parents=True, exist_ok=True)

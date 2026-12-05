@@ -118,6 +118,51 @@ def test_upload_accepts_pdf_and_txt_only(client):
     assert (web.UPLOADS / "bids" / "B5_email.txt").read_bytes() == b"Bid: $1"
 
 
+def test_upload_rejects_unreadable_pdf_before_a_review_starts(client):
+    bad = client.post("/api/upload", data={"kind": "specs"},
+                      files={"file": ("broken.pdf", b"%PDF-1.7\nnot a document", "application/pdf")})
+    assert bad.status_code == 400
+    assert "PDF" in bad.json()["error"]
+    assert not (web.UPLOADS / "specs" / "broken.pdf").exists()
+
+    import pymupdf
+
+    with pymupdf.open() as pdf:
+        pdf.new_page()  # a valid scanned/blank page is still a readable PDF
+        valid = pdf.tobytes()
+    ok = client.post("/api/upload", data={"kind": "specs"},
+                     files={"file": ("scanned.pdf", valid, "application/pdf")})
+    assert ok.status_code == 200
+
+
+def test_upload_missing_field_and_empty_file_have_clear_errors(client):
+    empty = client.post("/api/upload", data={"kind": "bids"},
+                        files={"file": ("empty.txt", b"", "text/plain")})
+    assert empty.status_code == 400 and "empty" in empty.json()["error"]
+    missing = client.post("/api/upload", files={"file": ("bid.txt", b"Bid text", "text/plain")})
+    assert missing.status_code == 400 and "what it is" in missing.json()["error"]
+
+
+def test_failed_model_call_is_visible_without_a_partial_saved_result(client, monkeypatch):
+    from amber.llm import LLMError, Meter
+
+    def rate_limited(*_args):
+        raise LLMError("groq HTTP 429: rate limit reached")
+
+    monkeypatch.setattr(web, "_call", rate_limited)
+    job = {"state": "running", "tool": "level_bids", "label": "two bids", "t0": 0,
+           "meter": Meter(), "provider": "groq"}
+    web._jobs["rate-limited"] = job
+    web._worker(job, "level_bids", {}, None, "partial", {"args": {}})
+
+    shown = client.get("/api/jobs/rate-limited")
+    assert shown.status_code == 200
+    assert shown.json()["state"] == "error"
+    assert "HTTP 429" in shown.json()["error"]
+    assert shown.json()["result_id"] is None
+    assert not (web.WEB / "partial.json").exists()
+
+
 def test_follow_up_drafts_from_a_saved_command_line_run(client):
     run = {"tool": "level_bids", "result": {"package": "P", "scope": [{"id": "S7", "item": "Rigging"}]},
            "findings": [{"id": "F-B1-S7", "claim": "B1 S7: excluded", "status": "deviates", "confidence": 0.9, "needs_human": False,
