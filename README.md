@@ -180,8 +180,9 @@ The step 3 command starts a local page at http://127.0.0.1:8000 for a project ma
 * **Review mode:** "Review N items one by one" walks through everything the agent handed to a person, one item at a
   time, with the spec and datasheet quotes in front of you. Keys: `A` agrees, `1`-`4` set the verdict, arrows move
   between items. This is what makes a cautious agent quick to work with.
-* **Proof tab:** the evaluation scored from the saved runs against the answer keys by the same scorer as the command
-  line (`scripts/build_proof.py` refreshes the stored score; the page recomputes it when a run or a key changes).
+* **Proof tab:** the public demo walks through the saved pump decision and links the complete evaluation record.
+  The local app scores saved runs against the answer keys with the command-line scorer
+  (`scripts/build_proof.py` refreshes the stored score; the local page recomputes it when a run or key changes).
 * **Side by side:** any requirement can open the spec page and the supplier's page next to each other, both quotes
   highlighted.
 * **Checks learned from how procurement teams work:** scope that no bid includes is flagged (and every bidder is
@@ -229,8 +230,8 @@ cost and latency in the `run` field of the result):
 | `assess_delivery_risk` | none | $0 | under 1 s |
 | OCR of 87 scanned pages (one time, then cached) | | $0.41 | 17 min |
 
-Times are on free API tiers, which allow 8,000 tokens per minute; a paid tier is several times faster.
-### Private (offline) mode: what we measured
+Times above were measured on free API tiers; rate-limit waits contribute to the elapsed time.
+### Local offline mode: what we measured
 
 `AMBER_PROVIDER=ollama python -m amber.server` runs everything locally: no document, prompt or answer
 leaves the machine, and a scanned page is never sent to a vision model. Structuring a spec into typed requirements is

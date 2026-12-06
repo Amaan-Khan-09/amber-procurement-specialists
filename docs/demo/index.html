@@ -379,7 +379,7 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-proof" class="tab hidden">
     <h1>Proof: how well does it work?</h1>
-    <p class="lead">Scored from the saved runs against the answer keys in the repository, by the same scorer the command line uses. Each key was written from the source documents before the agent ran; held-out cases were run once, with no tuning of the reading afterwards (set 5 was read by the smaller gpt-oss-20b because the larger model's free daily allowance ran out). Nothing on this page is typed in by hand: the score is recomputed whenever a run or a key changes.</p>
+    <p class="lead" id="proof-intro">Scored from the saved runs against the answer keys in the repository, by the same scorer the command line uses. Each key was written from the source documents before the agent ran; held-out cases were run once, with no tuning of the reading afterwards (set 5 was read by the smaller gpt-oss-20b because the larger model's free daily allowance ran out). Nothing on this page is typed in by hand: the score is recomputed whenever a run or a key changes.</p>
     <div id="proof-body"><span class="spin"></span> Scoring the saved runs against their answer keys…</div>
   </section>
 
@@ -927,7 +927,7 @@ function packageSummary(R, findings) {
   let h = `<div class="card banner ${D.recommend ? "safe" : ""}"><h3>${esc(D.why || "Hold award")}</h3>
       ${D.pursue && !D.recommend ? `<p>${esc(D.pursue_reason || "")}</p>` : ""}
       <ul>${(D.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
-  h += `<div class="card scroll"><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Chance late</th><th>Blockers</th><th>Who acts next</th></tr>` +
+  h += `<div class="card scroll"><table><tr><th>Bid</th><th>Price rank</th><th>Product</th><th class="n">Leveled cost</th><th>Scope gaps</th><th>Product vs spec</th><th>Typical arrival</th><th class="n">Modeled chance late</th><th>Blockers</th><th>Who acts next</th></tr>` +
     (R.comparison || []).map(r => `<tr><td><b>${esc(r.bid)}</b></td><td>${esc(r.price_rank ?? "-")}</td><td>${esc(r.product || "Not stated")}</td><td class="n">${money(r.leveled_cost, r.currency)}<div class="small">base ${money(r.base, r.currency)}</div></td>
       <td>${(r.scope_gaps || []).length} of ${(lb.scope || []).length}</td><td><span class="b ${OVERALL[r.submittal] || "mute"}">${esc(r.submittal)}</span>${r.same_product === "match" ? '<div class="small" style="color:var(--ok)">✓ same product as bid</div>' : r.same_product === "absent" ? '<div class="small" style="color:var(--bad);font-weight:600">possible substitution</div>' : ""}${r.submittal === "reject" ? `<div><button class="linkbtn" data-findfor="${esc(R.tag || Object.values((R.parts || {}).submittals || {}).map(x => x && x.tag).find(Boolean) || "")}">Find products that fit</button></div>` : ""}</td>
       <td class="nw">${fmtDate(r.arrival_P50)}</td><td class="n">${r.p_late == null ? "-" : pct(r.p_late)}</td><td class="small">${(r.blockers || []).map(esc).join("<br>") || "none"}</td><td class="small">${esc(r.next_action || "")}</td></tr>`).join("") + `</table></div>`;
@@ -1171,6 +1171,18 @@ document.addEventListener("keydown", e => {
 let PROOF = null;
 async function loadProof() {
   const el = $("#proof-body");
+  if (DEMO) {
+    $("#tab-proof h1").textContent = "Proof: follow the evidence";
+    $("#proof-intro").textContent = "Open a saved fictional purchase, inspect the cited words, and follow the buyer decision. Saved replays demonstrate the workflow; they are not a new blind accuracy result.";
+    el.innerHTML = `<div class="card"><h3>One purchase, from quote to action</h3>
+      <p>P's $41,800 base quote and cited $2,350 diffuser adjustment produce a $44,150 comparable total. The offered pump's 69% duty-point efficiency is below the specified 72%. Amber holds award and asks the buyer to pursue Q for its selected-product submittal.</p>
+      <p><a class="btn primary" href="#result=example%3Afictional_pump_2026-12-05_06c113b">Open the saved pump case and its sources</a></p>
+      <p class="small">This is a fictional saved regression replay. Its arrival percentages are modeled scenario estimates, not supplier commitments or a measured accuracy rate.</p></div>
+      <div class="card"><h3>Methods and complete results</h3>
+      <p>The repository preserves first-run outputs, answer keys, later regressions, errors, and measured timing. The keys have not received an independent external audit.</p>
+      <p><a href="https://github.com/Amaan-Khan-09/amber-procurement-specialists/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">Read the complete evaluation record</a></p></div>`;
+    return;
+  }
   if (PROOF) return;
   try { PROOF = await api("/api/proof"); } catch (e) { el.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
   const P = PROOF, fab = P.fabrications;
