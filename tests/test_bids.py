@@ -181,12 +181,22 @@ def test_level_bids_prohibited_and_permitted_alternate(tmp_path, monkeypatch):
     assert permitted.result["uncovered_scope"] == []
     bid_file.write_text("Base price: $10,000.\nS2 startup offered as alternate, add $500 per unit.\n"
                         "Delivery: 10 weeks ARO.", encoding="utf-8")
+    class WrongBasisReader(Reader):
+        def json(self, system, user, **kwargs):
+            data = super().json(system, user, **kwargs)
+            if kwargs.get("purpose", "").startswith("read bid ") and not kwargs["purpose"].startswith("read bid form"):
+                data["items"][0]["quote"] = "S2 startup offered as alternate, add $500 per unit."
+            return data
+    wrong_basis = level_bids(str(form_file), {"B": str(bid_file)}, llm=WrongBasisReader())
+    assert wrong_basis.result["leveling"]["B"]["adjusted"] is None
     class PerUnitReader(Reader):
         def json(self, system, user, **kwargs):
             data = super().json(system, user, **kwargs)
             if kwargs.get("purpose", "").startswith("read bid ") and not kwargs["purpose"].startswith("read bid form"):
                 data["items"][0].update(alt_basis="per_unit", quote="S2 startup offered as alternate, add $500 per unit.")
             return data
+    valid_per_unit = level_bids(str(form_file), {"B": str(bid_file)}, llm=PerUnitReader())
+    assert valid_per_unit.result["leveling"]["B"]["adjusted"] == 11000
     form_file.write_text("Quantity: 2 units\nS2 quantity: 3 units\nS2 - Startup service\n"
                          "Alternates are permitted.", encoding="utf-8")
     different_count = level_bids(str(form_file), {"B": str(bid_file)}, llm=PerUnitReader())

@@ -459,11 +459,19 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
                 i["status"], i["why"] = "unclear", f"reported as not mentioned, but the bid mentions {hits}"
         if i["status"] == "alternate":
             amount = _num(i.get("alt_amount"))
-            numbers = [_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", (i.get("citation") or {}).get("quote", ""))]
+            quote = (i.get("citation") or {}).get("quote", "")
+            numbers = [_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", quote)]
+            quote_unit = bool(re.search(r"\b(?:per\s+(?:unit|set)|each)\b|/\s*(?:unit|set|ea)\b", quote, re.I))
+            quote_total = bool(re.search(r"\b(?:lump\s+sum|total)\b", quote, re.I))
+            basis_matches = not (quote_unit and quote_total) and (
+                (not quote_unit or _basis(i.get("alt_basis")) == "per_unit") and
+                (not quote_total or _basis(i.get("alt_basis")) == "lump_sum"))
             i["alternate_verified"] = bool(i.get("citation") and amount is not None and
-                                             any(n is not None and abs(n - amount) <= 0.001 for n in numbers))
+                                             any(n is not None and abs(n - amount) <= 0.001 for n in numbers) and
+                                             basis_matches)
             if not i["alternate_verified"]:
-                i["why"] = "alternate value is not supported by a verified quote; it cannot affect the leveled price"
+                i["why"] = ("alternate per-unit or total basis conflicts with the cited quote" if not basis_matches else
+                            "alternate value is not supported by a verified quote; it cannot affect the leveled price")
     b["items"] = items
     _second_check(llm, b, form)
     for s in form.get("scope", []):
