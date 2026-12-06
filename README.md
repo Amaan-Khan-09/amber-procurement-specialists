@@ -218,7 +218,7 @@ two drawings we checked by eye exactly (`python scripts/bench_ocr.py --provider 
 
 ## Scope and evaluation
 
-The **clean-clone regression suite passed 436 tests with 7 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
+The **clean-clone regression suite passed 441 tests with 7 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
 
 In the frozen, previously unseen five-pair compliance run, **13 of 20 clause outcomes were accepted; all 12 decisions made alone were correct; there were no unsupported approvals in that run; and 1 of 6 critical deviations was identified directly**. The other five went to a person, including one with a citation to the wrong operating point. These are clause-check results, not a package-award score. Saved replays and automated tests are regression evidence, not new blind accuracy results. [Results](docs/RESULTS.md) separates the runs and denominators; the original inputs, keys and first outputs remain under eval/.
 

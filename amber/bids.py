@@ -171,6 +171,10 @@ def read_form(llm: LLM, form: docs.Document) -> dict:
     f["scope"] = list(scope.values())
     f["allowances"] = list(allowances.values())
     explicit_counts = set()
+    scoped_counts = set()
+    f["scope_quantities"] = {}
+    per_unit_scope = {str(a.get("scope_id") or "").upper() for a in f["allowances"]
+                      if _basis(a.get("basis"), a.get("quote")) == "per_unit"}
     f["quantity_conflict_citations"] = []
     f["alternates_policy"] = "unspecified"
     f["alternates_policy_citation"] = None
@@ -181,6 +185,18 @@ def read_form(llm: LLM, form: docs.Document) -> dict:
                 if count is not None:
                     explicit_counts.add(count)
                     citation = verify(form, line.strip(), page.number)
+                    if citation:
+                        f["quantity_conflict_citations"].append(citation.model_dump())
+            scoped = re.match(r"^\s*(S\d+)\s*[-:.]?\s*.*?\b(?:quantity|qty)\s*[:=]", line, re.I)
+            if scoped:
+                count = _quantity_in_quote(line)
+                if count is not None:
+                    citation = verify(form, line.strip(), page.number)
+                    f["scope_quantities"].setdefault(scoped.group(1).upper(), []).append(
+                        {"quantity": count, "citation": citation.model_dump() if citation else None})
+                    if scoped.group(1).upper() not in per_unit_scope:
+                        continue
+                    scoped_counts.add(count)
                     if citation:
                         f["quantity_conflict_citations"].append(citation.model_dump())
             if re.search(r"\b(?:alternates? (?:are |is )?not permitted|no alternates? (?:are )?permitted)\b", line, re.I):
@@ -203,7 +219,11 @@ def read_form(llm: LLM, form: docs.Document) -> dict:
                             break
                 if f["quantity_citation"]:
                     break
-    if len(explicit_counts) > 1:
+    f["quantity_conflict"] = (len(explicit_counts) > 1 or len(scoped_counts) > 1 or
+                              (qty is not None and any(count != qty for count in scoped_counts)))
+    if f["quantity_conflict"]:
+        if f["quantity_citation"] and f["quantity_citation"] not in f["quantity_conflict_citations"]:
+            f["quantity_conflict_citations"].insert(0, f["quantity_citation"])
         f["quantity_citation"] = None
     for s in f["scope"]:
         c = verify(form, s.get("quote", ""))
@@ -520,6 +540,9 @@ def level(form: dict, bids: dict[str, dict]) -> dict:
                 if per_unit and qty is None:
                     unpriced_scope.append(sid)
                     notes.append(f"{sid}: per-unit alternate needs a verified package quantity - not priced")
+                elif per_unit and any(row["quantity"] != qty for row in form.get("scope_quantities", {}).get(sid, [])):
+                    unpriced_scope.append(sid)
+                    notes.append(f"{sid}: per-unit alternate quantity conflicts with the bid form - not priced")
                 else:
                     amt = _num(i["alt_amount"]) * (qty if per_unit else 1)
                     adds[sid] = amt
@@ -630,7 +653,11 @@ def uncovered_scope(form: dict, bids: dict[str, dict]) -> list[dict]:
     for s in form.get("scope", []):
         sts = {k: (b["items"].get(s["id"]) or {}).get("status", "silent") for k, b in bids.items()}
         priced_alternate = form.get("alternates_policy") != "prohibited" and any((b["items"].get(s["id"]) or {}).get("status") == "alternate" and
-                               (b["items"].get(s["id"]) or {}).get("alternate_verified") is True
+                               (b["items"].get(s["id"]) or {}).get("alternate_verified") is True and
+                               (_basis((b["items"].get(s["id"]) or {}).get("alt_basis"),
+                                       (b["items"].get(s["id"]) or {}).get("quote")) != "per_unit" or
+                                (qty is not None and all(row["quantity"] == qty for row in
+                                                     form.get("scope_quantities", {}).get(s["id"], []))))
                                for b in bids.values())
         if sts and not any(v == "included" for v in sts.values()) and not priced_alternate:
             a = allow.get(s["id"])
@@ -703,12 +730,25 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
             status=Verdict.deviates, confidence=0.95, needs_human=True,
             citations=[Citation(**policy_citation)] if policy_citation else [],
             why="Ask the bidder for a compliant base-scope offer before ranking this alternate"))
-    if len({_quantity_in_quote(c["quote"]) for c in form.get("quantity_conflict_citations", [])}) > 1:
+    if form.get("quantity_conflict"):
         findings.append(Finding(
             id="F-form-quantity", claim="Bid form has conflicting package quantities",
             status=Verdict.unclear, confidence=0.4, needs_human=True,
             citations=[Citation(**c) for c in form["quantity_conflict_citations"][:4]],
             why="Confirm the package quantity before applying per-unit prices or ranking affected bids"))
+    verified_qty = _verified_quantity(form)
+    for sid, rows in form.get("scope_quantities", {}).items():
+        if verified_qty is None or not any(row["quantity"] != verified_qty for row in rows):
+            continue
+        if not any((item := bid["items"].get(sid)) and item.get("status") == "alternate" and
+                   _basis(item.get("alt_basis"), item.get("quote")) == "per_unit" for bid in bids.values()):
+            continue
+        citations = ([Citation(**form["quantity_citation"])] if form.get("quantity_citation") else [])
+        citations += [Citation(**row["citation"]) for row in rows if row.get("citation")]
+        findings.append(Finding(
+            id=f"F-form-{sid}-quantity", claim=f"{sid} per-unit alternate has a conflicting bid-form quantity",
+            status=Verdict.unclear, confidence=0.4, needs_human=True, citations=citations[:4],
+            why="Confirm the quantity for this scope item before applying the alternate price"))
     for a in form.get("allowances", []):
         if _verified_allowance(a):
             continue
@@ -773,6 +813,7 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
 
     result = {"package": form.get("package"), "quantity": form.get("quantity"),
               "verified_quantity": _verified_quantity(form),
+              "scope_quantities": form.get("scope_quantities"),
               "alternates_policy": form.get("alternates_policy"),
               "alternates_policy_citation": form.get("alternates_policy_citation"),
               "scope": [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])],
