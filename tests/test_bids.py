@@ -33,6 +33,34 @@ def test_per_unit_allowance_requires_verified_quantity():
     assert level(form, {"B": bid})["B"]["adjusted"] == 11000
 
 
+def test_conflicting_form_quantities_cannot_price_per_unit_allowance():
+    from amber.docs import Document, Page
+    source = "Quantity: 2 units\nQuantity: 3 units\nS2 allowance $500 per unit"
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"quantity": 2, "quantity_quote": "Quantity: 2 units", "scope": [],
+                    "allowances": [{"scope_id": "S2", "amount": 500, "basis": "per_unit",
+                                    "quote": "S2 allowance $500 per unit"}]}
+    form = read_form(Reader(), Document("form", "form.txt", [Page(1, source)]))
+    bid = {"base_total": 10000, "items": {"S2": {"status": "excluded"}}}
+    assert form["quantity_citation"] is None
+    assert level(form, {"B": bid})["B"]["adjusted"] is None
+
+
+def test_prohibited_alternate_cannot_price_excluded_scope():
+    from amber.docs import Document, Page
+    source = "Quantity: 2 units\nS2 - Startup service\nAlternates are not permitted."
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"quantity": 2, "quantity_quote": "Quantity: 2 units", "scope": [
+                {"id": "S2", "item": "Startup service", "quote": "S2 - Startup service"}], "allowances": []}
+    form = read_form(Reader(), Document("form", "form.txt", [Page(1, source)]))
+    bid = {"base_total": 10000, "items": {"S2": {"status": "alternate", "alt_amount": 500,
+           "alt_basis": "total", "alternate_verified": True}}}
+    assert form["alternates_policy"] == "prohibited"
+    assert level(form, {"B": bid})["B"]["adjusted"] is None
+
+
 def test_level_bids_exposes_conflicting_allowance_quote(tmp_path, monkeypatch):
     from amber.bids import level_bids
     from amber.llm import Meter
@@ -60,6 +88,80 @@ def test_level_bids_exposes_conflicting_allowance_quote(tmp_path, monkeypatch):
     assert result.result["leveling"]["B"]["adjusted"] is None
     finding = next(f for f in result.findings if f.id == "F-form-S2-allowance")
     assert finding.needs_human and finding.citations[0].quote == "S2 allowance $500 per unit"
+
+
+def test_level_bids_verified_quantity_and_conflict(tmp_path, monkeypatch):
+    from amber.bids import level_bids
+    from amber.llm import Meter
+    monkeypatch.setenv("AMBER_RESULT_CACHE", "off")
+    bid_file = tmp_path / "bid.txt"
+    bid_file.write_text("Base price: $10,000.\nS2 excluded.\nDelivery: 10 weeks ARO.", encoding="utf-8")
+
+    class Reader:
+        provider, model, switched = "test", "test", []
+        def __init__(self):
+            self.meter = Meter()
+        def json(self, _system, _user, **kwargs):
+            if kwargs.get("purpose", "").startswith("read bid form"):
+                return {"quantity": 2, "quantity_quote": "Quantity: 2 units", "scope": [
+                    {"id": "S2", "item": "S2", "quote": "S2 allowance $500 per unit"}],
+                    "allowances": [{"scope_id": "S2", "amount": 500, "basis": "per_unit",
+                                    "quote": "S2 allowance $500 per unit"}]}
+            return {"base_total": 10000, "base_quote": "Base price: $10,000.",
+                    "items": [{"scope_id": "S2", "status": "excluded", "quote": "S2 excluded."}],
+                    "lead_time": {"min_weeks": 10, "max_weeks": 10, "basis": "after_order",
+                                  "quote": "Delivery: 10 weeks ARO."}, "terms": []}
+
+    form_file = tmp_path / "form.txt"
+    form_file.write_text("Quantity: 2 units\nS2 allowance $500 per unit", encoding="utf-8")
+    valid = level_bids(str(form_file), {"B": str(bid_file)}, llm=Reader())
+    assert valid.result["leveling"]["B"]["adjusted"] == 11000
+    assert valid.result["verified_quantity"] == 2
+    form_file.write_text("Quantity: 2 units\nQuantity: 3 units\nS2 allowance $500 per unit", encoding="utf-8")
+    conflict = level_bids(str(form_file), {"B": str(bid_file)}, llm=Reader())
+    assert conflict.result["leveling"]["B"]["adjusted"] is None
+    assert conflict.result["verified_quantity"] is None
+    quantity_finding = next(f for f in conflict.findings if f.id == "F-form-quantity")
+    assert quantity_finding.needs_human and len(quantity_finding.citations) == 2
+    form_file.write_text("Quantity: 2 units\nS2 quantity: 3 units\nS2 allowance $500 per unit", encoding="utf-8")
+    item_count = level_bids(str(form_file), {"B": str(bid_file)}, llm=Reader())
+    assert item_count.result["leveling"]["B"]["adjusted"] == 11000
+
+
+def test_level_bids_prohibited_and_permitted_alternate(tmp_path, monkeypatch):
+    from amber.bids import level_bids
+    from amber.llm import Meter
+    monkeypatch.setenv("AMBER_RESULT_CACHE", "off")
+    form_file = tmp_path / "form.txt"
+    bid_file = tmp_path / "bid.txt"
+    bid_file.write_text("Base price: $10,000.\nS2 startup offered as alternate, add $500.\n"
+                        "Delivery: 10 weeks ARO.", encoding="utf-8")
+
+    class Reader:
+        provider, model, switched = "test", "test", []
+        def __init__(self):
+            self.meter = Meter()
+        def json(self, _system, _user, **kwargs):
+            if kwargs.get("purpose", "").startswith("read bid form"):
+                return {"quantity": 2, "quantity_quote": "Quantity: 2 units", "scope": [
+                    {"id": "S2", "item": "Startup service", "quote": "S2 - Startup service"}], "allowances": []}
+            return {"base_total": 10000, "base_quote": "Base price: $10,000.",
+                    "items": [{"scope_id": "S2", "status": "alternate", "alt_amount": 500,
+                               "alt_basis": "total", "quote": "S2 startup offered as alternate, add $500."}],
+                    "lead_time": {"min_weeks": 10, "max_weeks": 10, "basis": "after_order",
+                                  "quote": "Delivery: 10 weeks ARO."}, "terms": []}
+
+    form_file.write_text("Quantity: 2 units\nS2 - Startup service\nAlternates are not permitted.", encoding="utf-8")
+    prohibited = level_bids(str(form_file), {"B": str(bid_file)}, llm=Reader())
+    assert prohibited.result["leveling"]["B"]["adjusted"] is None
+    assert prohibited.result["uncovered_scope"][0]["id"] == "S2"
+    policy_finding = next(f for f in prohibited.findings if f.id == "F-form-alternates")
+    assert policy_finding.needs_human and policy_finding.citations[0].quote == "Alternates are not permitted."
+
+    form_file.write_text("Quantity: 2 units\nS2 - Startup service\nAlternates are permitted.", encoding="utf-8")
+    permitted = level_bids(str(form_file), {"B": str(bid_file)}, llm=Reader())
+    assert permitted.result["leveling"]["B"]["adjusted"] == 10500
+    assert permitted.result["uncovered_scope"] == []
 
 
 def test_pump_form_two_unit_count_has_source_citation():
