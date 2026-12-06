@@ -96,6 +96,14 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ```
 
+Verify the PDF reader before starting the app:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import pymupdf; print(pymupdf.VersionBind)"
+```
+
+If this reports `DLL load failed while importing _extra`, install Microsoft's [latest Visual C++ Redistributable (x64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) and run the check again. That Windows runtime was missing on one clean test machine; installing Python packages alone did not supply it.
+
 3. Start the local app:
 
 ```powershell

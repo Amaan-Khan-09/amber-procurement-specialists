@@ -100,9 +100,9 @@ def render(res: dict) -> str:
         late = "-" if r["p_late"] is None else "{:.0%}".format(r["p_late"])
         cls = {"reject": "bad", "review": "warn", "approve": "ok"}.get(sub, "mute")
         cur = r.get("currency") or "USD"
-        body.append(f'<tr><td><b>{E(r["bid"])}</b></td><td>{E(str(r.get("price_rank") or "-"))}</td><td>{E(str(r["product"]))}</td><td class="n">{money(r["leveled_cost"], cur)}'
+        body.append(f'<tr><td><b>{E(r["bid"])}</b></td><td>{E(str(r.get("price_rank") or "-"))}</td><td>{E(str(r.get("product") or "Not stated"))}</td><td class="n">{money(r["leveled_cost"], cur)}'
                     f'<div class="small">base {money(r["base"], cur)} · {E(cur)}</div></td><td>{len(r["scope_gaps"])} of {len(lb["scope"])}</td>'
-                    f'<td><span class="b {cls}">{E(sub)}</span></td><td>{E(str(r["arrival_P50"]))}</td>'
+                    f'<td><span class="b {cls}">{E(sub)}</span></td><td>{E(str(r.get("arrival_P50") or "-"))}</td>'
                     f'<td class="n">{late}</td><td>{E("; ".join(r.get("blockers") or []) or "none")}</td>'
                     f'<td>{E(r.get("next_action") or "")}</td></tr>')
     body.append("</table></div>")

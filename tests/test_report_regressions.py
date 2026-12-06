@@ -69,6 +69,13 @@ def test_printable_package_report_names_bid_to_pursue():
     assert result["result"]["decision"]["pursue_reason"] in static.read_text(encoding="utf-8")
 
 
+def test_printable_package_report_labels_unpriced_bid_without_none():
+    saved = json.loads((Path(__file__).parents[1] / "examples/fictional_pump_2026-12-05_06c113b.json").read_text(encoding="utf-8"))
+    page = render(saved)
+    assert "<td>Not stated</td>" in page
+    assert "<td>None</td>" not in page
+
+
 def test_printable_scope_cell_shows_its_own_bid_quote():
     path = Path(__file__).resolve().parents[1] / "examples/fictional_pump_2026-12-05_06c113b.json"
     result = json.loads(path.read_text(encoding="utf-8"))
