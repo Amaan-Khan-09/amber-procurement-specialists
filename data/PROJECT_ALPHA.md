@@ -1,6 +1,6 @@
 # Project Alpha (fictional test project)
 
-All of Project Alpha is invented for testing: the owner, the site, the dates and the schedule. It is built so the real public documents in `data/specs` and `data/submittals` can be checked against it. The specs are real public guide specs, edited the way a specifier would (see `data/specs/project_alpha/EDITS.md`).
+All of Project Alpha is invented for testing: the owner, the site, the dates and the schedule. The committed generator and UPS specifications in `data/specs/project_alpha/` are project-specific test documents derived from public sources listed in [SOURCES.md](SOURCES.md). Other public manufacturer documents used for evaluation are linked there rather than committed.
 
 - **Facility:** Phase 1 of a 6 MW IT-load data hall, Ashburn, Virginia, USA (fictional)
 - **Site conditions:** altitude 300 ft; outdoor design ambient 10 °F to 122 °F (50 °C)

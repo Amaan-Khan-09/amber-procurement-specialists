@@ -1,15 +1,15 @@
 # Data sources
 
-All accessed 21 Nov 2026. Third-party PDFs are **not committed** to the public repo, because they are copyrighted. `tools/data_prep/fetch_data.py` (to write) downloads them from these URLs and checks their hashes.
+Sources were collected for the fictional Project Alpha test case. Third-party PDFs are **not committed** to the public repo because they are copyrighted. The source URLs below identify the documents used or considered during development; the committed Project Alpha specifications are our derived test documents.
 
 ## Specifications
 | File | What | Source | Status |
 |---|---|---|---|
 | `specs/UH_263213_engine_generators.pdf` | Owner master spec 26 32 13, Engine Generators (rev. 1/29/2018) | University of Houston: https://uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/pdf/26-32-13-engine-generators.pdf | **Edited into the Project Alpha spec** |
 | `specs/project_alpha/26_32_13_engine_generators_ALPHA.pdf` | Project Alpha generator spec (ours) | Made by `tools/data_prep/make_alpha_genset_spec.py`. Every option and blank decision is listed in that script | ours, reproducible |
-| `specs/UMB_262300_LV_switchgear.pdf` | Owner master spec 26 23 00, LV Switchgear | University of Maryland, Baltimore: https://umaryland.edu/media/umb/af/dc/documents/division-26/262300-Low-Voltage-Switchgear.pdf | to edit for Project Alpha |
-| `specs/NU_262300_LV_switchgear.pdf` | Owner design guideline 26 23 00 | Northwestern University: https://northwestern.edu/facilities/docs/construction/design_guidelines/26_electrical/NU_26%202300%20-%20LOW-VOLTAGE%20SWITCHGEAR.pdf | spare / held-out |
-| `specs/UFGS_26_32_15.pdf`, `UFGS_26_23_00.pdf`, `UFGS_26_33_53.pdf` | US federal guide specs (public domain) | https://www.wbdg.org/FFC/DOD/UFGS/ | 26 33 53 (UPS) to edit for Project Alpha |
+| `specs/UMB_262300_LV_switchgear.pdf` | Owner master spec 26 23 00, LV Switchgear | University of Maryland, Baltimore: https://umaryland.edu/media/umb/af/dc/documents/division-26/262300-Low-Voltage-Switchgear.pdf | evaluation source |
+| `specs/NU_262300_LV_switchgear.pdf` | Owner design guideline 26 23 00 | Northwestern University: https://northwestern.edu/facilities/docs/construction/design_guidelines/26_electrical/NU_26%202300%20-%20LOW-VOLTAGE%20SWITCHGEAR.pdf | evaluation source |
+| `specs/UFGS_26_32_15.pdf`, `UFGS_26_23_00.pdf`, `UFGS_26_33_53.pdf` | US federal guide specs (public domain) | https://www.wbdg.org/FFC/DOD/UFGS/ | evaluation sources |
 
 ## Submittals and datasheets (real, public)
 | File | Product | Source |
@@ -22,10 +22,8 @@ All accessed 21 Nov 2026. Third-party PDFs are **not committed** to the public r
 | `submittals/vertiv_EXL_S1_site_planning_1000-1200kVA_SL-26092.pdf` | Vertiv Liebert EXL S1 1000–1200 kVA site planning data | https://www.vertiv.com/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-exl-s1-site-planning-data-1000-1200kva-sl-26092.pdf |
 | `submittals/vertiv_EXL_S1_300-1200kW.pdf` | Vertiv Liebert EXL S1 300–1200 kW brochure / specs | https://www.vertiv.com/4a5725/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-exl-s1-/liebert-exl-s1_300-to-1200-kw.pdf |
 
-**Still needed:** an LV switchgear submittal or datasheet. The City of Hastings Eaton drawings returned 403. Try Eaton's Magnum DS technical data or another public bid package.
-
 ## Lead times
-`leadtime_sources/leadtime_evidence.csv` has one row per published figure, with the quote, date and basis. The quotes were captured with a page-reading tool, so **a person must re-check each quote against the live page before submission.**
+`leadtime_sources/leadtime_evidence.csv` records published figures with their quotes, dates and bases. They are scenario evidence, **not supplier delivery commitments**; a buyer must confirm a selected supplier's lead time before award.
 - Terrapin Construction Group, "Switchgear, Transformer, and Generator Lead Times in 2026" (W. Goodin, Jun 2026, updated Nov 2026)
 - IndustrialSage, "Switchgear lead times 2026" (W. Garrett, 1 Sep 2026)
 - Giga Energy, "Lead time delays for data centers" (R. Driver III, 13 Aug 2026)
@@ -34,5 +32,5 @@ All accessed 21 Nov 2026. Third-party PDFs are **not committed** to the public r
 
 ## Synthetic (made by us; labelled as such everywhere)
 - `PROJECT_ALPHA.md`: the project, equipment schedule and need dates
-- `bids/`: subcontractor proposals (to write)
-- `schedules/`: project schedule CSV (to write)
+- `bids/`: fictional supplier proposals and bid form
+- `schedules/`: fictional equipment schedule and purchase-order status
