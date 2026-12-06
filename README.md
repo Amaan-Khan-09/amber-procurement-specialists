@@ -92,6 +92,8 @@ An unselected family catalog is a screening input: provide the selected model
 and option schedule before using its claims to approve a purchase. A missing
 project drawing, price or supplier selection remains a review item.
 
+**Use another model key:** The local web page's **Model** menu accepts configured Groq, OpenRouter, Cerebras, NVIDIA, Hugging Face and Google Gemini keys. For another service with an OpenAI-compatible **Chat Completions** API, fill the five `AMBER_CUSTOM_*` lines in `.env.example` (base URL, key, model ID and published input/output token prices), restart Amber, and select **Custom OpenAI-compatible API**. The base URL must use HTTPS, except for a service on localhost. The service must return prompt and completion token usage so Amber can calculate the run cost; otherwise the model call remains unchecked. Amber sends the documents to the chosen service; custom providers do not silently fall back to another host. For MCP, set `AMBER_PROVIDER=custom` as well. A service with a different API format needs a dedicated adapter. Keep `.env` private, and set a spending limit with a billed provider.
+
 For MCP without a key, run `.venv\Scripts\python.exe scripts\demo_mcp_client.py`. For a live custom pair,
 call `check_submittal` with paths under `data/` and `schedule_path: null`; no Project Alpha tag or checklist is
 required. The web upload copies files into `data/uploads/`. Public evaluation PDFs are optional:
@@ -167,7 +169,8 @@ File arguments are paths under `data/`; paths outside it are refused.
 | Reading specs, submittals and bids (default) | `openai/gpt-oss-120b` (reasoning effort low) | Groq |
 | Lighter runs and development | `openai/gpt-oss-20b` | Groq |
 | Same model when Groq is out of capacity (optional, free tiers, only if a key is set) | `gpt-oss-120b` on each host | OpenRouter, then Cerebras, then NVIDIA (build.nvidia.com), then Hugging Face Inference Providers |
-| Reading **scanned** pages (OCR): only when `AMBER_OCR=gemini`; cached per page and reused by default | `gemini-3.8-flash` | Google |
+| Optional paid document reading and **scanned** page OCR (`AMBER_OCR=gemini`); OCR is cached per page | `gemini-3.8-flash` | Google Gemini |
+| Another Chat Completions host (user configured, with its published token prices) | model ID chosen by the user | Custom OpenAI-compatible API |
 | Structuring a spec into requirements (once per spec, cached) | `openai/gpt-oss-120b` | Groq |
 | Private / offline mode | `qwen3:8b` served by Ollama on a laptop's integrated GPU (measured below) | local |
 | Delivery forecast | none (pure code) | local |

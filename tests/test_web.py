@@ -21,6 +21,8 @@ def client(tmp_path, monkeypatch):
 def test_page_and_state_never_expose_a_key(client, monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "gsk_secret_value_123")
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-secret_456")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     page = client.get("/")
     assert page.status_code == 200 and "Amber procurement specialists" in page.text
     s = client.get("/api/state")
@@ -29,7 +31,30 @@ def test_page_and_state_never_expose_a_key(client, monkeypatch):
     assert "secret" not in text and "gsk_" not in text and "sk-or" not in text
     providers = {p["id"]: p["available"] for p in s.json()["providers"]}
     assert providers["groq"] and providers["openrouter"]
-    assert "gemini" not in providers  # the paid model is never offered on the page
+    assert not providers["gemini"]  # an explicit key is required for the paid model
+
+
+def test_custom_provider_appears_only_when_configured_and_never_exposes_its_key(client, monkeypatch):
+    monkeypatch.setenv("AMBER_CUSTOM_BASE_URL", "https://models.example.test/v1")
+    monkeypatch.setenv("AMBER_CUSTOM_API_KEY", "private-example-key")
+    monkeypatch.setenv("AMBER_CUSTOM_MODEL", "my-json-model")
+    monkeypatch.setenv("AMBER_CUSTOM_INPUT_USD_PER_M", "2")
+    monkeypatch.setenv("AMBER_CUSTOM_OUTPUT_USD_PER_M", "8")
+    response = client.get("/api/state")
+    providers = {p["id"]: p["available"] for p in response.json()["providers"]}
+    assert providers["custom"]
+    assert "private-example-key" not in response.text
+    monkeypatch.delenv("AMBER_CUSTOM_OUTPUT_USD_PER_M")
+    providers = {p["id"]: p["available"] for p in client.get("/api/state").json()["providers"]}
+    assert not providers["custom"]
+
+
+def test_gemini_key_makes_explicit_web_selection_available(client, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    response = client.get("/api/state")
+    providers = {p["id"]: p["available"] for p in response.json()["providers"]}
+    assert providers["gemini"]
+    assert "private-gemini-key" not in response.text
 
 
 def test_refuses_files_outside_the_data_folder(client):
@@ -54,12 +79,9 @@ def test_own_project_review_uses_uploaded_documents_without_alpha_schedule(clien
     assert files == [spec, sub]
 
 
-def test_refuses_the_paid_provider(client):
-    r = client.post("/api/run", json={"tool": "check_submittal", "provider": "gemini",
-                                      "args": {"spec": web.PRESET["spec"], "submittal": web.PRESET["submittals"]["B2"], "tag": "GEN-A"}})
-    if r.status_code == 400 and "file not found" in r.json()["error"]:
-        pytest.skip("public datasheets not downloaded (fetch_data.py)")
-    assert r.status_code == 400 and "provider" in r.json()["error"]
+def test_refuses_an_unknown_provider():
+    with pytest.raises(web.BadRequest, match="provider not offered"):
+        web._llm("unknown-service")
 
 
 def test_held_out_documents_stay_sealed_until_their_final_run(client, tmp_path, monkeypatch):

@@ -56,7 +56,7 @@ UPLOAD_EXT = {".pdf", ".txt", ".docx", ".xlsx"}
 UPLOAD_KINDS = {"submittals", "bids", "specs"}
 RATING_COLUMNS = ("standby_kw", "standby_kva", "power_factor", "voltage", "phases", "wires", "frequency_hz", "ups_kva", "bus_amps",
                   "short_circuit_ka", "transformer_kva", "primary_kv")
-PROVIDERS = ("groq", "openrouter", "cerebras", "nvidia", "huggingface", "ollama")  # the paid provider is never offered on this page
+PROVIDERS = ("groq", "openrouter", "cerebras", "nvidia", "huggingface", "gemini", "custom", "ollama")
 CHECKLISTS = {"26 32 13": "genset_requirements.json", "26 33 53": "ups_requirements.json"}
 RESULT_ID = re.compile(r"^(runs|web|example):[A-Za-z0-9_.\-]{1,80}$")
 REVIEW_STATUSES = {"agree", "complies", "deviates", "missing", "unclear"}
@@ -151,6 +151,7 @@ def _ollama_up() -> bool:
 def _providers() -> list[dict]:
     names = {"groq": "Groq (free tier)", "openrouter": "OpenRouter (free)", "cerebras": "Cerebras (free)",
              "nvidia": "NVIDIA (free trial)", "huggingface": "Hugging Face (free credits)",
+             "gemini": "Google Gemini (billed)", "custom": "Custom OpenAI-compatible API",
              "ollama": "This laptop (Ollama, offline)"}
     out = []
     for p in PROVIDERS:

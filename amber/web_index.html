@@ -672,7 +672,7 @@ async function loadState(first) {
   $("#provider").innerHTML = S.providers.map(p => `<option value="${p.id}" ${p.available ? "" : "disabled"}>${esc(p.name)}${p.available ? "" : " (not set up)"}</option>`).join("");
   if (prev && av.some(p => p.id === prev)) $("#provider").value = prev; else if (av.length) $("#provider").value = av[0].id;
   $("#paid").innerHTML = `<span class="dot ${av.length ? "on" : ""}"></span>${av.length ? "ready" : "no model set up: saved results and delivery risk still work"}`;
-  $("#paid").title = `Gemini is never offered from this page.`;
+  $("#paid").title = "Choose a configured provider in the Model menu; keys remain on this computer.";
   if (!first) {
     document.querySelectorAll("select[data-list]").forEach(el => { const v = el.value; fill(el, el.dataset.list === "tags" ? tagOpts() : S.files[el.dataset.list], v); });
     document.querySelectorAll(".bidrow").forEach(r => { const b = $(".bid", r), v = b.value; fill(b, bidFiles(), v);
@@ -1183,10 +1183,10 @@ const SETNOTE = {1: "before our fixes", 2: "after the first fixes", 3: "fresh do
     <td class="nw">${c.split === "dev" ? "development" : "held out · set " + c.heldout_set}</td><td class="n">${c.correct} / ${c.n}</td>
     <td class="nw"><span class="bar-s"><i style="width:${Math.round(c.accuracy * 100)}%"></i></span>${pct(c.accuracy)}</td>
     <td class="n">${c.false_approvals}</td><td class="n">${c.false_rejections}</td><td class="n">${c.fabrications == null ? "n/a" : c.fabrications}</td>
-    <td class="n">${pct(c.handoff_rate)}</td><td class="n">${c.auto_correct} / ${c.auto_total}</td><td class="n">$${c.cost_usd.toFixed(3)}</td></tr>`).join("");
+    <td class="n">${c.auto_correct} / ${c.auto_total}</td><td class="n">$${c.cost_usd.toFixed(3)}</td></tr>`).join("");
   el.innerHTML = `<div class="tiles fade-in">${tiles}</div>${crossCardHtml(P.cross)}
-    <div class="card scroll"><table><tr><th>Case</th><th>Document</th><th>Split</th><th class="n">Correct</th><th>Accuracy</th><th class="n">False approvals</th><th class="n">False rejections</th><th class="n">Invented quotes</th><th class="n">Sent to a person</th><th class="n">Automatic answers right</th><th class="n">Cost</th></tr>${rows}</table>
-      <p class="small">Scored ${esc(P.built || "")}. Click a row to open that run with all its sources. Held-out cases were labelled before any run and run once. Set 1 was scored before our fixes and not re-run; set 2 was labelled after them and run once. About three answers in four go to a person: that is the price of never being confidently wrong, and the review queue is built to make it quick.</p></div>`;
+    <div class="card scroll"><table><tr><th>Case</th><th>Document</th><th>Split</th><th class="n">Correct</th><th>Accuracy</th><th class="n">False approvals</th><th class="n">False rejections</th><th class="n">Invented quotes</th><th class="n">Automatic answers right</th><th class="n">Cost</th></tr>${rows}</table>
+      <p class="small">Scored ${esc(P.built || "")}. Click a row to open that run with its sources. Held-out cases were labelled before a first run; the evaluation record in the repository keeps first runs and later regressions separate.</p></div>`;
   el.querySelectorAll("tr[data-rid]").forEach(r => { r.onclick = () => openResult(r.dataset.rid).catch(e => toast(e.message)); r.onkeydown = e => { if (e.key === "Enter") r.click(); }; });
 }
 

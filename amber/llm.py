@@ -6,10 +6,12 @@ The model only ever *extracts*; decisions are made in code (see checks.py).
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import time
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 import httpx
 from dotenv import load_dotenv
@@ -66,12 +68,39 @@ _PRIVATE = re.compile(r"\b(org|proj|project|user|key|acct)([_-])[A-Za-z0-9]{8,}|
 
 def scrub(text: str) -> str:
     """Remove account identifiers and API keys from a provider's message: errors are stored inside results."""
+    key = os.getenv("AMBER_CUSTOM_API_KEY", "")
+    if key:
+        text = text.replace(key, "(hidden)")
     return _PRIVATE.sub("(hidden)", text)
 
 
 class LLMError(RuntimeError):
     def __init__(self, message: str = ""):
         super().__init__(scrub(str(message)))
+
+
+def _custom_config() -> dict:
+    """A user-supplied Chat Completions host; its prices are required for honest run metering."""
+    names = ("AMBER_CUSTOM_BASE_URL", "AMBER_CUSTOM_API_KEY", "AMBER_CUSTOM_MODEL",
+             "AMBER_CUSTOM_INPUT_USD_PER_M", "AMBER_CUSTOM_OUTPUT_USD_PER_M")
+    values = {name: os.getenv(name, "").strip() for name in names}
+    missing = [name for name, value in values.items() if not value]
+    if missing:
+        raise LLMError("Set " + ", ".join(missing) + " to use the custom provider")
+    base = values["AMBER_CUSTOM_BASE_URL"].rstrip("/")
+    url = urlsplit(base)
+    if url.username or url.password or url.query or url.fragment or not url.hostname or (
+        url.scheme != "https" and not (url.scheme == "http" and url.hostname in ("localhost", "127.0.0.1", "::1"))
+    ):
+        raise LLMError("AMBER_CUSTOM_BASE_URL must be HTTPS (or HTTP on localhost), without credentials or query")
+    try:
+        prices = tuple(float(values[name]) for name in names[-2:])
+    except ValueError as e:
+        raise LLMError("AMBER_CUSTOM_INPUT_USD_PER_M and AMBER_CUSTOM_OUTPUT_USD_PER_M must be numbers") from e
+    if any(not math.isfinite(price) or price < 0 for price in prices):
+        raise LLMError("Custom model token prices must be finite non-negative numbers")
+    return {"base": base, "key": "AMBER_CUSTOM_API_KEY", "model": values["AMBER_CUSTOM_MODEL"],
+            "extra": {}, "prices": prices}
 
 
 def unavailable(e: Exception) -> str:
@@ -93,7 +122,7 @@ class Meter:
         u.tokens_in += tin
         u.tokens_out += tout
         u.calls += 1
-        pin, pout = PRICES.get(model, (0.0, 0.0))
+        pin, pout = _custom_config()["prices"] if provider == "custom" else PRICES.get(model, (0.0, 0.0))
         u.cost_usd = round(u.tokens_in / 1e6 * pin + u.tokens_out / 1e6 * pout, 6)
 
     def models(self) -> list[ModelUsage]:
@@ -113,6 +142,12 @@ def _parse_json(text: str) -> dict:
 
 
 def _has_key(provider: str) -> bool:
+    if provider == "custom":
+        try:
+            _custom_config()
+            return True
+        except LLMError:
+            return False
     if provider == "groq":
         return bool(os.getenv("GROQ_API_KEY"))
     if provider == "gemini":
@@ -126,9 +161,10 @@ class LLM:
     def __init__(self, provider: str | None = None, model: str | None = None, meter: Meter | None = None,
                  timeout: float = 120.0):
         self.provider = provider or os.getenv("AMBER_PROVIDER", "groq")
-        if self.provider not in DEFAULTS:
+        self._custom_cfg = _custom_config() if self.provider == "custom" else None
+        if self.provider not in DEFAULTS and self.provider != "custom":
             raise LLMError(f"unknown provider {self.provider}")
-        self.model = model or DEFAULTS[self.provider]
+        self.model = model or (self._custom_cfg["model"] if self._custom_cfg else DEFAULTS[self.provider])
         self.meter = meter or Meter()
         # a laptop CPU needs minutes per call: local models get a long timeout instead of dying at 120 s
         self.client = httpx.Client(timeout=max(timeout, 1800.0) if self.provider == "ollama" else timeout)
@@ -137,7 +173,7 @@ class LLM:
         # Default: free hosts of the same model (if their keys are set); never a paid provider unless opted in with
         # AMBER_FALLBACK=...,gemini. The local model is never a silent fallback for a cloud run.
         chain = [p.strip() for p in os.getenv("AMBER_FALLBACK", FREE_FALLBACKS).split(",") if p.strip()]
-        self.fallbacks = [p for p in chain if p != self.provider and p in DEFAULTS and _has_key(p)]
+        self.fallbacks = [] if self.provider == "custom" else [p for p in chain if p != self.provider and p in DEFAULTS and _has_key(p)]
         self.switched: list[str] = []
         self._groq_small_tried = self.provider != "groq" or self.model == GROQ_FALLBACK_MODEL
 
@@ -246,8 +282,8 @@ class LLM:
         return j["choices"][0]["message"]["content"] or ""
 
     def _compat(self, system: str, user: str, max_tokens: int) -> str:
-        """Any OpenAI-compatible host of the same model (OpenRouter, Cerebras, NVIDIA, Hugging Face)."""
-        cfg = COMPAT[self.provider]
+        """An OpenAI-compatible Chat Completions host."""
+        cfg = self._custom_cfg if self.provider == "custom" else COMPAT[self.provider]
         key = os.getenv(cfg["key"]) or ""
         if not key:
             raise LLMError(f"{cfg['key']} not set")
@@ -265,12 +301,27 @@ class LLM:
             try:
                 j = self._post(url, hdr, body)
             except LLMError as e2:
-                if "HTTP 400" not in str(e2) or not cfg["extra"]:
+                if "HTTP 400" not in str(e2):
                     raise
-                for k in cfg["extra"]:
-                    body.pop(k, None)
-                j = self._post(url, hdr, body)
+                if self.provider == "custom":
+                    body.pop("temperature", None)
+                    try:
+                        j = self._post(url, hdr, body)
+                    except LLMError as e3:
+                        if "HTTP 400" not in str(e3):
+                            raise
+                        body["max_completion_tokens"] = body.pop("max_tokens")
+                        j = self._post(url, hdr, body)
+                else:
+                    if not cfg["extra"]:
+                        raise
+                    for k in cfg["extra"]:
+                        body.pop(k, None)
+                    j = self._post(url, hdr, body)
         u = j.get("usage") or {}
+        if self.provider == "custom" and not all(isinstance(u.get(k), int) and u[k] >= 0
+                                                 for k in ("prompt_tokens", "completion_tokens")):
+            raise LLMError("custom provider did not report token usage; cannot calculate run cost")
         self.meter.add(self.provider, self.model, u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
         return (j.get("choices") or [{}])[0].get("message", {}).get("content") or ""
 
@@ -278,6 +329,7 @@ class LLM:
     _cerebras = _compat
     _nvidia = _compat
     _huggingface = _compat
+    _custom = _compat
 
     def _gemini(self, system: str, user: str, max_tokens: int) -> str:
         key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()

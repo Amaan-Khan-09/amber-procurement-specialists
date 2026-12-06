@@ -48,8 +48,7 @@ page it cites and dropped if it is not found; a number must appear in its own qu
 own evidence says "not included". Confidence is built from evidence, not asked of the model, and anything under 0.70
 goes to a person. A failed model call is never turned into a claim.
 
-Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus Gemini 3.8 Flash only to read scanned
-pages. The same checks also run fully offline on a laptop with a local model.
+The saved pump example used `gpt-oss-120b` on Groq's free tier. A user may select a configured compatible model provider; Gemini 3.8 Flash can also read scanned pages when OCR is enabled. The same checks run fully offline on a laptop with a local model.
 
 ## How we tested it
 * **Buyer workflow:** the fictional pump package was traced from bid and specification pages through specialist findings to the pursue-Q/hold decision, web result, printable report and Excel bid tab. The saved replay is labelled as such.

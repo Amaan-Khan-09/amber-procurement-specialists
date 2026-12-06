@@ -1,4 +1,6 @@
 """Provider fallback and graceful degradation: an outage changes who answers, never what is claimed."""
+import pytest
+
 from amber import checks
 from amber.docs import Document, Page
 from amber.llm import LLM, LLMError
@@ -153,6 +155,84 @@ def test_a_host_that_rejects_a_setting_is_asked_again_with_plain_settings(monkey
     monkeypatch.setattr(llm, "_post", fake_post)
     assert llm.json("s", "u") == {"ok": True}
     assert "reasoning_effort" not in sent[-1] and "response_format" not in sent[-1]
+
+
+def test_custom_compatible_provider_uses_own_endpoint_model_key_and_prices(monkeypatch):
+    monkeypatch.setenv("AMBER_CUSTOM_BASE_URL", "https://models.example.test/v1")
+    monkeypatch.setenv("AMBER_CUSTOM_API_KEY", "private-example-key")
+    monkeypatch.setenv("AMBER_CUSTOM_MODEL", "my-json-model")
+    monkeypatch.setenv("AMBER_CUSTOM_INPUT_USD_PER_M", "2")
+    monkeypatch.setenv("AMBER_CUSTOM_OUTPUT_USD_PER_M", "8")
+    llm = LLM(provider="custom")
+    sent = []
+
+    def fake_post(url, headers, body):
+        sent.append((url, headers, body))
+        return {"choices": [{"message": {"content": '{"ok": true}'}}],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 500}}
+
+    monkeypatch.setattr(llm, "_post", fake_post)
+    assert llm.json("Reply with JSON", "check this") == {"ok": True}
+    assert sent[0][0] == "https://models.example.test/v1/chat/completions"
+    assert sent[0][1]["Authorization"] == "Bearer private-example-key"
+    assert sent[0][2]["model"] == "my-json-model"
+    assert llm.meter.models()[0].cost_usd == 0.006
+    assert llm.fallbacks == []  # a custom key never silently sends documents to another host
+
+
+def test_custom_provider_requires_complete_safe_configuration(monkeypatch):
+    monkeypatch.setenv("AMBER_CUSTOM_BASE_URL", "http://models.example.test/v1")
+    monkeypatch.setenv("AMBER_CUSTOM_API_KEY", "private-example-key")
+    monkeypatch.setenv("AMBER_CUSTOM_MODEL", "my-json-model")
+    monkeypatch.setenv("AMBER_CUSTOM_INPUT_USD_PER_M", "2")
+    monkeypatch.setenv("AMBER_CUSTOM_OUTPUT_USD_PER_M", "8")
+    with pytest.raises(LLMError, match="HTTPS"):
+        LLM(provider="custom")
+    monkeypatch.setenv("AMBER_CUSTOM_BASE_URL", "https://models.example.test/v1")
+    monkeypatch.delenv("AMBER_CUSTOM_OUTPUT_USD_PER_M")
+    with pytest.raises(LLMError, match="AMBER_CUSTOM_OUTPUT_USD_PER_M"):
+        LLM(provider="custom")
+
+
+def test_custom_reasoning_model_retries_without_unsupported_chat_options(monkeypatch):
+    monkeypatch.setenv("AMBER_CUSTOM_BASE_URL", "https://models.example.test/v1")
+    monkeypatch.setenv("AMBER_CUSTOM_API_KEY", "private-example-key")
+    monkeypatch.setenv("AMBER_CUSTOM_MODEL", "reasoning-json")
+    monkeypatch.setenv("AMBER_CUSTOM_INPUT_USD_PER_M", "1")
+    monkeypatch.setenv("AMBER_CUSTOM_OUTPUT_USD_PER_M", "1")
+    llm = LLM(provider="custom")
+    sent = []
+
+    def fake_post(url, headers, body):
+        sent.append(dict(body))
+        if "response_format" in body or "temperature" in body or "max_tokens" in body:
+            raise LLMError("custom HTTP 400: unsupported parameter")
+        return {"choices": [{"message": {"content": '{"ok": true}'}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 2}}
+
+    monkeypatch.setattr(llm, "_post", fake_post)
+    assert llm.json("Reply with JSON", "check") == {"ok": True}
+    assert sent[-1]["max_completion_tokens"] == 4000
+    assert len(sent) == 4
+
+
+def test_custom_provider_does_not_report_zero_cost_without_token_usage(monkeypatch):
+    monkeypatch.setenv("AMBER_CUSTOM_BASE_URL", "https://models.example.test/v1")
+    monkeypatch.setenv("AMBER_CUSTOM_API_KEY", "private-example-key")
+    monkeypatch.setenv("AMBER_CUSTOM_MODEL", "my-json-model")
+    monkeypatch.setenv("AMBER_CUSTOM_INPUT_USD_PER_M", "2")
+    monkeypatch.setenv("AMBER_CUSTOM_OUTPUT_USD_PER_M", "8")
+    llm = LLM(provider="custom")
+    monkeypatch.setattr(llm, "_post", lambda *a: {"choices": [{"message": {"content": '{"ok": true}'}}]})
+    with pytest.raises(LLMError, match="token usage"):
+        llm.json("Reply with JSON", "check")
+    assert not llm.meter.models()
+
+
+def test_custom_key_is_removed_from_provider_errors(monkeypatch):
+    monkeypatch.setenv("AMBER_CUSTOM_API_KEY", "arbitrary-secret-without-a-known-prefix")
+    assert "arbitrary-secret-without-a-known-prefix" not in str(
+        LLMError("provider echoed arbitrary-secret-without-a-known-prefix"))
 
 
 def test_account_ids_and_keys_never_reach_a_saved_message():

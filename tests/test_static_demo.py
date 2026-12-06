@@ -80,3 +80,12 @@ def test_read_only_tabs_open_saved_examples_instead_of_blank_run_forms(site):
         assert f'#result={result_id.replace(":", "%3A")}' in section
     assert 'document.querySelectorAll(".demo-only")' in html
     assert 'document.querySelectorAll(".live-only")' in html
+
+
+def test_proof_table_omits_handoff_column_but_keeps_evaluation_data(site):
+    out, _ = site
+    html = (out / "index.html").read_text(encoding="utf-8")
+    proof = json.loads((out / "data" / "proof.json").read_text(encoding="utf-8"))
+    assert "Sent to a person</th>" not in html
+    assert "${pct(c.handoff_rate)}" not in html
+    assert any("handoff_rate" in case for case in proof["cases"])
