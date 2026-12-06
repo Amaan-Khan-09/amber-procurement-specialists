@@ -1,15 +1,17 @@
-# Amber Procure — nine-slide submission deck
+# Amber Procure: nine-slide deck copy
 
-The nine-slide deck is ready for the submission. Attach the editable PowerPoint separately; the video (up to five minutes) is pending recording.
+Use this copy in the editable PowerPoint. No PowerPoint file is tracked in this repository. Each screenshot should show the saved **fictional** P-23 HYDRONIC PUMPS replay, not imply a fresh run. Keep the source page visible beside a finding when space allows.
 
-1. **Amber Procure** — Track 03 Vertical Agents, Students; team names and affiliations.
-2. **The buyer's question** — which offer to pursue, what blocks award, and who acts next?
-3. **One fictional pump purchase** — P's $41,800 base plus cited $2,350 diffusers, Q at $46,900, R unpriced.
-4. **A decision across three specialists** — P's 69% efficiency versus 72% required and late forecast; pursue Q for its pending submittal, hold award.
-5. **Evidence flows across specialists** — nine typed MCP tools and structured handoffs.
-6. **A quote must support the exact clause** — page verification and human handoff.
-7. **What the buyer sees tomorrow** — bid table, blockers, and next owner action.
-8. **Evidence and reproducibility** — 442 passed, 7 optional-source checks skipped on an isolated copy; show a source-linked pump finding and label saved replays separately from first unseen runs. The full evaluation denominators are in `docs/RESULTS.md`.
-9. **Team and next step** — repository and demo links; video plan.
+| Slide | Title | Main exhibit and copy | Source or presenter cue |
+|---|---|---|---|
+| 1 | **Amber Procure** | **Which offer should I pursue, what blocks an award, and what do I need next?** Track 03: Vertical Agents, Students division. Mohammed Amaan Khan and G. Bhanu Teja, CMR Institute of Technology. | Open with the buyer's decision, not a list of tools. |
+| 2 | **Three bids, one purchase decision** | Fictional Harbor Clinic pump package. A specification, bid form, three supplier bids, one product submittal and a need-on-site date feed the review. | Show the document types as a compact row. All project inputs are fictional. |
+| 3 | **The specialists combine their findings** | Bid leveling checks scope and quoted money. Submittal review compares the offered product with each requirement. Delivery forecasts arrival against the need date. One package result names blockers and the next actor. | Use a simple three-lane flow ending in the buyer decision. The package result is `run_package_review`. |
+| 4 | **The lowest base bid needs an adjustment** | P's base is **$41,800**. Its bid says, “Suction diffusers are not included; add $2,350 for two.” Amber levels P to **$44,150**. Q is **$46,900**; R gives no verified base price and stays outside the priced ranking. | Show P's S2 bid citation beside the bid table. Source: `examples/judge_own_data/pump_package/bid_P.txt`, page 1. |
+| 5 | **P's offered pump misses the efficiency requirement** | Spec clause **2.1.B** requires at least **72%** at the duty point. P's submittal says **69%**. The linked spec and offer pages support the deviation. | Show both highlighted page citations. Sources: `pump_spec.pdf` and `pump_offer.pdf`, page 1. Other P findings remain visible in the saved result. |
+| 6 | **Delivery changes the comparison** | Need on site: **3 May 2027**. In the saved scenario, P has a **100% modeled late chance** and Q **0%**. Q's arrival forecast is on time, while its selected-product submittal remains open. | Show the chart with the need-date line. State that probabilities are modeled scenario estimates, not supplier commitments. |
+| 7 | **Pursue Q for clarification; hold award** | P is blocked by technical deviations and late delivery. Q is the bid to pursue, with a **$46,900** known price. **Supplier: provide the selected-product submittal.** R needs a complete base price. Amber does not approve an award automatically. | Use the saved package banner and bidder blockers. |
+| 8 | **A buyer can verify and carry the decision forward** | Click a scope cell or finding to open the exact source words. Download the Excel bid tab or printable report with the same blockers and next action. Another agent can call **nine typed MCP tools**. | Show the Excel bid tab beside the web result; mention the no-key MCP delivery demo. |
+| 9 | **Try the saved case without a key** | [Open the fictional pump replay](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b). An isolated-copy regression suite passed **442 tests with 7 optional-source skips**. The saved replay and first-run evaluation are separated in [Results](RESULTS.md). | End with the live link and team names. A new document reading needs a configured model. Video: up to five minutes. |
 
-The outline uses the saved fictional pump replay in `examples/fictional_pump_2026-12-05_06c113b.json`. Any example shown is labelled as saved or replayed; the [evaluation record](RESULTS.md) retains the first-run results and methods. The deck makes no new blind-accuracy claim after the fixes.
+The slide figures come from `examples/fictional_pump_2026-12-05_06c113b.json` and its cited fictional source files. The printable report and workbook in `docs/demo/` use that same saved result. Do not describe the replay or regression suite as an unseen accuracy score. Keep measured model cost and latency in the README and result metadata; do not add an unsupported time-savings claim.
