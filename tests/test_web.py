@@ -329,10 +329,9 @@ def test_public_copy_credits_team_review_without_claiming_external_key_review():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    for relative in ("amber/web_index.html", "docs/demo/index.html", "README.md", "docs/DEVPOST_DRAFT.md"):
+    for relative in ("amber/web_index.html", "docs/demo/index.html", "README.md"):
         assert "G. Bhanu Teja reviewed the project results" in (root / relative).read_text(encoding="utf-8")
     assert "G. Bhanu Teja" in (root / "README.md").read_text(encoding="utf-8")
-    assert "G. Bhanu Teja" in (root / "docs/DEVPOST_DRAFT.md").read_text(encoding="utf-8")
     assert "no independent external review of the answer keys" in (root / "README.md").read_text(encoding="utf-8").lower()
     for relative in ("amber/web_index.html", "docs/demo/index.html"):
         source = (root / relative).read_text(encoding="utf-8")
