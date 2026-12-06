@@ -28,4 +28,12 @@
 - Bhanu reviewed the **project results at project level**; do not say he signed off every finding. A second AI model cross-checked selected technical findings.
 - If mentioning tests, use **442 passed, 7 optional-source skips on an isolated copy**. Tests are regression evidence, not a general accuracy rate. Detailed evaluation history is in [Results](RESULTS.md).
 
-The nine-slide copy is in [PITCH_DECK.md](PITCH_DECK.md). Use it to align the presentation's opening and closing with this recording. The actual editable PowerPoint was not found in the repository.
+## Delivery that jurors will remember
+
+Start on the decision, then earn it with three source checks. After each click, pause long enough to let the cited words be read. Keep the cursor still while the source is open. Use short transitions: **“First, the comparable price.” “Second, the product.” “Third, the date.”** Return to the buyer action after the evidence. This gives the story a clear beginning and end without turning the video into a feature tour.
+
+For the opening, speak to the buyer rather than the software: **“A low bid is useful only if it covers the work, meets the spec and arrives in time. This fictional pump purchase shows all three checks in one decision.”** Then point to **Pursue Q for clarification; hold award**. At the end, say who acts next: the supplier must provide Q's selected-product submittal before the buyer can clear it.
+
+Rehearse one uninterrupted take. If a source page takes a moment to load, keep narrating what the viewer is about to verify. If a download fails during recording, show the already downloaded workbook and state that it came from this saved result; do not imply the failed click succeeded. The source comparison and buyer decision matter more than a long tour of every tab.
+
+The nine-slide copy is in [PITCH_DECK.md](PITCH_DECK.md). Use the same price → product → delivery → decision sequence in the presentation. The editable deck is in ChatGPT Slides rather than this repository.
