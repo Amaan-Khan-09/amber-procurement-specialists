@@ -189,18 +189,13 @@ done once per spec and cached (`data/requirements/`, built with `scripts/build_r
 only has to read each submittal.
 
 Measured on our own laptop: Intel Core i5-1334U, 16 GB RAM, **integrated Intel Iris Xe graphics only**, Ollama with
-the Vulkan backend (`OLLAMA_VULKAN=1`, `OLLAMA_IGPU_ENABLE=1`). Full check of dev case G2, 21 requirements:
+the Vulkan backend (`OLLAMA_VULKAN=1`, `OLLAMA_IGPU_ENABLE=1`).
 
-| Setup | Time | Correct | Sent to a person | False approvals | Fabricated citations |
-|---|---|---|---|---|---|
-| First attempt: `qwen3:4b` on the CPU, 16k context (the laptop was swapping) | ~5 h | 38 % | 19 % | 1 | 0 |
-| `qwen3:4b` on the Iris Xe GPU, 4k context, small schema-constrained prompts | 14.5 min | 57 % | 67 % | 1 | 0 |
-| **`qwen3:8b` on the Iris Xe GPU (default)** | **20 min** | **67 %** | 43 % | 1 | 0 |
+The default local `qwen3:8b` checked 21 requirements in development case G2 in about **20 minutes at $0**. It made
+67% correct clause calls and sent 43% to a person; one false approval remained in this development case.
 
-Cost is $0. What made it practical: a 4k context window (a 16k one alone needed ~2.4 GB and pushed the laptop into
-swapping), at most three conditions and ~3,500 characters of excerpts per call, JSON-schema-constrained decoding, and
-the integrated GPU. The remaining false approval is the radiator-footnote case listed under known limits; it is the
-same one the cloud models miss. A workstation GPU would be several times faster; we have not tested one.
+A 4k context window, short excerpts, JSON-schema-constrained decoding and the integrated GPU make this mode usable
+on the laptop. The full evaluation context is in [Results](docs/RESULTS.md).
 
 For the small own-project transformer walkthrough (seven parsed dispositions), the same local `qwen3:8b` completed in
 437 seconds with seven calls and $0 cost. Local speed depends heavily on the machine; the web page therefore does not
@@ -211,16 +206,14 @@ never silently switches to Gemini (`AMBER_FALLBACK=gemini` opts in).
 
 **Scanned pages.** By default OCR is *cache-only*: scan text read earlier is reused, and a new scanned page is never
 sent anywhere; it is reported as unread and goes to a person. Set `AMBER_OCR=gemini` (or `groq` / `ollama`) to read new
-scans, or `AMBER_OCR=off` to ignore scans entirely. We tested OCR on the laptop's GPU (`qwen3-vl:4b`): it writes at
-5.4 tokens/s, about 6 minutes per dense datasheet page, and the variant we tried spent its output on hidden reasoning
-and returned nothing, so we do not offer local OCR. Gemini read all 87 scanned test pages once, for $0.41, and read the
+scans, or `AMBER_OCR=off` to ignore scans entirely. Gemini read all 87 scanned test pages once, for $0.41, and read the
 two drawings we checked by eye exactly (`python scripts/bench_ocr.py --provider gemini --cached-only`).
 
 ## Scope and evaluation
 
 The **clean-clone regression suite passed 441 tests with 7 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
 
-In the frozen, previously unseen five-pair compliance run, **13 of 20 clause outcomes were accepted; all 12 decisions made alone were correct; there were no unsupported approvals in that run; and 1 of 6 critical deviations was identified directly**. The other five went to a person, including one with a citation to the wrong operating point. These are clause-check results, not a package-award score. Saved replays and automated tests are regression evidence, not new blind accuracy results. [Results](docs/RESULTS.md) separates the runs and denominators; the original inputs, keys and first outputs remain under eval/.
+In the frozen, previously unseen five-pair compliance run, **13 of 20 clause outcomes were accepted; all 12 decisions made alone were correct; there were no unsupported approvals in that run; and 1 of 6 critical deviations was identified directly**. The other five went to a person, including one with a citation to the wrong operating point. These are clause-check results, not a package-award score. Saved replays and automated tests are regression evidence, not new blind accuracy results. [Results](docs/RESULTS.md) separates the runs and denominators. The five-pair source files and first outputs are preserved separately from the repository's regression fixtures.
 
 There has been **no independent external review of the answer keys**. The keys were prepared with AI assistance; selected findings received a second-model cross-check and project results were reviewed by team member G. Bhanu Teja. This team review is not an independent key audit. The tool can still misread a real quote or miss a cross-clause conflict, so a buyer checks flagged findings and the cited page before award. Unknown prices, unverified lead-time triggers and unresolved technical requirements block an unsupported decision.
 

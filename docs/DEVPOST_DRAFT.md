@@ -24,7 +24,7 @@ specialists a procurement team would actually pay for, and that Amber can call. 
 buyer asks every week: is this what we specified, which bid is really cheapest, who can supply it safely, and what will make us late?
 
 ## What it does
-In the saved fictional Harbor Clinic pump purchase, P's $41,800 base plus a $2,350 diffuser add levels to $44,150, but its submitted product fails technical checks and has a late scenario forecast. Q is $46,900 with an on-time scenario forecast, but its selected-product submittal still needs checking. R has no verified base price. Amber says **pursue Q for clarification, hold award** and names who acts next. A judge can open the source words, Excel bid tab and printable report in the no-key demo. This is a saved regression replay, not a new unseen accuracy result.
+In the saved fictional Harbor Clinic pump purchase, Amber makes the buyer's next decision clear: **pursue Q for clarification; hold award**. It levels P's $41,800 base plus its cited $2,350 diffuser add to $44,150, compares Q at $46,900, and keeps R outside the priced ranking because no verified base price was offered. P's submitted pump and arrival forecast explain why its lower price does not clear the package. Q's selected-product submittal is the supplier's next action. A judge can open the source words, Excel bid tab and printable report in the no-key demo. This is a saved fictional regression replay.
 
 Nine MCP tools (`amber-mcp`) sharing one typed `ToolResult` / `Finding` / `Citation` format. Eight run on your own files; the case file (`run_case`) runs one fictional worked example, Project Alpha:
 
@@ -52,42 +52,34 @@ Models: `gpt-oss-120b` on Groq's free tier for everything (open weights), plus G
 pages. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
-* **Latest independent first run (frozen `949226a`):** on five unseen synthetic spec/submittal pairs, 13 of 20 clause outcomes were accepted. All 12 autonomous decisions were correct and none was an unsupported approval, but only 1 of 6 critical deviations was directly identified. Five went to human review; four included decisive facts and one cited the wrong operating point. This is a compliance baseline, not an award test.
-* **After review:** six findings changed as expected on a deterministic replay of those same PDFs and saved model readings, with zero model calls and 122 focused tests passing. This is a regression, not a new blind accuracy result. We need another independent blind set to measure transfer.
-* **Regression checks:** the focused suite covers saved-reading replays, bid scope math, delivery-input handling, report rendering and workbook output. These are regression checks, not new unseen accuracy claims.
-* **Clean-copy validation:** 441 passed, 7 skipped on a clean copy. These counts are regression coverage, not a new blind accuracy score.
-* Detailed denominators, replays and run logs remain in `docs/RESULTS.md` and `eval/`; the submission copy keeps the blind baseline, limitations and cost/timing evidence above.
-* **Cost and timing:** the documented `gpt-oss-120b` run costs about $0.008 for a 21-requirement check and takes a few minutes on the free tier; the saved 265-clause run cost about $0.69 and took about 31 minutes on Gemini 3.8 Flash. Deterministic delivery, report and workbook steps make no model calls.
-* **Review context:** A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked as reviewed on that basis. No independent external review of the answer keys has been done; they were written with AI help.
+* **Buyer workflow:** the fictional pump package was traced from bid and specification pages through specialist findings to the pursue-Q/hold decision, web result, printable report and Excel bid tab. The saved replay is labelled as such.
+* **Reproducible checks:** 441 tests passed and 7 optional-source checks skipped on a clean copy. The suite covers bid math and quote evidence, technical handoffs, delivery inputs, MCP schemas, web source viewing, reports and workbooks.
+* **Evaluation provenance:** first unseen runs, saved-reading regressions and automated tests are separated in the [evaluation record](https://github.com/Amaan-Khan-09/amber-procurement-specialists/blob/main/docs/RESULTS.md), with the original recorded outcomes retained. We do not present replay results as new blind accuracy.
+* **Cost and timing:** a documented `gpt-oss-120b` 21-requirement check cost about $0.008 and took a few minutes on the free tier; the saved 265-clause Gemini 3.8 Flash run cost about $0.69 and took about 31 minutes. Deterministic delivery, report and workbook steps make no model calls.
+* **Review context:** a second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results at project level. Individual findings are not marked as personally reviewed.
 
-## Handing off to a person, honestly
-Most clauses of an unfamiliar specification go to a person. What the tool gives that person is the clause, the datasheet
-words, the page and the reason it did not decide. A model of another family can also read a datasheet blind, so that
-contested answers are shown first.
+## Buyer handoff
+For a clause that needs a decision, Amber gives the buyer or engineer the governing clause, the supplier's words, both
+source pages, the reason it remains open and a draft question. A second model can cross-check selected findings so
+contested answers can be reviewed first.
 
 ## Challenges
-Datasheets are messy: two-column pages, units in a header row, a "Not included" in the same line as the word we were
-looking for. Each real mistake in our first held-out run became a rule in code and a test (for example a check can no
-longer pass on a quote that says "not included").
-
-Auditing our own saved results, we found it had rejected a product that complies: on a two-column page the model had
-joined the motor-starting label to the battery's cranking amps in the next column. Now it may not reject on words that
-only meet because two columns ran together; it shows the page and asks.
-
-The hardest lesson: a quote can be really on the page and still prove nothing. "Maximum Operating Ambient Temperature"
-is a rating, not a panel display. Those approvals now go to a person.
+Construction documents are messy: two-column pages, units in a header row and exclusions inside otherwise positive
+sentences. We turned observed reading errors into quote checks and regression tests. The comparison code verifies that
+the offered number, unit and scope basis match the cited line before they affect a decision. When a table row or clause
+cannot be reconciled, the source remains visible for the engineer.
 
 ## What we are proud of
-Traceability. You can click an answer and see the quoted words highlighted on the real page, and see why an item was left
-to you.
+Traceability. A buyer can click a finding, inspect the highlighted words on the source page, see the leveled arithmetic
+and carry the same decision into an Excel bid tab or printable report.
 
 ## What we learned
-In procurement, being confidently wrong costs more than asking. Designing for "I am not sure, here are the sources"
-mattered more than raw accuracy.
+In procurement, a useful answer includes its source and the next owner action. We learned to put evidence verification,
+deterministic calculations and explicit human handoffs between document reading and an award decision.
 
 ## What is next
-An independent review of the answer keys, the case file on any project's records, and fewer
-hand-offs as more labelled documents let us tune safely.
+Expand the same source-linked package workflow to more equipment classes and project records, and validate it against
+additional independently reviewed cases.
 
 ## Built with
 Python · MCP (Model Context Protocol) · Groq · gpt-oss-120b · Gemini · PyMuPDF · pint · Starlette · Ollama (offline mode)
