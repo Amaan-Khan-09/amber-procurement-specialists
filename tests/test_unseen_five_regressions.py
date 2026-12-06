@@ -1,5 +1,5 @@
 """General evidence guards from the five preserved first unseen responses."""
-from amber import checks
+from amber import checks, submittal
 from amber.docs import Document, Page
 from amber.schema import Verdict
 from amber.submittal import _decide_condition
@@ -99,3 +99,28 @@ def test_current_loop_range_is_not_negative_twenty():
     assert good.verdict == Verdict.complies
     different = checks.decide(c, {"values": ["0-10 mA"], "unit": "mA"})
     assert different.verdict == Verdict.unclear
+
+
+def test_unread_certificate_page_is_reviewed_before_asking_supplier():
+    doc = sheet("See the signed material certificate on page 2 for the wetted electrodes.", "")
+    req = {"req_id": "R02", "locator": "2.1.B", "requirement": "Wetted electrode material shall be Type 316L stainless steel.",
+           "spec_citation": {"doc_id": "spec", "page": 1, "quote": "Wetted electrode material: Type 316L stainless steel.",
+                             "match": "exact"},
+           "conditions": [{"cid": "R02a", "kind": "text", "attribute": "wetted_electrode_material",
+                          "terms": ["316L", "stainless", "steel"]}]}
+    finding = submittal.decide_all([req], {"R02a": {"cid": "R02a", "stated": False}}, doc)[0][0]
+    assert finding.status == Verdict.unclear
+    assert "page 2" in finding.data["next_action"]
+    assert finding.data["next_action"].startswith("Reviewer:")
+
+
+def test_pending_drawing_without_scanned_page_still_goes_to_supplier():
+    doc = sheet("Process-side connection drawing is pending approval.")
+    req = {"req_id": "R04", "locator": "2.1.D", "requirement": "Process-side connection shall be 4 in. flanged.",
+           "spec_citation": {"doc_id": "spec", "page": 1, "quote": "Process-side connection shall be 4 in. flanged.",
+                             "match": "exact"},
+           "conditions": [{"cid": "R04a", "kind": "text", "attribute": "connection",
+                          "terms": ["4 in", "flanged", "process-side"]}]}
+    finding = submittal.decide_all([req], {"R04a": {"cid": "R04a", "stated": False}}, doc)[0][0]
+    assert finding.status == Verdict.unclear
+    assert finding.data["next_action"].startswith("Supplier:")

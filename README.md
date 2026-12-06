@@ -261,7 +261,7 @@ two drawings we checked by eye exactly (`python scripts/bench_ocr.py --provider 
 
 ## Scope and evaluation
 
-The **isolated-copy regression suite passed 452 tests with 6 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
+The **isolated-copy regression suite passed 454 tests with 6 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
 
 The frozen first run on five previously unseen compliance pairs, later saved replays, and automated regressions are documented separately in [Results](docs/RESULTS.md). That record includes accepted outcomes, autonomous decisions, missed deviations, and handoffs with their denominators. These clause checks are not a package-award score or a general accuracy estimate. The original five-pair source files and first outputs are preserved separately from the repository's regression fixtures.
 

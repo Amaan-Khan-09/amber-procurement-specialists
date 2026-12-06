@@ -27,7 +27,7 @@
 - Say **pursue Q for clarification; hold award**. Q's product submittal is still pending. Do not call Q approved.
 - Describe the delivery percentages as **modeled scenario estimates**. The supplier has not committed to those dates.
 - Bhanu reviewed the **project results at project level**; do not say he signed off every finding. A second AI model cross-checked selected technical findings.
-- If mentioning tests, use **452 passed, 6 optional-source skips on an isolated copy**. Tests are regression evidence, not a general accuracy rate. Detailed evaluation history is in [Results](RESULTS.md).
+- If mentioning tests, use **454 passed, 6 optional-source skips on an isolated copy**. Tests are regression evidence, not a general accuracy rate. Detailed evaluation history is in [Results](RESULTS.md).
 
 ## Delivery that jurors will remember
 

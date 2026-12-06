@@ -1751,12 +1751,17 @@ def decide_all(reqs: list[dict], offers: dict[str, dict], sub_doc: docs.Document
         likely = verdict == Verdict.deviates and conf < 0.70
         if not likely:
             why = why.replace(LIKELY, "")
+        unread_reference = next((n for n in sub_doc.scanned_pages
+                                 if any(re.search(rf"\b(?:page|p\.)\s*{n}\b", cite.quote, re.I)
+                                        for cite in cites[1:])), None)
         if "product family and optional features" in why:
             action = "Supplier: provide the selected model, option schedule, and project submittal before approval"
         elif (parts and any("not checked (model unavailable" in d.why for d, _, _ in parts)) or (not parts and "model unavailable" in str(r.get("error") or "")):
             action = "Reviewer: run this review again when the model is available; nothing was decided here"
         elif not parts:
             action = "Engineer: turn this cited clause into a checkable requirement and review the supplier document"
+        elif verdict == Verdict.unclear and unread_reference is not None and not any(cite for _, cite, _ in parts):
+            action = f"Reviewer: inspect unread scanned page {unread_reference} before asking the supplier for evidence"
         elif "selected option is not marked" in why or "listed as a choice" in why:
             action = "Supplier: identify the exact option supplied for this project"
         elif verdict == Verdict.unclear and parts and all(d.verdict == Verdict.complies or d.why.startswith((MENTIONED, "not stated in the submittal"))
