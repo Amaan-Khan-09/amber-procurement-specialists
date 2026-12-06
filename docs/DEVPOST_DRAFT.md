@@ -53,7 +53,7 @@ pages. The same checks also run fully offline on a laptop with a local model.
 
 ## How we tested it
 * **Buyer workflow:** the fictional pump package was traced from bid and specification pages through specialist findings to the pursue-Q/hold decision, web result, printable report and Excel bid tab. The saved replay is labelled as such.
-* **Reproducible checks:** 442 tests passed and 7 optional-source checks skipped on an isolated copy. The suite covers bid math and quote evidence, technical handoffs, delivery inputs, MCP schemas, web source viewing, reports and workbooks.
+* **Reproducible checks:** 443 tests passed and 7 optional-source checks skipped on an isolated copy. The suite covers bid math and quote evidence, technical handoffs, delivery inputs, MCP schemas, web source viewing, reports and workbooks.
 * **Evaluation provenance:** first unseen runs, saved-reading regressions and automated tests are separated in the [evaluation record](https://github.com/Amaan-Khan-09/amber-procurement-specialists/blob/main/docs/RESULTS.md), with the original recorded outcomes retained. We do not present replay results as new blind accuracy.
 * **Cost and timing:** a documented `gpt-oss-120b` 21-requirement check cost about $0.008 and took a few minutes on the free tier; the saved 265-clause Gemini 3.8 Flash run cost about $0.69 and took about 31 minutes. Deterministic delivery, report and workbook steps make no model calls.
 * **Review context:** a second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results at project level. Individual findings are not marked as personally reviewed.

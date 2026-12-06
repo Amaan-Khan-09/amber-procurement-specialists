@@ -5,6 +5,7 @@
 ## Before pressing Record
 
 1. Open the link in a fresh browser tab. Confirm the banner says **Hold award** and **Pursue Q for clarification**. If the public page has not updated, use the local app from the README and label it as the local no-key demo.
+   The public **Package review**, **Check a submittal**, **Find products** and **Level bids** tabs now open completed saved examples. They cannot run a new upload; use the local app for that part of a live demonstration.
 2. Keep browser zoom high enough for the bidder table and source quotes to read on a phone screen. Close unrelated tabs and notifications. Test microphone and screen capture for ten seconds.
 3. Open the result once and rehearse the S2 source cell, the efficiency finding's **Compare side by side**, the delivery chart, and **Download Excel bid tab**. Keep the downloaded workbook ready as a backup. Do not upload new documents during the recording: that would start a different run.
 
@@ -26,7 +27,7 @@
 - Say **pursue Q for clarification; hold award**. Q's product submittal is still pending. Do not call Q approved.
 - Describe the delivery percentages as **modeled scenario estimates**. The supplier has not committed to those dates.
 - Bhanu reviewed the **project results at project level**; do not say he signed off every finding. A second AI model cross-checked selected technical findings.
-- If mentioning tests, use **442 passed, 7 optional-source skips on an isolated copy**. Tests are regression evidence, not a general accuracy rate. Detailed evaluation history is in [Results](RESULTS.md).
+- If mentioning tests, use **443 passed, 7 optional-source skips on an isolated copy**. Tests are regression evidence, not a general accuracy rate. Detailed evaluation history is in [Results](RESULTS.md).
 
 ## Delivery that jurors will remember
 
