@@ -69,6 +69,13 @@ def test_printable_package_report_names_bid_to_pursue():
     assert result["result"]["decision"]["pursue_reason"] in static.read_text(encoding="utf-8")
 
 
+def test_printable_scope_cell_shows_its_own_bid_quote():
+    path = Path(__file__).resolve().parents[1] / "examples/fictional_pump_2026-12-05_06c113b.json"
+    result = json.loads(path.read_text(encoding="utf-8"))
+    report = render(result)
+    assert 'title="bid-p p.1: Suction diffusers are not included; add $2,350 for two."' in report
+
+
 def test_report_escapes_bidder_name_in_scope_totals():
     saved = json.loads((Path(__file__).parents[1] / "examples/package_GEN.json").read_text(encoding="utf-8"))
     totals = saved["result"]["parts"]["level_bids"]["leveling"]

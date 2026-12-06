@@ -4,10 +4,10 @@ Open **Saved results** in the local web app or the public no-key demo, then sele
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00–0:35 | Saved results → fictional Harbor Clinic CHWP-1 package | “A buyer has three pump bids and one need date. Amber brings price, product compliance and delivery into one decision.” |
-| 0:35–1:30 | Bid comparison; open P's diffuser quote | “P quotes $41,800. Its bid says diffusers add $2,350, so the comparable total is $44,150. Q is $46,900 with all three scope rows included. R has no verified base price and stays outside the priced ranking.” |
-| 1:30–2:25 | P technical finding; open both efficiency citations side by side | “The spec requires at least 72% efficiency at the duty point; P's offered pump lists 69%. Amber links both pages and routes the deviation to the supplier and engineer.” |
-| 2:25–3:15 | Arrival comparison and package decision | “In this scenario P's modeled late chance is 100% and Q's is 0%. Amber says pursue Q for its selected-product submittal and hold award. The supplier has the next action.” |
+| 0:00–0:30 | [Open the saved pump purchase](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b); point to the banner | “Which offer should we pursue? Amber says pursue Q for clarification and hold award. The supplier must provide Q's selected-product submittal.” |
+| 0:30–1:15 | Bid comparison; open P's S2 diffuser quote | “P quotes $41,800. Its bid says diffusers add $2,350, so the comparable total is $44,150. Q is $46,900 with all three scope rows included. R has no verified base price and stays outside the priced ranking.” |
+| 1:15–2:00 | P technical finding; open both efficiency citations side by side | “The spec requires at least 72% efficiency at the duty point; P's offered pump lists 69%. Amber links both pages and routes the deviation to the supplier and engineer.” |
+| 2:00–3:15 | Arrival comparison and package decision | “In this scenario P's modeled late chance is 100% and Q's is 0%. Q is the clarification target, not an award approval. These are forecasts, not supplier commitments.” |
 | 3:15–4:10 | Excel bid tab and printable report | “The $44,150 and $46,900 totals, the blockers and the pursue-Q decision carry into the workbook and report. The buyer can use the draft questions to get the missing answer.” |
 | 4:10–5:00 | Source viewer and no-key entry point | “A judge can open this saved purchase and its sources without a key. New document analysis uses a configured model. Amber keeps modeled arrival distinct from a supplier commitment and leaves the final award with the buyer.” |
 

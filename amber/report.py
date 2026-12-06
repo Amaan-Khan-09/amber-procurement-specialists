@@ -111,8 +111,11 @@ def render(res: dict) -> str:
                 "".join(f"<th>{E(b)}</th>" for b in lb["matrix"]) + "</tr>")
     qmap = {}
     for f in findings:
-        if f["id"].startswith("level_bids/F-B") and f.get("citations"):
-            qmap[(f["data"].get("bid"), f["data"].get("scope_id"))] = f["citations"][0]["quote"]
+        if (f["id"].startswith("level_bids/F-") and f["data"].get("bid")
+                and f["data"].get("scope_id") and f.get("citations")):
+            source = f["citations"][0]
+            qmap[(f["data"]["bid"], f["data"]["scope_id"])] = (
+                f'{source["doc_id"]} p.{source["page"]}: {source["quote"]}')
     for s in lb["scope"]:
         body.append(f'<tr><td><b>{E(s["id"])}</b> {E(s["item"])}</td>')
         for b in lb["matrix"]:

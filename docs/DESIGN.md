@@ -26,4 +26,4 @@ The web app (`amber/web.py`, `amber/web_index.html`) opens the result and its so
 
 The default cloud reader is `gpt-oss-120b` through Groq; an optional configured OCR reader handles new scanned pages. Ollama provides an offline mode. Every run records model calls, tokens, cost and latency. Deterministic delivery calculations and output rendering use no model calls. The README lists measured cost and timing.
 
-Project bids and schedules are fictional. Public manufacturer and industry sources are listed in [`data/SOURCES.md`](../data/SOURCES.md). The [evaluation record](RESULTS.md) separates first unseen runs, saved-reading regressions and automated tests. A clean copy passed **441 tests with 7 optional-source checks skipped**.
+Project bids and schedules are fictional. Public manufacturer and industry sources are listed in [`data/SOURCES.md`](../data/SOURCES.md). The [evaluation record](RESULTS.md) separates first unseen runs, saved-reading regressions and automated tests. An isolated copy passed **442 tests with 7 optional-source checks skipped**.

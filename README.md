@@ -5,11 +5,13 @@ Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Stu
 Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **G. Bhanu Teja**,
 CSE, CMR Institute of Technology. Both members enter in the Students division.
 
-Amber helps a buyer turn a specification, supplier bids and delivery evidence into one purchase decision. It checks what each offer covers, compares the quoted products with the spec, forecasts arrival and names the next person to act. It does not award a contract automatically. Nine typed MCP tools expose the specialists to another agent; the local web page, Excel bid tab and printable report show the same result.
+**Which offer should I pursue, what blocks an award, and what do I need next?** Amber helps a buyer answer that question from a specification, supplier bids, product submittals and delivery evidence. It checks scope and quoted prices, compares the offered product with the spec, forecasts arrival and names the next person to act. The buyer makes the award decision. Nine typed MCP tools expose the specialists to another agent; the web result, Excel bid tab and printable report show the same purchase.
 
 ## Open a complete purchase
 
-The [no-key demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) includes a **fictional Harbor Clinic pump package**. Open **Saved results** and the **P-23 HYDRONIC PUMPS** review. Bid P quotes $41,800; its $2,350 diffuser add brings the comparable total to **$44,150**, but its submitted pump has technical failures and a late forecast. Bid Q is **$46,900** with the stated scope included and an on-time scenario forecast; its selected-product submittal still needs checking. Bid R has no verified base price and stays outside the price ranking. The result says **pursue Q for clarification and hold award**, with the supplier named as the next actor. Open the cited spec and offer pages, then download the matching Excel bid tab or printable report. This saved result is a regression replay of a fictional first run, not an unseen accuracy claim; the [demo script](docs/DEMO_SCRIPT.md) and [run record](eval/pump_rehearsal_2026_12_05/first_output.json) show its provenance.
+**Try it without a key:** [open the saved pump purchase](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b). The banner says **pursue Q for clarification; hold award**. In the bid table, P's original $41,800 quote plus its cited $2,350 diffuser add produces a **$44,150** comparable total. Open P's S2 scope cell to read the add-on in the bid, then open the efficiency finding's spec and offer pages side by side: **72% required, 69% offered**. P also has a late scenario forecast. Q is **$46,900** and forecast on time, but the supplier must provide its selected-product submittal before award. R has no verified base price and stays outside the priced ranking. Download the matching Excel bid tab or printable report from the result. The inputs are fictional; this saved result is a regression replay, not a new unseen run. The [demo script](docs/DEMO_SCRIPT.md) and [original first response](eval/pump_rehearsal_2026_12_05/first_output.json) show its provenance.
+
+For a local no-key walkthrough, run the three commands in [Quick start](#quick-start), open `http://127.0.0.1:8000`, then choose **Saved results → P-23 HYDRONIC PUMPS**. For an agent, run `.venv\Scripts\python.exe scripts\demo_mcp_client.py` after installation; it lists the nine MCP tools and calls the deterministic delivery specialist.
 
 A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked as reviewed on that basis. Unresolved evidence is flagged for the buyer with its source and next action.
 
@@ -77,8 +79,7 @@ py -3.11 -m venv .venv
 Run the tests with `.venv\Scripts\python.exe -m pytest -q`. Some tests need public manufacturer PDFs that are not
 committed (see below); on a fresh clone those are reported as skipped.
 
-Open http://127.0.0.1:8000. Without a working model, use **Saved results** and **Delivery risk** to inspect findings,
-source words, review actions and the case-file demo. A live submittal or bid reading needs a configured model.
+Open http://127.0.0.1:8000. Without a working model, use **Saved results → P-23 HYDRONIC PUMPS** to inspect the buyer decision, source words and Excel export. **Delivery risk** and the case-file example also work without a key. A live submittal or bid reading needs a configured model.
 For a live first-upload example, copy `.env.example` to `.env`, add a free `GROQ_API_KEY` there, restart the page,
 then open **Check a submittal**. Upload both PDFs from `examples/judge_own_data/` (start with
 `transformer_spec.pdf` and `transformer_offer.pdf`), check **Review my project**, and run. This fictional,
@@ -211,7 +212,7 @@ two drawings we checked by eye exactly (`python scripts/bench_ocr.py --provider 
 
 ## Scope and evaluation
 
-The **clean-clone regression suite passed 441 tests with 7 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
+The **isolated-copy regression suite passed 442 tests with 7 skipped**. Run it with the pytest command in Quick start. The skipped checks need optional public manufacturer PDFs that are not committed. The no-key [static demo](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/) opens saved results and sources; a new document reading needs a configured model. The local app keeps **Your saved decisions** separately from AI findings.
 
 In the frozen, previously unseen five-pair compliance run, **13 of 20 clause outcomes were accepted; all 12 decisions made alone were correct; there were no unsupported approvals in that run; and 1 of 6 critical deviations was identified directly**. The other five went to a person, including one with a citation to the wrong operating point. These are clause-check results, not a package-award score. Saved replays and automated tests are regression evidence, not new blind accuracy results. [Results](docs/RESULTS.md) separates the runs and denominators. The five-pair source files and first outputs are preserved separately from the repository's regression fixtures.
 
