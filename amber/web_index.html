@@ -258,8 +258,14 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-package" class="tab hidden">
     <h1>Review a procurement package</h1>
-    <p class="lead">Levels the bids, checks each bidder's product against the spec, forecasts delivery for each award option and drafts the vendor follow-ups. It shows which bid to pursue or hold, why, and who acts next. A buyer makes the award decision.</p>
-    <div class="card">
+    <p class="lead live-only">Levels the bids, checks each bidder's product against the spec, forecasts delivery for each award option and drafts the vendor follow-ups. It shows which bid to pursue or hold, why, and who acts next. A buyer makes the award decision.</p>
+    <p class="lead demo-only hidden">Open a completed fictional purchase review. Compare the bids, inspect the source pages behind the blockers, and see the buyer's next action. New document analysis is available in the local app.</p>
+    <div class="card demo-only hidden" id="package-demo-examples">
+      <h2>Saved package decisions</h2>
+      <p>Start with the pump case: compare P's quoted adjustment with Q's offer, then follow the technical and delivery evidence to the hold-award decision.</p>
+      <div class="row"><a class="btn primary" href="#result=example%3Afictional_pump_2026-12-05_06c113b">Open fictional pump purchase</a><a class="btn" href="#result=example%3Apackage_GEN">Open Project Alpha generator purchase</a></div>
+    </div>
+    <div class="card live-only" id="package-live-form">
       <label class="small" style="display:block;margin-bottom:10px"><input type="checkbox" id="p-own"> Use my own project: upload the documents below instead of the Project Alpha example</label>
       <div class="own hidden" id="p-ownbox">
         <div class="grid">
@@ -291,8 +297,14 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-submittal" class="tab hidden">
     <h1>Check a submittal against the spec</h1>
-    <p class="lead">One answer per requirement (complies, deviates, missing or unclear), each with the spec paragraph and the datasheet page quoted word for word. Anything the agent is not sure about goes to you.</p>
-    <div class="card">
+    <p class="lead live-only">One answer per requirement (complies, deviates, missing or unclear), each with the spec paragraph and the datasheet page quoted word for word. Anything the agent is not sure about goes to you.</p>
+    <p class="lead demo-only hidden">Explore a saved clause-by-clause comparison. Open a finding to see what the specification requires, what the supplier submitted, and which question needs a person.</p>
+    <div class="card demo-only hidden" id="submittal-demo-examples">
+      <h2>Saved submittal checks</h2>
+      <p>These completed generator checks show the requirement, the offered evidence and the handoff for unresolved items. To check your own PDF, use the local app.</p>
+      <div class="row"><a class="btn primary" href="#result=example%3AG1">Open Cummins submittal check</a><a class="btn" href="#result=example%3AG10">Open Multiquip datasheet check</a></div>
+    </div>
+    <div class="card live-only" id="submittal-live-form">
       <div class="grid">
         <div><label for="s-tag">Demo equipment tag (optional for your project)</label><select id="s-tag" data-list="tags"></select></div>
         <div><label for="s-spec">Specification</label><select id="s-spec" data-list="specs"></select></div>
@@ -309,8 +321,14 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-products" class="tab hidden">
     <h1>Find products that could meet the spec</h1>
-    <p class="lead">Screens every datasheet in the library on the ratings a buyer checks first (for a generator: standby rating, voltage and frequency, cooling at site ambient, EPA tier, engine speed), each rating quoted from the datasheet. Only products in documents you hold are named, never anything from the model's memory. A screen is not an approval: run a full submittal check on the ones you like.</p>
-    <div class="card">
+    <p class="lead live-only">Screens every datasheet in the library on the ratings a buyer checks first (for a generator: standby rating, voltage and frequency, cooling at site ambient, EPA tier, engine speed), each rating quoted from the datasheet. Only products in documents you hold are named, never anything from the model's memory. A screen is not an approval: run a full submittal check on the ones you like.</p>
+    <p class="lead demo-only hidden">Open a saved product screen to see candidate ratings with source citations. A product screen narrows the search; it does not approve a submittal.</p>
+    <div class="card demo-only hidden" id="products-demo-examples">
+      <h2>Saved product screen</h2>
+      <p>Review the generator candidates and open the evidence behind a rating. New datasheets can be screened in the local app.</p>
+      <a class="btn primary" href="#result=example%3Adiscovery_GEN-A">Open generator product screen</a>
+    </div>
+    <div class="card live-only" id="products-live-form">
       <div class="grid">
         <div><label for="d2-tag">Equipment tag</label><select id="d2-tag" data-list="tags"></select></div>
         <div><label for="d2-spec">Specification</label><select id="d2-spec" data-list="specs"></select></div>
@@ -322,8 +340,14 @@ kbd{font:600 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 
   <section id="tab-bids" class="tab hidden">
     <h1>Level competing bids</h1>
-    <p class="lead">Lines up every bid against the bid form's scope, prices the gaps with the owner's allowances (or the bidder's own alternate), flags risky commercial terms and lead times, and ranks the leveled totals.</p>
-    <div class="card">
+    <p class="lead live-only">Lines up every bid against the bid form's scope, prices the gaps with the owner's allowances (or the bidder's own alternate), flags risky commercial terms and lead times, and ranks the leveled totals.</p>
+    <p class="lead demo-only hidden">Open a saved bid comparison to see quoted prices, scope gaps and commercial terms with their sources. The full pump purchase also shows how bid leveling affects the final decision.</p>
+    <div class="card demo-only hidden" id="bids-demo-examples">
+      <h2>Saved bid comparison</h2>
+      <p>Inspect the Project Alpha bid table and its cited scope cells, or follow the pump bid adjustment through the complete package review.</p>
+      <div class="row"><a class="btn primary" href="#result=example%3ABL1">Open Project Alpha bid comparison</a><a class="btn" href="#result=example%3Afictional_pump_2026-12-05_06c113b">Open pump purchase</a></div>
+    </div>
+    <div class="card live-only" id="bids-live-form">
       <div class="grid">
         <div><label for="b-form">Bid form</label><select id="b-form" data-list="bids"></select></div>
         <div><label for="b-up">Upload a bid (PDF, Word, Excel or email text)</label><input type="file" id="b-up" accept=".pdf,.docx,.xlsx,.txt" data-kind="bids"></div>
@@ -829,7 +853,7 @@ function renderResult() {
   const cost = (run.models || []).reduce((a, m) => a + (m.cost_usd || 0), 0);
   const human = res.findings.filter(f => f.needs_human).length, done = res.findings.filter(f => f.needs_human && current.reviews[f.id]).length;
   const back = TAB_OF[res.tool] || "saved";
-  let h = `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="back">← ${back === "saved" ? "Saved results" : "Back to the form"}</button><button class="btn sm" id="tosaved">All saved results</button>${DEMO ? (res.tool === "run_package_review" ? `<a class="btn sm" id="xlsx" href="${DEMO.workbookUrl(current.id)}">Download Excel bid tab</a>` : "") : `<a class="btn sm" id="xlsx" href="/api/results/${encodeURIComponent(current.id)}/workbook">Download Excel ${["level_bids", "run_package_review"].includes(res.tool) ? "bid tab" : "workbook"}</a>`}</div>`;
+  let h = `<div class="row" style="margin-bottom:6px"><button class="btn sm" id="back">← ${back === "saved" ? "Saved results" : DEMO ? "Saved examples" : "Back to the form"}</button><button class="btn sm" id="tosaved">All saved results</button>${DEMO ? (res.tool === "run_package_review" ? `<a class="btn sm" id="xlsx" href="${DEMO.workbookUrl(current.id)}">Download Excel bid tab</a>` : "") : `<a class="btn sm" id="xlsx" href="/api/results/${encodeURIComponent(current.id)}/workbook">Download Excel ${["level_bids", "run_package_review"].includes(res.tool) ? "bid tab" : "workbook"}</a>`}</div>`;
   h += `<h1>${esc(TOOL[res.tool] || res.tool)}: ${esc(meta.label || R.package || (R.submittal ? R.submittal + " vs " + R.tag : R.tag ? "products in the library for " + R.tag : ""))}</h1>`;
   if (current.cachedFrom) h += `<div class="card banner note"><div class="row"><div class="grow">Opened the saved result for these exact documents (from ${esc(meta.finished || meta.started || "earlier")}). No tokens used.</div><button class="btn sm" id="rerun">Run again</button></div></div>`;
   h += `<div class="tiles" style="margin-top:12px">${headlineTile(res)}
@@ -1173,7 +1197,12 @@ window.addEventListener("hashchange", () => {  // links and the Back button move
 });
 (async () => {
   const m = location.hash.match(/^#result=(.+)$/), keep = location.hash;
-  if (DEMO) { $("#demo-banner").classList.remove("hidden"); $("#provider").closest(".pill").classList.add("hidden"); $("#paid").classList.add("hidden"); }
+  if (DEMO) {
+    $("#demo-banner").classList.remove("hidden"); $("#provider").closest(".pill").classList.add("hidden"); $("#paid").classList.add("hidden");
+    document.querySelectorAll(".demo-only").forEach(el => el.classList.remove("hidden"));
+    document.querySelectorAll(".live-only").forEach(el => el.classList.add("hidden"));
+    document.querySelectorAll(".action[data-go] .b").forEach(el => { if (!el.closest('[data-go="saved"]')) el.textContent = "saved example · no key"; });
+  }
   showTab("overview");
   if (keep.startsWith("#src=")) history.replaceState(null, "", keep);
   try { await loadState(true); } catch (e) { showError("Could not reach the local server: " + e.message); return; }

@@ -58,3 +58,25 @@ def test_the_page_loads_the_shim_with_its_configuration_filled_in(site):
     assert '<script src="demo-shim.js"></script>' in (out / "index.html").read_text(encoding="utf-8")
     shim = (out / "demo-shim.js").read_text(encoding="utf-8")
     assert "__CONFIG__" not in shim and "result_id" in shim
+
+
+def test_read_only_tabs_open_saved_examples_instead_of_blank_run_forms(site):
+    out, _ = site
+    html = (out / "index.html").read_text(encoding="utf-8")
+    state = json.loads((out / "data" / "state.json").read_text(encoding="utf-8"))
+    assert all(not rows for rows in state["files"].values())  # no documents to populate the live selectors
+    saved = {item["id"]: item["tool"] for item in state["saved"]}
+    examples = {
+        "package": ("example:fictional_pump_2026-12-05_06c113b", "run_package_review"),
+        "submittal": ("example:G1", "check_submittal"),
+        "products": ("example:discovery_GEN-A", "find_products"),
+        "bids": ("example:BL1", "level_bids"),
+    }
+    for tab, (result_id, tool) in examples.items():
+        assert saved[result_id] == tool
+        section = html.split(f'<section id="tab-{tab}"', 1)[1].split("</section>", 1)[0]
+        assert f'id="{tab}-live-form"' in section
+        assert f'id="{tab}-demo-examples"' in section
+        assert f'#result={result_id.replace(":", "%3A")}' in section
+    assert 'document.querySelectorAll(".demo-only")' in html
+    assert 'document.querySelectorAll(".live-only")' in html
