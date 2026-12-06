@@ -11,9 +11,9 @@ CSE, CMR Institute of Technology. Both members enter in the Students division.
 
 **Try it without a key:** [open the saved pump purchase](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b). The banner says **pursue Q for clarification; hold award**. In the bid table, P's original $41,800 quote plus its cited $2,350 diffuser add produces a **$44,150** comparable total. Open P's S2 scope cell to read the add-on in the bid, then open the efficiency finding's spec and offer pages side by side: **72% required, 69% offered**. P also has a late scenario forecast. Q is **$46,900** and forecast on time, but the supplier must provide its selected-product submittal before award. R has no verified base price and stays outside the priced ranking. Download the matching Excel bid tab or printable report from the result. The inputs are fictional; this saved result is a regression replay, not a new unseen run. The [demo script](docs/DEMO_SCRIPT.md) and [original first response](eval/pump_rehearsal_2026_12_05/first_output.json) show its provenance.
 
-The GitHub Pages tabs open completed saved examples; they do not run new uploads. To test your own documents, follow the local quick start below and configure a model provider.
+**GitHub Pages is a read-only showcase.** Its tabs open completed saved examples, citations and downloads without installation or a key. It cannot run a new upload or call a model. To test your own documents, install Amber on your laptop using [Quick start](#quick-start) and configure a model provider.
 
-For a local no-key walkthrough, run the three commands in [Quick start](#quick-start), open `http://127.0.0.1:8000`, then choose **Saved results → P-23 HYDRONIC PUMPS**. For an agent, run `.venv\Scripts\python.exe scripts\demo_mcp_client.py` after installation; it lists the nine MCP tools and calls the deterministic delivery specialist.
+For a local no-key walkthrough, follow [Quick start](#quick-start), open `http://127.0.0.1:8000`, then choose **Saved results → P-23 HYDRONIC PUMPS**. For an agent, run `.venv\Scripts\python.exe scripts\demo_mcp_client.py` after installation; it lists the nine MCP tools and calls the deterministic delivery specialist.
 
 A second AI model cross-checked selected technical findings, and team member G. Bhanu Teja reviewed the project results. Individual findings are not marked as reviewed on that basis. Unresolved evidence is flagged for the buyer with its source and next action.
 
@@ -70,9 +70,11 @@ The package-review tool joins bid leveling, a submittal check for each offered p
 
 ## Quick start
 
-From a fresh checkout with Python 3.11 or later (PowerShell):
+On another Windows laptop, install [Git](https://git-scm.com/download/win) and [Python 3.11](https://www.python.org/downloads/windows/) first. In PowerShell, run:
 
 ```powershell
+git clone https://github.com/Amaan-Khan-09/amber-procurement-specialists.git
+cd amber-procurement-specialists
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 .venv\Scripts\amber-web.exe --port 8000 --no-browser
@@ -82,8 +84,8 @@ Run the tests with `.venv\Scripts\python.exe -m pytest -q`. Some tests need publ
 committed (see below); on a fresh clone those are reported as skipped.
 
 Open http://127.0.0.1:8000. Without a working model, use **Saved results → P-23 HYDRONIC PUMPS** to inspect the buyer decision, source words and Excel export. **Delivery risk** and the case-file example also work without a key. A live submittal or bid reading needs a configured model.
-For a live first-upload example, copy `.env.example` to `.env`, add a free `GROQ_API_KEY` there, restart the page,
-then open **Check a submittal**. Upload both PDFs from `examples/judge_own_data/` (start with
+For a live first-upload example, stop the server with Ctrl+C, run `Copy-Item .env.example .env`, add a free `GROQ_API_KEY` to `.env`, and start the server again with the last command above.
+Then open **Check a submittal**. Upload both PDFs from `examples/judge_own_data/` (start with
 `transformer_spec.pdf` and `transformer_offer.pdf`), check **Review my project**, and run. This fictional,
 complete pair is committed so the first ten minutes do not depend on third-party downloads. Open a finding's
 **Compare side by side**, then record a decision in the review queue. A result takes model calls and may take
@@ -92,7 +94,7 @@ An unselected family catalog is a screening input: provide the selected model
 and option schedule before using its claims to approve a purchase. A missing
 project drawing, price or supplier selection remains a review item.
 
-**Use another model key:** The local web page's **Model** menu accepts configured Groq, OpenRouter, Cerebras, NVIDIA, Hugging Face and Google Gemini keys. For another service with an OpenAI-compatible **Chat Completions** API, fill the five `AMBER_CUSTOM_*` lines in `.env.example` (base URL, key, model ID and published input/output token prices), restart Amber, and select **Custom OpenAI-compatible API**. The base URL must use HTTPS, except for a service on localhost. The service must return prompt and completion token usage so Amber can calculate the run cost; otherwise the model call remains unchecked. Amber sends the documents to the chosen service; custom providers do not silently fall back to another host. For MCP, set `AMBER_PROVIDER=custom` as well. A service with a different API format needs a dedicated adapter. Keep `.env` private, and set a spending limit with a billed provider.
+**Use another model key:** The local web page's **Model** menu accepts configured Groq, OpenRouter, Cerebras, NVIDIA, Hugging Face and Google Gemini keys. Add the corresponding key to `.env` and restart the server. For another service with an OpenAI-compatible **Chat Completions** API, fill the five `AMBER_CUSTOM_*` lines in your `.env` copy (base URL, key, model ID and published input/output token prices), restart Amber, and select **Custom OpenAI-compatible API**. The base URL must use HTTPS, except for a service on localhost. The service must return prompt and completion token usage so Amber can calculate the run cost; otherwise the model call remains unchecked. Amber sends the documents to the chosen service; custom providers do not silently fall back to another host. For MCP, set `AMBER_PROVIDER=custom` as well. A service with a different API format needs a dedicated adapter. Keep `.env` private, and set a spending limit with a billed provider.
 
 For MCP without a key, run `.venv\Scripts\python.exe scripts\demo_mcp_client.py`. For a live custom pair,
 call `check_submittal` with paths under `data/` and `schedule_path: null`; no Project Alpha tag or checklist is
@@ -151,7 +153,7 @@ Notes for a fresh clone:
   same documents twice opens the saved result unless you choose "Run again".
 
 It binds to 127.0.0.1 only. API keys stay in `.env`: the page is told only whether a provider is set up, never a
-key, and the paid model is not offered there. Held-out test documents whose one scored run has not happened yet are
+key. The Model menu offers only configured providers, including billed ones. Held-out test documents whose one scored run has not happened yet are
 hidden from the page, so the accuracy figures below stay honest.
 
 MCP client config (e.g. Claude Desktop or Amber):
