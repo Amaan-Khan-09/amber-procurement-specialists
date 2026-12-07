@@ -22,7 +22,7 @@ from pathlib import Path
 from . import docs
 from .llm import LLM, LLMError, unavailable
 from .schema import Citation, Finding, RunInfo, ToolResult, Verdict
-from .verify import MATCH_TRUST, verify
+from .verify import MATCH_TRUST, normalize, verify
 
 GAP = {"excluded", "qualified", "silent"}
 
@@ -479,6 +479,52 @@ def _itemized_base_issue(bid: docs.Document, base: float) -> str | None:
     return None
 
 
+def _verified_table_base(bid: docs.Document, citation: dict | None, base: float | None) -> float | None:
+    """Accept a model-read total only when its cited table reconciles in the base/pricing section."""
+    if citation is None or base is None:
+        return None
+    page = bid.page(citation["page"])
+    if page is None:
+        return None
+    lines = (page.text or "").splitlines()
+    normalized = [normalize(line) for line in lines]
+    cited = normalize(citation.get("quote", ""))
+    matches = [i for i, line in enumerate(normalized) if line == cited]
+    if len(matches) != 1:
+        return None
+    at = matches[0]
+    section = next((i for i in range(at, -1, -1)
+                    if re.match(r"^(?:\d+\.\s*)?(?:base offer|pricing summary)\b", normalized[i])), None)
+    if section is None or any(re.match(r"^(?:options?|alternates?)\b", line)
+                              for line in normalized[section + 1:at]):
+        return None
+    amount = r"\d[\d,]*(?:\.\d+)?"
+    if re.search(r"\bbase offer\b", normalized[section]):
+        header = next((i for i in range(section + 1, at)
+                       if all(word in normalized[i] for word in ("unit price", "qty", "extended"))), None)
+        if header is None:
+            return None
+        row = re.search(rf"(?<!\d)({amount})\s+(\d+)\s+({amount})\s*$", lines[at])
+        if row is None:
+            return None
+        unit, quantity, extended = (_num(value) for value in row.groups())
+        if None in (unit, quantity, extended) or abs(unit * quantity - extended) > 0.01:
+            return None
+        priced_rows = [line for line in lines[header + 1:at + 1]
+                       if re.search(rf"(?<!\d){amount}\s+\d+\s+{amount}\s*$", line)]
+        return base if len(priced_rows) == 1 and abs(extended - base) <= 0.01 else None
+    if not re.fullmatch(rf"total\s+({amount})", normalized[at]):
+        return None
+    if not any(re.search(r"\bitem\b", line) and re.search(r"\b(?:usd|eur|gbp|inr)\b", line)
+               for line in normalized[section + 1:at]):
+        return None
+    values = [_num(m.group(1)) for line in lines[section + 1:at]
+              if (m := re.match(rf"^\s*\d+\s+.+\s+({amount})\s*$", line))]
+    total = _num(normalized[at].split()[-1])
+    return base if values and None not in values and total is not None and \
+        abs(sum(values) - total) <= 0.01 and abs(total - base) <= 0.01 else None
+
+
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
@@ -489,7 +535,8 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     # A model can return 0 when a bid says no price was offered. A real zero is valid only
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
     quote_text = (b["base_citation"] or {}).get("quote", "")
-    b["base_total"] = _quoted_model_base(quote_text, base) if b["base_citation"] else None
+    quoted = _quoted_model_base(quote_text, base) if b["base_citation"] else None
+    b["base_total"] = quoted if quoted is not None else _verified_table_base(bid, b["base_citation"], base)
     if b["base_total"] is not None and (issue := _itemized_base_issue(bid, b["base_total"])):
         b["base_total"] = None
         b["base_price_issue"] = issue + "; confirm the complete base price with the bidder"

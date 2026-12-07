@@ -499,6 +499,62 @@ def _missing_operating_context(c: dict, quote: str) -> str | None:
     return None
 
 
+def _table_operating_context(c: dict, o: dict, cite: Citation, doc: docs.Document) -> str:
+    """Read a cited value's mode from a nearby verified table heading, never from another row."""
+    if not any(unit == "mode" for _, unit, _ in _operating_contexts(str(c.get("_spec_quote") or ""))) or \
+            any(unit == "mode" for _, unit, _ in _operating_contexts(cite.quote)):
+        return ""
+    values = o.get("values") or []
+    page = doc.page(cite.page)
+    if page is None or len(values) != 1:
+        return ""
+    try:
+        target = float(str(values[0]).replace(",", ""))
+    except ValueError:
+        return ""
+    lines = (page.text or "").splitlines()
+    number = re.compile(r"(?<![\d.])\d[\d,]*(?:\.\d+)?(?![\d.])")
+    has_target = lambda line: any(abs(float(m.group().replace(",", "")) - target) < 0.001
+                                  for m in number.finditer(line))
+    quoted = inspect_evidence.norm(cite.quote)
+    rows = [i for i, line in enumerate(lines) if quoted in inspect_evidence.norm(line) and has_target(line)]
+    if not rows:
+        rows = [i for i, line in enumerate(lines) if has_target(line) and inspect_evidence.same_quantity(c, line)]
+    if len(rows) != 1:
+        return ""
+    at = rows[0]
+    heading = next((i for i in range(at - 1, max(-1, at - 7), -1)
+                    if re.search(r"\b(?:standby|prime)\b", lines[i], re.I)
+                    and len(lines[i].strip()) < 160), None)
+    if heading is None or verify(doc, lines[heading].strip(), cite.page) is None:
+        return ""
+    modes = re.findall(r"\b(?:standby|prime)\b", lines[heading], re.I)
+    if len(modes) == 1:
+        mode, column = modes[0].lower(), 0
+    else:
+        clusters = re.split(r"\s{2,}", lines[at].strip())
+        columns = clusters[1:] if len(clusters) == len(modes) + 1 else clusters
+        if len(columns) == len(modes):
+            selected = [i for i, cell in enumerate(columns) if has_target(cell)]
+        else:
+            numbers = list(number.finditer(lines[at]))
+            selected = [i for i, match in enumerate(numbers)
+                        if abs(float(match.group().replace(",", "")) - target) < 0.001] \
+                if len(numbers) == len(modes) else []
+        if len(selected) != 1:
+            return ""
+        column = selected[0]
+        mode = modes[column].lower()
+    context = mode
+    for prior in lines[max(0, heading - 2):heading]:
+        loads = re.split(r"\s{2,}", prior.strip())
+        if len(loads) == len(modes) and re.search(r"\b(?:full|100\s*%)\b", loads[column], re.I):
+            if verify(doc, prior.strip(), cite.page):
+                context += " full load"
+            break
+    return context
+
+
 def _recover_operating_line(c: dict, o: dict, doc: docs.Document) -> tuple[dict, Citation] | None:
     """Use a different line only when it states this attribute, value, unit and required operating point."""
     unit = str(c.get("unit") or "").strip()
@@ -1463,6 +1519,7 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         if other_voltage:
             return checks.Decision(Verdict.unclear, other_voltage + "; ask for the rating at that voltage", False), cite, 0.5
     if c.get("kind", "numeric") == "numeric":
+        table_context = _table_operating_context(c, o, cite, sub_doc) if not cite.ocr else ""
         if _mixed_operating_context(c, cite.quote,
                                     frozenset({"psig"}) if pressure_row_resolved else frozenset()) and not cite.ocr:
             recovered = _recover_operating_line(c, o, sub_doc)
@@ -1472,7 +1529,7 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
                 return (checks.Decision(Verdict.unclear,
                                         "the quote contains multiple operating points; identify the row at the "
                                         "specified condition before deciding", False), cite, 0.5)
-        missing_context = _missing_operating_context(c, cite.quote)
+        missing_context = _missing_operating_context(c, cite.quote + " " + table_context)
         if missing_context and not cite.ocr:
             recovered = _recover_operating_line(c, o, sub_doc)
             if recovered:
@@ -1531,7 +1588,7 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         vals = [v for v in (o.get("values") or []) if v not in (None, "") and _grounded([v], cite.quote)]
         o = dict(o, values=vals or [cite.quote], quote_only=not vals and bool(o.get("values")),
                  negated=bool(_NEGATION.search(raw + " | " + cite.quote)))
-    caveat = _numeric_evidence_caveat(c, o, cite.quote)
+    caveat = _numeric_evidence_caveat(c, o, cite.quote + " " + (table_context if c.get("kind", "numeric") == "numeric" else ""))
     if caveat:
         return checks.Decision(Verdict.unclear, caveat + "; ask for a rating at the specified condition", False), cite, 0.5
     if _impossible_temperature(c):
