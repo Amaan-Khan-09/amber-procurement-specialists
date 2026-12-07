@@ -4,6 +4,28 @@
 
 The frozen `949226a287c26adfef597895c79ca6d5b47a55f2` first run on five previously unseen synthetic spec/submittal PDF pairs yielded **13/20 accepted clause outcomes**, **12/12 correct autonomous decisions**, **zero unsupported approvals**, and **1/6 critical deviations directly identified**, according to the independent reviewer. Five critical deviations were sent to human review; four included the decisive facts, and the air-handler airflow finding cited the wrong operating point. This is a compliance check, not an end-to-end award score. The original source files and responses are retained by the team outside this repository.
 
+### First-run error causes
+
+This table classifies the five critical handoffs and the two other apparent misses against the preserved first responses and source pages. The reviewer’s per-item acceptance worksheet was not available for this audit; **U04 R02 is a reconstructed seventh miss**, not a confirmed change to the reported 13/20 score. Codes: OP = operating point or condition; UNIT = unit or numeric range; TBL = table row, selected column or revision; SCAN = unread image page; MULTI = requirement across clauses; CTX = excerpt lacks needed context; MODEL = model misread of selected versus optional content. No item in this set was attributed to MULTI.
+
+| Finding | Cause | First-run evidence and why the outcome was not settled |
+|---|---|---|
+| U01 R01, critical | OP, CTX | The cited 11,000 cfm is at 1.0 in. w.g.; the requirement is 10,000 cfm at 2.0 in. w.g., where the table says 9,800 cfm. The cited excerpt omitted the pressure row. |
+| U01 R03, critical | MODEL | MERV 8 is furnished; MERV 13 is an excluded option. The first result handed off instead of identifying the selected-filter deviation. |
+| U02 R01, critical | OP, TBL | Revision 01 is superseded. Controlling revision 02 says 192 kW at 35°C, equivalent to the required 95°F, below the 200 kW minimum. |
+| U03 R02, critical | TBL | NEMA Type 1 belongs to the selected WF-40N; Type 12 belongs to comparison-only WF-40X. The first result did not settle the selected column. |
+| U03 R03, critical | TBL | The selected WF-40N says factory bypass “Not installed”; “Installed” is in the comparison column. |
+| U04 R02, reconstructed | SCAN | Page 1 refers to a signed electrode-material certificate on image-only page 2. Cache-only OCR left that page unread, so its 316L statement was not checked. |
+| U04 R04 | UNIT | The cited selected output is 4–20 mA; the first code path read the dash as a negative number and handed it off. |
+
+U05 R04 was an appropriate handoff: its process-side connection drawing was pending and the required 4 in. flange could not be verified. The later fixes and replays below are regression evidence only; this table does not revise the frozen first-run score.
+
+### Historical bid-total discrepancy (development documents)
+
+The saved `examples/BL1.json` bid reading levels B1 to **$4,536,000** versus the development key's **$4,506,000**: it adds the $30,000 S8 startup allowance. B2 is **$4,777,000** versus **$4,899,000**: it omits the $152,000 S2 enclosure allowance and adds the same $30,000 S8 allowance. B3 and B4 match that key. This is a scope-classification difference, not an addition error. The bid form calls for startup by the manufacturer's representative; the cited bids say startup is included, but the key itself marks the staff-qualification reading for human review. B2 says “weather protective enclosure,” while the form asks for sound attenuation too. A reviewer must resolve those scope readings before treating either keyed total as definitive. The key and saved outputs were not changed.
+
+The code now separately rejects a base price when a clearly itemized unit-price table has an extension error or its extensions do not sum to the cited total. That guard prevents an unsupported price entering ranking; it does not convert these historical scope readings into a new accuracy score.
+
 After that first result was preserved, commit `a56caf9c9936481eb3f3936c8073a28d556ba104` addressed six affected findings. The deterministic replay of the same PDFs and saved model readings changed five handoffs to cited deviations and one to a supported compliance decision. The material certificate image and missing connection drawing remain handoffs. The separate regression outputs and methods are retained by the team outside this repository. **Do not add this replay to the first-run score or count it as fresh model performance.** A new independently keyed blind set is needed to measure transfer.
 
 ## Earlier results, 3 December 2026

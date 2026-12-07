@@ -56,6 +56,7 @@ Rules:
 - "quote": copy 3-20 consecutive words EXACTLY from one excerpt (same spelling, numbers and units), containing the value.
 - "page": the page number of the excerpt the quote is from.
 - "values": every option the submittal offers for that attribute, as printed (e.g. several voltages, radiator ratings, or key matching phrases like "Brushless", "Isochronous", "Class H").
+- For a numeric rating, quote the whole row with its operating mode and conditions (such as altitude, ambient, load, pressure or voltage). Never attach a value from one row to another row's conditions; leave an unmatched condition unresolved.
 - A DIFFERENT value is still "stated": if the condition asks for stainless steel and the submittal prints galvanized, or it asks for one enclosure type and another is printed, set "stated": true, quote that line and set "meets": "no". Suppliers use other words and abbreviations for the same attribute; read every line of a table.
 - "unit": the unit of the values as printed. Each value is ONE number in that unit. If the submittal prints two units side by side (e.g. "L/hr (gph): 528.3 (139.6)"), report the number in the condition's unit (139.6 with unit "gph").
 - Checkbox lists (❑, ☐) mark OPTIONAL accessories: an unticked option is not "stated" as supplied; say so in "note".
@@ -443,18 +444,48 @@ def _temperature_in_quote(c: dict, o: dict, quote: str) -> dict:
 
 
 def _operating_contexts(text: str) -> set[tuple[float, str, str]]:
-    """Comparable operating points: ambient C/F, percent load, and static pressure."""
+    """Operating conditions stated with a numeric rating in a verified source quote."""
     temperatures = re.findall(
         r"\bat\s+(\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?)?\.?\s*)?([CF])\b(?:\s+(?:outdoor|indoor|site))?(?:\s+(ambient|load))?",
         text, re.I)
     loads = re.findall(r"\bat\s+(\d+(?:\.\d+)?)\s*%(?:\s+(ambient|load))?", text, re.I)
     pressure = re.findall(r"\b(\d+(?:\.\d+)?)\s*in\.?\s*w\.?\s*g\.?(?!\w)", text, re.I)
+    pressure_ratings = re.findall(r"\bat\s+(\d+(?:\.\d+)?)\s*(psig|psi|kpa|bar)\b", text, re.I)
+    voltage_ratings = re.findall(r"\bat\s+(\d+(?:\.\d+)?)\s*(?:v|volts?)\b", text, re.I)
+    altitude_rx = re.compile(r"\b(\d+(?:\.\d+)?)\s*(ft|feet|m|met(?:er|re)s?)\s+"
+                             r"(?:(?:of\s+)?altitude|(?:above\s+)?sea[ -]level)\b", re.I)
+    altitudes = altitude_rx.findall(text)
+    altitude_points = {(round(float(n) * (3.280839895 if unit.lower().startswith("m") else 1), 3), "ft", "altitude")
+                       for n, unit in altitudes}
+    if re.search(r"\bsea[ -]level\b", altitude_rx.sub("", text), re.I):
+        altitude_points.add((0.0, "ft", "altitude"))
+    modes = {word.lower() for word in re.findall(r"\b(?:standby|prime)\b", text, re.I)}
+    for negated in ("standby", "prime"):
+        if re.search(rf"\bnot\s+{negated}\b", text, re.I):
+            modes.discard(negated)
+    mode_points = {(1.0, "mode", word) for word in modes} if len(modes) == 1 else set()
     # 95 F and 35 C are the same specified ambient; round only the converted
     # context, never the equipment rating being compared.
     return {(round((float(n) - 32) * 5 / 9, 3) if unit.upper() == "F" else float(n),
              "C", noun.lower()) for n, unit, noun in temperatures} | \
            {(float(n), "%", noun.lower()) for n, noun in loads} | \
-           {(float(n), "in.w.g.", "") for n in pressure}
+           {(float(n), "in.w.g.", "") for n in pressure} | \
+           {(float(n), unit.lower(), "pressure") for n, unit in pressure_ratings} | \
+           {(float(n), "V", "voltage") for n in voltage_ratings} | altitude_points | mode_points
+
+
+def _mixed_operating_context(c: dict, quote: str) -> bool:
+    required = _operating_contexts(str(c.get("_spec_quote") or ""))
+    offered = _operating_contexts(quote)
+    for _, unit, _ in required:
+        if sum(unit == candidate_unit for _, candidate_unit, _ in offered) <= 1:
+            continue
+        if unit == "V" and _at_required_voltage(c, {}, quote)[0].get("values"):
+            # A row labelled with the required voltage is already selected by
+            # _at_required_voltage; keep its numeric comparison instead of handing off.
+            continue
+        return True
+    return False
 
 
 def _missing_operating_context(c: dict, quote: str) -> str | None:
@@ -1392,6 +1423,14 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         if other_voltage:
             return checks.Decision(Verdict.unclear, other_voltage + "; ask for the rating at that voltage", False), cite, 0.5
     if c.get("kind", "numeric") == "numeric":
+        if _mixed_operating_context(c, cite.quote) and not cite.ocr:
+            recovered = _recover_operating_line(c, o, sub_doc)
+            if recovered:
+                o, cite = recovered
+            else:
+                return (checks.Decision(Verdict.unclear,
+                                        "the quote contains multiple operating points; identify the row at the "
+                                        "specified condition before deciding", False), cite, 0.5)
         missing_context = _missing_operating_context(c, cite.quote)
         if missing_context and not cite.ocr:
             recovered = _recover_operating_line(c, o, sub_doc)
