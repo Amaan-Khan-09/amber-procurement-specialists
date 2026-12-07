@@ -281,6 +281,38 @@ def test_leveling_reproduces_answer_key_totals():
         assert table[b]["adjustments"] == KEY["adjustments"][b]
 
 
+def test_itemized_unit_price_must_reconcile_with_cited_base_total():
+    from amber.bids import read_bid
+    from amber.docs import Document, Page
+
+    class Reader:
+        def json(self, *_args, **_kwargs):
+            return {"base_total": 10000, "base_quote": "Total base bid: $10,000.",
+                    "items": [], "terms": [], "lead_time": {}}
+
+    def read(unit_price, extended):
+        source = ("Item  Unit price  Qty  Extended\n"
+                  f"Equipment  ${unit_price:,}  2  ${extended:,}\n"
+                  "Total base bid: $10,000.\n")
+        return read_bid(Reader(), Document("bid", "bid.txt", [Page(1, source)]), {"scope": []})
+
+    mismatched = read(4500, 9000)
+    assert mismatched["base_total"] is None
+    assert "itemized" in mismatched["base_price_issue"]
+    wrong_extension = read(4500, 10000)
+    assert wrong_extension["base_total"] is None
+    assert "unit price" in wrong_extension["base_price_issue"]
+    matching = read(5000, 10000)
+    assert matching["base_total"] == 10000
+    assert not matching.get("base_price_issue")
+    two_lines = ("Item  Unit price  Qty  Extended\n"
+                 "Equipment  $4,000  2  $8,000\n"
+                 "Controls  $1,000  2  $2,000\n"
+                 "Total base bid: $10,000.\n")
+    bid = Document("bid", "bid.txt", [Page(1, two_lines)])
+    assert read_bid(Reader(), bid, {"scope": []})["base_total"] == 10000
+
+
 def test_award_is_not_automatic_when_cheapest_is_slow_and_has_tariff_clause():
     bids = bids_from_key()
     d = award(level(FORM, bids), bids)

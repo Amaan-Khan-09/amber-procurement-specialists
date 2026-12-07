@@ -402,6 +402,41 @@ _CONDITIONAL = re.compile(r"\bt\.?b\.?[dac]\b\.?|\bto be (?:determined|advised|c
                           r"\bsubject to (?:price|pricing|review|confirmation|factory)", re.I)
 
 
+def _itemized_base_issue(bid: docs.Document, base: float) -> str | None:
+    """Reconcile an explicit unit-price/quantity/extension table when every row is readable."""
+    row_rx = re.compile(r"(?:[$€₹]\s*)?(\d[\d,]*(?:\.\d+)?)\s+(\d+)\s+"
+                        r"(?:[$€₹]\s*)?(\d[\d,]*(?:\.\d+)?)\s*$")
+    for page in bid.pages:
+        lines = (page.text or "").splitlines()
+        for start, header in enumerate(lines):
+            if not (re.search(r"\bunit\s+price\b", header, re.I)
+                    and re.search(r"\b(?:qty|quantity)\b", header, re.I)
+                    and re.search(r"\bextended\b", header, re.I)):
+                continue
+            extensions = []
+            complete = True
+            for line in lines[start + 1:]:
+                clean = line.strip()
+                if not clean:
+                    if extensions:
+                        break
+                    continue
+                if re.match(r"(?:total|terms|alternates?|options?|delivery)\b", clean, re.I):
+                    break
+                match = row_rx.search(clean)
+                if match:
+                    unit, quantity, extended = (_num(v) for v in match.groups())
+                    if None in (unit, quantity, extended) or abs(unit * quantity - extended) > 0.01:
+                        return "itemized unit price × quantity does not match its extended price"
+                    extensions.append(extended)
+                elif not re.search(r"\b(?:included|incl\.?|no\s+charge)\s*$", clean, re.I):
+                    complete = False
+                    break
+            if complete and extensions and abs(sum(extensions) - base) > 0.01:
+                return "itemized extended prices do not sum to the cited base total"
+    return None
+
+
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
@@ -413,6 +448,9 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
     quote_text = (b["base_citation"] or {}).get("quote", "")
     b["base_total"] = _quoted_model_base(quote_text, base) if b["base_citation"] else None
+    if b["base_total"] is not None and (issue := _itemized_base_issue(bid, b["base_total"])):
+        b["base_total"] = None
+        b["base_price_issue"] = issue + "; confirm the complete base price with the bidder"
     b["product_citation"] = _cite(bid, b.get("product_quote") or b.get("offered_product"))
     lt = b.get("lead_time") or {}
     lt["citation"] = _cite(bid, lt.get("quote"))
@@ -790,7 +828,7 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
         if b.get("base_total") is None:
             findings.append(Finding(id=f"F-{bid_id}-base", claim=f"{bid_id} has no verified base price",
                                     status=Verdict.unclear, confidence=0.3,
-                                    why="Ask the bidder for a complete base price; this bid cannot be ranked",
+                                    why=b.get("base_price_issue") or "Ask the bidder for a complete base price; this bid cannot be ranked",
                                     citations=[Citation(**b["base_citation"])] if b.get("base_citation") else [],
                                     data={"bid": bid_id}))
     for bid_id, b in bids.items():
