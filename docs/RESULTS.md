@@ -6,17 +6,17 @@ The frozen `949226a287c26adfef597895c79ca6d5b47a55f2` first run on five previous
 
 ### First-run error causes
 
-This table classifies the five critical handoffs and the two other apparent misses against the preserved first responses and source pages. The reviewer’s per-item acceptance worksheet was not available for this audit; **U04 R02 is a reconstructed seventh miss**, not a confirmed change to the reported 13/20 score. Codes: OP = operating point or condition; UNIT = unit or numeric range; TBL = table row, selected column or revision; SCAN = unread image page; MULTI = requirement across clauses; CTX = excerpt lacks needed context; MODEL = model misread of selected versus optional content. No item in this set was attributed to MULTI.
+This table classifies the five critical handoffs and the two other apparent misses against the preserved first responses and source pages. The reviewer’s per-item acceptance worksheet was not available for this audit; **U04 R02 is a reconstructed seventh miss**, not a confirmed change to the reported 13/20 score. Codes: OP = operating point or condition; UNIT = unit or numeric range; TBL = table row or selected column; REV = superseded or revised rating; SCAN = unread image page; MULTI = requirement across clauses; CTX = excerpt lacks needed context; MODEL = model misread of selected versus optional content. No item in this set was attributed to MULTI.
 
-| Finding | Cause | First-run evidence and why the outcome was not settled |
-|---|---|---|
-| U01 R01, critical | OP, CTX | The cited 11,000 cfm is at 1.0 in. w.g.; the requirement is 10,000 cfm at 2.0 in. w.g., where the table says 9,800 cfm. The cited excerpt omitted the pressure row. |
-| U01 R03, critical | MODEL | MERV 8 is furnished; MERV 13 is an excluded option. The first result handed off instead of identifying the selected-filter deviation. |
-| U02 R01, critical | OP, TBL | Revision 01 is superseded. Controlling revision 02 says 192 kW at 35°C, equivalent to the required 95°F, below the 200 kW minimum. |
-| U03 R02, critical | TBL | NEMA Type 1 belongs to the selected WF-40N; Type 12 belongs to comparison-only WF-40X. The first result did not settle the selected column. |
-| U03 R03, critical | TBL | The selected WF-40N says factory bypass “Not installed”; “Installed” is in the comparison column. |
-| U04 R02, reconstructed | SCAN | Page 1 refers to a signed electrode-material certificate on image-only page 2. Cache-only OCR left that page unread, so its 316L statement was not checked. |
-| U04 R04 | UNIT | The cited selected output is 4–20 mA; the first code path read the dash as a negative number and handed it off. |
+| Finding | Cause | Fixable in code? | First-run evidence and why the outcome was not settled |
+|---|---|---|---|
+| U01 R01, critical | OP, CTX | Yes, when the operating row is legible | The cited 11,000 cfm is at 1.0 in. w.g.; the requirement is 10,000 cfm at 2.0 in. w.g., where the table says 9,800 cfm. The cited excerpt omitted the pressure row. |
+| U01 R03, critical | MODEL | Partly; explicit selected/optional wording can be checked | MERV 8 is furnished; MERV 13 is an excluded option. The first result handed off instead of identifying the selected-filter deviation. |
+| U02 R01, critical | OP, REV | Partly; an explicitly superseded rating can be rejected | Revision 01 is superseded. Controlling revision 02 says 192 kW at 35°C, equivalent to the required 95°F, below the 200 kW minimum. |
+| U03 R02, critical | TBL | Yes, with an explicit selected-column label | NEMA Type 1 belongs to the selected WF-40N; Type 12 belongs to comparison-only WF-40X. The first result did not settle the selected column. |
+| U03 R03, critical | TBL | Yes, with an explicit selected-column label | The selected WF-40N says factory bypass “Not installed”; “Installed” is in the comparison column. |
+| U04 R02, reconstructed | SCAN | Not from unread pixels; code can route the page to review | Page 1 refers to a signed electrode-material certificate on image-only page 2. Cache-only OCR left that page unread, so its 316L statement was not checked. |
+| U04 R04 | UNIT | Yes, by parsing a numeric range | The cited selected output is 4–20 mA; the first code path read the dash as a negative number and handed it off. |
 
 U05 R04 was an appropriate handoff: its process-side connection drawing was pending and the required 4 in. flange could not be verified. The later fixes and replays below are regression evidence only; this table does not revise the frozen first-run score.
 

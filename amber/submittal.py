@@ -474,10 +474,12 @@ def _operating_contexts(text: str) -> set[tuple[float, str, str]]:
            {(float(n), "V", "voltage") for n in voltage_ratings} | altitude_points | mode_points
 
 
-def _mixed_operating_context(c: dict, quote: str) -> bool:
+def _mixed_operating_context(c: dict, quote: str, resolved_units: frozenset[str] = frozenset()) -> bool:
     required = _operating_contexts(str(c.get("_spec_quote") or ""))
     offered = _operating_contexts(quote)
     for _, unit, _ in required:
+        if unit in resolved_units:
+            continue
         if sum(unit == candidate_unit for _, candidate_unit, _ in offered) <= 1:
             continue
         if unit == "V" and _at_required_voltage(c, {}, quote)[0].get("values"):
@@ -528,8 +530,9 @@ def _comparison_model_quote(c: dict, cite: Citation, doc: docs.Document) -> Cita
     lines = (page.text or "").splitlines()
     headers = [re.split(r"\s{2,}", line.strip()) for line in lines]
     selected = next((i for cells in headers for i, cell in enumerate(cells[1:], 1)
-                     if re.search(r"\(selected\)", cell, re.I)
-                     and any(re.search(r"\(comparison\)", other, re.I) for other in cells[i + 1:])), None)
+                     if re.search(r"\((?:selected|supplied|offered)\)", cell, re.I)
+                     and any(re.search(r"\((?:comparison|reference)\)", other, re.I)
+                             for other in cells[i + 1:])), None)
     if selected is None:
         return None
     words = inspect_evidence._attr_words(c)
@@ -1384,12 +1387,19 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if cite is None:
         return (checks.Decision(Verdict.unclear, f"reported quote not found in the submittal ({o.get('quote', '')[:60]!r}); "
                                                  "value discarded", False), None, 0.4)
+    cited_page = sub_doc.page(cite.page)
+    if (c.get("kind", "numeric") == "numeric" and cited_page
+            and re.search(r"\brev(?:ision|\.)?\b[^\n]{0,50}\bsuperseded\b", cited_page.text or "", re.I)):
+        return (checks.Decision(Verdict.unclear,
+                                "the cited rating is on a superseded revision; verify the current rating", False),
+                cite, 0.5)
     if c.get("kind", "numeric") == "numeric" and not c.get("unit") and c.get("value") is not None:
         clause_words = str(c.get("_spec_quote") or c.get("_requirement") or "")
         target = re.escape(str(c["value"]).removesuffix(".0"))
         units = re.findall(rf"(?<!\d){target}\s*(years?|months?|days?|hours?|gallons?|liters?|acfm|cfm|psig|psi|kvar|kva|kw)\b", clause_words, re.I)
         if len(set(u.lower() for u in units)) == 1:
             c = dict(c, unit=units[0])
+    pressure_row_resolved = False
     if c.get("kind", "numeric") == "numeric" and len(o.get("values") or []) > 1 and not cite.ocr:
         pressure = re.search(r"\bat\s+(\d+(?:\.\d+)?)\s*psig\b", str(c.get("_spec_quote") or ""), re.I)
         if pressure:
@@ -1397,6 +1407,7 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
             selected = [float(value) for at, value in rows if float(at) == float(pressure.group(1))]
             if len(selected) == 1 and selected[0] in [float(v) for v in o["values"]]:
                 o = dict(o, values=selected, selected=True, meets=None)
+                pressure_row_resolved = True
     other_model = _comparison_model_quote(c, cite, sub_doc)
     if other_model:
         return (checks.Decision(Verdict.unclear,
@@ -1423,7 +1434,8 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
         if other_voltage:
             return checks.Decision(Verdict.unclear, other_voltage + "; ask for the rating at that voltage", False), cite, 0.5
     if c.get("kind", "numeric") == "numeric":
-        if _mixed_operating_context(c, cite.quote) and not cite.ocr:
+        if _mixed_operating_context(c, cite.quote,
+                                    frozenset({"psig"}) if pressure_row_resolved else frozenset()) and not cite.ocr:
             recovered = _recover_operating_line(c, o, sub_doc)
             if recovered:
                 o, cite = recovered
