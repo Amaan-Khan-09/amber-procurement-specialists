@@ -29,6 +29,31 @@ def test_available_upgrade_is_not_selected_equipment():
     assert _rating(selected, "Selected motor rating: 22 kW", "22 kW").verdict == Verdict.complies
 
 
+def test_selected_filter_below_requirement_is_not_saved_by_excluded_upgrade():
+    req = {"kind": "text", "attribute": "filter_rating", "terms": ["MERV 13"],
+           "_spec_quote": "MERV 13 filters shall be furnished in the selected unit."}
+    doc = Document("sheet", "sheet.txt", [Page(1,
+        "Selected filters furnished: MERV 8.\n"
+        "MERV 13 available as an option and excluded from this offer.")])
+    reported = {"stated": True, "values": ["MERV 13"], "selected": True,
+                "quote": "MERV 13 available as an option and excluded from this offer.",
+                "page": 1, "meets": "yes"}
+    decision, _, _ = _decide_condition(req, reported, doc)
+    assert decision.verdict == Verdict.deviates
+
+    no_selected = Document("sheet", "sheet.txt", [Page(1,
+        "MERV 13 available as an option and excluded from this offer.")])
+    decision, _, _ = _decide_condition(req, reported, no_selected)
+    assert decision.verdict == Verdict.unclear
+
+    competing = Document("sheet", "sheet.txt", [Page(1,
+        "Selected filters furnished: MERV 8.\n"
+        "Selected filters furnished: MERV 13.\n"
+        "MERV 13 available as an option and excluded from this offer.")])
+    decision, _, _ = _decide_condition(req, reported, competing)
+    assert decision.verdict == Verdict.unclear
+
+
 def test_superseded_rating_cannot_approve_current_revision():
     doc = Document("sheet", "sheet.txt", [
         Page(1, "Revision A — superseded. Motor power: 22 kW."),

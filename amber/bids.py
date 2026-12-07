@@ -116,6 +116,9 @@ _PRICE_CONTEXT = re.compile(r"\b(?:price|pricing|lump\s+sum|total\s+base\s+bid|b
                             r"\b(?:base\s+bid|total)\s*[:=]", re.I)
 _CURRENCY_AMOUNT = re.compile(r"[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?|lakh|crore)\b", re.I)
 _TECHNICAL_UNIT = re.compile(r"^\s*(?:kW|kVA|kVAr|V|Hz|hp|psi|psig|gpm|acfm|cfm|weeks?|days?)\b", re.I)
+_ALLOWANCE_TABLE_ROW = re.compile(
+    r"^\s*(S\d+)\s+(.+?)\s+((?:[$€£₹]|USD|EUR|GBP|INR)?\s*\d[\d,.]*(?:\s*(?:lakh|crore))?)"
+    r"\s+(per\s+(?:unit|set)|each|lump\s+sum|total)\s*$", re.I)
 
 
 def _quoted_model_base(quote: str, base: float | None) -> float | None:
@@ -168,6 +171,37 @@ def read_form(llm: LLM, form: docs.Document) -> dict:
             if a:
                 allowances[sid] = {"scope_id": sid, "amount": _num(a.group(1)),
                                    "basis": _basis(a.group(2), line), "quote": line.strip()}
+    # In a tabular form the column header, rather than each row, identifies
+    # these as owner allowances. Recover the complete row so the scope ID,
+    # amount and basis are verified together instead of trusting a clipped
+    # model quote such as "38,000 per set".
+    for page in form.pages:
+        in_allowances = False
+        header = None
+        for line in page.text.splitlines():
+            if re.search(r"\bowner'?s?\s+leveling\s+allowances\b", line, re.I):
+                in_allowances = True
+            if not in_allowances:
+                continue
+            if re.match(r"^\s*\d+\.\s+", line) and not re.search(r"leveling\s+allowances", line, re.I):
+                in_allowances = False
+                header = None
+                continue
+            if re.search(r"\bAllowance used for leveling\b", line, re.I) and re.search(r"\bAmount\b", line, re.I):
+                header = verify(form, line.strip(), page.number)
+                continue
+            if header is None:
+                continue
+            row = _ALLOWANCE_TABLE_ROW.match(line)
+            if row is None:
+                continue
+            cite = verify(form, line.strip(), page.number)
+            if cite is None:
+                continue
+            sid, amount, basis = row.group(1).upper(), _num(row.group(3)), row.group(4)
+            if amount is not None:
+                allowances[sid] = {"scope_id": sid, "amount": amount, "basis": _basis(basis),
+                                   "quote": line.strip(), "table_header": header.model_dump()}
     f["scope"] = list(scope.values())
     f["allowances"] = list(allowances.values())
     explicit_counts = set()
@@ -275,9 +309,17 @@ def _verified_allowance(a: dict | None) -> bool:
     scope_id = str(a.get("scope_id") or "").upper()
     ids = {sid.upper() for sid in re.findall(r"\bS\d+\b", quote, re.I)}
     amount = _num(a.get("amount"))
-    if not quote or ids != {scope_id} or amount is None or not re.search(r"\ballowance\b", quote, re.I):
+    header = a.get("table_header")
+    table_row = (isinstance(header, dict) and header.get("doc_id") == a["citation"].get("doc_id")
+                 and header.get("page") == a["citation"].get("page")
+                 and re.search(r"\bAllowance used for leveling\b", header.get("quote", ""), re.I)
+                 and re.search(r"\bAmount\b", header.get("quote", ""), re.I))
+    if not quote or ids != {scope_id} or amount is None or not (re.search(r"\ballowance\b", quote, re.I) or table_row):
         return False
     amounts = [_num(m.group()) for m in _PRICE_AMOUNT.finditer(quote) if _CURRENCY_AMOUNT.search(m.group())]
+    if not amounts and table_row:
+        row = _ALLOWANCE_TABLE_ROW.match(quote)
+        amounts = [_num(row.group(3))] if row else []
     if len(amounts) != 1 or amounts[0] is None or abs(amounts[0] - amount) > 0.001:
         return False
     quote_basis = ("per_unit" if re.search(r"\b(?:per\s+(?:unit|set)|each)\b", quote, re.I) else

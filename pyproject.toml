@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "pytest-timeout>=2.4"]
 
 [project.scripts]
 amber-mcp = "amber.server:main"
@@ -34,3 +34,5 @@ amber = ["web_index.html", "demo_shim.js"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+timeout = 120
+timeout_method = "thread"

@@ -1387,6 +1387,35 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
     if cite is None:
         return (checks.Decision(Verdict.unclear, f"reported quote not found in the submittal ({o.get('quote', '')[:60]!r}); "
                                                  "value discarded", False), None, 0.4)
+    # An optional rating quoted by the model cannot override an explicitly
+    # furnished filter rating on the same page. Only a lower selected MERV
+    # value supports a decisive failure; other configurations still need review.
+    if (c.get("kind") == "text" and re.search(r"\b(?:option(?:al)?|excluded|not included)\b", cite.quote, re.I)):
+        wanted = " ".join(str(x) for x in (c.get("terms") or [])) + " " + str(c.get("_spec_quote") or "")
+        required = re.search(r"\bMERV\s*(\d+)\b", wanted, re.I)
+        page = sub_doc.page(cite.page)
+        if required and page:
+            selected_lines = []
+            for line in page.text.splitlines():
+                if not (re.search(r"\bfilter(?:s)?\b", line, re.I)
+                        and re.search(r"\b(?:selected|supplied|furnished)\b", line, re.I)
+                        and not re.search(r"\b(?:option(?:al)?|excluded|not included)\b", line, re.I)):
+                    continue
+                selected = re.search(r"\bMERV\s*(\d+)\b", line, re.I)
+                if selected:
+                    selected_lines.append((int(selected.group(1)), line))
+            ratings = {rating for rating, _ in selected_lines}
+            if len(ratings) > 1:
+                return (checks.Decision(Verdict.unclear,
+                                        "the page states conflicting selected filter ratings; confirm the offered configuration",
+                                        False), cite, 0.5)
+            if ratings and next(iter(ratings)) < int(required.group(1)):
+                rating, line = selected_lines[0]
+                selected_cite = verify(sub_doc, line.strip(), cite.page)
+                if selected_cite:
+                    return (checks.Decision(Verdict.deviates,
+                                            f"selected filter rating MERV {rating} is below required MERV {required.group(1)}",
+                                            True), selected_cite, 0.9)
     cited_page = sub_doc.page(cite.page)
     if (c.get("kind", "numeric") == "numeric" and cited_page
             and re.search(r"\brev(?:ision|\.)?\b[^\n]{0,50}\bsuperseded\b", cited_page.text or "", re.I)):
