@@ -79,6 +79,9 @@ def test_alternate_price_at_end_of_the_quoted_row_is_verified():
     item = _alt("Extend standard 1-year warranty to 3 years, both pumps", 4200)
     assert item["alternate_verified"] is True
     assert item["citation"]["quote"].endswith("4,200")
+    # a model often types a non-breaking hyphen where the page has an ordinary one
+    typed = _alt("Extend standard 1‑year warranty to 3 years, both pumps", 4200)
+    assert typed["alternate_verified"] is True
 
 
 def test_alternate_amount_must_match_the_row_exactly():

@@ -678,7 +678,9 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
 def _alternate_row_citation(bid: docs.Document, citation: dict, amount: float | None) -> dict | None:
     """A model often quotes an alternate's description and stops before the price printed at the end
     of the same row. Extend the citation to that row only when the row ends in exactly this amount."""
-    quote = " ".join(str(citation.get("quote") or "").split())
+    # "2‑year" typed by a model matches "2-year" on the page (NFKC leaves U+2010, which normalize keeps)
+    _flat = lambda t: normalize(t).replace("‐", "-")
+    quote = _flat(str(citation.get("quote") or ""))
     if amount is None or not quote or any(
             n is not None and abs(n - amount) <= 0.001
             for n in (_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", quote))):
@@ -686,7 +688,7 @@ def _alternate_row_citation(bid: docs.Document, citation: dict, amount: float | 
     rows = []
     for page in bid.pages:
         for line in (page.text or "").splitlines():
-            flat = " ".join(line.split())
+            flat = _flat(line)
             if quote not in flat:
                 continue
             tail = flat[flat.index(quote) + len(quote):]
