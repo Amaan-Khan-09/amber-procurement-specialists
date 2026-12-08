@@ -102,18 +102,7 @@ Verify the PDF reader before starting the app:
 .\.venv\Scripts\python.exe -c "import pymupdf; print(pymupdf.VersionBind)"
 ```
 
-If this reports `DLL load failed while importing _extra`, install Microsoft's [latest Visual C++ Redistributable (x64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) and run the check again. That Windows runtime was missing on one clean test machine; installing Python packages alone did not supply it.
-
-If that installer is unavailable and this laptop has Microsoft Office's VC++ runtime, the following workaround was tested in a fresh clone. It loads the existing DLL directory for the app **and** the MCP subprocesses used by tests. Use it only when the named DLL exists; remove `sitecustomize.py` after installing the redistributable.
-
-```powershell
-$officeRuntime = 'C:\Program Files\Microsoft Office\root\Office16'
-if (-not (Test-Path (Join-Path $officeRuntime 'vcruntime140.dll'))) { throw 'Office VC++ runtime not found; install the Microsoft redistributable instead' }
-$site = '.\.venv\Lib\site-packages\sitecustomize.py'
-if (Test-Path $site) { throw 'sitecustomize.py already exists; inspect it before changing it' }
-Set-Content -LiteralPath $site -Value "import os`nos.add_dll_directory(r'$officeRuntime')`n"
-.\.venv\Scripts\python.exe -c "import pymupdf; print(pymupdf.VersionBind)"
-```
+If this reports `DLL load failed while importing _extra`, install Microsoft's [latest Visual C++ Redistributable (x64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) and run the check again. The PDF reader needs this standard Windows runtime, which some fresh Windows installs do not include.
 
 3. Start the local app:
 
