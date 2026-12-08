@@ -593,8 +593,25 @@ def _cell_value(i: dict) -> tuple:
 
 def combine_readings(readings: list[dict], form: dict) -> dict:
     """Keep each scope cell that at least two readings agree on. A cell with no such agreement is marked
-    qualified, tagged reading_disagreement and sent to the buyer. Everything else comes from the first reading."""
+    qualified, tagged reading_disagreement and sent to the buyer. The verified base price is voted the same way
+    (no price counts as a vote); with no two readings agreeing the bid is left unpriced for the buyer.
+    Everything else comes from the first reading."""
     b = dict(readings[0])
+    bases = [_num(r.get("base_total")) for r in readings]
+    best_base = max(bases, key=bases.count)
+    if bases.count(best_base) >= 2:
+        chosen = readings[bases.index(best_base)]
+        for k in ("base_total", "base_quote", "base_citation", "currency", "base_price_issue"):
+            if k in chosen:
+                b[k] = chosen[k]
+            else:
+                b.pop(k, None)
+    else:
+        b["base_total"] = None
+        b["base_price_issue"] = ("the three readings give different base prices (" +
+                                 ", ".join("none" if v is None else f"{v:,.0f}" for v in bases) +
+                                 "); confirm the base price with the bidder")
+    b["base_readings"] = bases
     items = {}
     for s in form.get("scope", []):
         cells = [r["items"].get(s["id"]) or {"scope_id": s["id"], "status": "silent"} for r in readings]
