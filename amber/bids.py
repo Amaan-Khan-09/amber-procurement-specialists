@@ -584,6 +584,15 @@ def _recite_table_base(bid: docs.Document, quote: str | None, base: float | None
 READINGS = 3  # temperature 0 does not give identical output on every provider, so scope cells are read three times
 
 
+def scope_readings() -> int:
+    """How many times each bid is read: AMBER_SCOPE_READINGS, default READINGS, never below 1."""
+    raw = os.getenv("AMBER_SCOPE_READINGS", "").strip()
+    try:
+        return max(1, int(raw)) if raw else READINGS
+    except ValueError:
+        return READINGS
+
+
 def _cell_value(i: dict) -> tuple:
     """What a reading says about one scope cell: its status, and for a verified alternate the price it adds."""
     if i.get("status") == "alternate" and i.get("alternate_verified"):
@@ -595,7 +604,9 @@ def combine_readings(readings: list[dict], form: dict) -> dict:
     """Keep each scope cell that at least two readings agree on. A cell with no such agreement is marked
     qualified, tagged reading_disagreement and sent to the buyer. The verified base price is voted the same way
     (no price counts as a vote); with no two readings agreeing the bid is left unpriced for the buyer.
-    Everything else comes from the first reading."""
+    Everything else comes from the first reading. A single reading is returned unchanged."""
+    if len(readings) == 1:
+        return readings[0]
     b = dict(readings[0])
     bases = [_num(r.get("base_total")) for r in readings]
     best_base = max(bases, key=bases.count)
@@ -608,7 +619,7 @@ def combine_readings(readings: list[dict], form: dict) -> dict:
                 b.pop(k, None)
     else:
         b["base_total"] = None
-        b["base_price_issue"] = ("the three readings give different base prices (" +
+        b["base_price_issue"] = (f"the {len(readings)} readings give different base prices (" +
                                  ", ".join("none" if v is None else f"{v:,.0f}" for v in bases) +
                                  "); confirm the base price with the bidder")
     b["base_readings"] = bases
@@ -624,7 +635,7 @@ def combine_readings(readings: list[dict], form: dict) -> dict:
             cell = dict(next((c for c in cells if c.get("citation")), cells[0]))
             cell["status_reported"], cell["status"] = statuses, "qualified"
             cell["tag"], cell["needs_human"] = "reading_disagreement", True
-            cell["why"] = ("the three readings of this cell disagree (" + " / ".join(map(str, statuses)) +
+            cell["why"] = (f"the {len(readings)} readings of this cell disagree (" + " / ".join(map(str, statuses)) +
                            "); the buyer decides")
         cell["readings"] = statuses
         items[s["id"]] = cell
@@ -632,20 +643,24 @@ def combine_readings(readings: list[dict], form: dict) -> dict:
     return b
 
 
-def _readings_cache_file(llm: LLM, bid: docs.Document, form: dict) -> Path | None:
+def _readings_cache_file(llm: LLM, bid: docs.Document, form: dict, n: int) -> Path | None:
     provider, model = getattr(llm, "provider", None), getattr(llm, "model", None)
     if os.getenv("AMBER_RESULT_CACHE", "on").lower() == "off" or not isinstance(provider, str) or not isinstance(model, str):
         return None
     doc_hash = bid.sha256 or hashlib.sha256(bid.text().encode("utf-8")).hexdigest()
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
-    key = json.dumps([doc_hash, scope, provider, model, READINGS, code_fingerprint()], sort_keys=True)
+    key = json.dumps([doc_hash, scope, provider, model, n, code_fingerprint()], sort_keys=True)
     return RESULT_CACHE / "readings" / (hashlib.sha256(key.encode()).hexdigest()[:24] + ".json")
 
 
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
-    """Read the bid READINGS times and keep the majority per scope cell. The readings are saved per document
-    hash, so the same bid, scope, model and code are not paid for twice."""
-    cache_file = _readings_cache_file(llm, bid, form)
+    """Read the bid scope_readings() times and keep the majority per scope cell. The readings are saved per
+    document hash, so the same bid, scope, model and code are not paid for twice. One reading is the single
+    pre-vote read, with no readings cache."""
+    n = scope_readings()
+    if n == 1:
+        return _read_bid_once(llm, bid, form)
+    cache_file = _readings_cache_file(llm, bid, form, n)
     if cache_file is not None and cache_file.exists():
         try:
             return combine_readings(json.loads(cache_file.read_text(encoding="utf-8")), form)
@@ -653,7 +668,7 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
             pass
     steps = getattr(getattr(llm, "meter", None), "steps", None)
     before = len(steps) if isinstance(steps, list) else 0
-    readings = [_read_bid_once(llm, bid, form, f" (reading {n} of {READINGS})") for n in range(1, READINGS + 1)]
+    readings = [_read_bid_once(llm, bid, form, f" (reading {k} of {n})") for k in range(1, n + 1)]
     clean = not isinstance(steps, list) or all(st.get("ok", True) for st in steps[before:])
     if cache_file is not None and clean and not getattr(llm, "switched", None):
         try:
