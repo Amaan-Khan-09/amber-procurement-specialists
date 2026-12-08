@@ -668,7 +668,7 @@ def _model_table_rating(c: dict, o: dict, cite: Citation, doc: docs.Document):
     quoted = checks._squash(cite.quote)
     in_row = lambda cells: quoted in checks._squash(" ".join(cells)) or (
         quoted.startswith(checks._squash(cells[0])) and any(quoted.endswith(checks._squash(x)) for x in cells[1:]))
-    found = []
+    found, wrapped = [], False
     for at, line in enumerate(lines):
         header = _table_cells(line)
         if len(header) < 2:
@@ -676,14 +676,18 @@ def _model_table_rating(c: dict, o: dict, cite: Citation, doc: docs.Document):
         models = [_model_cell(x) for x in header[1:]]
         if len(header) >= 3 and all(models):  # models across the top: one column per model
             rows = []
-            for row_line in lines[at + 1:]:
+            for k, row_line in enumerate(lines[at + 1:], at + 1):
                 cells = _table_cells(row_line)
                 if len(cells) != len(header):
+                    # A wrapped or missing cell: the values no longer line up under their models.
+                    if cells and (about(cells[0]) or quoted in checks._squash(row_line)) and \
+                            quoted in checks._squash(" ".join(lines[at:k + 2])):
+                        wrapped = True
                     break
                 if about(cells[0]):
                     rows.append((row_line, cells))
             if len(rows) == 1 and in_row(rows[0][1]):
-                found.append((models, rows[0][1][1:], [rows[0][0]] * len(models)))
+                found.append((models, rows[0][1][1:], [rows[0][0]] * len(models), rows[0][1][0]))
         block = []
         for row_line in lines[at + 1:]:  # models down the side: one row per model
             cells = _table_cells(row_line)
@@ -693,22 +697,41 @@ def _model_table_rating(c: dict, o: dict, cite: Citation, doc: docs.Document):
         columns = [i for i, x in enumerate(header) if i and about(x)]
         if len(header) >= 2 and len(block) >= 2 and len(columns) == 1 and any(in_row(cells) for _, cells in block):
             found.append(([_model_cell(cells[0]) for _, cells in block],
-                          [cells[columns[0]] for _, cells in block], [row_line for row_line, _ in block]))
+                          [cells[columns[0]] for _, cells in block], [row_line for row_line, _ in block], None))
+    refuse = lambda why: (checks.Decision(Verdict.unclear, why, False), cite, 0.5)
+    if wrapped:
+        return refuse("the table row with this rating has fewer values than the table has model columns (a wrapped or "
+                      "missing cell), so the selected model's value cannot be placed; a person must read the table")
     if len(found) != 1:
         return None
-    models, values, row_lines = found[0]
+    models, values, row_lines, label = found[0]
     index, reason = _selected_index(models, "\n".join(p.text or "" for p in doc.pages))
     if index is None:
-        return (checks.Decision(Verdict.unclear, f"{reason}; the rating must be read in the selected model's column "
-                                                 "or row, so a person must identify the selected model", False), cite, 0.5)
+        return refuse(f"{reason}; the rating must be read in the selected model's column or row, so a person must "
+                      "identify the selected model")
     name, cell, row_line = models[index][0], values[index], row_lines[index]
-    evidence = verify(doc, row_line.strip()[:160], cite.page)
-    if evidence is None or not re.search(rf"\d[\d,]*(?:\.\d+)?\s*{re.escape(unit)}\b", cell, re.I) or \
-            re.search(r"\b(?:option(?:al)?|n/?a|none|not\s+(?:included|available))\b", cell, re.I) or \
-            _missing_operating_context(c, row_line) or _mixed_operating_context(c, row_line):
+    if _missing_operating_context(c, row_line) or _mixed_operating_context(c, row_line):
         return None
-    d = checks.decide(c, {"values": [cell], "unit": unit}, row_line)
+    reading = re.compile(r"\s*(-?\d[\d,]*(?:\.\d+)?)\s*([A-Za-z%°][\w%°/.]*)?\s*")
+    stated = reading.fullmatch(cell)
+    if not stated or re.search(r"\b(?:option(?:al)?|n/?a|none|tbd|not\s+(?:included|available|offered))\b", cell, re.I):
+        return refuse(f"the selected model {name} gives no value here ({cell!r}); another model's value cannot stand in for it")
+    if not stated.group(2):
+        return refuse(f"the selected model {name} states {cell} with no unit; a person must confirm the unit")
+    units = [m.group(2) for v in values if (m := reading.fullmatch(v)) and m.group(2)]
+    if len({checks._family(u) for u in units + [unit]} - {None}) > 1:
+        return refuse("this row mixes real power (kW) and apparent power (kVA) across the models; they are never compared")
+    d = checks.decide(c, {"values": [stated.group(1)], "unit": stated.group(2)}, row_line)
     if d.verdict not in (Verdict.complies, Verdict.deviates):
+        return refuse(f"selected model {name} states {cell}: {d.why}")
+    evidence = None
+    if label is not None:  # cite the selected cell, never a neighbouring model's value
+        if index == 0:
+            evidence = verify(doc, f"{label} {cell}", cite.page)
+        if evidence is None and len(re.findall(rf"(?<![\w.]){re.escape(cell)}(?![\w.])", page.text or "")) == 1:
+            evidence = verify(doc, cell, cite.page)
+    evidence = evidence or verify(doc, row_line.strip()[:160], cite.page)
+    if evidence is None:
         return None
     return (checks.Decision(d.verdict, f"selected model {name} states {cell}: {d.why}", True), evidence, 0.9)
 
