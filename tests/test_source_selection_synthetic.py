@@ -17,7 +17,7 @@ def test_reference_model_column_cannot_approve_supplied_model():
         "Offered model AX-15; BY-22 is reference only.\n"
         "Feature  AX-15 (supplied)  BY-22 (reference)\n"
         "Motor power  15 kW  22 kW")])
-    assert _rating(doc, "22 kW", "22 kW").verdict == Verdict.unclear
+    assert _rating(doc, "22 kW", "22 kW").verdict == Verdict.deviates  # read in the supplied AX-15 column: 15 kW
     assert _rating(doc, "Motor power  15 kW", "15 kW", meets="no").verdict == Verdict.deviates
 
 
