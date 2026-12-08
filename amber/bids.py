@@ -171,6 +171,19 @@ def read_form(llm: LLM, form: docs.Document) -> dict:
             if a:
                 allowances[sid] = {"scope_id": sid, "amount": _num(a.group(1)),
                                    "basis": _basis(a.group(2), line), "quote": line.strip()}
+    # A tabular scope list separates the ID from its wording with spaces only
+    # ("S1   Generator sets ...   2.1"). Add the rows a model left out; rows it
+    # returned are kept. Reading stops at the allowance table, whose rows reuse the IDs.
+    for page in form.pages:
+        for line in page.text.splitlines():
+            if re.search(r"\b(?:owner'?s?|leveling)\b.*\ballowances?\b", line, re.I):
+                break
+            m = re.match(r"^\s*(S\d+)\s{2,}(\S.*?)\s*$", line, re.I)
+            if not m or m.group(1).upper() in scope:
+                continue
+            item = re.split(r"\s{3,}", m.group(2))[0].strip()
+            if item and verify(form, line.strip(), page.number):
+                scope[m.group(1).upper()] = {"id": m.group(1).upper(), "item": item, "quote": line.strip()}
     # In a tabular form the column header, rather than each row, identifies
     # these as owner allowances. Recover the complete row so the scope ID,
     # amount and basis are verified together instead of trusting a clipped
@@ -608,6 +621,8 @@ def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
                 i["status"], i["why"] = "unclear", f"reported as not mentioned, but the bid mentions {hits}"
         if i["status"] == "alternate":
             amount = _num(i.get("alt_amount"))
+            if i.get("citation"):
+                i["citation"] = _alternate_row_citation(bid, i["citation"], amount) or i["citation"]
             quote = (i.get("citation") or {}).get("quote", "")
             numbers = [_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", quote)]
             quote_unit = bool(re.search(r"\b(?:per\s+(?:unit|set)|each)\b|/\s*(?:unit|set|ea)\b", quote, re.I))
@@ -658,6 +673,30 @@ def _second_check(llm: LLM, b: dict, form: dict) -> None:
             continue
         if i and str(c.get("answer", "")).lower() == "no" and contradiction:
             i["status"], i["why"] = "qualified", f"second check: {c.get('missing') or 'quote does not show the full scope'}"
+
+
+def _alternate_row_citation(bid: docs.Document, citation: dict, amount: float | None) -> dict | None:
+    """A model often quotes an alternate's description and stops before the price printed at the end
+    of the same row. Extend the citation to that row only when the row ends in exactly this amount."""
+    quote = " ".join(str(citation.get("quote") or "").split())
+    if amount is None or not quote or any(
+            n is not None and abs(n - amount) <= 0.001
+            for n in (_num(m.group()) for m in re.finditer(r"-?\d[\d,]*\.?\d*", quote))):
+        return None
+    rows = []
+    for page in bid.pages:
+        for line in (page.text or "").splitlines():
+            flat = " ".join(line.split())
+            if quote not in flat:
+                continue
+            tail = flat[flat.index(quote) + len(quote):]
+            m = re.fullmatch(r"\s*(?:[$€£₹]\s*)?(\d[\d,]*(?:\.\d+)?)"
+                             r"(?:\s*(?:per\s+(?:unit|set)|each|lump\s+sum|total))?\s*", tail, re.I)
+            if m and _num(m.group(1)) is not None and abs(_num(m.group(1)) - amount) <= 0.001:
+                cite = _cite(bid, line.strip())
+                if cite:
+                    rows.append(cite)
+    return rows[0] if len(rows) == 1 else None
 
 
 def _cite(doc: docs.Document, quote) -> dict | None:
