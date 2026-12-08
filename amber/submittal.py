@@ -1492,8 +1492,10 @@ def _targeted_reread(llm: LLM, doc: docs.Document, conds: list[dict], offers: di
     return offers
 
 
-def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
-    """-> (Decision, submittal Citation | None, confidence)"""
+def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document, table: bool = True):
+    """-> (Decision, submittal Citation | None, confidence). table=False skips the selected-model table reading,
+    giving the decision the earlier path would make."""
+    called_with = (c, o)
     if o and o.get("shared_with"):
         return (checks.Decision(Verdict.unclear, f"the same quote and value ({str(o.get('quote'))[:60]!r}) are also the "
                                                  f"evidence for {o['shared_with']}: probably a different attribute", False),
@@ -1602,9 +1604,19 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
             if len(selected) == 1 and selected[0] in [float(v) for v in o["values"]]:
                 o = dict(o, values=selected, selected=True, meets=None)
                 pressure_row_resolved = True
-    in_model_table = _model_table_rating(c, o, cite, sub_doc)
+    in_model_table = _model_table_rating(c, o, cite, sub_doc) if table else None
     if in_model_table:
-        return in_model_table
+        d_table, cite_table, conf_table = in_model_table
+        if d_table.verdict != Verdict.complies:
+            return in_model_table
+        # A pass read from the table is a new kind of approval: it stands on its own only when the earlier
+        # path also approves without a person. Otherwise a person confirms it.
+        earlier, _, earlier_conf = _decide_condition(*called_with, sub_doc, table=False)
+        if earlier.verdict == Verdict.complies and earlier_conf >= 0.7:
+            return d_table, cite_table, min(conf_table, earlier_conf)
+        return (checks.Decision(Verdict.complies, d_table.why + f"; the earlier check reached {earlier.verdict.value}"
+                                f" ({earlier.why[:120]}), so a person confirms this pass", False),
+                cite_table, min(conf_table, JUDGEMENT_CAP))
     other_model = _comparison_model_quote(c, cite, sub_doc)
     if other_model:
         return (checks.Decision(Verdict.unclear,

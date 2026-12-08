@@ -31,16 +31,26 @@ def test_reference_column_passes_but_selected_model_fails():
 
 
 def test_selected_model_passes_while_reference_fails():
+    # The pass is read from the selected column, but the earlier path did not approve: a person confirms it.
     doc = sheet("Rating          KX-560 (selected)    KX-450 (reference)\n"
                 "Rated output    560 kW               450 kW\n")
     d, cite, conf = _decide_condition(OUTPUT, offer(450, "no"), doc)
-    assert d.verdict == Verdict.complies and conf >= 0.7
+    assert d.verdict == Verdict.complies and conf < 0.7
     assert "560 kW" in cite.quote and "KX-560" in d.why
     rows = sheet("Model                Rated output    Voltage\n"
                  "KX-450               450 kW          480 V\n"
                  "KX-560 (selected)    560 kW          480 V\n")
     d, cite, conf = _decide_condition(OUTPUT, offer(450, "no"), rows)
-    assert d.verdict == Verdict.complies and "KX-560" in cite.quote
+    assert d.verdict == Verdict.complies and "KX-560" in cite.quote and conf < 0.7
+
+
+def test_table_pass_stays_autonomous_only_when_the_earlier_path_also_approves():
+    doc = sheet("Rating          KX-560 (selected)    KX-450 (reference)\n"
+                "Rated output    560 kW               450 kW\n")
+    d, _, conf = _decide_condition(OUTPUT, offer(560, "yes"), doc)
+    assert d.verdict == Verdict.complies and conf >= 0.7
+    earlier, _, earlier_conf = _decide_condition(OUTPUT, offer(560, "yes"), doc, table=False)
+    assert earlier.verdict == Verdict.complies and earlier_conf >= 0.7
 
 
 def test_selected_model_not_identifiable_goes_to_a_person():
@@ -56,8 +66,8 @@ def test_similar_model_numbers_bind_exactly_or_stay_unclear():
              "Rated output    450 kW          560 kW\n")
     d, cite, _ = _decide_condition(OUTPUT, offer(560, "yes"), sheet("Offered model: KX-450\n" + table))
     assert d.verdict == Verdict.deviates and "450 kW" in cite.quote and "KX-450 " in d.why + " "
-    d, _, _ = _decide_condition(OUTPUT, offer(450, "no"), sheet("Offered model: KX-450A\n" + table))
-    assert d.verdict == Verdict.complies
+    d, _, conf = _decide_condition(OUTPUT, offer(450, "no"), sheet("Offered model: KX-450A\n" + table))
+    assert d.verdict == Verdict.complies and conf < 0.7  # the earlier path read 450 kW and did not approve
     d, _, conf = _decide_condition(OUTPUT, offer(560, "yes"), sheet("Offered model: KX-45\n" + table))
     assert d.verdict == Verdict.unclear and conf < 0.7
     d, _, conf = _decide_condition(OUTPUT, offer(560, "yes"),
