@@ -538,6 +538,12 @@ def _verified_table_base(bid: docs.Document, citation: dict | None, base: float 
         abs(sum(values) - total) <= 0.01 and abs(total - base) <= 0.01 else None
 
 
+def _currency_names(text: str) -> set[str]:
+    """Currencies a text names by symbol or code ('$', 'EUR', 'Rs.')."""
+    marks = re.findall(r"[$€£₹]|\b(?:USD|EUR|GBP|INR|Rs\.?)(?![a-z])", text or "", re.I)
+    return {_CURRENCY_CODES.get(m.lower().rstrip("."), "USD") for m in marks}
+
+
 def _recite_table_base(bid: docs.Document, quote: str | None, base: float | None) -> dict | None:
     """Replace an abbreviated model quote only with a unique, verified base-table row."""
     if base is None or not quote or "..." not in quote:
@@ -545,11 +551,23 @@ def _recite_table_base(bid: docs.Document, quote: str | None, base: float | None
     amounts = [_num(m.group()) for m in _PRICE_AMOUNT.finditer(quote)]
     if not any(v is not None and abs(v - base) <= 0.01 for v in amounts):
         return None
+    # A total, not a unit price; and the words before "..." must start the recovered row.
+    if re.search(r"\b(?:per\s+(?:unit|set|each)|each)\b|/\s*(?:unit|set|ea)\b", quote, re.I):
+        return None
+    prefix = normalize(quote.split("...", 1)[0]).replace("‐", "-").strip(" :-")
+    if not re.search(r"[a-z]", prefix):
+        return None
+    wanted = _currency_names(quote)
     candidates = []
     for page in bid.pages:
         for line in (page.text or "").splitlines():
             numbers = [_num(m.group()) for m in _PRICE_AMOUNT.finditer(line)]
             if not numbers or numbers[-1] is None or abs(numbers[-1] - base) > 0.01:
+                continue
+            if not normalize(line).replace("‐", "-").startswith(prefix):
+                continue
+            stated = _currency_names(line) or _currency_names(page.text or "")
+            if wanted and stated and not wanted & stated:
                 continue
             citation = _cite(bid, line.strip())
             if citation and _verified_table_base(bid, citation, base) is not None:
