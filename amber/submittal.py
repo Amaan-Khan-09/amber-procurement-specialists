@@ -604,6 +604,115 @@ def _comparison_model_quote(c: dict, cite: Citation, doc: docs.Document) -> Cita
     return None
 
 
+_MODEL_MARK = re.compile(r"\(\s*(selected|supplied|offered|proposed|reference|comparison|alternate)\s*\)", re.I)
+_PICKED = {"selected", "supplied", "offered", "proposed"}
+_MODEL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9./-]{0,19}")
+_SELECTED_STATEMENT = re.compile(
+    r"\b(?:selected|offered|supplied|proposed|submitted)\s+(?:model|unit|tag)(?:\s+(?:no\.?|number))?\s*(?:is\s+)?[:#=-]?\s*"
+    r"([A-Za-z0-9][A-Za-z0-9./-]*[A-Za-z0-9])"
+    r"|\b(?:model|tag)(?:\s+(?:no\.?|number))?\s+(?:selected|offered|supplied|proposed)\s*[:#=-]?\s*([A-Za-z0-9][A-Za-z0-9./-]*[A-Za-z0-9])",
+    re.I)
+
+
+def _table_cells(line: str) -> list[str]:
+    cells = [x for x in re.split(r"\s*\|\s*|\s{2,}", line.strip()) if x]
+    out = []
+    for cell in cells:  # "KX-560  (selected)": a mark in its own cell belongs to the cell before it
+        if out and _MODEL_MARK.fullmatch(cell):
+            out[-1] += " " + cell
+        else:
+            out.append(cell)
+    return out
+
+
+def _model_cell(cell: str) -> tuple[str, str | None] | None:
+    """'KX-450 (selected)' -> ('KX-450', 'selected'). A model name has letters and digits and nothing else."""
+    mark = _MODEL_MARK.search(cell)
+    name = _MODEL_MARK.sub("", cell).strip()
+    if not _MODEL_NAME.fullmatch(name) or not re.search(r"\d", name) or not re.search(r"[A-Za-z]", name):
+        return None
+    return name, (mark.group(1).lower() if mark else None)
+
+
+def _selected_index(models: list[tuple[str, str | None]], text: str) -> tuple[int | None, str]:
+    """Which column or row is the selected model: marked as selected, or named by the submittal as the selected,
+    offered or supplied model (or tag). -> (index, '') or (None, reason)."""
+    named = {(a or b).upper().rstrip(".") for a, b in _SELECTED_STATEMENT.findall(text)
+             if re.search(r"\d", a or b)}
+    marked = {i for i, (_, mark) in enumerate(models) if mark in _PICKED}
+    exact = {i for i, (name, _) in enumerate(models) if name.upper() in named}
+    picked = marked | exact
+    if len(picked) == 1:
+        return picked.pop(), ""
+    if len(picked) > 1:
+        return None, "the submittal names more than one of the tabulated models as selected (" + \
+            ", ".join(models[i][0] for i in sorted(picked)) + ")"
+    similar = [name for name, _ in models if any(name.upper().startswith(n) or n.startswith(name.upper()) for n in named)]
+    if similar:
+        return None, f"the submittal's model {', '.join(sorted(named))} matches more than one tabulated model " \
+                     f"({', '.join(similar)})"
+    return None, "the table lists several models (" + ", ".join(n for n, _ in models) + \
+        ") and the submittal does not identify the selected model"
+
+
+def _model_table_rating(c: dict, o: dict, cite: Citation, doc: docs.Document):
+    """When the cited rating sits in a table of several models, read it only from the selected model's
+    column or row. -> (Decision, Citation, confidence), or None when the quote is not in such a table."""
+    page = doc.page(cite.page)
+    unit = str(c.get("unit") or "").strip()
+    if c.get("kind", "numeric") != "numeric" or not page or not unit or cite.ocr:
+        return None
+    lines = (page.text or "").splitlines()
+    words = inspect_evidence._attr_words(c)
+    about = lambda cell: any(w[:6] in cell.lower() for w in words)
+    quoted = checks._squash(cite.quote)
+    in_row = lambda cells: quoted in checks._squash(" ".join(cells)) or (
+        quoted.startswith(checks._squash(cells[0])) and any(quoted.endswith(checks._squash(x)) for x in cells[1:]))
+    found = []
+    for at, line in enumerate(lines):
+        header = _table_cells(line)
+        if len(header) < 2:
+            continue
+        models = [_model_cell(x) for x in header[1:]]
+        if len(header) >= 3 and all(models):  # models across the top: one column per model
+            rows = []
+            for row_line in lines[at + 1:]:
+                cells = _table_cells(row_line)
+                if len(cells) != len(header):
+                    break
+                if about(cells[0]):
+                    rows.append((row_line, cells))
+            if len(rows) == 1 and in_row(rows[0][1]):
+                found.append((models, rows[0][1][1:], [rows[0][0]] * len(models)))
+        block = []
+        for row_line in lines[at + 1:]:  # models down the side: one row per model
+            cells = _table_cells(row_line)
+            if len(cells) != len(header) or not _model_cell(cells[0]):
+                break
+            block.append((row_line, cells))
+        columns = [i for i, x in enumerate(header) if i and about(x)]
+        if len(header) >= 2 and len(block) >= 2 and len(columns) == 1 and any(in_row(cells) for _, cells in block):
+            found.append(([_model_cell(cells[0]) for _, cells in block],
+                          [cells[columns[0]] for _, cells in block], [row_line for row_line, _ in block]))
+    if len(found) != 1:
+        return None
+    models, values, row_lines = found[0]
+    index, reason = _selected_index(models, "\n".join(p.text or "" for p in doc.pages))
+    if index is None:
+        return (checks.Decision(Verdict.unclear, f"{reason}; the rating must be read in the selected model's column "
+                                                 "or row, so a person must identify the selected model", False), cite, 0.5)
+    name, cell, row_line = models[index][0], values[index], row_lines[index]
+    evidence = verify(doc, row_line.strip()[:160], cite.page)
+    if evidence is None or not re.search(rf"\d[\d,]*(?:\.\d+)?\s*{re.escape(unit)}\b", cell, re.I) or \
+            re.search(r"\b(?:option(?:al)?|n/?a|none|not\s+(?:included|available))\b", cell, re.I) or \
+            _missing_operating_context(c, row_line) or _mixed_operating_context(c, row_line):
+        return None
+    d = checks.decide(c, {"values": [cell], "unit": unit}, row_line)
+    if d.verdict not in (Verdict.complies, Verdict.deviates):
+        return None
+    return (checks.Decision(d.verdict, f"selected model {name} states {cell}: {d.why}", True), evidence, 0.9)
+
+
 def _numeric_evidence_caveat(c: dict, o: dict, quote: str) -> str | None:
     """A bound or operating context is not an exact measured value. Never turn a ceiling into
     proof of a minimum, or a family-level peak into a full-load guarantee."""
@@ -1493,6 +1602,9 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document):
             if len(selected) == 1 and selected[0] in [float(v) for v in o["values"]]:
                 o = dict(o, values=selected, selected=True, meets=None)
                 pressure_row_resolved = True
+    in_model_table = _model_table_rating(c, o, cite, sub_doc)
+    if in_model_table:
+        return in_model_table
     other_model = _comparison_model_quote(c, cite, sub_doc)
     if other_model:
         return (checks.Decision(Verdict.unclear,
