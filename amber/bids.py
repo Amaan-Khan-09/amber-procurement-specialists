@@ -581,10 +581,76 @@ def _recite_table_base(bid: docs.Document, quote: str | None, base: float | None
     return candidates[0] if len(candidates) == 1 else None
 
 
+READINGS = 3  # temperature 0 does not give identical output on every provider, so scope cells are read three times
+
+
+def _cell_value(i: dict) -> tuple:
+    """What a reading says about one scope cell: its status, and for a verified alternate the price it adds."""
+    if i.get("status") == "alternate" and i.get("alternate_verified"):
+        return ("alternate", _num(i.get("alt_amount")), _basis(i.get("alt_basis"), i.get("quote")))
+    return (i.get("status"),)
+
+
+def combine_readings(readings: list[dict], form: dict) -> dict:
+    """Keep each scope cell that at least two readings agree on. A cell with no such agreement is marked
+    qualified, tagged reading_disagreement and sent to the buyer. Everything else comes from the first reading."""
+    b = dict(readings[0])
+    items = {}
+    for s in form.get("scope", []):
+        cells = [r["items"].get(s["id"]) or {"scope_id": s["id"], "status": "silent"} for r in readings]
+        values = [_cell_value(c) for c in cells]
+        statuses = [c.get("status") for c in cells]
+        best = max(values, key=values.count)
+        if values.count(best) >= 2:
+            cell = dict(cells[values.index(best)])
+        else:
+            cell = dict(next((c for c in cells if c.get("citation")), cells[0]))
+            cell["status_reported"], cell["status"] = statuses, "qualified"
+            cell["tag"], cell["needs_human"] = "reading_disagreement", True
+            cell["why"] = ("the three readings of this cell disagree (" + " / ".join(map(str, statuses)) +
+                           "); the buyer decides")
+        cell["readings"] = statuses
+        items[s["id"]] = cell
+    b["items"] = items
+    return b
+
+
+def _readings_cache_file(llm: LLM, bid: docs.Document, form: dict) -> Path | None:
+    provider, model = getattr(llm, "provider", None), getattr(llm, "model", None)
+    if os.getenv("AMBER_RESULT_CACHE", "on").lower() == "off" or not isinstance(provider, str) or not isinstance(model, str):
+        return None
+    doc_hash = bid.sha256 or hashlib.sha256(bid.text().encode("utf-8")).hexdigest()
+    scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
+    key = json.dumps([doc_hash, scope, provider, model, READINGS, code_fingerprint()], sort_keys=True)
+    return RESULT_CACHE / "readings" / (hashlib.sha256(key.encode()).hexdigest()[:24] + ".json")
+
+
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
+    """Read the bid READINGS times and keep the majority per scope cell. The readings are saved per document
+    hash, so the same bid, scope, model and code are not paid for twice."""
+    cache_file = _readings_cache_file(llm, bid, form)
+    if cache_file is not None and cache_file.exists():
+        try:
+            return combine_readings(json.loads(cache_file.read_text(encoding="utf-8")), form)
+        except (ValueError, KeyError, OSError):
+            pass
+    steps = getattr(getattr(llm, "meter", None), "steps", None)
+    before = len(steps) if isinstance(steps, list) else 0
+    readings = [_read_bid_once(llm, bid, form, f" (reading {n} of {READINGS})") for n in range(1, READINGS + 1)]
+    clean = not isinstance(steps, list) or all(st.get("ok", True) for st in steps[before:])
+    if cache_file is not None and clean and not getattr(llm, "switched", None):
+        try:
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
+            cache_file.write_text(json.dumps(readings, default=str), encoding="utf-8")
+        except OSError:
+            pass
+    return combine_readings(readings, form)
+
+
+def _read_bid_once(llm: LLM, bid: docs.Document, form: dict, reading: str = "") -> dict:
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
-                 purpose=f"read bid {bid.doc_id}")
+                 purpose=f"read bid {bid.doc_id}{reading}")
     b["base_citation"] = _cite(bid, b.get("base_quote"))
     base = _num(b.get("base_total"))
     if b["base_citation"] is None or ("..." in str(b.get("base_quote")) and
@@ -996,11 +1062,15 @@ def level_bids(form_path: str, bid_paths: dict[str, str], llm: LLM | None = None
             why = i.get("why") or i.get("note") or st
             if st == "qualified":
                 conf, why = min(conf, QUALIFIED_CAP), why + QUALIFIED_NOTE
+            data = {"bid": bid_id, "scope_id": sid, "scope_status": st,
+                    "adjustment": table[bid_id]["adjustments"].get(sid)}
+            if i.get("readings"):
+                data["readings"] = i["readings"]
+            if i.get("tag"):
+                data["tag"] = i["tag"]
             findings.append(Finding(id=f"F-{bid_id}-{sid}", claim=f"{bid_id} {sid}: {st}", status=verdict,
                                     confidence=round(conf, 3), citations=[cite] if cite else [],
-                                    why=why,
-                                    data={"bid": bid_id, "scope_id": sid, "scope_status": st,
-                                          "adjustment": table[bid_id]["adjustments"].get(sid)}))
+                                    why=why, needs_human=bool(i.get("needs_human")), data=data))
         if b.get("base_total") is None:
             findings.append(Finding(id=f"F-{bid_id}-base", claim=f"{bid_id} has no verified base price",
                                     status=Verdict.unclear, confidence=0.3,
