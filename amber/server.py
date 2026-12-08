@@ -1,6 +1,6 @@
 """MCP server: exposes the procurement specialists so Amber (or any MCP client) can call them.
 
-Run:  python -m amber.server            (stdio, for MCP clients such as Claude Desktop / Amber)
+Run:  python -m amber.server            (stdio, for any MCP client)
       python -m amber.server --http     (streamable HTTP on :8765)
 
 File arguments are paths under AMBER_DATA_ROOT (default: the repo's data/ folder). Paths outside it

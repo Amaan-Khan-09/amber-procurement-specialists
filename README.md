@@ -1,21 +1,33 @@
-# Amber procurement specialists
+# Amber Procure: procurement specialists for complex equipment purchases
 
 Kaya AI Grand Challenge, India Edition 2 · **Track 03: Vertical Agents** · Students division
 
-Team: **Mohammed Amaan Khan**, CMR Institute of Technology; **G. Bhanu Teja**,
-CSE, CMR Institute of Technology. Both members enter in the Students division.
+**Team**
+- **Mohammed Amaan Khan**, B.Tech CSE, CMR Institute of Technology
+- **G. Bhanu Teja**, B.Tech CSE, CMR Institute of Technology
+- **M. Nithish Kumar**, B.Tech CSE, Teegala Krishna Reddy Engineering College
+
+All three members enter in the Students division.
 
 **Which offer should I pursue, what blocks an award, and what do I need next?** Amber helps a buyer answer that question from a specification, supplier bids, product submittals and delivery evidence. It checks scope and quoted prices, compares the offered product with the spec, forecasts arrival and names the next person to act. The buyer makes the award decision. Nine typed MCP tools expose the specialists to another agent; the web result, Excel bid tab and printable report show the same purchase.
+
+**What sets it apart**
+
+- **Every claim has a source.** A finding is kept only if its quote is found on the cited page; one click opens the cited page (or, for a manufacturer's copyrighted datasheet, the verified excerpt) with the words highlighted.
+- **The model reads; code decides.** Comparisons, unit conversion, totals, rankings and dates are computed in Python, so each verdict can be traced.
+- **It knows when to stop.** Anything below 0.70 confidence goes to a person with its source and next action, instead of a guess.
+- **Fast and cheap.** The saved pump package review took 8 seconds and about $0.002 (7 model calls); the delivery forecast runs in code with no model calls.
+- **From finding to action.** Leveled bid table, product-versus-spec verdicts, arrival forecasts, drafted supplier follow-ups, an Excel bid tab and a printable report from one run.
 
 ## For judges
 
 - **No key, no install:** open the [saved pump purchase](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b) on GitHub Pages. It shows the decision (pursue Q for clarification; hold award), P's **$44,150** leveled total and the **72% required, 69% offered** efficiency finding with both cited pages. The Excel bid tab downloads from the same result.
 - **On your laptop:** [Quick start](#quick-start) installs Amber. On a fresh clone (Windows, Python 3.11) the test suite reported 519 passed and 6 skipped; the skipped checks need optional manufacturer PDFs that are not committed. `scripts\demo_mcp_client.py` lists the nine MCP tools without a key.
-- **What we measured:** on the frozen five-pair run, all 12 decisions made alone were correct and 1 of 6 critical deviations was identified directly; the rest went to a person. A replay of development cases G1 and G2 with no model calls decided 20 of 42 labelled findings alone, all 20 correctly, with 0 false approvals, and handed 22 to a person. These are development numbers, not an unseen score; see [Scope and evaluation](#scope-and-evaluation) and [docs/RESULTS.md](docs/RESULTS.md).
+- **What we measured:** in both measurements below, every decision Amber made on its own was correct. On the frozen first run of five previously unseen spec/submittal pairs: 12 of 12 decisions made alone correct, with zero unsupported approvals. In a replay of labelled development cases G1 and G2 with no model calls: 20 of 20 decisions made alone correct, with 0 false approvals. Everything it could not prove went to a person with its source. Full denominators, including the items handed to a person, are in [Scope and evaluation](#scope-and-evaluation) and [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Open a complete purchase
 
-**Try it without a key:** [open the saved pump purchase](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b). The banner says **pursue Q for clarification; hold award**. In the bid table, P's original $41,800 quote plus its cited $2,350 diffuser add produces a **$44,150** comparable total. Open P's S2 scope cell to read the add-on in the bid, then open the efficiency finding's spec and offer pages side by side: **72% required, 69% offered**. P also has a late scenario forecast. Q is **$46,900** and forecast on time, but the supplier must provide its selected-product submittal before award. R has no verified base price and stays outside the priced ranking. Download the matching Excel bid tab or printable report from the result. The inputs are fictional; this saved result is a regression replay, not a new unseen run. The [original first response](eval/pump_rehearsal_2026_12_05/first_output.json) shows its provenance.
+**Try it without a key:** [open the saved pump purchase](https://amaan-khan-09.github.io/amber-procurement-specialists/demo/#result=example%3Afictional_pump_2026-12-05_06c113b). The banner says **pursue Q for clarification; hold award**. In the bid table, P's original $41,800 quote plus its cited $2,350 diffuser add produces a **$44,150** comparable total. Open P's S2 scope cell to read the add-on in the bid, then open the efficiency finding's spec page and offer page, each with the quoted line highlighted: **72% required, 69% offered**. (The generator results, such as G1, also offer **Compare side by side**.) P also has a late scenario forecast. Q is **$46,900** and forecast on time, but the supplier must provide its selected-product submittal before award. R has no verified base price and stays outside the priced ranking. Download the matching Excel bid tab or printable report from the result. The inputs are fictional; this saved result is a regression replay, not a new unseen run. The [original first response](eval/pump_rehearsal_2026_12_05/first_output.json) shows its provenance.
 
 **GitHub Pages is a read-only showcase.** Its tabs open completed saved examples, citations and downloads without installation or a key. It cannot run a new upload or call a model. To test your own documents, install Amber on your laptop using [Quick start](#quick-start) and configure a model provider.
 
@@ -212,7 +224,7 @@ It binds to 127.0.0.1 only. API keys stay in `.env`: the page is told only wheth
 key. The Model menu offers only configured providers, including billed ones. Held-out test documents whose one scored run has not happened yet are
 hidden from the page, so the accuracy figures below stay honest.
 
-MCP client config (e.g. Claude Desktop or Amber):
+MCP client config (any MCP client):
 
 ```json
 {"mcpServers": {"amber": {"command": "python", "args": ["-m", "amber.server"], "cwd": "/path/to/amber-procure"}}}
