@@ -1351,6 +1351,31 @@ def _explicit_text_conflict(c: dict, quote: str) -> bool:
     return False
 
 
+def _upper_bound_within(c: dict, quote: str) -> checks.Decision | None:
+    """'± 0.4%' or '< 3%' is the most the value can be. For a 'no more than' requirement, a bound inside the limit is
+    a pass computed in code. Only when the quote holds exactly one number in the required unit, written after a
+    bound sign; a bound outside the limit or a bare number keeps the existing handling."""
+    if c.get("kind", "numeric") != "numeric" or c.get("op") not in ("<=", "<"):
+        return None
+    unit = str(c.get("unit") or "").strip()
+    u = inspect_evidence.UNITS.get(unit.lower().replace(" ", ""))
+    if not u:
+        return None
+    hits = list(re.finditer(rf"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:{u})(?![a-z])", quote, re.I))
+    if len(hits) != 1:
+        return None
+    sign = re.search(r"(±|\+\s*/\s*-|≤|<=|<)\s*$", quote[:hits[0].start()])
+    if not sign:
+        return None
+    try:
+        if not checks._num_ok(c, checks.qty(float(hits[0].group(1)), unit)):
+            return None
+    except Exception:
+        return None
+    return checks.Decision(Verdict.complies, f"the quote states at most {sign.group(1)}{hits[0].group(1)} {unit}, "
+                                             f"within {c['op']} {c.get('value')} {unit}", True)
+
+
 def _conflicting_doc_numeric(doc: docs.Document, c: dict, verdict: Verdict) -> tuple[Citation, str] | None:
     """Escalate when another verified non-optional line on the datasheet gives a conflicting numeric
     value for the same attribute whose pass/fail disagrees (e.g. P2 0.5% vs P4 1% voltage regulation)."""
@@ -1809,6 +1834,9 @@ def _decide_condition(c: dict, o: dict | None, sub_doc: docs.Document, table: bo
     need_model_fallback = d.verdict == Verdict.missing or not d.exact or (
         c.get("kind") == "text" and d.verdict == Verdict.deviates and not _explicit_text_conflict(c, cite.quote)
     )
+    bound = _upper_bound_within(c, cite.quote) if not values and need_model_fallback and not judged and not cite.ocr else None
+    if bound:
+        d, exact, need_model_fallback = bound, True, False
     if not values and need_model_fallback and meets in ("yes", "no") and cite.match in ("exact", "normalized", "compact"):
         # Nothing to compare in code (e.g. a derate sentence), but the model read a quote that is really on the
         # page. Its verdict is used, flagged as judgement and capped so a person always confirms it.
