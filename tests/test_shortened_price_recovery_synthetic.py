@@ -50,3 +50,12 @@ def test_different_currency_or_a_unit_basis_is_rejected():
     assert _base(usd, 37500, "Compressor package ... EUR 37,500") is None
     assert _base(usd, 37500, "Compressor package ... €37,500") is None
     assert _base(TABLE, 37500, "Compressor package ... 37,500 per set") is None
+
+
+def test_quote_that_adds_a_column_header_word_still_matches_its_row():
+    assert _base(TABLE, 37500, "Compressor package 12,500 Qty 3 37,500") == 37500
+    assert _base(TABLE, 37500, "Compressor package 12,500 Qty 3 Extended 37,500") == 37500
+    # any other change to the row still fails
+    assert _base(TABLE, 37400, "Compressor package 12,500 Qty 3 37,400") is None
+    assert _base(TABLE, 37500, "Compressor package spare 12,500 Qty 3 37,500") is None
+    assert _base(TABLE, 37500, "Compressor package 12,500 Qty 4 37,500") is None

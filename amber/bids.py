@@ -503,6 +503,12 @@ def _verified_table_base(bid: docs.Document, citation: dict | None, base: float 
     normalized = [normalize(line) for line in lines]
     cited = normalize(citation.get("quote", ""))
     matches = [i for i, line in enumerate(normalized) if line == cited]
+    if not matches:
+        # A model sometimes inserts a column header into the row it quotes
+        # ("... 1,250 Qty 4 5,000"). Drop only header words; every other word and number must match.
+        header_words = r"\b(?:qty|quantity|unit\s+price|unit|price|extended|ext\.?|amount)\b"
+        bare = " ".join(re.sub(header_words, " ", cited).split())
+        matches = [i for i, line in enumerate(normalized) if bare and line == bare]
     if len(matches) != 1:
         return None
     at = matches[0]
