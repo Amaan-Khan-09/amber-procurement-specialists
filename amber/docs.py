@@ -4,7 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections import Counter
+import copy
+from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -15,6 +16,8 @@ from . import office
 
 MIN_TEXT_CHARS = 40  # below this a page is treated as scanned (image only)
 CACHE = Path(__file__).resolve().parents[1] / ".cache" / "ocr"
+_PDF_PAGES: OrderedDict[tuple[str, bool], list[Page]] = OrderedDict()
+_PDF_PAGES_LIMIT = 32
 
 
 @dataclass
@@ -105,6 +108,14 @@ def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
     if path.suffix.lower() in office.READERS:
         doc.pages = [Page(i, t) for i, t in enumerate(office.READERS[path.suffix.lower()](path), 1)]
         return doc
+    # Case resume reopens the same large datasheets in several steps. Reuse only
+    # completed digital readings; OCR callbacks have their own page cache below.
+    layout_on = layout_reading.enabled()
+    cache_key = (doc.sha256, layout_on)
+    if ocr is None and cache_key in _PDF_PAGES:
+        _PDF_PAGES.move_to_end(cache_key)
+        doc.pages = copy.deepcopy(_PDF_PAGES[cache_key])
+        return doc
     pdf = pymupdf.open(path)
     pages = []
     for i, pg in enumerate(pdf, 1):
@@ -132,11 +143,16 @@ def load(path: str | Path, doc_id: str | None = None, ocr=None) -> Document:
             except Exception:  # OCR unavailable: the page stays unread and is reported as such
                 pass
     doc.pages = pages
-    if layout_reading.enabled():
+    if layout_on:
         texts = layout_reading.pages(path, doc.sha256, len(doc.pages))
         for page, text in zip(doc.pages, texts or []):
             if not page.ocr and len(page.text.strip()) >= MIN_TEXT_CHARS:
                 page.layout = text
+    if ocr is None:
+        _PDF_PAGES[cache_key] = copy.deepcopy(doc.pages)
+        _PDF_PAGES.move_to_end(cache_key)
+        if len(_PDF_PAGES) > _PDF_PAGES_LIMIT:
+            _PDF_PAGES.popitem(last=False)
     return doc
 
 

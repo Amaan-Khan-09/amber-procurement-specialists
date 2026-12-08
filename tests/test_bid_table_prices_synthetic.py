@@ -35,3 +35,16 @@ def test_verified_total_line_in_pricing_summary_before_options():
     assert _bid(text.replace("Total 88,400\n", ""), 88400, "Total 88,400")["base_total"] is None
     assert _bid(text.replace("Pricing summary\n", ""), 88400, "Total 88,400")["base_total"] is None
     assert _bid(text, None, "Total 88,400")["base_total"] is None
+
+
+def test_abbreviated_model_quote_recites_unique_verified_base_table_row():
+    row = "Compressor package 12,500 3 37,500"
+    text = "Base offer\nUnit price Qty Extended\n" + row + "\nTerms"
+    found = _bid(text, 37500, "Compressor package ... 37,500")
+    assert found["base_total"] == 37500
+    assert found["base_citation"]["quote"] == row
+    assert _bid(text, 37501, "Compressor package ... 37,501")["base_total"] is None
+    assert _bid(text.replace(row, "Compressor package 12,500 3 37,400"),
+                37500, "Compressor package ... 37,500")["base_total"] is None
+    assert _bid(text.replace("Unit price Qty Extended\n", ""),
+                37500, "Compressor package ... 37,500")["base_total"] is None

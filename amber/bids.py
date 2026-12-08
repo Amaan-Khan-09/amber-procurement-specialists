@@ -525,13 +525,35 @@ def _verified_table_base(bid: docs.Document, citation: dict | None, base: float 
         abs(sum(values) - total) <= 0.01 and abs(total - base) <= 0.01 else None
 
 
+def _recite_table_base(bid: docs.Document, quote: str | None, base: float | None) -> dict | None:
+    """Replace an abbreviated model quote only with a unique, verified base-table row."""
+    if base is None or not quote or "..." not in quote:
+        return None
+    amounts = [_num(m.group()) for m in _PRICE_AMOUNT.finditer(quote)]
+    if not any(v is not None and abs(v - base) <= 0.01 for v in amounts):
+        return None
+    candidates = []
+    for page in bid.pages:
+        for line in (page.text or "").splitlines():
+            numbers = [_num(m.group()) for m in _PRICE_AMOUNT.finditer(line)]
+            if not numbers or numbers[-1] is None or abs(numbers[-1] - base) > 0.01:
+                continue
+            citation = _cite(bid, line.strip())
+            if citation and _verified_table_base(bid, citation, base) is not None:
+                candidates.append(citation)
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def read_bid(llm: LLM, bid: docs.Document, form: dict) -> dict:
     scope = [{"id": s["id"], "item": s["item"]} for s in form.get("scope", [])]
     b = llm.json(BID_SYSTEM, "Scope items:\n" + json.dumps(scope) + "\n\nBid text:\n" + bid.text()[:12000], max_tokens=3000,
                  purpose=f"read bid {bid.doc_id}")
     b["base_citation"] = _cite(bid, b.get("base_quote"))
-    b["currency"] = _currency((b["base_citation"] or {}).get("quote") or b.get("base_quote"))
     base = _num(b.get("base_total"))
+    if b["base_citation"] is None or ("..." in str(b.get("base_quote")) and
+                                       b["base_citation"].get("match") != "exact"):
+        b["base_citation"] = _recite_table_base(bid, b.get("base_quote"), base)
+    b["currency"] = _currency((b["base_citation"] or {}).get("quote") or b.get("base_quote"))
     # A model can return 0 when a bid says no price was offered. A real zero is valid only
     # when the verified quote itself contains that number; otherwise the bid is unpriced.
     quote_text = (b["base_citation"] or {}).get("quote", "")

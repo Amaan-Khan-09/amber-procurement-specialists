@@ -2,7 +2,7 @@
 
 ## Independent five-pair compliance check, 4 December 2026
 
-The frozen `949226a287c26adfef597895c79ca6d5b47a55f2` first run on five previously unseen synthetic spec/submittal PDF pairs yielded **13/20 accepted clause outcomes**, **12/12 correct autonomous decisions**, **zero unsupported approvals**, and **1/6 critical deviations directly identified**, according to the independent reviewer. Five critical deviations were sent to human review; four included the decisive facts, and the air-handler airflow finding cited the wrong operating point. This is a compliance check, not an end-to-end award score. The original source files and responses are retained by the team outside this repository.
+The frozen `949226a287c26adfef597895c79ca6d5b47a55f2` first run on five previously unseen synthetic spec/submittal PDF pairs yielded **13/20 accepted clause outcomes**, **12/12 correct autonomous decisions**, **zero unsupported approvals**, and **1/6 critical deviations directly identified**, according to the independent reviewer. Five critical deviations were sent to human review; four included the decisive facts, and the air-handler airflow finding cited the wrong operating point. The five-pair run was analysed after scoring and is no longer an unseen set for further development. This is a compliance check, not an end-to-end award score. The original source files and responses are retained by the team outside this repository.
 
 ### First-run error causes
 
